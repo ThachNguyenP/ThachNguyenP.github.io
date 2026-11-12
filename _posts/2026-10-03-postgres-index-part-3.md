@@ -7,7 +7,7 @@ categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_113/postgres-index-optimize.png
 ---
-Đã có index rồi mà vẫn chậm. Bài này đi qua các bước: **tìm** query chậm, **đọc** plan để biết chậm ở đâu, và các lỗi hay gặp nhất cùng cách sửa. Dữ liệu mẫu tiếp tục từ bài 111.
+Đã có index rồi mà vẫn chậm. Bài này đi qua các bước: **tìm** query chậm, **đọc** plan để biết chậm ở đâu, và các lỗi hay gặp nhất cùng cách sửa. Dữ liệu mẫu tiếp tục từ [bài 111](/postgres-index/).
 
 #### Bước 1: Tìm query chậm
 Đừng đoán, hãy đo. Extension <mark>pg_stat_statements</mark> ghi lại thống kê của mọi query đã chạy
@@ -39,7 +39,7 @@ Thêm vài nguồn khác:
 - Bảng nào bị Seq Scan nhiều: <mark>SELECT relname, seq_scan, idx_scan FROM pg_stat_user_tables ORDER BY seq_scan DESC;</mark>
 - Rails log: đặt <mark>config.active_record.verbose_query_logs = true</mark> ở development để biết query sinh ra từ dòng code nào.
 - Gem <mark>pghero</mark>: giao diện web gom tất cả những thứ trên, gợi ý index còn thiếu và index không dùng.
-- APM (Sentry, Datadog, New Relic) báo request nào chậm và query nào chiếm thời gian trong request đó (series Observability, bài 071 - 074).
+- APM (Sentry, Datadog, New Relic) báo request nào chậm và query nào chiếm thời gian trong request đó (series Observability, [bài 071](/rails-observability/) - 074).
 
 #### Bước 2: Đọc plan với BUFFERS
 ```sql
@@ -73,7 +73,7 @@ Parallel Seq Scan on orders  (actual time=0.126..64.140 rows=890 loops=3)
   Filter: (date(created_at) = '2026-10-01'::date)
 Execution Time: 70.368 ms
 ```
-Đã có index trên <mark>created_at</mark> nhưng bị bọc trong <mark>date()</mark> (bài 112). Sửa thành khoảng
+Đã có index trên <mark>created_at</mark> nhưng bị bọc trong <mark>date()</mark> ([bài 112](/postgres-index-part-2/)). Sửa thành khoảng
 ```ruby
 day = Date.new(2026, 10, 1)
 Order.where(created_at: day.beginning_of_day..day.end_of_day)
@@ -96,7 +96,7 @@ Limit  (actual time=255.131..255.144 rows=20 loops=1)
   ->  Index Scan using orders_pkey on orders  (actual time=0.036..222.485 rows=1500020 loops=1)
 Execution Time: 255.165 ms
 ```
-Để lấy 20 dòng, PostgreSQL phải đọc và **bỏ đi 1.5 triệu dòng** trước đó. Càng về sau càng chậm, và đây là món khoái khẩu của bot scraping (bài 092). Thay bằng **keyset pagination**: nhớ id cuối cùng của trang trước
+Để lấy 20 dòng, PostgreSQL phải đọc và **bỏ đi 1.5 triệu dòng** trước đó. Càng về sau càng chậm, và đây là món khoái khẩu của bot scraping ([bài 092](/bot-abuse-part-8/)). Thay bằng **keyset pagination**: nhớ id cuối cùng của trang trước
 ```ruby
 Order.where("id > ?", last_id).order(:id).limit(20)
 ```
@@ -106,7 +106,7 @@ Limit  (actual time=0.036..0.039 rows=20 loops=1)
         Index Cond: (id > 1500000)
 Execution Time: 0.048 ms
 ```
-5.000 lần nhanh hơn, và tốc độ không đổi dù ở trang nào. Sắp theo cột khác thì dùng cặp <mark>(created_at, id)</mark> để không bị trùng, giống <mark>search_after</mark> của Elasticsearch (bài 109). Với giao diện có số trang, giới hạn tối đa khoảng 100 trang là đủ.
+5.000 lần nhanh hơn, và tốc độ không đổi dù ở trang nào. Sắp theo cột khác thì dùng cặp <mark>(created_at, id)</mark> để không bị trùng, giống <mark>search_after</mark> của Elasticsearch ([bài 109](/elasticsearch-part-5/)). Với giao diện có số trang, giới hạn tối đa khoảng 100 trang là đủ.
 
 #### Lỗi 3: COUNT trên bảng lớn
 ```ruby
@@ -145,7 +145,7 @@ Limit  (actual time=0.025..0.054 rows=10 loops=1)
   ->  Index Scan Backward using orders_total_idx on orders  (actual rows=10 loops=1)
 Execution Time: 0.062 ms
 ```
-Để ý <mark>Index Scan Backward</mark>: B-tree đọc được cả 2 chiều, nên không cần tạo index <mark>DESC</mark> riêng cho một cột. Chỉ cần <mark>DESC</mark> khi index nhiều cột mà các cột sắp theo chiều khác nhau, ví dụ <mark>(user_id ASC, created_at DESC)</mark> ở bài 111.
+Để ý <mark>Index Scan Backward</mark>: B-tree đọc được cả 2 chiều, nên không cần tạo index <mark>DESC</mark> riêng cho một cột. Chỉ cần <mark>DESC</mark> khi index nhiều cột mà các cột sắp theo chiều khác nhau, ví dụ <mark>(user_id ASC, created_at DESC)</mark> ở [bài 111](/postgres-index/).
 
 #### Lỗi 5: JOIN thiếu index ở bảng kia
 Tìm đơn hàng theo email khách
@@ -198,7 +198,7 @@ Phát hiện bằng gem <mark>bullet</mark> ở development, hoặc <mark>config
 - **Thống kê cũ**: rows ước lượng lệch xa thực tế. Autovacuum thường lo việc này, nhưng sau khi import lớn hãy chạy <mark>ANALYZE</mark> tay.
 - **Bloat**: bảng update/delete nhiều mà autovacuum không theo kịp, bảng và index phình to toàn dòng chết. Xem <mark>n_dead_tup</mark> trong <mark>pg_stat_user_tables</mark>, chỉnh autovacuum mạnh hơn cho bảng đó, hoặc <mark>REINDEX CONCURRENTLY</mark>.
 - **Cấu hình**: <mark>shared_buffers</mark> mặc định chỉ 128MB (nên khoảng 25% RAM), <mark>work_mem</mark> 4MB (Sort tràn đĩa), <mark>random_page_cost</mark> mặc định 4 là cho ổ HDD, với SSD đặt 1.1 để planner mạnh dạn dùng index hơn. Dùng <mark>pgtune</mark> để có điểm khởi đầu.
-- **Lock**: query không chậm, chỉ đang chờ transaction khác (bài 082). Xem <mark>pg_stat_activity</mark> với <mark>wait_event_type = 'Lock'</mark>.
+- **Lock**: query không chậm, chỉ đang chờ transaction khác ([bài 082](/overselling-part-2/)). Xem <mark>pg_stat_activity</mark> với <mark>wait_event_type = 'Lock'</mark>.
 - **Quá nhiều dữ liệu thật sự**: 100 triệu dòng log thì không index nào cứu được báo cáo tổng hợp. Lúc đó cần bảng tổng hợp sẵn (materialized view, rollup table), partition theo thời gian, hoặc chuyển sang kho dữ liệu riêng.
 
 #### Tổng kết

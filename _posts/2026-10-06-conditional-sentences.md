@@ -34,7 +34,7 @@ Vế chính không bắt buộc là <mark>will</mark>; có thể là <mark>can, 
 
 Vế <mark>if</mark> cũng có thể là hiện tại tiếp diễn hoặc hoàn thành khi nghĩa cần: *If you**'re looking** for Nam, he's in room 3. If you**'ve finished**, you can leave.*
 
-**Luật quan trọng nhất của loại 1: không <mark>will</mark> trong vế if.** ~~If it will rain~~ là lỗi phổ biến số một của người Việt, do dịch chữ "sẽ". Trong vế <mark>if</mark>, tương lai được diễn đạt bằng hiện tại đơn, giống sau <mark>when, until, as soon as</mark> (bài 174). Ngoại lệ hiếm: <mark>if you will/would</mark> = "nếu anh vui lòng" (*If you would wait here, the doctor will see you shortly*).
+**Luật quan trọng nhất của loại 1: không <mark>will</mark> trong vế if.** ~~If it will rain~~ là lỗi phổ biến số một của người Việt, do dịch chữ "sẽ". Trong vế <mark>if</mark>, tương lai được diễn đạt bằng hiện tại đơn, giống sau <mark>when, until, as soon as</mark> ([bài 174](/english-tenses/)). Ngoại lệ hiếm: <mark>if you will/would</mark> = "nếu anh vui lòng" (*If you would wait here, the doctor will see you shortly*).
 
 #### Loại 2: không thật ở hiện tại, hoặc khó xảy ra
 <mark>If + quá khứ đơn, would + V</mark>. Quá khứ đơn ở đây **không** nói về quá khứ; nó nói "điều này không đúng bây giờ" hoặc "tôi không nghĩ nó xảy ra".
@@ -60,7 +60,7 @@ Chọn loại nào là chọn **thái độ**, không phải chọn thời gian.
 - She **wouldn't have missed** the flight if she **had left** earlier.
 - If we **hadn't taken** the taxi, we **would have been** late.
 
-Cũng có <mark>could have / might have</mark>: *If I had known, I **could have** warned you.* Lỗi hay gặp là bỏ <mark>have</mark> hoặc dùng quá khứ đơn ở vế if: ~~If I knew, I would have called~~ (đây thành câu điều kiện hỗn hợp, nghĩa khác, bài 205).
+Cũng có <mark>could have / might have</mark>: *If I had known, I **could have** warned you.* Lỗi hay gặp là bỏ <mark>have</mark> hoặc dùng quá khứ đơn ở vế if: ~~If I knew, I would have called~~ (đây thành câu điều kiện hỗn hợp, nghĩa khác, [bài 205](/mixed-conditionals/)).
 
 #### unless, as long as, provided, in case, even if
 - <mark>unless</mark> = *if ... not* ("trừ khi"): *I won't go **unless** you come with me.* = *...if you don't come with me.* Sau <mark>unless</mark> động từ ở **khẳng định**: ~~unless you don't come~~ là hai lần phủ định.
@@ -73,7 +73,7 @@ Cũng có <mark>could have / might have</mark>: *If I had known, I **could have*
 #### Lỗi người Việt hay mắc
 - **<mark>will</mark> trong vế if**: ~~If it will rain~~ → *If it rains.* ~~If you will study~~ → *If you study.*
 - **<mark>would</mark> trong vế if**: ~~If I would have money~~ → *If I had money.* <mark>would</mark> chỉ ở vế chính.
-- **Lẫn thì giữa hai vế**: ~~If I had time, I will help~~ (loại 2 vế if, loại 1 vế chính) → *I would help*. Hai vế phải cùng "mức thật", trừ câu hỗn hợp có chủ ý (bài 205).
+- **Lẫn thì giữa hai vế**: ~~If I had time, I will help~~ (loại 2 vế if, loại 1 vế chính) → *I would help*. Hai vế phải cùng "mức thật", trừ câu hỗn hợp có chủ ý ([bài 205](/mixed-conditionals/)).
 - **Loại 3 thiếu <mark>have</mark>**: ~~If I had known, I would called~~ → *would have called.* Trong văn nói, *would have* đọc nhanh thành *would've* / *woulda*, nên nhiều người viết sai thành ~~would of~~; đây là lỗi của cả người bản xứ.
 - **<mark>unless</mark> + phủ định**: ~~Unless you don't study, you'll fail~~ → *Unless you study...* hoặc *If you don't study...*
 - **<mark>was</mark> trong *If I were you***: ~~If I was you~~ → *If I were you.*
@@ -102,4 +102,4 @@ Cũng có <mark>could have / might have</mark>: *If I had known, I **could have*
 - Loại 0: sự thật, hiện tại + hiện tại. Loại 1: có thể, hiện tại + <mark>will</mark>. Loại 2: không thật bây giờ, quá khứ + <mark>would</mark>. Loại 3: không thật trong quá khứ, quá khứ hoàn thành + <mark>would have V3</mark>.
 - **Không <mark>will/would</mark> trong vế if.** Thì trong vế if đo "khoảng cách với thực tế", không đo thời gian.
 - <mark>unless</mark> = if not, theo sau là khẳng định; <mark>in case</mark> = phòng khi; <mark>as long as</mark> = miễn là.
-- Bài 205 ghép loại 2 và 3 thành câu điều kiện hỗn hợp: *If I had studied, I would be a doctor now.*
+- [Bài 205](/mixed-conditionals/) ghép loại 2 và 3 thành câu điều kiện hỗn hợp: *If I had studied, I would be a doctor now.*

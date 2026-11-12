@@ -7,10 +7,10 @@ categories: [Coding]
 tags: [Golang]
 image: assets/images/post_156/go-scheduler.png
 ---
-Tới bài 155, pulsed đã lưu được monitor vào PostgreSQL, nhưng nó chỉ kiểm tra khi có người gọi <mark>POST /monitors/{id}/check</mark>. Một hệ thống giám sát mà phải có người ngồi bấm thì vô nghĩa. Bài này làm phần quan trọng nhất của Pulse: một **scheduler chạy nền**, cứ tới giờ là tự kiểm tra từng monitor, lưu kết quả vào bảng <mark>checks</mark>, rồi tính uptime và độ trễ trung bình. Qua đó học <mark>time.Ticker</mark>, giới hạn số goroutine bằng semaphore, <mark>errgroup</mark> để quản lý nhiều việc chạy song song, transaction trong pgx, và mẫu "claim" với <mark>FOR UPDATE SKIP LOCKED</mark> để chạy nhiều bản pulsed mà không kiểm tra trùng.
+Tới [bài 155](/golang-part-6/), pulsed đã lưu được monitor vào PostgreSQL, nhưng nó chỉ kiểm tra khi có người gọi <mark>POST /monitors/{id}/check</mark>. Một hệ thống giám sát mà phải có người ngồi bấm thì vô nghĩa. Bài này làm phần quan trọng nhất của Pulse: một **scheduler chạy nền**, cứ tới giờ là tự kiểm tra từng monitor, lưu kết quả vào bảng <mark>checks</mark>, rồi tính uptime và độ trễ trung bình. Qua đó học <mark>time.Ticker</mark>, giới hạn số goroutine bằng semaphore, <mark>errgroup</mark> để quản lý nhiều việc chạy song song, transaction trong pgx, và mẫu "claim" với <mark>FOR UPDATE SKIP LOCKED</mark> để chạy nhiều bản pulsed mà không kiểm tra trùng.
 
 #### Việc chạy nền trong Go khác Rails ở đâu
-Ở Rails (bài 103), muốn có việc chạy nền bạn cần thêm **một process khác** (Sidekiq, Solid Queue) và thường thêm Redis để hai bên nói chuyện. Lý do là Ruby có GVL: một process chỉ chạy được một thread Ruby tại một thời điểm, nên web server và worker phải tách ra.
+Ở Rails ([bài 103](/process-thread-part-4/)), muốn có việc chạy nền bạn cần thêm **một process khác** (Sidekiq, Solid Queue) và thường thêm Redis để hai bên nói chuyện. Lý do là Ruby có GVL: một process chỉ chạy được một thread Ruby tại một thời điểm, nên web server và worker phải tách ra.
 
 Go không có giới hạn đó. Goroutine rẻ, chạy song song thật trên nhiều core, nên **scheduler và HTTP server có thể sống chung trong một process**: một goroutine lắng nghe HTTP, một goroutine khác cứ mỗi giây hỏi database "có monitor nào tới giờ chưa". Không cần Redis, không cần process thứ hai, deploy một binary duy nhất. Khi hệ thống lớn, bạn vẫn có thể tách ra sau, nhưng với đa số dịch vụ nhỏ và vừa, cách này là đủ và đơn giản nhất.
 
@@ -24,7 +24,7 @@ Go không có giới hạn đó. Goroutine rẻ, chạy song song thật trên n
 #### Thiết kế
 Mỗi monitor có thêm cột <mark>next_check_at</mark>: thời điểm cần kiểm tra lần tới. Scheduler lặp vô hạn:
 1. Mỗi giây, lấy những monitor có <mark>next_check_at <= now()</mark> và **dời lịch của chúng ngay trong cùng câu lệnh** (claim).
-2. Với mỗi monitor lấy được, mở một goroutine gọi <mark>checker.Check</mark> (bài 153), tối đa <mark>WORKERS</mark> goroutine cùng lúc.
+2. Với mỗi monitor lấy được, mở một goroutine gọi <mark>checker.Check</mark> ([bài 153](/golang-part-4/)), tối đa <mark>WORKERS</mark> goroutine cùng lúc.
 3. Lưu kết quả vào bảng <mark>checks</mark> và cập nhật <mark>last_status</mark> của monitor.
 
 Vì "lấy" và "dời lịch" là một câu <mark>UPDATE</mark> duy nhất, một monitor không bao giờ bị lấy hai lần, kể cả khi bạn chạy 3 bản pulsed trên 3 máy.
@@ -56,9 +56,9 @@ ALTER TABLE monitors DROP COLUMN last_status, DROP COLUMN next_check_at;
 Vài điểm:
 - <mark>next_check_at DEFAULT now()</mark>: monitor vừa tạo là tới giờ ngay, người dùng không phải chờ tới 60 giây mới thấy kết quả đầu tiên.
 - <mark>ON DELETE CASCADE</mark>: xóa monitor thì lịch sử kiểm tra đi theo, không cần code Go lo.
-- Index trên <mark>(monitor_id, checked_at DESC)</mark>: mọi truy vấn sau này đều là "các lần kiểm tra của monitor X, mới nhất trước" hoặc "của monitor X trong 24 giờ qua". Bài 111 đã nói vì sao index nhiều cột phải đúng thứ tự.
+- Index trên <mark>(monitor_id, checked_at DESC)</mark>: mọi truy vấn sau này đều là "các lần kiểm tra của monitor X, mới nhất trước" hoặc "của monitor X trong 24 giờ qua". [Bài 111](/postgres-index/) đã nói vì sao index nhiều cột phải đúng thứ tự.
 
-Goose thấy file <mark>00002</mark> chưa chạy sẽ tự chạy khi pulsed khởi động, như bài 155.
+Goose thấy file <mark>00002</mark> chưa chạy sẽ tự chạy khi pulsed khởi động, như [bài 155](/golang-part-6/).
 
 #### Bước 2: Kiểu dữ liệu mới
 Thêm vào <mark>internal/monitor/monitor.go</mark>: hai cột mới của <mark>Monitor</mark>, kiểu <mark>Check</mark> (một dòng trong bảng checks), <mark>Stats</mark> (số liệu tổng hợp), và mở rộng interface <mark>Store</mark>.
@@ -161,7 +161,7 @@ type Store interface {
 }
 ```
 Hai chi tiết đáng chú ý:
-- <mark>Check.Status</mark> dùng lại kiểu <mark>checker.Status</mark> của bài 153 thay vì khai báo <mark>string</mark> mới. Package <mark>monitor</mark> import <mark>checker</mark>, chứ không ngược lại: checker là lớp dưới, không biết gì về database.
+- <mark>Check.Status</mark> dùng lại kiểu <mark>checker.Status</mark> của [bài 153](/golang-part-4/) thay vì khai báo <mark>string</mark> mới. Package <mark>monitor</mark> import <mark>checker</mark>, chứ không ngược lại: checker là lớp dưới, không biết gì về database.
 - <mark>LastCheckedAt *time.Time</mark> là **con trỏ**, vì monitor chưa kiểm tra lần nào thì <mark>max(checked_at)</mark> trong SQL trả về NULL. Go không có null cho <mark>time.Time</mark>; con trỏ nil là cách biểu diễn "không có". Khi encode JSON, nil thành <mark>null</mark>.
 
 <mark>CheckFromResult</mark> là hàm chuyển đổi nhỏ. Có thể bạn thấy thừa, nhưng nó là chỗ duy nhất biết <mark>Result</mark> và <mark>Check</mark> giống nhau ở đâu. Sau này thêm trường vào một bên, chỉ sửa một hàm.
@@ -271,13 +271,13 @@ func (s *Postgres) ClaimDue(ctx context.Context, limit int) ([]monitor.Monitor, 
 	return list, rows.Err()
 }
 ```
-**<mark>scanMonitor</mark> nhận <mark>pgx.Row</mark>**, một interface chỉ có một phương thức <mark>Scan(dest ...any) error</mark>. Kết quả của <mark>QueryRow</mark> là <mark>pgx.Row</mark>, và <mark>pgx.Rows</mark> (kết quả của <mark>Query</mark>) cũng có <mark>Scan</mark> với đúng chữ ký đó, nên cũng thỏa interface. Vì thế một hàm dùng được cho cả "một dòng" lẫn "từng dòng trong vòng lặp". Đây chính là sức mạnh của interface ngầm định trong Go (bài 153): <mark>pgx.Rows</mark> không hề khai báo "tôi là pgx.Row", chỉ cần có đủ phương thức.
+**<mark>scanMonitor</mark> nhận <mark>pgx.Row</mark>**, một interface chỉ có một phương thức <mark>Scan(dest ...any) error</mark>. Kết quả của <mark>QueryRow</mark> là <mark>pgx.Row</mark>, và <mark>pgx.Rows</mark> (kết quả của <mark>Query</mark>) cũng có <mark>Scan</mark> với đúng chữ ký đó, nên cũng thỏa interface. Vì thế một hàm dùng được cho cả "một dòng" lẫn "từng dòng trong vòng lặp". Đây chính là sức mạnh của interface ngầm định trong Go ([bài 153](/golang-part-4/)): <mark>pgx.Rows</mark> không hề khai báo "tôi là pgx.Row", chỉ cần có đủ phương thức.
 
 Trong <mark>Create</mark>, <mark>*m = created</mark> ghi đè toàn bộ struct mà con trỏ <mark>m</mark> trỏ tới: người gọi nhận được đầy đủ <mark>ID</mark>, <mark>LastStatus</mark>, <mark>NextCheckAt</mark>, <mark>CreatedAt</mark> do database sinh ra.
 
 **<mark>ClaimDue</mark>** là trái tim của bài. Đọc từ trong ra ngoài:
 1. Truy vấn con chọn tối đa <mark>limit</mark> monitor đã tới giờ, cũ nhất trước.
-2. <mark>FOR UPDATE</mark> khóa các dòng đó trong transaction (bài 082 đã nói về pessimistic locking). <mark>SKIP LOCKED</mark> bảo PostgreSQL: dòng nào đang bị bản pulsed khác khóa thì **bỏ qua, lấy dòng khác**, đừng đứng chờ.
+2. <mark>FOR UPDATE</mark> khóa các dòng đó trong transaction ([bài 082](/overselling-part-2/) đã nói về pessimistic locking). <mark>SKIP LOCKED</mark> bảo PostgreSQL: dòng nào đang bị bản pulsed khác khóa thì **bỏ qua, lấy dòng khác**, đừng đứng chờ.
 3. <mark>UPDATE</mark> dời <mark>next_check_at</mark> sang lần sau. <mark>interval_seconds * interval '1 second'</mark> là cách nhân một số nguyên với đơn vị thời gian trong PostgreSQL: 60 × 1 giây = 60 giây.
 4. <mark>RETURNING</mark> trả về chính các dòng vừa cập nhật, nên lấy và dời lịch là **một câu lệnh, một transaction**.
 
@@ -360,7 +360,7 @@ func (s *Postgres) Stats(ctx context.Context, monitorID int64, since time.Time) 
 	return st, err
 }
 ```
-**Transaction trong pgx.** <mark>SaveCheck</mark> làm hai việc: thêm một dòng vào <mark>checks</mark> và cập nhật <mark>last_status</mark>. Nếu việc thứ hai lỗi mà việc thứ nhất đã xong, dữ liệu lệch nhau. Nên gói cả hai vào <mark>tx</mark>: <mark>Begin</mark>, chạy lệnh qua <mark>tx</mark> thay vì <mark>pool</mark>, rồi <mark>Commit</mark>. Dòng <mark>defer tx.Rollback(ctx)</mark> là thành ngữ quan trọng: nếu hàm thoát giữa chừng vì lỗi, transaction được hủy; nếu đã <mark>Commit</mark>, <mark>Rollback</mark> gọi sau đó không làm gì (trả về lỗi "đã đóng" và ta lờ đi). Nhờ <mark>defer</mark>, bạn không phải nhớ gọi <mark>Rollback</mark> ở từng nhánh <mark>return err</mark>. Bài 081 đã bàn kỹ vì sao transaction quan trọng khi nhiều người ghi cùng lúc.
+**Transaction trong pgx.** <mark>SaveCheck</mark> làm hai việc: thêm một dòng vào <mark>checks</mark> và cập nhật <mark>last_status</mark>. Nếu việc thứ hai lỗi mà việc thứ nhất đã xong, dữ liệu lệch nhau. Nên gói cả hai vào <mark>tx</mark>: <mark>Begin</mark>, chạy lệnh qua <mark>tx</mark> thay vì <mark>pool</mark>, rồi <mark>Commit</mark>. Dòng <mark>defer tx.Rollback(ctx)</mark> là thành ngữ quan trọng: nếu hàm thoát giữa chừng vì lỗi, transaction được hủy; nếu đã <mark>Commit</mark>, <mark>Rollback</mark> gọi sau đó không làm gì (trả về lỗi "đã đóng" và ta lờ đi). Nhờ <mark>defer</mark>, bạn không phải nhớ gọi <mark>Rollback</mark> ở từng nhánh <mark>return err</mark>. [Bài 081](/overselling/) đã bàn kỹ vì sao transaction quan trọng khi nhiều người ghi cùng lúc.
 
 **Tính toán trong SQL.** Uptime của 24 giờ với monitor 10 giây một lần là 8.640 dòng. Kéo hết về Go rồi đếm thì vừa chậm vừa tốn bộ nhớ, trong khi PostgreSQL làm việc này cực nhanh nhờ index ở bước 1. Mẹo <mark>avg(CASE WHEN status = 'up' THEN 100.0 ELSE 0 END)</mark>: mỗi dòng up tính 100, down tính 0, trung bình ra ngay phần trăm. <mark>coalesce(..., 0)</mark> đổi NULL (khi không có dòng nào) thành 0 để <mark>Scan</mark> vào <mark>float64</mark> không lỗi. Riêng <mark>max(checked_at)</mark> giữ nguyên NULL và <mark>Scan</mark> vào <mark>*time.Time</mark>: pgx thấy NULL thì để con trỏ nil.
 
@@ -453,13 +453,13 @@ func (s *Scheduler) runOne(ctx context.Context, m monitor.Monitor) {
 ```
 Có bốn ý tưởng mới trong 70 dòng này.
 
-**Interface nhỏ, đặt ở nơi dùng.** Scheduler chỉ cần <mark>ClaimDue</mark> và <mark>SaveCheck</mark>, nên nó khai báo một interface <mark>Store</mark> riêng chỉ có hai phương thức đó, thay vì dùng <mark>monitor.Store</mark> to với 7 phương thức. <mark>*store.Postgres</mark> thỏa cả hai interface mà không cần khai báo gì. Lợi ích thấy ngay ở bài 161: muốn test scheduler, bạn viết một struct giả chỉ với hai hàm, không phải giả cả bảy. Đây là thói quen rất Go: *"accept interfaces, return structs"* và interface càng nhỏ càng tốt.
+**Interface nhỏ, đặt ở nơi dùng.** Scheduler chỉ cần <mark>ClaimDue</mark> và <mark>SaveCheck</mark>, nên nó khai báo một interface <mark>Store</mark> riêng chỉ có hai phương thức đó, thay vì dùng <mark>monitor.Store</mark> to với 7 phương thức. <mark>*store.Postgres</mark> thỏa cả hai interface mà không cần khai báo gì. Lợi ích thấy ngay ở [bài 161](/golang-part-12/): muốn test scheduler, bạn viết một struct giả chỉ với hai hàm, không phải giả cả bảy. Đây là thói quen rất Go: *"accept interfaces, return structs"* và interface càng nhỏ càng tốt.
 
 **Ticker thay vì vòng lặp sleep.** <mark>time.NewTicker(time.Second)</mark> tạo một channel <mark>ticker.C</mark> nhận một giá trị mỗi giây. So với <mark>for { ...; time.Sleep(time.Second) }</mark>, ticker có hai điểm hơn: nó là channel nên dùng được trong <mark>select</mark> cùng với <mark>ctx.Done()</mark>, và nhịp không bị trôi (sleep cộng dồn thời gian xử lý, ticker thì không). Nhớ <mark>defer ticker.Stop()</mark> để giải phóng.
 
-**Semaphore bằng channel có đệm.** Bài 152 giới hạn song song bằng worker pool: N goroutine sống lâu, nhận việc từ channel. Ở đây dùng cách thứ hai, gọn hơn khi việc đến lắt nhắt: <mark>sem</mark> là channel đệm <mark>workers</mark> phần tử. Trước khi mở goroutine, gửi một giá trị rỗng vào; nếu đã đầy (đủ <mark>workers</mark> goroutine đang chạy), lệnh gửi **đứng chờ** cho tới khi một goroutine xong và nhận ra khỏi channel (<mark><-sem</mark>). <mark>struct{}{}</mark> là giá trị kiểu struct rỗng, chiếm 0 byte, dùng khi ta chỉ cần "một tín hiệu" chứ không cần dữ liệu.
+**Semaphore bằng channel có đệm.** [Bài 152](/golang-part-3/) giới hạn song song bằng worker pool: N goroutine sống lâu, nhận việc từ channel. Ở đây dùng cách thứ hai, gọn hơn khi việc đến lắt nhắt: <mark>sem</mark> là channel đệm <mark>workers</mark> phần tử. Trước khi mở goroutine, gửi một giá trị rỗng vào; nếu đã đầy (đủ <mark>workers</mark> goroutine đang chạy), lệnh gửi **đứng chờ** cho tới khi một goroutine xong và nhận ra khỏi channel (<mark><-sem</mark>). <mark>struct{}{}</mark> là giá trị kiểu struct rỗng, chiếm 0 byte, dùng khi ta chỉ cần "một tín hiệu" chứ không cần dữ liệu.
 
-**<mark>context.WithoutCancel</mark>.** Khi bấm Ctrl+C, <mark>ctx</mark> bị hủy và <mark>checker.Check</mark> đang chạy sẽ trả về lỗi ngay (bài 152). Nhưng nếu kết quả vừa có xong mà <mark>SaveCheck</mark> cũng nhận <mark>ctx</mark> đã hủy, pgx sẽ từ chối chạy và ta mất kết quả đó. <mark>context.WithoutCancel(ctx)</mark> tạo context con **giữ mọi giá trị nhưng bỏ việc hủy**, rồi bọc thêm timeout 5 giây để không chờ mãi nếu database treo. Kết hợp với <mark>wg.Wait()</mark> trong nhánh <mark>ctx.Done()</mark>, scheduler tắt khi và chỉ khi mọi kết quả dở dang đã lưu.
+**<mark>context.WithoutCancel</mark>.** Khi bấm Ctrl+C, <mark>ctx</mark> bị hủy và <mark>checker.Check</mark> đang chạy sẽ trả về lỗi ngay ([bài 152](/golang-part-3/)). Nhưng nếu kết quả vừa có xong mà <mark>SaveCheck</mark> cũng nhận <mark>ctx</mark> đã hủy, pgx sẽ từ chối chạy và ta mất kết quả đó. <mark>context.WithoutCancel(ctx)</mark> tạo context con **giữ mọi giá trị nhưng bỏ việc hủy**, rồi bọc thêm timeout 5 giây để không chờ mãi nếu database treo. Kết hợp với <mark>wg.Wait()</mark> trong nhánh <mark>ctx.Done()</mark>, scheduler tắt khi và chỉ khi mọi kết quả dở dang đã lưu.
 
 Một chi tiết nhỏ: biến <mark>m</mark> trong <mark>for _, m := range due</mark> được goroutine dùng trực tiếp. Từ Go 1.22, mỗi vòng lặp có một biến <mark>m</mark> riêng nên an toàn. Code Go cũ phải viết <mark>m := m</mark> trước <mark>go func</mark>, bạn sẽ gặp dòng đó ở nhiều dự án.
 
@@ -524,7 +524,7 @@ func (s *Server) monitorStats(w http.ResponseWriter, r *http.Request) {
 ```
 
 #### Bước 7: Ghép vào main với errgroup
-Thêm <mark>WORKERS</mark> vào config (mặc định 10, đọc từ biến môi trường bằng <mark>strconv.Atoi</mark>, giống <mark>CHECK_TIMEOUT</mark> ở bài 155) và thêm dòng <mark>WORKERS=10</mark> vào <mark>.env.example</mark>. Rồi viết lại <mark>run()</mark> trong <mark>cmd/pulsed/main.go</mark>:
+Thêm <mark>WORKERS</mark> vào config (mặc định 10, đọc từ biến môi trường bằng <mark>strconv.Atoi</mark>, giống <mark>CHECK_TIMEOUT</mark> ở [bài 155](/golang-part-6/)) và thêm dòng <mark>WORKERS=10</mark> vào <mark>.env.example</mark>. Rồi viết lại <mark>run()</mark> trong <mark>cmd/pulsed/main.go</mark>:
 ```go
 // cmd/pulsed/main.go
 // pulsed: server của Pulse, cung cấp HTTP API.
@@ -621,7 +621,7 @@ func run() error {
 
 Ba goroutine: scheduler chạy tới khi ctx hủy; HTTP server chạy tới khi bị <mark>Shutdown</mark>; goroutine thứ ba chỉ ngồi chờ <mark>ctx.Done()</mark> rồi gọi <mark>Shutdown</mark>. Kịch bản Ctrl+C: ctx hủy → scheduler chờ kiểm tra dở dang rồi thoát, đồng thời goroutine ba gọi <mark>Shutdown</mark> → <mark>ListenAndServe</mark> trả về <mark>http.ErrServerClosed</mark>, ta coi là bình thường và trả nil. Kịch bản lỗi: cổng 3000 bị chiếm → <mark>ListenAndServe</mark> trả lỗi → ctx nhóm hủy → scheduler dừng, <mark>Wait</mark> trả về lỗi cổng, <mark>main</mark> in ra và thoát mã 1. Không có goroutine nào bị bỏ rơi, không có kịch bản "server chết mà scheduler vẫn chạy âm thầm".
 
-So với bài 154 dùng <mark>select</mark> trên <mark>errCh</mark> và <mark>ctx.Done()</mark>, errgroup gọn hơn hẳn khi số việc tăng lên 3, 4, 5 (bài 162 thêm cổng pprof chỉ mất 4 dòng).
+So với [bài 154](/golang-part-5/) dùng <mark>select</mark> trên <mark>errCh</mark> và <mark>ctx.Done()</mark>, errgroup gọn hơn hẳn khi số việc tăng lên 3, 4, 5 ([bài 162](/golang-part-13/) thêm cổng pprof chỉ mất 4 dòng).
 
 #### Chạy thử
 Mở ba terminal: <mark>go run ./cmd/fakeweb</mark>, <mark>go run ./cmd/pulsed</mark>, và terminal gõ curl. Tạo hai monitor với chu kỳ 10 giây:
@@ -670,8 +670,8 @@ Muốn thấy <mark>SKIP LOCKED</mark> hoạt động, mở thêm một pulsed v
 - **Quên <mark>wg.Wait()</mark> khi tắt**: scheduler thoát ngay, goroutine đang kiểm tra bị <mark>main</mark> kết thúc giữa chừng, mất kết quả. Luôn hỏi: khi process tắt, goroutine này sẽ ra sao?
 - **Dùng <mark>ctx</mark> đã hủy để ghi database**: lỗi <mark>context canceled</mark> xuất hiện đúng lúc tắt. Triệu chứng này dễ bị bỏ qua vì "chỉ xảy ra khi tắt". <mark>context.WithoutCancel</mark> là câu trả lời, nhưng phải kèm timeout.
 - **<mark>ClaimDue</mark> không có <mark>LIMIT</mark>**: 10.000 monitor cùng tới giờ sau khi server ngủ một đêm sẽ mở 10.000 goroutine chờ semaphore. Có hạn, rồi tick sau lấy tiếp.
-- **Ticker 1 giây và chu kỳ tối thiểu 10 giây**: <mark>Validate</mark> ở bài 154 chặn <mark>interval_seconds < 10</mark> không phải ngẫu nhiên. Scheduler chỉ nhìn mỗi giây một lần, chu kỳ 1 giây sẽ không chính xác.
-- **Kiểm tra bằng <mark>-race</mark>**: <mark>go run -race ./cmd/pulsed</mark> vài phút trong lúc phát triển. Scheduler, HTTP handler và pool pgx chạy song song; race detector (bài 152) là người bạn tốt nhất ở đây.
+- **Ticker 1 giây và chu kỳ tối thiểu 10 giây**: <mark>Validate</mark> ở [bài 154](/golang-part-5/) chặn <mark>interval_seconds < 10</mark> không phải ngẫu nhiên. Scheduler chỉ nhìn mỗi giây một lần, chu kỳ 1 giây sẽ không chính xác.
+- **Kiểm tra bằng <mark>-race</mark>**: <mark>go run -race ./cmd/pulsed</mark> vài phút trong lúc phát triển. Scheduler, HTTP handler và pool pgx chạy song song; race detector ([bài 152](/golang-part-3/)) là người bạn tốt nhất ở đây.
 
 #### Checklist
 - Tạo monitor mới, trong 1 giây thấy log "đã kiểm tra" mà không cần gọi API nào.

@@ -16,7 +16,7 @@ Một lần kiểm tra lỗi chưa nói lên gì: wifi chập chờn, server đa
 - Đang có sự cố mà vẫn down: im lặng, đã báo rồi.
 - Up trở lại khi đang có sự cố: **đóng sự cố** và báo "up" kèm thời gian sập.
 
-Đây là một máy trạng thái nhỏ, và trạng thái phải nằm trong **database**, không nằm trong bộ nhớ: bài 156 đã cho phép chạy nhiều bản pulsed, bản A kiểm tra lần 1, bản B kiểm tra lần 2, cả hai phải cùng đếm vào một chỗ.
+Đây là một máy trạng thái nhỏ, và trạng thái phải nằm trong **database**, không nằm trong bộ nhớ: [bài 156](/golang-part-7/) đã cho phép chạy nhiều bản pulsed, bản A kiểm tra lần 1, bản B kiểm tra lần 2, cả hai phải cùng đếm vào một chỗ.
 
 #### Bước 1: Migration
 ```sql
@@ -41,7 +41,7 @@ CREATE INDEX incidents_monitor_id_started_at_idx ON incidents (monitor_id, start
 DROP TABLE incidents;
 ALTER TABLE monitors DROP COLUMN failures;
 ```
-Dòng quan trọng nhất là **unique index có điều kiện** (partial index, bài 112): chỉ các dòng <mark>resolved_at IS NULL</mark> mới tham gia, nên mỗi monitor chỉ có thể có **một** sự cố đang mở. Vì sao để database giữ luật này thay vì code Go kiểm tra "đã có sự cố mở chưa" rồi mới chèn? Vì hai bản pulsed (hoặc hai goroutine) có thể cùng thấy "chưa có" rồi cùng chèn, y hệt bài toán email trùng ở bài 157 và race condition ở bài 081. Ràng buộc trong database là nơi duy nhất không bị race.
+Dòng quan trọng nhất là **unique index có điều kiện** (partial index, [bài 112](/postgres-index-part-2/)): chỉ các dòng <mark>resolved_at IS NULL</mark> mới tham gia, nên mỗi monitor chỉ có thể có **một** sự cố đang mở. Vì sao để database giữ luật này thay vì code Go kiểm tra "đã có sự cố mở chưa" rồi mới chèn? Vì hai bản pulsed (hoặc hai goroutine) có thể cùng thấy "chưa có" rồi cùng chèn, y hệt bài toán email trùng ở [bài 157](/golang-part-8/) và race condition ở [bài 081](/overselling/). Ràng buộc trong database là nơi duy nhất không bị race.
 
 #### Bước 2: Kiểu Incident
 ```go
@@ -69,7 +69,7 @@ func (i Incident) Duration() time.Duration {
 	return end.Sub(i.StartedAt).Round(time.Second)
 }
 ```
-<mark>ResolvedAt *time.Time</mark>: con trỏ nil là "chưa đóng", giống <mark>LastCheckedAt</mark> ở bài 156. <mark>*i.ResolvedAt</mark> là **giải tham chiếu** con trỏ để lấy giá trị. <mark>Duration</mark> có receiver giá trị <mark>(i Incident)</mark> chứ không phải con trỏ, vì nó chỉ đọc, không sửa.
+<mark>ResolvedAt *time.Time</mark>: con trỏ nil là "chưa đóng", giống <mark>LastCheckedAt</mark> ở [bài 156](/golang-part-7/). <mark>*i.ResolvedAt</mark> là **giải tham chiếu** con trỏ để lấy giá trị. <mark>Duration</mark> có receiver giá trị <mark>(i Incident)</mark> chứ không phải con trỏ, vì nó chỉ đọc, không sửa.
 
 Thêm <mark>ListIncidents(ctx, monitorID, limit) ([]Incident, error)</mark> vào interface <mark>monitor.Store</mark> cho API.
 
@@ -165,7 +165,7 @@ Ba kiểu trong file này đều thỏa <mark>Notifier</mark>, nhưng không ki�
 
 Mẫu này gọi là **decorator**: <mark>Retry{Multi{Telegram, Webhook}}</mark> là một Notifier gửi tới hai kênh và thử lại ba lần, mà không kiểu nào biết về kiểu nào. Muốn thêm kênh Slack, viết một struct mới có <mark>Notify</mark>, nhét vào <mark>Multi</mark>, xong.
 
-Chờ tăng dần (exponential backoff) là cách lịch sự với dịch vụ bên kia: nếu Telegram đang quá tải mà 1.000 server cùng gửi lại ngay lập tức, nó càng quá tải. Cùng ý tưởng với retry trong message broker ở bài 080.
+Chờ tăng dần (exponential backoff) là cách lịch sự với dịch vụ bên kia: nếu Telegram đang quá tải mà 1.000 server cùng gửi lại ngay lập tức, nó càng quá tải. Cùng ý tưởng với retry trong message broker ở [bài 080](/kafka-ruby-part-2/).
 
 #### Bước 4: Telegram và webhook
 Tạo bot: mở Telegram, chat với <mark>@BotFather</mark>, gõ <mark>/newbot</mark>, đặt tên, nhận **token** dạng <mark>123456:ABC-DEF...</mark>. Lấy **chat id**: nhắn một tin bất kỳ cho bot vừa tạo, rồi mở <mark>https://api.telegram.org/bot&lt;token&gt;/getUpdates</mark> trên trình duyệt, tìm <mark>"chat":{"id":...}</mark>. Muốn báo vào nhóm thì thêm bot vào nhóm và làm tương tự, chat id của nhóm là số âm.
@@ -221,7 +221,7 @@ func (t *Telegram) send(ctx context.Context, url, text string) error {
 }
 ```
 Đây là khuôn mẫu gọi API bên thứ ba, bạn sẽ dùng lại mãi:
-1. **Client có timeout.** <mark>http.Client{}</mark> mặc định chờ vô hạn; một API treo sẽ treo luôn goroutine của bạn (bài 150 đã nhắc).
+1. **Client có timeout.** <mark>http.Client{}</mark> mặc định chờ vô hạn; một API treo sẽ treo luôn goroutine của bạn ([bài 150](/golang/) đã nhắc).
 2. **Request gắn context** để hủy được khi server tắt.
 3. **Body là JSON** từ <mark>json.Marshal</mark>, đặt <mark>Content-Type</mark>. <mark>bytes.NewReader</mark> biến <mark>[]byte</mark> thành <mark>io.Reader</mark> mà request cần.
 4. **Luôn <mark>defer resp.Body.Close()</mark>** sau khi có <mark>resp</mark>, kể cả khi không đọc body, nếu không kết nối không được trả về pool.
@@ -276,7 +276,7 @@ func (w *Webhook) Notify(ctx context.Context, e Event) error {
 	return nil
 }
 ```
-Webhook là "kênh vạn năng": bên nhận tự quyết định làm gì với JSON. <mark>map[string]any</mark> là cách nhanh để dựng JSON có cấu trúc lồng nhau mà không khai báo struct; <mark>e.Monitor</mark> và <mark>e.Incident</mark> được encode theo tag json của chúng (và <mark>UserID</mark> bị ẩn nhờ <mark>json:"-"</mark>). Nếu bạn là **bên nhận** webhook, bài 093 nói về ký HMAC và chống replay; Pulse chưa ký, bài tập cuối bài sẽ làm.
+Webhook là "kênh vạn năng": bên nhận tự quyết định làm gì với JSON. <mark>map[string]any</mark> là cách nhanh để dựng JSON có cấu trúc lồng nhau mà không khai báo struct; <mark>e.Monitor</mark> và <mark>e.Incident</mark> được encode theo tag json của chúng (và <mark>UserID</mark> bị ẩn nhờ <mark>json:"-"</mark>). Nếu bạn là **bên nhận** webhook, [bài 093](/bot-abuse-part-9/) nói về ký HMAC và chống replay; Pulse chưa ký, bài tập cuối bài sẽ làm.
 
 #### Bước 5: Test notify bằng server giả
 ```go
@@ -361,7 +361,7 @@ func TestRetry(t *testing.T) {
 	}
 }
 ```
-<mark>httptest.NewServer</mark> (bài 153) đóng vai Telegram: nhận request, giải mã body vào <mark>got</mark> để test kiểm tra. <mark>flaky</mark> là một Notifier giả "lỗi 2 lần đầu rồi mới được", 5 dòng, đủ để chứng minh <mark>Retry</mark> gọi đúng 3 lần và bỏ cuộc khi hết lượt. <mark>Base: time.Millisecond</mark> để test không phải chờ thật 1+2+4 giây. Test cùng package (<mark>package notify</mark>) nên gọi được hàm không xuất khẩu <mark>send</mark>.
+<mark>httptest.NewServer</mark> ([bài 153](/golang-part-4/)) đóng vai Telegram: nhận request, giải mã body vào <mark>got</mark> để test kiểm tra. <mark>flaky</mark> là một Notifier giả "lỗi 2 lần đầu rồi mới được", 5 dòng, đủ để chứng minh <mark>Retry</mark> gọi đúng 3 lần và bỏ cuộc khi hết lượt. <mark>Base: time.Millisecond</mark> để test không phải chờ thật 1+2+4 giây. Test cùng package (<mark>package notify</mark>) nên gọi được hàm không xuất khẩu <mark>send</mark>.
 
 #### Bước 6: Detector
 ```go
@@ -539,7 +539,7 @@ func TestDetector(t *testing.T) {
 	}
 }
 ```
-<mark>fakeStore</mark> thay PostgreSQL bằng hai biến, <mark>recorder</mark> thay Telegram bằng một slice. Test kể lại đúng kịch bản ở đầu bài: down, down, im lặng; down thứ ba, báo; down tiếp, im; up, báo; up tiếp, im. Chạy trong vài mili giây, không cần Docker, không cần mạng. Đây là phần thưởng của việc kiên trì dùng interface nhỏ: ở bài 161 ta sẽ áp dụng cùng cách cho toàn bộ API.
+<mark>fakeStore</mark> thay PostgreSQL bằng hai biến, <mark>recorder</mark> thay Telegram bằng một slice. Test kể lại đúng kịch bản ở đầu bài: down, down, im lặng; down thứ ba, báo; down tiếp, im; up, báo; up tiếp, im. Chạy trong vài mili giây, không cần Docker, không cần mạng. Đây là phần thưởng của việc kiên trì dùng interface nhỏ: ở [bài 161](/golang-part-12/) ta sẽ áp dụng cùng cách cho toàn bộ API.
 
 #### Bước 7: Store cho sự cố
 ```go
@@ -621,7 +621,7 @@ func (s *Monitors) ListIncidents(ctx context.Context, monitorID int64, limit int
 }
 ```
 Mỗi hàm là **một câu SQL nguyên tử**, không có "đọc rồi ghi":
-- <mark>RecordFailure</mark>: <mark>failures = failures + 1 ... RETURNING</mark>. Hai bản pulsed cùng tăng thì database xếp hàng cho chúng, không mất lượt (bài 081 gọi đây là atomic update).
+- <mark>RecordFailure</mark>: <mark>failures = failures + 1 ... RETURNING</mark>. Hai bản pulsed cùng tăng thì database xếp hàng cho chúng, không mất lượt ([bài 081](/overselling/) gọi đây là atomic update).
 - <mark>OpenIncident</mark>: <mark>INSERT ... ON CONFLICT DO NOTHING RETURNING</mark>. Đụng unique index (đã có sự cố mở) thì không chèn và **không trả dòng nào**, pgx báo <mark>ErrNoRows</mark>, ta đổi thành <mark>false, nil</mark>. Không cần SELECT trước, không có cửa cho race.
 - <mark>ResolveIncident</mark>: <mark>UPDATE ... WHERE resolved_at IS NULL RETURNING</mark>, cùng mẫu.
 - <mark>ResetFailures</mark> có <mark>AND failures <> 0</mark> để không ghi database mỗi lần up (99% số lần kiểm tra là up, và ghi là tốn hơn đọc nhiều).
@@ -700,14 +700,14 @@ WEBHOOK_URL=
 		fmt.Fprintln(w, "/maybe đã tắt")
 	})
 ```
-Biến <mark>alive</mark> được nhiều goroutine (mỗi request một goroutine) đọc và ghi cùng lúc. Một <mark>bool</mark> thường sẽ bị race detector bắt (bài 152). <mark>atomic.Bool</mark> là kiểu có <mark>Load</mark>/<mark>Store</mark> an toàn mà không cần mutex, phù hợp cho một giá trị đơn lẻ như cờ bật tắt hay bộ đếm. Mutex vẫn cần khi phải bảo vệ **nhiều** giá trị cùng lúc hoặc một thao tác gồm nhiều bước.
+Biến <mark>alive</mark> được nhiều goroutine (mỗi request một goroutine) đọc và ghi cùng lúc. Một <mark>bool</mark> thường sẽ bị race detector bắt ([bài 152](/golang-part-3/)). <mark>atomic.Bool</mark> là kiểu có <mark>Load</mark>/<mark>Store</mark> an toàn mà không cần mutex, phù hợp cho một giá trị đơn lẻ như cờ bật tắt hay bộ đếm. Mutex vẫn cần khi phải bảo vệ **nhiều** giá trị cùng lúc hoặc một thao tác gồm nhiều bước.
 
 #### Chạy thử
 Để xem webhook đến thật, dựng một server nhận tạm, ví dụ 5 dòng Python ghi body ra file, hoặc dùng webhook.site. Chạy pulsed với ngưỡng thấp để đỡ chờ:
 ```sh
 WEBHOOK_URL=http://127.0.0.1:9999/hook DOWN_THRESHOLD=2 go run ./cmd/pulsed
 ```
-Tạo monitor trỏ vào <mark>/maybe</mark> chu kỳ 10 giây (nhớ token của bài 157), rồi tắt nó:
+Tạo monitor trỏ vào <mark>/maybe</mark> chu kỳ 10 giây (nhớ token của [bài 157](/golang-part-8/)), rồi tắt nó:
 ```sh
 curl -H "Authorization: Bearer $TOKEN" -X POST localhost:3000/monitors -d '{"name":"Maybe","url":"http://localhost:8080/maybe","interval_seconds":10}'
 curl -X POST localhost:8080/maybe/off
@@ -745,7 +745,7 @@ ok  	github.com/thachnguyenp/pulse/internal/incident	0.583s
 - **Ngưỡng và chu kỳ đi cùng nhau.** Chu kỳ 60 giây, ngưỡng 3 nghĩa là sớm nhất 2 phút sau khi sập bạn mới biết. Muốn biết nhanh hơn thì giảm chu kỳ, đừng hạ ngưỡng xuống 1.
 - **Hai bản pulsed, một thông báo.** Nhờ unique index, chỉ bản nào chèn được sự cố mới gửi thông báo. Thử chạy hai bản và tắt <mark>/maybe</mark>: chỉ một tin nhắn.
 - **<mark>errors.Join</mark> với một lỗi** trả về lỗi bọc, không phải lỗi gốc; dùng <mark>errors.Is</mark>/<mark>As</mark> để kiểm tra, đừng so sánh <mark>==</mark>.
-- **Thông báo bị mất khi cả 3 lần đều lỗi.** Pulse chấp nhận điều này và ghi log. Hệ thống cần "không bao giờ mất" thì lưu thông báo vào bảng <mark>outbox</mark> rồi có worker gửi, giống mẫu ở bài 078.
+- **Thông báo bị mất khi cả 3 lần đều lỗi.** Pulse chấp nhận điều này và ghi log. Hệ thống cần "không bao giờ mất" thì lưu thông báo vào bảng <mark>outbox</mark> rồi có worker gửi, giống mẫu ở [bài 078](/rabbitmq-ruby-part-2/).
 
 #### Checklist
 - Tắt <mark>/maybe</mark>: không có gì xảy ra sau lần down đầu; đủ ngưỡng mới có log "monitor sập" và một sự cố với <mark>resolved_at: null</mark>.
@@ -759,5 +759,5 @@ Mã nguồn cuối bài: [post_158.zip](/assets/code/post_158.zip).
 
 #### Bài tập thêm
 - Thêm kênh Discord hoặc Slack (cả hai đều là webhook với JSON dạng <mark>{"content": ...}</mark> hoặc <mark>{"text": ...}</mark>): một struct mới, một phương thức <mark>Notify</mark>.
-- Ký webhook: tính HMAC-SHA256 của body với một khóa bí mật, gửi trong header <mark>X-Pulse-Signature</mark>, theo đúng cách bài 093 mô tả cho bên nhận.
+- Ký webhook: tính HMAC-SHA256 của body với một khóa bí mật, gửi trong header <mark>X-Pulse-Signature</mark>, theo đúng cách [bài 093](/bot-abuse-part-9/) mô tả cho bên nhận.
 - Mỗi user có <mark>telegram_chat_id</mark> riêng trong bảng <mark>users</mark>, để thông báo tới đúng chủ monitor thay vì một chat chung. Gợi ý: <mark>Event</mark> đã có <mark>Monitor.UserID</mark>.

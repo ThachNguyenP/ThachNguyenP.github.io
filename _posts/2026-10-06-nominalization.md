@@ -42,7 +42,7 @@ Danh từ chỉ **người làm**: <mark>-er / -or / -ant / -ist</mark> (*teach 
 - *The city **introduced** a congestion charge in 2020. **The introduction** of the charge reduced traffic by 20%.*
 - *Many people **migrate** to cities for work. **This migration** puts pressure on housing.*
 
-**3. Khách quan, không cần chủ ngữ là người.** Giống bị động (bài 196), danh hóa cho phép bỏ "ai làm".
+**3. Khách quan, không cần chủ ngữ là người.** Giống bị động ([bài 196](/passive-voice/)), danh hóa cho phép bỏ "ai làm".
 - *We analysed the data* → *The **analysis** of the data shows...* / *Data **analysis** shows...*
 - *Someone needs to evaluate the risk* → *A risk **evaluation** is needed.*
 
@@ -75,7 +75,7 @@ Nguyên tắc cân bằng: danh hóa để **nối ý** và **nén thông tin c�
 - **Sai hậu tố**: ~~decidement, improvation, performation, succession (nghĩa khác)~~ → *decision, improvement, performance, success.*
 - **Giữ nguyên động từ làm danh từ**: ~~his decide, the develop of~~ → *his decision, the development of.*
 - **Sai giới từ sau danh từ**: ~~increase of prices~~ (chấp nhận nhưng *in* chuẩn hơn), ~~solution of~~ → *solution to*, ~~impact to~~ → *impact on*, ~~demand of~~ → *demand for*.
-- **Danh từ không đếm được bị thêm <mark>-s</mark>**: ~~researches, informations, advices~~ (bài 194); nhưng *decisions, improvements, developments* đếm được.
+- **Danh từ không đếm được bị thêm <mark>-s</mark>**: ~~researches, informations, advices~~ ([bài 194](/countable-uncountable-nouns/)); nhưng *decisions, improvements, developments* đếm được.
 - **Dịch "sự/việc" thành <mark>the + V-ing</mark> máy móc**: *việc học tiếng Anh* → *learning English* (không ~~the learning of English~~ trừ văn rất trang trọng).
 - **Danh hóa cả bài**: mỗi câu đều *the implementation of, the utilization of*. Người chấm IELTS gọi đây là "overly formal, unnatural" và trừ điểm lexical resource.
 - **Quên mạo từ hoặc sở hữu**: ~~Decision of government surprised everyone~~ → *The government's decision...*

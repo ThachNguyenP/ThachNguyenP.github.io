@@ -41,7 +41,7 @@ Mỗi worker là một process, chạy được trên một core riêng. Quy t�
 - **workers = số core CPU** mà server có.
 - Nhưng giới hạn bởi **RAM**: mỗi worker của một app Rails trung bình tốn 300 - 600MB. Server 4 core, 2GB RAM thì chỉ chạy nổi khoảng 3 worker.
 
-<mark>preload_app!</mark> giúp tiết kiệm RAM: master load toàn bộ app (gem, code Rails) **trước** rồi mới <mark>fork</mark> ra worker. Nhờ copy-on-write (bài 100), phần bộ nhớ chưa bị sửa được dùng chung giữa các worker. Đổi lại, khi deploy phải restart cả master (không dùng được phased restart).
+<mark>preload_app!</mark> giúp tiết kiệm RAM: master load toàn bộ app (gem, code Rails) **trước** rồi mới <mark>fork</mark> ra worker. Nhờ copy-on-write ([bài 100](/process-thread/)), phần bộ nhớ chưa bị sửa được dùng chung giữa các worker. Đổi lại, khi deploy phải restart cả master (không dùng được phased restart).
 
 Có một việc cần chú ý khi fork: kết nối database, Redis... mở ở master sẽ bị **dùng chung** bởi các worker và gây lỗi. Rails đã tự xử lý cho ActiveRecord. Với kết nối tự tạo, mở lại sau khi fork
 ```ruby
@@ -54,7 +54,7 @@ end
 ```
 
 #### Chọn số thread
-Như bài 101, thread giúp ích khi request chờ IO, nhưng quá nhiều thread thì phải xếp hàng chờ GVL, request chậm đi.
+Như [bài 101](/process-thread-part-2/), thread giúp ích khi request chờ IO, nhưng quá nhiều thread thì phải xếp hàng chờ GVL, request chậm đi.
 - App gọi nhiều API bên ngoài, query chậm (nhiều IO): tăng thread, 5 có thể ổn.
 - App tính toán nhiều, render JSON lớn: giảm thread, 2 - 3.
 
@@ -75,7 +75,7 @@ Pool là **trong mỗi process**, nên:
 
 Ví dụ: 3 server, mỗi server 4 worker, mỗi worker pool 3 → **36 kết nối**. Cộng thêm Sidekiq, console, migration... PostgreSQL mặc định chỉ cho <mark>max_connections = 100</mark>. Scale lên 10 server là hết kết nối. Lúc đó cần tăng <mark>max_connections</mark> hoặc dùng **PgBouncer**.
 
-Nếu code có tự tạo thread bên trong request (ví dụ gọi song song như bài 102) mà các thread đó cũng query database, cần tính thêm vào pool.
+Nếu code có tự tạo thread bên trong request (ví dụ gọi song song như [bài 102](/process-thread-part-3/)) mà các thread đó cũng query database, cần tính thêm vào pool.
 
 #### Sidekiq
 Sidekiq mặc định chạy **1 process** với nhiều **thread** (<mark>concurrency</mark>, mặc định 5).
@@ -95,7 +95,7 @@ Job thường là IO-bound (gửi email, gọi API, webhook) nên dùng nhiều 
 bundle exec sidekiq -q default -q mailers -c 10
 bundle exec sidekiq -q reports -c 2
 ```
-- Code trong job phải **thread-safe** (bài 102), vì 10 job chạy cùng lúc trong một process.
+- Code trong job phải **thread-safe** ([bài 102](/process-thread-part-3/)), vì 10 job chạy cùng lúc trong một process.
 
 #### Solid Queue
 Solid Queue (mặc định trong Rails 8) có một **supervisor** process, fork ra các process **worker**, mỗi worker có nhiều thread. Cấu hình cả số process lẫn số thread cho từng nhóm queue
@@ -114,7 +114,7 @@ production:
       threads: 1
       processes: 2
 ```
-Queue <mark>default</mark>, <mark>mailers</mark> (IO-bound): 2 process × 5 thread. Queue <mark>reports</mark> (CPU-bound): 2 process × 1 thread. Đúng với những gì đã rút ra ở bài 101.
+Queue <mark>default</mark>, <mark>mailers</mark> (IO-bound): 2 process × 5 thread. Queue <mark>reports</mark> (CPU-bound): 2 process × 1 thread. Đúng với những gì đã rút ra ở [bài 101](/process-thread-part-2/).
 
 #### Một ví dụ tính toán
 Server 4 core, 8GB RAM, app Rails tốn khoảng 500MB mỗi process:
@@ -122,7 +122,7 @@ Server 4 core, 8GB RAM, app Rails tốn khoảng 500MB mỗi process:
 - Sidekiq: **2 process × 10 thread**, khoảng 1GB RAM.
 - Kết nối DB: Puma 4 × 3 = 12, Sidekiq 2 × 10 = 20, tổng **32**, cộng dự phòng cho console, cron.
 
-Đây chỉ là điểm bắt đầu. Sau khi chạy thật, nhìn vào CPU, RAM, thời gian chờ GVL, thời gian chờ kết nối DB để điều chỉnh (xem series Observability, bài 071 - 074).
+Đây chỉ là điểm bắt đầu. Sau khi chạy thật, nhìn vào CPU, RAM, thời gian chờ GVL, thời gian chờ kết nối DB để điều chỉnh (xem series Observability, [bài 071](/rails-observability/) - 074).
 
 #### Tóm tắt
 

@@ -116,10 +116,10 @@ Hai câu hỏi xuyên suốt cả ba bài: **ai làm?** (quyết định có rú
 6. I wonder if I should tell him the truth. → <span class="spoiler">I wonder whether to tell him the truth.</span>
 7. "Do you think it will rain?" "I hope it won't." → <span class="spoiler">"I hope not."</span>
 8. "Can you come to the meeting?" "I'd like to come, but I can't." → <span class="spoiler">"I'd like to, but I can't."</span>
-9. (Bài 189) The students who were selected for the program will fly to Singapore. → <span class="spoiler">The students selected for the program will fly to Singapore.</span>
-10. (Bài 190) Because we didn't want to miss the train, we left early. → <span class="spoiler">Not wanting to miss the train, we left early.</span>
-11. (Bài 190) The river flooded the town, and this forced thousands to evacuate. → <span class="spoiler">The river flooded the town, forcing thousands to evacuate.</span>
-12. (Bài 189) He was the only one who survived the crash. → <span class="spoiler">He was the only one to survive the crash.</span>
+9. ([Bài 189](/reduced-clauses/)) The students who were selected for the program will fly to Singapore. → <span class="spoiler">The students selected for the program will fly to Singapore.</span>
+10. ([Bài 190](/reduced-clauses-part-2/)) Because we didn't want to miss the train, we left early. → <span class="spoiler">Not wanting to miss the train, we left early.</span>
+11. ([Bài 190](/reduced-clauses-part-2/)) The river flooded the town, and this forced thousands to evacuate. → <span class="spoiler">The river flooded the town, forcing thousands to evacuate.</span>
+12. ([Bài 189](/reduced-clauses/)) He was the only one who survived the crash. → <span class="spoiler">He was the only one to survive the crash.</span>
 13. Sửa lỗi: *My boss wants that I work on Saturday.* → <span class="spoiler">My boss wants me to work on Saturday.</span>
 14. Sửa lỗi: *I don't know why to learn this.* → <span class="spoiler">I don't know why I should learn this.</span>
 15. Sửa lỗi: *She hopes to pass the exam, but her brother doesn't think so he will.* → <span class="spoiler">She hopes to pass the exam, but her brother doesn't think he will. (hoặc: ...but her brother doesn't think so.)</span>

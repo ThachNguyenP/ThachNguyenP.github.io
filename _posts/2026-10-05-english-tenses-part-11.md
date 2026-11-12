@@ -53,7 +53,7 @@ Chú ý vế <mark>by the time / when / before</mark> dùng **hiện tại đơn
 
 Quy tắc thực dụng: <mark>in / on / at / tomorrow / next week</mark> (thời điểm hành động) → tương lai đơn; <mark>by</mark> (hạn chót) → tương lai hoàn thành. Trong email công việc, *I'll send it by Friday* vẫn đúng và phổ biến, nhưng *I'll have sent it by Friday* nhấn rõ hơn rằng thứ sáu bạn đã có nó trong tay.
 
-**Tương lai hoàn thành vs. Tương lai tiếp diễn** (bài 183): cùng một mốc, một bên nhìn việc *đang dở*, một bên nhìn việc *đã xong*.
+**Tương lai hoàn thành vs. Tương lai tiếp diễn** ([bài 183](/english-tenses-part-10/)): cùng một mốc, một bên nhìn việc *đang dở*, một bên nhìn việc *đã xong*.
 - At 6 pm I'**ll be cooking**. (Đang nấu.)
 - By 6 pm I'**ll have cooked**. (Nấu xong rồi.)
 - This time next year she'**ll be studying** in Japan. (Đang học.)
@@ -92,4 +92,4 @@ Nhìn ba câu này cạnh nhau là thấy "hoàn thành" chỉ có một nghĩa 
 - <mark>will have + V3</mark>: xong **trước một mốc tương lai**. Dấu hiệu lớn nhất: <mark>by</mark>.
 - <mark>at/in/on/tomorrow</mark> → tương lai đơn; <mark>by</mark> → tương lai hoàn thành; <mark>until</mark> → tiếp diễn kéo dài.
 - Vế <mark>by the time / when</mark> luôn hiện tại đơn.
-- Bài 185: thì cuối cùng, tương lai hoàn thành tiếp diễn, và bảng tổng kết toàn bộ 12 thì.
+- [Bài 185](/english-tenses-part-12/): thì cuối cùng, tương lai hoàn thành tiếp diễn, và bảng tổng kết toàn bộ 12 thì.

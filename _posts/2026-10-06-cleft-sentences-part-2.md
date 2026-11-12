@@ -7,7 +7,7 @@ categories: [English]
 tags: [Grammar]
 image: assets/images/post_193/wh-cleft.png
 ---
-It-cleft (bài 192) nhấn được chủ ngữ, tân ngữ, trạng ngữ, nhưng không nhấn được **hành động**. Muốn nói "điều Nam *làm* là bán xe" hay "cái tôi *cần* là một kỳ nghỉ", tiếng Anh dùng **Wh-cleft** (còn gọi là pseudo-cleft): <mark>What + mệnh đề + be + phần nhấn</mark>. Mẫu này cực kỳ phổ biến trong hội thoại (*What I'm saying is...*, *What happened was...*), trong thuyết trình, và trong IELTS Speaking, nơi nó giúp bạn câu thêm vài giây suy nghĩ trong khi vẫn nghe tự nhiên.
+It-cleft ([bài 192](/cleft-sentences/)) nhấn được chủ ngữ, tân ngữ, trạng ngữ, nhưng không nhấn được **hành động**. Muốn nói "điều Nam *làm* là bán xe" hay "cái tôi *cần* là một kỳ nghỉ", tiếng Anh dùng **Wh-cleft** (còn gọi là pseudo-cleft): <mark>What + mệnh đề + be + phần nhấn</mark>. Mẫu này cực kỳ phổ biến trong hội thoại (*What I'm saying is...*, *What happened was...*), trong thuyết trình, và trong IELTS Speaking, nơi nó giúp bạn câu thêm vài giây suy nghĩ trong khi vẫn nghe tự nhiên.
 
 ![Wh-cleft](/assets/images/post_193/wh-cleft.png)
 

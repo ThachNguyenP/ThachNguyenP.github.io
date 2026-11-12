@@ -67,7 +67,7 @@ class FlashSaleStock
   end
 end
 ```
-Đây chính là ý tưởng atomic update của bài 081, chỉ khác là chạy trên Redis thay vì PostgreSQL.
+Đây chính là ý tưởng atomic update của [bài 081](/overselling/), chỉ khác là chạy trên Redis thay vì PostgreSQL.
 
 #### Mỗi người chỉ mua 1 lần
 Flash sale thường giới hạn mỗi người một sản phẩm. Đồng thời user hay bấm nút mua liên tục vì sốt ruột. Dùng <mark>SET</mark> với option <mark>nx</mark> (chỉ set khi key chưa tồn tại) để giải quyết cả 2
@@ -117,13 +117,13 @@ class FlashSaleOrderJob < ApplicationJob
 end
 ```
 - 49.900 người hết lượt sẽ nhận ngay câu "hết hàng" từ Redis, database không hề biết tới họ.
-- 100 người còn lại được tạo reservation trong job, rồi đi tiếp flow thanh toán của bài 083. FE có thể poll API hoặc dùng ActionCable để báo khi order đã sẵn sàng.
+- 100 người còn lại được tạo reservation trong job, rồi đi tiếp flow thanh toán của [bài 083](/overselling-part-3/). FE có thể poll API hoặc dùng ActionCable để báo khi order đã sẵn sàng.
 - <mark>rate_limit</mark>: chặn bớt những ai dùng tool spam request.
 
 #### Database vẫn là nguồn sự thật
-Redis chỉ là **cổng chặn**, không phải nơi lưu tồn kho chính thức. Trong job chúng ta vẫn dùng atomic update và check constraint của bài 081. Nếu vì lý do nào đó Redis và DB bị lệch (ví dụ Redis restart mất data), DB vẫn đảm bảo không bao giờ bán vượt. Điều tệ nhất có thể xảy ra là một vài người qua được cổng Redis rồi mới bị báo hết hàng.
+Redis chỉ là **cổng chặn**, không phải nơi lưu tồn kho chính thức. Trong job chúng ta vẫn dùng atomic update và check constraint của [bài 081](/overselling/). Nếu vì lý do nào đó Redis và DB bị lệch (ví dụ Redis restart mất data), DB vẫn đảm bảo không bao giờ bán vượt. Điều tệ nhất có thể xảy ra là một vài người qua được cổng Redis rồi mới bị báo hết hàng.
 
-Lưu ý thêm: reservation hết hạn ở bài 083 trả hàng lại DB, thì cũng nên trả lại vào Redis bằng <mark>FlashSaleStock.release</mark>, để người khác còn có cơ hội mua.
+Lưu ý thêm: reservation hết hạn ở [bài 083](/overselling-part-3/) trả hàng lại DB, thì cũng nên trả lại vào Redis bằng <mark>FlashSaleStock.release</mark>, để người khác còn có cơ hội mua.
 
 #### Tổng kết series
 
@@ -134,4 +134,4 @@ Lưu ý thêm: reservation hết hạn ở bài 083 trả hàng lại DB, thì c
 | 083 | Giữ hàng có thời hạn | Có bước thanh toán |
 | 084 | Redis + queue | Flash sale, traffic cực lớn |
 
-Không cần dùng hết. Phần lớn các shop chỉ cần bài 081 và 083 là đủ. Chỉ khi thật sự có flash sale mới cần tới Redis.
+Không cần dùng hết. Phần lớn các shop chỉ cần [bài 081](/overselling/) và 083 là đủ. Chỉ khi thật sự có flash sale mới cần tới Redis.

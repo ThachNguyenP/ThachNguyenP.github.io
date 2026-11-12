@@ -7,12 +7,12 @@ categories: [Coding]
 tags: [Javascript, Next.js]
 image: assets/images/post_142/nextjs-prisma.png
 ---
-Sản phẩm vẫn nằm trong một mảng trong code: thêm sản phẩm phải sửa code và build lại. Bài này đưa dữ liệu vào **database thật** với Prisma. Và vì bài 141 đã gói mọi truy cập dữ liệu vào 3 hàm trong <mark>lib/products.ts</mark>, hôm nay chỉ sửa đúng file đó, **không trang nào phải đổi**.
+Sản phẩm vẫn nằm trong một mảng trong code: thêm sản phẩm phải sửa code và build lại. Bài này đưa dữ liệu vào **database thật** với Prisma. Và vì [bài 141](/nextjs-part-4/) đã gói mọi truy cập dữ liệu vào 3 hàm trong <mark>lib/products.ts</mark>, hôm nay chỉ sửa đúng file đó, **không trang nào phải đổi**.
 
 #### Prisma là gì
 Prisma là ORM: bạn mô tả bảng trong một file <mark>schema.prisma</mark>, Prisma tạo bảng trong database (**migration**) và sinh ra một **client TypeScript** biết chính xác bảng nào có cột gì. Gõ <mark>prisma.product.</mark> là VS Code gợi ý <mark>findMany</mark>, <mark>findUnique</mark>, <mark>create</mark>..., gõ sai tên cột là báo đỏ.
 
-Database dùng trong lúc học là **SQLite**: một file <mark>dev.db</mark> trong dự án, không cần cài server gì. Bài 149 chuyển sang PostgreSQL bằng cách đổi 2 dòng.
+Database dùng trong lúc học là **SQLite**: một file <mark>dev.db</mark> trong dự án, không cần cài server gì. [Bài 149](/nextjs-part-12/) chuyển sang PostgreSQL bằng cách đổi 2 dòng.
 
 Phiên bản: Prisma **6**. Prisma 7 (cuối 2025) đổi khá nhiều (client không còn engine Rust, cách cấu hình khác); 6 là bản ổn định với nhiều tài liệu nhất hiện nay.
 
@@ -73,7 +73,7 @@ model Product {
   createdAt   DateTime @default(now())
 }
 ```
-Mỗi <mark>model</mark> là một bảng, mỗi dòng là một cột: tên, kiểu, và thuộc tính. <mark>@id @default(autoincrement())</mark> là khóa chính tự tăng; <mark>@unique</mark> không cho 2 sản phẩm trùng slug (và tạo index để tìm theo slug nhanh); <mark>Int?</mark> là cột được phép rỗng (NULL); <mark>@default(now())</mark> tự điền thời điểm tạo. Các trường giống hệt <mark>type Product</mark> của bài 139, không phải ngẫu nhiên.
+Mỗi <mark>model</mark> là một bảng, mỗi dòng là một cột: tên, kiểu, và thuộc tính. <mark>@id @default(autoincrement())</mark> là khóa chính tự tăng; <mark>@unique</mark> không cho 2 sản phẩm trùng slug (và tạo index để tìm theo slug nhanh); <mark>Int?</mark> là cột được phép rỗng (NULL); <mark>@default(now())</mark> tự điền thời điểm tạo. Các trường giống hệt <mark>type Product</mark> của [bài 139](/nextjs-part-2/), không phải ngẫu nhiên.
 
 Tạo bảng từ schema
 ```sh
@@ -99,7 +99,7 @@ CREATE TABLE "Product" (
 -- CreateIndex
 CREATE UNIQUE INDEX "Product_slug_key" ON "Product"("slug");
 ```
-Đây chính là SQL mà bạn sẽ viết tay nếu không có Prisma. File migration được **commit** vào git: đồng nghiệp pull về chạy <mark>migrate dev</mark> là có database giống hệt; production chạy <mark>prisma migrate deploy</mark> (bài 149). Sau này sửa schema (thêm cột, thêm bảng) thì chạy lại <mark>migrate dev --name tên_thay_đổi</mark>, Prisma sinh migration mới chỉ chứa phần khác biệt. Series PostgreSQL bài 114 có nói về migration an toàn, áp dụng y nguyên.
+Đây chính là SQL mà bạn sẽ viết tay nếu không có Prisma. File migration được **commit** vào git: đồng nghiệp pull về chạy <mark>migrate dev</mark> là có database giống hệt; production chạy <mark>prisma migrate deploy</mark> ([bài 149](/nextjs-part-12/)). Sau này sửa schema (thêm cột, thêm bảng) thì chạy lại <mark>migrate dev --name tên_thay_đổi</mark>, Prisma sinh migration mới chỉ chứa phần khác biệt. Series PostgreSQL [bài 114](/postgres-index-part-4/) có nói về migration an toàn, áp dụng y nguyên.
 
 <mark>migrate dev</mark> cũng tự chạy <mark>prisma generate</mark>: sinh client trong <mark>node_modules/@prisma/client</mark> khớp với schema. Mỗi khi đổi schema mà VS Code chưa thấy cột mới, chạy <mark>npx prisma generate</mark>.
 
@@ -196,23 +196,23 @@ export async function getRelatedProducts(product: Product): Promise<Product[]> {
 
 export const formatPrice = (amount: number) => amount.toLocaleString("vi-VN") + "đ";
 ```
-So với bài 141: mảng và <mark>delay</mark> biến mất, 3 hàm giữ nguyên tên và tham số, thân hàm thành truy vấn Prisma. Đọc truy vấn gần như đọc tiếng Anh: tìm nhiều sản phẩm **có** tên chứa query **hoặc** hãng chứa query, sắp theo ngày tạo; tìm một sản phẩm duy nhất theo slug; tìm 3 sản phẩm cùng danh mục trừ chính nó.
+So với [bài 141](/nextjs-part-4/): mảng và <mark>delay</mark> biến mất, 3 hàm giữ nguyên tên và tham số, thân hàm thành truy vấn Prisma. Đọc truy vấn gần như đọc tiếng Anh: tìm nhiều sản phẩm **có** tên chứa query **hoặc** hãng chứa query, sắp theo ngày tạo; tìm một sản phẩm duy nhất theo slug; tìm 3 sản phẩm cùng danh mục trừ chính nó.
 
 Kiểu <mark>Product</mark> giờ lấy từ <mark>@prisma/client</mark> (sinh từ schema) thay vì tự viết, và <mark>export type { Product }</mark> để các file khác vẫn import từ <mark>@/lib/products</mark> như cũ. Một khác biệt nhỏ: cột rỗng Prisma trả về <mark>null</mark> (<mark>oldPrice: number | null</mark>), không phải <mark>undefined</mark>; code <mark>product.oldPrice &amp;&amp; ...</mark> vẫn đúng với cả hai.
 
-Chạy <mark>npm run dev</mark>, mở trang: **giống hệt trước**, nhưng giờ dữ liệu từ <mark>dev.db</mark>. Vào Prisma Studio đổi giá Galaxy S24, tải lại trang sản phẩm: giá mới (ở dev, mọi trang render mỗi request; ở production thì theo quy tắc cache bài 141).
+Chạy <mark>npm run dev</mark>, mở trang: **giống hệt trước**, nhưng giờ dữ liệu từ <mark>dev.db</mark>. Vào Prisma Studio đổi giá Galaxy S24, tải lại trang sản phẩm: giá mới (ở dev, mọi trang render mỗi request; ở production thì theo quy tắc cache [bài 141](/nextjs-part-4/)).
 
 Thêm <mark>prisma/dev.db*</mark> vào <mark>.gitignore</mark>: database local không commit, ai clone về thì <mark>migrate dev</mark> + <mark>db seed</mark> là có.
 
 #### Mẹo và lỗi hay gặp
 - **"PrismaClient is unable to run in this browser environment"**: bạn import <mark>lib/db.ts</mark> hoặc <mark>lib/products.ts</mark> vào một Client Component. Database chỉ chạm từ Server Component, Server Action, Route Handler. Để chặn sớm, cài <mark>server-only</mark> (<mark>npm i server-only</mark>) và thêm <mark>import "server-only"</mark> ở đầu <mark>lib/db.ts</mark>: import nhầm là lỗi build ngay.
-- Tìm kiếm <mark>contains</mark> trên SQLite không phân biệt hoa thường với chữ không dấu; với PostgreSQL phải thêm <mark>mode: "insensitive"</mark>. Bài 149 sẽ nhắc.
+- Tìm kiếm <mark>contains</mark> trên SQLite không phân biệt hoa thường với chữ không dấu; với PostgreSQL phải thêm <mark>mode: "insensitive"</mark>. [Bài 149](/nextjs-part-12/) sẽ nhắc.
 - Đổi schema rồi quên <mark>migrate dev</mark>: lỗi "column does not exist". Quy trình luôn là: sửa schema → <mark>migrate dev --name ...</mark> → code.
 - Xóa <mark>dev.db</mark> làm lại từ đầu: <mark>npx prisma migrate reset</mark> (xóa, chạy lại mọi migration, chạy seed).
 
 #### Checklist
 - <mark>npx prisma studio</mark> thấy bảng Product có 8 dòng.
-- Trang web hiện đúng 8 sản phẩm, tìm kiếm và trang chi tiết hoạt động như bài 141.
+- Trang web hiện đúng 8 sản phẩm, tìm kiếm và trang chi tiết hoạt động như [bài 141](/nextjs-part-4/).
 - Sửa tồn kho một sản phẩm trong Studio, trang chi tiết hiện số mới.
 - <mark>git status</mark>: thấy <mark>prisma/schema.prisma</mark>, <mark>prisma/migrations/</mark>, <mark>prisma/seed.ts</mark>, <mark>prisma.config.ts</mark>; **không** thấy <mark>.env</mark> và <mark>dev.db</mark>.
 

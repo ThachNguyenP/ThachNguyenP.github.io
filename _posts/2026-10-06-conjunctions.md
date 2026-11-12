@@ -30,7 +30,7 @@ Và các cách viết sai: ~~Although it was raining, but I went out~~ (hai liê
 - **Dấu phẩy** trước liên từ khi hai vế là mệnh đề độc lập (có chủ ngữ riêng): *She cooked, **and** he washed up.* Không phẩy khi chung chủ ngữ: *She cooked **and** washed up.*
 - Bắt đầu câu bằng *And, But, So* trong văn viết trang trọng thì tránh; trong văn nói và văn báo chí thì bình thường.
 
-**Liên từ tương quan** (đi cặp, và đây là những cặp duy nhất tiếng Anh cho phép): <mark>both ... and</mark>, <mark>either ... or</mark>, <mark>neither ... nor</mark>, <mark>not only ... but also</mark>, <mark>whether ... or</mark>. Hai phần sau mỗi từ phải **cùng dạng** (bài 207): *She is **both** smart **and** funny. **Either** you leave **or** I do. He speaks **not only** English **but also** Japanese.*
+**Liên từ tương quan** (đi cặp, và đây là những cặp duy nhất tiếng Anh cho phép): <mark>both ... and</mark>, <mark>either ... or</mark>, <mark>neither ... nor</mark>, <mark>not only ... but also</mark>, <mark>whether ... or</mark>. Hai phần sau mỗi từ phải **cùng dạng** ([bài 207](/parallel-structure/)): *She is **both** smart **and** funny. **Either** you leave **or** I do. He speaks **not only** English **but also** Japanese.*
 
 #### Liên từ phụ thuộc
 
@@ -80,7 +80,7 @@ Thêm một bẫy: <mark>however + tính từ</mark> nghĩa là "dù có ... th�
 - **<mark>despite/because of</mark> + mệnh đề**: ~~Despite he was ill~~, ~~because of he was ill~~ → *Despite being ill / because he was ill.*
 - **Mệnh đề phụ đứng một mình**: ~~I was late. Because the bus broke down.~~ → nối lại hoặc *This was because...*
 - **<mark>so that</mark> thiếu modal**: ~~I saved money so that I travel~~ → *so that I could travel.*
-- **<mark>and</mark> nối hai thứ không cùng loại**: ~~I like swimming and to run~~ (bài 207).
+- **<mark>and</mark> nối hai thứ không cùng loại**: ~~I like swimming and to run~~ ([bài 207](/parallel-structure/)).
 - **Lạm dụng <mark>moreover, furthermore</mark> trong bài viết**: mỗi đoạn một linker là đủ; quá nhiều linker trang trọng làm bài IELTS nghe máy móc và bị trừ điểm ở tiêu chí coherence.
 
 #### Bài tập

@@ -68,7 +68,7 @@ func main() {
 ```
 Đây là một chương trình thứ hai, cũng <mark>package main</mark>, nằm trong thư mục con. Một module có thể chứa nhiều chương trình, mỗi chương trình một thư mục. Mở terminal thứ hai, chạy <mark>go run ./fakeweb</mark> và để đó.
 
-Bạn vừa gặp HTTP server của Go sớm hơn dự kiến, bài 154 mới học kỹ. Hôm nay chỉ cần biết: <mark>http.HandleFunc(đường dẫn, hàm)</mark> gắn một hàm cho một URL, hàm nhận <mark>w</mark> để ghi câu trả lời và <mark>r</mark> là request; <mark>http.ListenAndServe(":8080", nil)</mark> mở cổng 8080 và chạy mãi. Các route: <mark>/fast</mark> trả lời ngay, <mark>/slow</mark> mất 3 giây, <mark>/flaky</mark> ngẫu nhiên lỗi 500, <mark>/down</mark> luôn 503, và <mark>/site/bất-kỳ</mark> trả lời sau 100 tới 500 mili giây ngẫu nhiên, giống web thật ngoài kia.
+Bạn vừa gặp HTTP server của Go sớm hơn dự kiến, [bài 154](/golang-part-5/) mới học kỹ. Hôm nay chỉ cần biết: <mark>http.HandleFunc(đường dẫn, hàm)</mark> gắn một hàm cho một URL, hàm nhận <mark>w</mark> để ghi câu trả lời và <mark>r</mark> là request; <mark>http.ListenAndServe(":8080", nil)</mark> mở cổng 8080 và chạy mãi. Các route: <mark>/fast</mark> trả lời ngay, <mark>/slow</mark> mất 3 giây, <mark>/flaky</mark> ngẫu nhiên lỗi 500, <mark>/down</mark> luôn 503, và <mark>/site/bất-kỳ</mark> trả lời sau 100 tới 500 mili giây ngẫu nhiên, giống web thật ngoài kia.
 
 Hàm viết ngay tại chỗ làm tham số (<mark>func(w, r) { ... }</mark>) là **hàm ẩn danh**, giống arrow function trong JavaScript hay block trong Ruby. Go dùng rất nhiều, nhất là với goroutine bên dưới.
 
@@ -87,7 +87,7 @@ for i in {1..200}; do echo http://localhost:8080/site/$i; done > many.txt
 Chạy code bài trước với <mark>many.txt</mark> (hoặc <mark>-workers 1</mark> với code cuối bài): **1 phút 0.8 giây**. Trung bình mỗi site 300ms, nhân 200. CPU gần như ngủ suốt thời gian đó.
 
 #### Bước 2: Thử ngây thơ với goroutine, và gặp data race
-**Goroutine** là một hàm chạy đồng thời với phần còn lại của chương trình. Tạo bằng cách viết <mark>go</mark> trước lời gọi hàm. Thế thôi. Goroutine không phải thread của hệ điều hành: mỗi cái tốn vài KB bộ nhớ (thread tốn khoảng 1MB), tạo trong vài trăm nano giây, và runtime của Go tự xếp hàng nghìn goroutine lên vài thread thật, trên mọi lõi CPU. Mở 10 nghìn goroutine là chuyện bình thường. Nếu bạn đọc bài 101 về GVL của Ruby: Go **không có GVL**, hai goroutine tính toán nặng thực sự chạy trên hai lõi. Nếu bạn quen Node: không có event loop một luồng và không có <mark>async/await</mark> (bài 044), hàm chặn (blocking) cứ viết bình thường, runtime lo việc chuyển qua goroutine khác trong lúc chờ mạng.
+**Goroutine** là một hàm chạy đồng thời với phần còn lại của chương trình. Tạo bằng cách viết <mark>go</mark> trước lời gọi hàm. Thế thôi. Goroutine không phải thread của hệ điều hành: mỗi cái tốn vài KB bộ nhớ (thread tốn khoảng 1MB), tạo trong vài trăm nano giây, và runtime của Go tự xếp hàng nghìn goroutine lên vài thread thật, trên mọi lõi CPU. Mở 10 nghìn goroutine là chuyện bình thường. Nếu bạn đọc [bài 101](/process-thread-part-2/) về GVL của Ruby: Go **không có GVL**, hai goroutine tính toán nặng thực sự chạy trên hai lõi. Nếu bạn quen Node: không có event loop một luồng và không có <mark>async/await</mark> ([bài 044](/javascript-async-await/)), hàm chặn (blocking) cứ viết bình thường, runtime lo việc chuyển qua goroutine khác trong lúc chờ mạng.
 
 Thử phiên bản đầu tiên, đừng dùng thật, chỉ để thấy nó sai ở đâu:
 ```go
@@ -120,7 +120,7 @@ Previous write at 0x00c000120018 by goroutine 7:
       main.go:34 +0x...
 ==================
 ```
-200 goroutine cùng <mark>append</mark> vào một slice. <mark>append</mark> đọc độ dài, ghi phần tử, cập nhật độ dài: ba bước, và hai goroutine chen vào giữa các bước của nhau. Kết quả là mất phần tử, hoặc tệ hơn, hỏng bộ nhớ. Đây chính là race condition của bài 081 (hai request cùng trừ tồn kho) và vấn đề thread safety của bài 102, nhưng ở mức bộ nhớ trong một process. Điểm đáng giá: Go **phát hiện được** nó bằng <mark>-race</mark>. Luôn chạy test với <mark>-race</mark> (bài 153), hầu hết lỗi concurrency lộ ra trước khi lên production.
+200 goroutine cùng <mark>append</mark> vào một slice. <mark>append</mark> đọc độ dài, ghi phần tử, cập nhật độ dài: ba bước, và hai goroutine chen vào giữa các bước của nhau. Kết quả là mất phần tử, hoặc tệ hơn, hỏng bộ nhớ. Đây chính là race condition của [bài 081](/overselling/) (hai request cùng trừ tồn kho) và vấn đề thread safety của [bài 102](/process-thread-part-3/), nhưng ở mức bộ nhớ trong một process. Điểm đáng giá: Go **phát hiện được** nó bằng <mark>-race</mark>. Luôn chạy test với <mark>-race</mark> ([bài 153](/golang-part-4/)), hầu hết lỗi concurrency lộ ra trước khi lên production.
 
 #### Bước 3: Sửa bằng mutex, hoặc tốt hơn, không dùng chung
 Cách sửa kinh điển: khóa lại khi đụng vào dữ liệu dùng chung.
@@ -199,7 +199,7 @@ wg.Wait()
 Số worker là một nút vặn: 1 worker là chạy lần lượt (61 giây), 10 worker là 6.4 giây, 50 worker là 1.4 giây. Tăng tiếp không nhanh hơn vì đã chạm tới thời gian của site chậm nhất. Trong thực tế bạn chọn theo cái gì nhỏ hơn: đường mạng của mình, hay mức mà bên kia chấp nhận.
 
 #### Bước 5: Ctrl+C dừng ngay với context
-Bấm Ctrl+C giữa chừng, chương trình chết ngay, kết quả đã kiểm tra mất hết, và các request dở dang bị cắt thô bạo. Trong một CLI thì tạm chấp nhận, nhưng Pulse sắp thành server chạy nền (bài 156) và tắt sạch sẽ là bắt buộc. Go giải quyết bằng <mark>context.Context</mark>.
+Bấm Ctrl+C giữa chừng, chương trình chết ngay, kết quả đã kiểm tra mất hết, và các request dở dang bị cắt thô bạo. Trong một CLI thì tạm chấp nhận, nhưng Pulse sắp thành server chạy nền ([bài 156](/golang-part-7/)) và tắt sạch sẽ là bắt buộc. Go giải quyết bằng <mark>context.Context</mark>.
 
 Context là một giá trị mang theo tín hiệu "hủy đi". Tạo một context cha, truyền nó xuống mọi hàm làm việc lâu; khi context bị hủy, mọi hàm đang cầm nó đều biết qua channel <mark>ctx.Done()</mark>. Quy ước toàn Go: **context là tham số đầu tiên**, tên là <mark>ctx</mark>, của mọi hàm có thể chờ (gọi mạng, truy vấn database, ngủ). Thư viện chuẩn và mọi thư viện tử tế đều nhận nó.
 
@@ -399,7 +399,7 @@ Chạy <mark>local.txt</mark> với <mark>-workers 1</mark> để thấy từng 
 | Channel | Chuyển việc hoặc kết quả giữa các goroutine, giới hạn số việc chạy cùng lúc |
 | <mark>context.Context</mark> | Mọi hàm chờ mạng hay database: để hủy được, và để đặt deadline |
 
-Thói quen quan trọng nhất: mỗi khi viết <mark>go</mark>, tự hỏi ba câu. Ai chờ goroutine này xong (<mark>WaitGroup</mark>)? Nó đụng vào dữ liệu nào chung với goroutine khác (mutex, hoặc tách ô riêng)? Nó dừng thế nào khi chương trình tắt (context)? Goroutine không có câu trả lời cho câu ba là **goroutine leak**: chạy mãi, ăn bộ nhớ, và bài 162 sẽ dạy cách tìm chúng bằng pprof.
+Thói quen quan trọng nhất: mỗi khi viết <mark>go</mark>, tự hỏi ba câu. Ai chờ goroutine này xong (<mark>WaitGroup</mark>)? Nó đụng vào dữ liệu nào chung với goroutine khác (mutex, hoặc tách ô riêng)? Nó dừng thế nào khi chương trình tắt (context)? Goroutine không có câu trả lời cho câu ba là **goroutine leak**: chạy mãi, ăn bộ nhớ, và [bài 162](/golang-part-13/) sẽ dạy cách tìm chúng bằng pprof.
 
 #### Mẹo và lỗi hay gặp
 - **<mark>fatal error: all goroutines are asleep - deadlock!</mark>**: gửi vào channel mà không ai nhận, hoặc nhận mà không ai gửi, và không còn goroutine nào chạy. Thường do quên <mark>close(jobs)</mark> (worker chờ mãi ở <mark>range</mark>) hoặc gửi trước khi tạo worker.
@@ -421,4 +421,4 @@ Mã nguồn cuối bài: [post_152.zip](/assets/code/post_152.zip) (chạy <mark
 - Thêm deadline cho cả đợt: flag <mark>-deadline 30s</mark>, dùng <mark>context.WithTimeout(ctx, d)</mark> bọc thêm một lớp lên context từ Ctrl+C. Quan sát các site chưa kịp chạy ghi gì khi hết giờ.
 - Đổi <mark>jobs</mark> thành channel có bộ đệm <mark>make(chan job, 100)</mark> và giải thích vì sao thời gian chạy không đổi nhưng vòng lặp gửi việc xong sớm hơn.
 
-Bài tiếp theo: code đang nằm chung một thư mục và chưa có test. Bài 153 tách thành package <mark>cmd/</mark> và <mark>internal/</mark>, học interface, và viết test với một web server giả trong bộ nhớ.
+Bài tiếp theo: code đang nằm chung một thư mục và chưa có test. [Bài 153](/golang-part-4/) tách thành package <mark>cmd/</mark> và <mark>internal/</mark>, học interface, và viết test với một web server giả trong bộ nhớ.

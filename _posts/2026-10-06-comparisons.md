@@ -39,7 +39,7 @@ Sau <mark>than</mark> có thể là danh từ, đại từ, hoặc mệnh đề.
 <mark>S + V + the + tính từ-est / the most + tính từ + (in / of / that I've ever...)</mark>
 - Fansipan is **the highest** mountain **in** Vietnam. (Nơi chốn, nhóm: <mark>in</mark>.)
 - She is **the most talented** **of** the three. (Trong số: <mark>of</mark>.)
-- It's **the best** phở I'**ve ever had**. (So sánh nhất + hiện tại hoàn thành, bài 176.)
+- It's **the best** phở I'**ve ever had**. (So sánh nhất + hiện tại hoàn thành, [bài 176](/english-tenses-part-3/).)
 - He's **the second tallest** in the class. (Thứ hạng: *the second/third + nhất*.)
 
 Có thể bỏ <mark>the</mark> khi so sánh nhất là trạng từ hoặc theo sau sở hữu: *She runs **fastest**. **My best** friend.* Với <mark>most</mark> không có <mark>the</mark> nghĩa là "rất": *a most interesting book* (= very interesting).

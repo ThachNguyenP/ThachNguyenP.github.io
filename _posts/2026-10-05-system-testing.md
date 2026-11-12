@@ -46,7 +46,7 @@ Bên phải là các loại test chia theo **câu hỏi cần trả lời**, và
 - **Mỗi bài để lại một hoặc hai công cụ nhỏ dùng lại được**: <mark>bin/smoke.rb</mark>, <mark>bin/load.rb</mark>, <mark>bin/system-test.sh</mark>, <mark>bin/backup_check.rb</mark>... Tất cả chỉ dùng thư viện chuẩn của Ruby, cầm sang dự án khác chạy ngay.
 
 #### App demo
-Để có cái mà test, series dùng một shop nhỏ viết bằng **Sinatra + SQLite** (cùng cách với series Microservices, bài 164): đăng ký, đăng nhập, danh sách sản phẩm, mua hàng, trang đơn của tôi, trang admin, một API JSON và một health check. Nó cố tình "bình thường": có vài lỗi hiệu năng và bảo mật mà một app viết nhanh hay mắc, để các bài sau có cái mà tìm.
+Để có cái mà test, series dùng một shop nhỏ viết bằng **Sinatra + SQLite** (cùng cách với series Microservices, [bài 164](/microservices/)): đăng ký, đăng nhập, danh sách sản phẩm, mua hàng, trang đơn của tôi, trang admin, một API JSON và một health check. Nó cố tình "bình thường": có vài lỗi hiệu năng và bảo mật mà một app viết nhanh hay mắc, để các bài sau có cái mà tìm.
 
 ```ruby
 # Gemfile
@@ -59,7 +59,7 @@ gem "sqlite3", "~> 2.3"
 gem "bcrypt", "~> 3.1"
 ```
 
-Lớp <mark>DB</mark> (một kết nối SQLite cho mỗi thread của Puma, WAL, busy timeout) lấy nguyên từ bài 164, nên không in lại ở đây. Nghiệp vụ nằm trong một module, không dính gì tới HTTP:
+Lớp <mark>DB</mark> (một kết nối SQLite cho mỗi thread của Puma, WAL, busy timeout) lấy nguyên từ [bài 164](/microservices/), nên không in lại ở đây. Nghiệp vụ nằm trong một module, không dính gì tới HTTP:
 
 ```ruby
 # lib/shop.rb

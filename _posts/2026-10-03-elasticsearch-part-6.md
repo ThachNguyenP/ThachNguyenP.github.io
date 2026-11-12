@@ -12,7 +12,7 @@ Bài cuối của series gồm 2 phần: hai tính năng làm ô tìm kiếm "th
 #### Autocomplete
 Khách gõ "ip", ô tìm kiếm hiện ngay "iPhone 17 Pro", "Ốp lưng iPhone 17 Pro". <mark>match</mark> bình thường không làm được, vì trong index chỉ có từ <mark>iphone</mark>, không có <mark>ip</mark>.
 
-Giải pháp là **edge n-gram**: khi index, mỗi từ được cắt thêm thành các tiền tố. Đây chính là analyzer <mark>vi_autocomplete</mark> đã khai báo ở bài 106
+Giải pháp là **edge n-gram**: khi index, mỗi từ được cắt thêm thành các tiền tố. Đây chính là analyzer <mark>vi_autocomplete</mark> đã khai báo ở [bài 106](/elasticsearch-part-2/)
 ```
 GET /products/_analyze
 {
@@ -26,7 +26,7 @@ GET /products/_analyze
 ```
 Vì đã có sẵn tất cả các tiền tố trong index, tìm theo tiền tố chỉ là tra từ điển bình thường, rất nhanh.
 
-Để ý mapping ở bài 106: field <mark>name.autocomplete</mark> có <mark>"search_analyzer": "vi_text"</mark>. Tức là chỉ cắt n-gram lúc **index**, còn chuỗi khách gõ thì **không** cắt. Nếu cắt cả 2 bên, gõ "iphone" sẽ thành <mark>i</mark>, <mark>ip</mark>, <mark>iph</mark>... và khớp với mọi từ bắt đầu bằng chữ "i".
+Để ý mapping ở [bài 106](/elasticsearch-part-2/): field <mark>name.autocomplete</mark> có <mark>"search_analyzer": "vi_text"</mark>. Tức là chỉ cắt n-gram lúc **index**, còn chuỗi khách gõ thì **không** cắt. Nếu cắt cả 2 bên, gõ "iphone" sẽ thành <mark>i</mark>, <mark>ip</mark>, <mark>iph</mark>... và khớp với mọi từ bắt đầu bằng chữ "i".
 ```
 GET /products/_search
 {
@@ -73,12 +73,12 @@ end
 ```
 - Ở đây lấy <mark>_source</mark> trực tiếp, không query database, vì chỉ cần tên để hiển thị.
 - Phía FE nhớ **debounce** (chờ khách ngừng gõ khoảng 200ms mới gọi), và hủy request cũ khi có request mới.
-- Ưu tiên sản phẩm bán chạy bằng <mark>function_score</mark> như bài 109.
+- Ưu tiên sản phẩm bán chạy bằng <mark>function_score</mark> như [bài 109](/elasticsearch-part-5/).
 
 Elasticsearch còn có field type <mark>search_as_you_type</mark> và <mark>completion</mark> suggester làm cùng việc này. <mark>completion</mark> nhanh nhất nhưng chỉ khớp từ **đầu chuỗi** (gõ "samsung" không ra "Điện thoại Samsung"), nên với tìm sản phẩm tôi thích edge n-gram hơn.
 
 #### Có phải bạn muốn tìm
-Khách gõ "samsng galaxi". Bài 108 đã dùng <mark>fuzziness</mark> để vẫn ra kết quả, nhưng hiển thị thêm câu "Có phải bạn muốn tìm: **samsung galaxy**" sẽ tốt hơn. Dùng **term suggester**
+Khách gõ "samsng galaxi". [Bài 108](/elasticsearch-part-4/) đã dùng <mark>fuzziness</mark> để vẫn ra kết quả, nhưng hiển thị thêm câu "Có phải bạn muốn tìm: **samsung galaxy**" sẽ tốt hơn. Dùng **term suggester**
 ```
 GET /products/_search
 {
@@ -112,7 +112,7 @@ end
 Gợi ý được lấy từ chính các từ có trong dữ liệu sản phẩm, nên luôn là từ "có nghĩa" với shop. Chỉ nên hiện khi kết quả tìm kiếm ít hoặc bằng 0.
 
 #### Production: shard và replica
-- **Shard**: mỗi shard nên từ **10 - 50GB**. Một shop vài trăm nghìn sản phẩm chỉ khoảng vài GB, **1 shard** là đủ và nhanh nhất. Nhiều shard nhỏ là lỗi phổ biến: mỗi shard tốn RAM, mỗi query phải hỏi tất cả shard rồi gộp lại. Số shard không đổi được sau khi tạo index (lại phải reindex), nhưng nhờ alias ở bài 107 nên việc này không khó.
+- **Shard**: mỗi shard nên từ **10 - 50GB**. Một shop vài trăm nghìn sản phẩm chỉ khoảng vài GB, **1 shard** là đủ và nhanh nhất. Nhiều shard nhỏ là lỗi phổ biến: mỗi shard tốn RAM, mỗi query phải hỏi tất cả shard rồi gộp lại. Số shard không đổi được sau khi tạo index (lại phải reindex), nhưng nhờ alias ở [bài 107](/elasticsearch-part-3/) nên việc này không khó.
 - **Replica**: ít nhất **1** trong production, để một node chết không mất dữ liệu và vẫn tìm kiếm được. Muốn vậy cluster cần ít nhất 2 node, tốt nhất là 3.
 - **RAM**: Elasticsearch dùng heap của JVM, đặt khoảng **một nửa RAM** của máy và không quá ~30GB. Nửa còn lại để hệ điều hành cache file index, phần này quan trọng không kém.
 
@@ -146,7 +146,7 @@ rescue Elastic::Transport::Transport::Error => e # gồm cả lỗi không kết
   fallback_to_database # ví dụ ILIKE đơn giản, giới hạn số kết quả
 end
 ```
-Kết quả kém hơn một chút vẫn tốt hơn trang lỗi 500. Theo dõi thêm thời gian phản hồi của search và số job <mark>ProductIndexJob</mark> bị lỗi (series Observability, bài 071 - 074).
+Kết quả kém hơn một chút vẫn tốt hơn trang lỗi 500. Theo dõi thêm thời gian phản hồi của search và số job <mark>ProductIndexJob</mark> bị lỗi (series Observability, [bài 071](/rails-observability/) - 074).
 
 #### Những lỗi hay gặp
 - Dùng dynamic mapping, field bị đoán sai kiểu. Luôn khai báo mapping, <mark>dynamic: strict</mark>.

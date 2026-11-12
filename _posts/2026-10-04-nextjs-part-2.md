@@ -7,7 +7,7 @@ categories: [Coding]
 tags: [Javascript, Next.js]
 image: assets/images/post_139/nextjs-routing.png
 ---
-Bài này xây 4 trang của TechShop: trang chủ, danh sách sản phẩm, chi tiết từng sản phẩm, và trang 404. Qua đó học cách Next.js biến **thư mục thành URL**, layout lồng nhau, route động <mark>[slug]</mark>, và chuyển trang bằng <mark>Link</mark>. Dữ liệu tạm thời là một mảng trong code, bài 142 mới thay bằng database.
+Bài này xây 4 trang của TechShop: trang chủ, danh sách sản phẩm, chi tiết từng sản phẩm, và trang 404. Qua đó học cách Next.js biến **thư mục thành URL**, layout lồng nhau, route động <mark>[slug]</mark>, và chuyển trang bằng <mark>Link</mark>. Dữ liệu tạm thời là một mảng trong code, [bài 142](/nextjs-part-5/) mới thay bằng database.
 
 #### Kết quả cuối bài
 ![Trang chủ](/assets/images/post_139/home.jpg "Trang chủ")
@@ -29,10 +29,10 @@ Ngoài <mark>page.tsx</mark>, mỗi thư mục có thể có vài file **tên c�
 | File | Vai trò |
 |---|---|
 | <mark>layout.tsx</mark> | Khung bọc các trang trong thư mục này và các thư mục con. Không bị vẽ lại khi chuyển trang |
-| <mark>loading.tsx</mark> | Hiện trong lúc trang đang tải dữ liệu (bài 141) |
-| <mark>error.tsx</mark> | Hiện khi trang lỗi, thay vì sập cả site (bài 141) |
+| <mark>loading.tsx</mark> | Hiện trong lúc trang đang tải dữ liệu ([bài 141](/nextjs-part-4/)) |
+| <mark>error.tsx</mark> | Hiện khi trang lỗi, thay vì sập cả site ([bài 141](/nextjs-part-4/)) |
 | <mark>not-found.tsx</mark> | Trang 404 |
-| <mark>route.ts</mark> | API endpoint thay vì trang (bài 147) |
+| <mark>route.ts</mark> | API endpoint thay vì trang ([bài 147](/nextjs-part-10/)) |
 
 Mọi file khác (<mark>product-card.tsx</mark>, <mark>utils.ts</mark>) đặt trong <mark>app/</mark> **không** thành route, nhưng để gọn, component và hàm dùng chung sẽ để ở <mark>components/</mark> và <mark>lib/</mark> ngoài <mark>app/</mark>.
 
@@ -220,7 +220,7 @@ export default function Header() {
   color: var(--color-muted);
 }
 ```
-Header này cần có ở mọi trang của shop, nhưng **không** ở trang quản trị sau này (bài 146). Nên thay vì đặt vào <mark>app/layout.tsx</mark>, tạo một **route group**: thư mục có tên trong ngoặc đơn <mark>(shop)</mark>. Ngoặc đơn nghĩa là "thư mục này chỉ để gom, **không** xuất hiện trong URL". Chuyển <mark>app/page.tsx</mark> vào <mark>app/(shop)/page.tsx</mark>, URL vẫn là <mark>/</mark>.
+Header này cần có ở mọi trang của shop, nhưng **không** ở trang quản trị sau này ([bài 146](/nextjs-part-9/)). Nên thay vì đặt vào <mark>app/layout.tsx</mark>, tạo một **route group**: thư mục có tên trong ngoặc đơn <mark>(shop)</mark>. Ngoặc đơn nghĩa là "thư mục này chỉ để gom, **không** xuất hiện trong URL". Chuyển <mark>app/page.tsx</mark> vào <mark>app/(shop)/page.tsx</mark>, URL vẫn là <mark>/</mark>.
 ```
 app/
 ├── layout.tsx            html, body: khung của TẤT CẢ
@@ -475,7 +475,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 }
 ```
 Ba điều cần hiểu đúng ở file này, vì chúng hay sai:
-- <mark>params</mark> là một **Promise** trong Next.js 15 (trước đó là object thường). Vì vậy component phải là <mark>async</mark> và phải <mark>await params</mark>. Copy code cũ từ internet thiếu <mark>await</mark> sẽ lỗi. Component có thể <mark>async</mark> là một khả năng chỉ có ở **Server Component**, bài 140 giải thích.
+- <mark>params</mark> là một **Promise** trong Next.js 15 (trước đó là object thường). Vì vậy component phải là <mark>async</mark> và phải <mark>await params</mark>. Copy code cũ từ internet thiếu <mark>await</mark> sẽ lỗi. Component có thể <mark>async</mark> là một khả năng chỉ có ở **Server Component**, [bài 140](/nextjs-part-3/) giải thích.
 - <mark>notFound()</mark>: dừng render và hiện trang 404 gần nhất. Hàm này **ném ra** một exception đặc biệt, nên không cần <mark>return</mark> sau nó, TypeScript cũng hiểu rằng phía dưới <mark>product</mark> chắc chắn tồn tại.
 - <mark>{ params }: { params: Promise&lt;{ slug: string }&gt; }</mark>: TypeScript mô tả "props có <mark>params</mark>, là Promise của object có <mark>slug</mark> chuỗi". Tên <mark>slug</mark> phải khớp tên thư mục <mark>[slug]</mark>.
 
@@ -526,12 +526,12 @@ Route (app)                         Size  First Load JS
 ○  (Static)   prerendered as static content
 ƒ  (Dynamic)  server-rendered on demand
 ```
-Ba trang đầu là <mark>○</mark> tĩnh. Trang <mark>[slug]</mark> là <mark>ƒ</mark> **động**: Next.js không biết trước có những slug nào nên phải render **khi có request**. Bài 141 sẽ dạy cách khai báo trước danh sách slug để trang này cũng thành tĩnh, nhanh hơn và không tốn server.
+Ba trang đầu là <mark>○</mark> tĩnh. Trang <mark>[slug]</mark> là <mark>ƒ</mark> **động**: Next.js không biết trước có những slug nào nên phải render **khi có request**. [Bài 141](/nextjs-part-4/) sẽ dạy cách khai báo trước danh sách slug để trang này cũng thành tĩnh, nhanh hơn và không tốn server.
 
 #### Trên điện thoại
 ![Trang chi tiết trên điện thoại](/assets/images/post_139/product-mobile.jpg "Responsive")
 
-CSS Module vẫn là CSS: media query ở cuối file <mark>page.module.css</mark> xếp 2 cột thành 1. Header chưa responsive, bài 140 sẽ làm khi học Client Component.
+CSS Module vẫn là CSS: media query ở cuối file <mark>page.module.css</mark> xếp 2 cột thành 1. Header chưa responsive, [bài 140](/nextjs-part-3/) sẽ làm khi học Client Component.
 
 #### Checklist
 - Bấm qua lại giữa các trang: không tải lại trang (icon reload của trình duyệt không xoay), header đứng yên.

@@ -264,7 +264,7 @@ $font-sizes: (
 ```
 Giải thích từng thứ:
 - <mark>$biến</mark> và <mark>(map)</mark>: tồn tại **lúc biên dịch**, biến mất trong CSS cuối. Hợp cho breakpoint và thang chữ, những thứ không bao giờ đổi khi trang đang chạy.
-- <mark>--biến</mark>: là CSS thật, tồn tại **lúc chạy**, đổi được bằng media query hay class (dark mode ở bài 137). Màu sắc nên là CSS variable.
+- <mark>--biến</mark>: là CSS thật, tồn tại **lúc chạy**, đổi được bằng media query hay class (dark mode ở [bài 137](/html-css-practice-part-9/)). Màu sắc nên là CSS variable.
 - <mark>@function</mark> trả về một giá trị, dùng trong thuộc tính: <mark>font-size: fs(lg)</mark>.
 - <mark>@mixin</mark> chèn cả một khối CSS; <mark>@content</mark> là chỗ nhận khối code bạn truyền vào khi <mark>@include</mark>. Bước 7 sẽ thấy nó gọn thế nào.
 - Comment <mark>//</mark> bị bỏ khi biên dịch, <mark>/* */</mark> được giữ lại.
@@ -364,8 +364,8 @@ Trang lúc này
 ![Trang sau khi có layout](/assets/images/post_134/step-layout.jpg "Bước 4: mục lục trái, bài phải, chữ chưa chỉnh")
 
 - <mark>@use "tokens" as *</mark>: nạp file <mark>_tokens.scss</mark> (không cần gạch dưới và đuôi) và cho dùng trực tiếp <mark>fs()</mark>, <mark>below()</mark> không cần tiền tố. Mỗi file dùng tới token đều phải có dòng này, sass sẽ không chèn trùng.
-- Cột nội dung là <mark>minmax(0, var(--measure))</mark>: tối đa 68 ký tự, và <mark>0</mark> để tránh bẫy <mark>min-width: auto</mark> của bài 133 (bảng hoặc code dài sẽ cuộn trong cột thay vì phá cột). <mark>justify-content: center</mark> căn cả cụm 2 cột vào giữa.
-- Mục lục dính: <mark>sticky</mark> + <mark>align-self: start</mark>, như sidebar bài 133.
+- Cột nội dung là <mark>minmax(0, var(--measure))</mark>: tối đa 68 ký tự, và <mark>0</mark> để tránh bẫy <mark>min-width: auto</mark> của [bài 133](/html-css-practice-part-5/) (bảng hoặc code dài sẽ cuộn trong cột thay vì phá cột). <mark>justify-content: center</mark> căn cả cụm 2 cột vào giữa.
+- Mục lục dính: <mark>sticky</mark> + <mark>align-self: start</mark>, như sidebar [bài 133](/html-css-practice-part-5/).
 
 #### Bước 5: Style component
 Header và footer, lần đầu dùng **nesting**
@@ -648,7 +648,7 @@ Nội dung bài viết, khối dài nhất và quan trọng nhất
 Những quyết định typography trong khối này:
 - Chữ bài viết <mark>1.0625rem</mark> (17px) với <mark>line-height: 1.75</mark>: chữ đọc dài cần to hơn và thoáng hơn chữ giao diện.
 - Mọi khoảng cách dọc tính bằng <mark>em</mark> (<mark>margin-bottom: 1.25em</mark>, <mark>margin-top: 2.5em</mark> cho heading): tỷ lệ với cỡ chữ, đổi cỡ chữ là khoảng cách tự theo. Khoảng cách **trên** heading lớn hơn **dưới** để heading dính với đoạn của nó.
-- <mark>scroll-margin-top: 24px</mark> trên <mark>h2</mark>: khi bấm mục lục, trình duyệt cuộn tới heading và chừa 24px phía trên thay vì dính sát mép. Nếu header dính (bài 132) thì đặt bằng chiều cao header.
+- <mark>scroll-margin-top: 24px</mark> trên <mark>h2</mark>: khi bấm mục lục, trình duyệt cuộn tới heading và chừa 24px phía trên thay vì dính sát mép. Nếu header dính ([bài 132](/html-css-practice-part-4/)) thì đặt bằng chiều cao header.
 - <mark>pre { overflow-x: auto }</mark>: dòng code dài sẽ cuộn ngang **trong** khối, không phá chiều rộng cột. Nhìn ảnh kết quả, dòng <mark>&lt;link ...&gt;</mark> đúng là bị cắt và cuộn được.
 - <mark>code</mark> trong <mark>pre</mark> bỏ nền và viền của <mark>code</mark> inline: đây là một nesting có lý (selector con thật sự), không phải BEM.
 
@@ -775,7 +775,7 @@ Trang lúc này
 ```
 Trang đọc thì hiệu ứng nên **ít**: hover đổi màu, card nhấc nhẹ. Cuộn mượt khi bấm mục lục cũng là chuyển động, nên tắt trong <mark>prefers-reduced-motion</mark>.
 
-Mục "đang đọc" trong mục lục (<mark>--active</mark>) ở bài này được đặt cứng. Để nó tự chuyển theo vị trí cuộn cần JavaScript với <mark>IntersectionObserver</mark> (bài 118), khoảng 10 dòng, phần CSS thì đã sẵn.
+Mục "đang đọc" trong mục lục (<mark>--active</mark>) ở bài này được đặt cứng. Để nó tự chuyển theo vị trí cuộn cần JavaScript với <mark>IntersectionObserver</mark> ([bài 118](/jquery-to-es6-part-4/)), khoảng 10 dòng, phần CSS thì đã sẵn.
 
 #### Bước 7: Responsive với mixin
 ```scss
@@ -837,7 +837,7 @@ Cuối cùng, file gom
 @use "effects";
 @use "responsive";
 ```
-Thứ tự quan trọng: CSS sau đè CSS trước, nên <mark>responsive</mark> phải cuối cùng (bài 130 đã nhắc). Nếu bạn từng thấy <mark>@import</mark> trong SCSS cũ: nó đã bị thay bằng <mark>@use</mark>, đừng dùng nữa.
+Thứ tự quan trọng: CSS sau đè CSS trước, nên <mark>responsive</mark> phải cuối cùng ([bài 130](/html-css-practice-part-2/) đã nhắc). Nếu bạn từng thấy <mark>@import</mark> trong SCSS cũ: nó đã bị thay bằng <mark>@use</mark>, đừng dùng nữa.
 
 #### Checklist
 - <mark>npx sass --watch scss:css</mark> đang chạy, sửa một file SCSS, trình duyệt tải lại thấy thay đổi. Không có warning nào trong terminal.
@@ -849,4 +849,4 @@ Thứ tự quan trọng: CSS sau đè CSS trước, nên <mark>responsive</mark>
 #### Bài tập thêm
 - Tách mixin <mark>avatar($size)</mark> như gợi ý ở bước 5 và dùng ở cả 2 chỗ.
 - Thêm thanh tiến độ đọc trên cùng (cần vài dòng JavaScript đo <mark>scrollY</mark>, CSS là một <mark>div</mark> cố định cao 3px đổi <mark>width</mark> hoặc <mark>transform: scaleX</mark>).
-- Thêm dark mode: vì màu là CSS variable, chỉ cần ghi đè <mark>:root</mark> trong <mark>@media (prefers-color-scheme: dark)</mark>. Bài 137 sẽ làm đầy đủ.
+- Thêm dark mode: vì màu là CSS variable, chỉ cần ghi đè <mark>:root</mark> trong <mark>@media (prefers-color-scheme: dark)</mark>. [Bài 137](/html-css-practice-part-9/) sẽ làm đầy đủ.

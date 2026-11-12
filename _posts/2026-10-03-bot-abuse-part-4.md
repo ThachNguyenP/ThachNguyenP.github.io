@@ -12,7 +12,7 @@ Tài khoản bị chiếm là thứ user sợ nhất, và cũng ảnh hưởng t
 #### Credential stuffing là gì
 Mỗi năm có hàng tỉ email/password bị lộ từ các trang web khác. Người dùng lại hay dùng **một password cho nhiều trang**. Kẻ tấn công lấy danh sách này, dùng bot thử đăng nhập vào app của mình. Chỉ cần 0,1% thành công, với 1 triệu cặp email/password là đã có 1.000 tài khoản bị chiếm.
 
-Khác với brute force (thử nhiều password cho **một** tài khoản), credential stuffing thử **một** password cho **rất nhiều** tài khoản, từ rất nhiều IP. Vì vậy rate limit theo IP hay theo email ở bài 087 chỉ chặn được một phần.
+Khác với brute force (thử nhiều password cho **một** tài khoản), credential stuffing thử **một** password cho **rất nhiều** tài khoản, từ rất nhiều IP. Vì vậy rate limit theo IP hay theo email ở [bài 087](/bot-abuse-part-3/) chỉ chặn được một phần.
 
 #### 1. Chặn password đã bị lộ
 Cách hiệu quả nhất: không cho user đặt password đã từng bị lộ. Dịch vụ **Have I Been Pwned** có danh sách hơn 800 triệu password bị lộ, và gem <mark>pwned</mark> giúp kiểm tra rất dễ.
@@ -60,7 +60,7 @@ def create
   render json: { message: "Nếu email tồn tại, bạn sẽ nhận được hướng dẫn đặt lại mật khẩu" }
 end
 ```
-Còn form đăng ký thì khó tránh được việc báo "Email đã được sử dụng". Ở đó cần rate limit chặt và Turnstile (bài 086).
+Còn form đăng ký thì khó tránh được việc báo "Email đã được sử dụng". Ở đó cần rate limit chặt và Turnstile ([bài 086](/bot-abuse-part-2/)).
 
 #### 3. Cảnh báo khi đăng nhập từ thiết bị mới
 Kể cả khi kẻ tấn công đăng nhập được, nếu user được báo ngay thì vẫn kịp đổi password. Lưu lại các thiết bị đã từng đăng nhập

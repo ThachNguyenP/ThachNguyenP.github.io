@@ -7,7 +7,7 @@ categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_107/elasticsearch-sync.png
 ---
-Dữ liệu gốc nằm ở PostgreSQL, Elasticsearch chỉ là bản sao (bài 105). Bài này giải quyết 3 việc: đưa toàn bộ dữ liệu vào lần đầu, giữ cho bản sao luôn cập nhật, và đổi mapping mà không bị downtime.
+Dữ liệu gốc nằm ở PostgreSQL, Elasticsearch chỉ là bản sao ([bài 105](/elasticsearch/)). Bài này giải quyết 3 việc: đưa toàn bộ dữ liệu vào lần đầu, giữ cho bản sao luôn cập nhật, và đổi mapping mà không bị downtime.
 
 #### Chọn gem
 Có 3 lựa chọn phổ biến:
@@ -44,7 +44,7 @@ bin/rails g model Product name:string description:text brand:references category
   price:bigint stock:integer rating:decimal sold_count:integer
 bin/rails db:migrate
 ```
-Tiếp tục <mark>ProductIndex</mark> của bài 106. Index thật được đặt tên kèm thời gian, ví dụ <mark>products_20261103120000</mark>, và code luôn đọc ghi qua **alias** <mark>products</mark>. Lý do sẽ rõ ở phần reindex.
+Tiếp tục <mark>ProductIndex</mark> của [bài 106](/elasticsearch-part-2/). Index thật được đặt tên kèm thời gian, ví dụ <mark>products_20261103120000</mark>, và code luôn đọc ghi qua **alias** <mark>products</mark>. Lý do sẽ rõ ở phần reindex.
 ```ruby
 # app/search/product_index.rb
 
@@ -91,7 +91,7 @@ end
 Luôn dùng **bulk API** khi đưa nhiều document vào: gửi 1000 document trong một request thay vì 1000 request. Và luôn kiểm tra <mark>response["errors"]</mark>: bulk API trả về HTTP 200 kể cả khi có document bị lỗi (sai mapping chẳng hạn), không kiểm tra là mất dữ liệu mà không hề biết.
 
 #### Reindex không downtime
-Mapping không sửa được (bài 106). Mỗi lần thêm field hay đổi analyzer, phải tạo index mới. Nếu xóa index cũ rồi tạo lại, trong lúc import (có thể mất vài phút tới vài giờ), tìm kiếm sẽ trả về thiếu hoặc rỗng.
+Mapping không sửa được ([bài 106](/elasticsearch-part-2/)). Mỗi lần thêm field hay đổi analyzer, phải tạo index mới. Nếu xóa index cũ rồi tạo lại, trong lúc import (có thể mất vài phút tới vài giờ), tìm kiếm sẽ trả về thiếu hoặc rỗng.
 
 Giải pháp là **alias**: một cái tên trỏ tới index thật. Tạo index mới bên cạnh, import xong mới chuyển alias sang, rồi xóa index cũ.
 ```

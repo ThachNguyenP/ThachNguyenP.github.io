@@ -36,13 +36,13 @@ Mẹo nhận diện: nhóm <mark>to V</mark> thiên về **hướng tới tươn
 
 #### Động từ + tân ngữ + to V
 <mark>want, would like, expect, ask, tell, advise, allow, permit, encourage, enable, force, invite, order, persuade, remind, teach, warn, urge, cause, get, help (cả to V và V trần)</mark>.
-- I **want you to stay**. (Tôi muốn bạn ở lại.) Không ~~want that you stay~~ (bài 191).
+- I **want you to stay**. (Tôi muốn bạn ở lại.) Không ~~want that you stay~~ ([bài 191](/reduced-clauses-part-3/)).
 - The doctor **advised him to rest**. / She **reminded me to lock** the door.
 - They **don't allow us to park** here. (Nhưng không có tân ngữ thì <mark>V-ing</mark>: *They don't allow **parking** here.* Tương tự <mark>advise, recommend, permit</mark>.)
 
 #### Động từ + V trần (nguyên mẫu không to)
-- Modal: <mark>can, must, should...</mark> (bài 195).
-- <mark>make, let, have</mark> + tân ngữ: *She **made me cry**. **Let him go**. I'**ll have Nam call** you.* (Bị động của *make* lại có <mark>to</mark>: *I was made **to** wait*, bài 196.)
+- Modal: <mark>can, must, should...</mark> ([bài 195](/modal-verbs/)).
+- <mark>make, let, have</mark> + tân ngữ: *She **made me cry**. **Let him go**. I'**ll have Nam call** you.* (Bị động của *make* lại có <mark>to</mark>: *I was made **to** wait*, [bài 196](/passive-voice/).)
 - Động từ giác quan <mark>see, hear, watch, feel, notice</mark> + tân ngữ + V (nghe thấy trọn vẹn) hoặc V-ing (đang diễn ra): *I **saw him leave**. I **saw him leaving** when I arrived.*
 - <mark>help</mark>: *Can you **help me (to) carry** this?* Cả hai đều đúng.
 - <mark>had better, would rather, why not, let's</mark>: *You'd better **go**. I'd rather **stay**. Why not **ask** her?*

@@ -65,10 +65,10 @@ Một số aggregation hay dùng:
 | <mark>avg</mark>, <mark>min</mark>, <mark>max</mark>, <mark>sum</mark>, <mark>stats</mark> | Số liệu: giá thấp nhất, cao nhất để vẽ thanh trượt giá |
 | <mark>cardinality</mark> | Đếm số giá trị khác nhau (gần đúng): bao nhiêu khách đã mua |
 
-Aggregation chỉ chạy được trên field <mark>keyword</mark>, số, ngày, boolean. Chạy trên field <mark>text</mark> sẽ báo lỗi, đây là lý do <mark>brand</mark> là <mark>keyword</mark> ở bài 106.
+Aggregation chỉ chạy được trên field <mark>keyword</mark>, số, ngày, boolean. Chạy trên field <mark>text</mark> sẽ báo lỗi, đây là lý do <mark>brand</mark> là <mark>keyword</mark> ở [bài 106](/elasticsearch-part-2/).
 
 #### post_filter cho facet
-Khách tìm "điện thoại" rồi tick chọn **Samsung**. Nếu đưa điều kiện brand vào <mark>filter</mark> như bài 108, aggregation brand cũng bị lọc theo, chỉ còn mỗi "Samsung (1)". Khách không thấy các brand khác để chọn thêm.
+Khách tìm "điện thoại" rồi tick chọn **Samsung**. Nếu đưa điều kiện brand vào <mark>filter</mark> như [bài 108](/elasticsearch-part-4/), aggregation brand cũng bị lọc theo, chỉ còn mỗi "Samsung (1)". Khách không thấy các brand khác để chọn thêm.
 
 <mark>post_filter</mark> giải quyết chuyện này: nó lọc **kết quả trả về** nhưng chạy **sau** aggregation
 ```
@@ -101,12 +101,12 @@ GET /products/_search
   ]
 }
 ```
-Luôn thêm một tiêu chí phụ **duy nhất** (<mark>id</mark>) ở cuối. Nếu 2 sản phẩm cùng giá, thứ tự giữa chúng không cố định, sang trang 2 có thể gặp lại sản phẩm đã thấy ở trang 1. Elasticsearch 9 không cho sắp xếp theo <mark>_id</mark> (báo lỗi <mark>Fielddata access on the _id field is disallowed</mark>), đó là lý do mapping ở bài 106 có thêm field <mark>id</mark>.
+Luôn thêm một tiêu chí phụ **duy nhất** (<mark>id</mark>) ở cuối. Nếu 2 sản phẩm cùng giá, thứ tự giữa chúng không cố định, sang trang 2 có thể gặp lại sản phẩm đã thấy ở trang 1. Elasticsearch 9 không cho sắp xếp theo <mark>_id</mark> (báo lỗi <mark>Fielddata access on the _id field is disallowed</mark>), đó là lý do mapping ở [bài 106](/elasticsearch-part-2/) có thêm field <mark>id</mark>.
 
 Sắp xếp theo tên thì dùng <mark>name.raw</mark> (keyword), không dùng <mark>name</mark> (text).
 
 #### search_after
-Như bài 108, <mark>from</mark> không vượt quá 10.000. Để duyệt sâu hơn (infinite scroll, xuất toàn bộ), dùng <mark>search_after</mark>: thay vì "bỏ qua N kết quả", nói "lấy tiếp sau kết quả này". Mỗi hit trả về có mảng <mark>sort</mark>
+Như [bài 108](/elasticsearch-part-4/), <mark>from</mark> không vượt quá 10.000. Để duyệt sâu hơn (infinite scroll, xuất toàn bộ), dùng <mark>search_after</mark>: thay vì "bỏ qua N kết quả", nói "lấy tiếp sau kết quả này". Mỗi hit trả về có mảng <mark>sort</mark>
 ```
 5  Điện thoại Xiaomi Redmi Note 14   sort: [4990000, 5]
 1  Điện thoại Samsung Galaxy S24     sort: [18990000, 1]
@@ -158,7 +158,7 @@ GET /products/_search
 Chỉnh điểm là việc cần thử nghiệm nhiều, nên đặt các hệ số vào config để dễ thay đổi, và đo kết quả bằng tỷ lệ khách click vào kết quả tìm kiếm.
 
 #### Ghép vào ProductSearch
-Mở rộng class ở bài 108, thêm lọc theo brand, sắp xếp và facet
+Mở rộng class ở [bài 108](/elasticsearch-part-4/), thêm lọc theo brand, sắp xếp và facet
 ```ruby
 # app/search/product_search.rb
 

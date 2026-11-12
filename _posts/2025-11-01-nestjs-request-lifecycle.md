@@ -1,21 +1,21 @@
 ---
 layout: post
-title:  "212. NestJS (Bài 7: Vòng đời một request: Middleware, Guard, Pipe, Interceptor, Exception Filter)."
+title:  "051. NestJS (Bài 7: Vòng đời một request: Middleware, Guard, Pipe, Interceptor, Exception Filter)."
 date:   2025-11-01 10:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Node, NestJS]
-image: assets/images/post_212/nestjs-lifecycle.png
+image: assets/images/post_051/nestjs-lifecycle.png
 ---
 Ba yêu cầu thật đến cùng một tuần. Bạn frontend: "lỗi của API mỗi kiểu một format, có cái <mark>message</mark> là chuỗi, có cái là mảng, có cái không có <mark>error</mark>, em không biết hiện gì". Bạn vận hành: "có request nào chậm không, log đâu?". Và chính bạn phát hiện: gửi <mark>status: "INVALID"</mark> thì API trả **500**, còn gửi thêm trường <mark>isAdmin: true</mark> thì API im lặng nhận. Cả ba đều giải quyết bằng những thành phần NestJS chạy **xung quanh** handler, và để dùng đúng, cần biết một request đi qua chúng theo thứ tự nào.
 
-![Vòng đời request](/assets/images/post_212/lifecycle.png)
+![Vòng đời request](/assets/images/post_051/lifecycle.png)
 
 #### Thứ tự: Middleware → Guard → Interceptor → Pipe → Handler → Interceptor → (Filter)
 - **Middleware**: hàm kiểu Express, chạy đầu tiên, chưa biết gì về controller. Dùng cho việc "mọi request đều cần": gắn request id, log, đọc cookie.
-- **Guard**: trả lời có/không. Bài 210 đã dùng <mark>AuthGuard</mark>.
+- **Guard**: trả lời có/không. [Bài 049](/nestjs-auth-jwt/) đã dùng <mark>AuthGuard</mark>.
 - **Interceptor**: bọc quanh handler, có code chạy **trước** và **sau** (nhờ RxJS). Dùng để đo thời gian, biến đổi response, cache.
-- **Pipe**: biến đổi và kiểm tra **tham số** ngay trước khi vào handler. <mark>ValidationPipe</mark> (bài 046) và <mark>ParseIntPipe</mark> là pipe.
+- **Pipe**: biến đổi và kiểm tra **tham số** ngay trước khi vào handler. <mark>ValidationPipe</mark> ([bài 046](/nestjs-validation/)) và <mark>ParseIntPipe</mark> là pipe.
 - **Handler**: method trong controller.
 - **Exception Filter**: bất kỳ bước nào ném lỗi, request nhảy thẳng xuống filter. Filter quyết định HTTP status và body.
 
@@ -195,7 +195,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
 Mọi lỗi đều có <mark>statusCode, error, message, path, timestamp, requestId</mark>. Frontend viết đúng một hàm xử lý.
 
 #### Bước 4: Pipe chặt hơn và DTO đầy đủ
-<mark>ValidationPipe</mark> đã bật từ bài 046 nhưng ở chế độ dễ dãi. Ba tuỳ chọn thay đổi mọi thứ:
+<mark>ValidationPipe</mark> đã bật từ [bài 046](/nestjs-validation/) nhưng ở chế độ dễ dãi. Ba tuỳ chọn thay đổi mọi thứ:
 ```typescript
 // src/main.ts (một phần)
   app.useGlobalPipes(
@@ -260,7 +260,7 @@ export class CreateTaskDto {
 <mark>@IsEnum(TaskStatus)</mark> là thứ biến lỗi 500 thành 400. Nguyên tắc: **dữ liệu sai phải bị chặn ở Pipe, không để tới database**. Database báo lỗi là chuyện bất thường, Pipe báo lỗi là chuyện bình thường.
 
 #### Bước 5: tự động giấu passwordHash
-Bài 211 phải cẩn thận không trả object User. Thay vì nhớ mãi, đánh dấu một lần ở entity và bật <mark>ClassSerializerInterceptor</mark>:
+[Bài 050](/nestjs-task-ownership/) phải cẩn thận không trả object User. Thay vì nhớ mãi, đánh dấu một lần ở entity và bật <mark>ClassSerializerInterceptor</mark>:
 ```typescript
 // src/auth/user.entity.ts (một phần)
 import { Exclude } from 'class-transformer';
@@ -414,7 +414,7 @@ DEBUG [Handler] AuthController.me ok in 0ms
 - Header <mark>X-Request-Id</mark> có trong mọi response; id đó xuất hiện trong log server.
 - <mark>GET /auth/me</mark> không có <mark>passwordHash</mark>.
 
-Mã nguồn cuối bài: [post_212.zip](/assets/code/post_212.zip).
+Mã nguồn cuối bài: [post_051.zip](/assets/code/post_051.zip).
 
 #### Bài tập thêm
 - Viết <mark>TimeoutInterceptor</mark>: handler quá 5 giây thì ném <mark>RequestTimeoutException</mark> (gợi ý: toán tử <mark>timeout</mark> của RxJS).

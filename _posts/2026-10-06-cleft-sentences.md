@@ -9,7 +9,7 @@ image: assets/images/post_192/it-cleft.png
 ---
 Tiếng Việt nhấn mạnh bằng từ: *chính* Nam mua xe, Nam mua *đúng* cái xe đó, Nam mua xe *mới* tuần trước. Tiếng Anh cũng có *Nam himself*, *that very car*, nhưng cách nhấn mạnh phổ biến nhất trong văn viết và văn nói trang trọng là **chẻ câu** (cleft sentence): tách một câu bình thường thành hai mệnh đề, đưa phần muốn nhấn lên trước <mark>It was ... who/that ...</mark>. Người bản xứ dùng nó mỗi khi muốn sửa một hiểu lầm (*It was Nam who bought the car, not Lan*), trả lời câu hỏi có đối chiếu, hoặc mở đầu bài viết bằng một ý trọng tâm.
 
-Hai bài về câu chẻ: bài này là <mark>It-cleft</mark>, bài 193 là <mark>Wh-cleft</mark> (*What I need is...*). Cả hai hay bị đề thi hỏi và là thứ IELTS Speaking band 7+ dùng để làm câu trả lời có trọng tâm.
+Hai bài về câu chẻ: bài này là <mark>It-cleft</mark>, [bài 193](/cleft-sentences-part-2/) là <mark>Wh-cleft</mark> (*What I need is...*). Cả hai hay bị đề thi hỏi và là thứ IELTS Speaking band 7+ dùng để làm câu trả lời có trọng tâm.
 
 ![Một câu, ba chỗ nhấn](/assets/images/post_192/focus.png)
 
@@ -28,7 +28,7 @@ Thêm vài ví dụ nhấn các thành phần khác:
 - Tân ngữ gián tiếp: **It was to Lan that** he gave the keys. (Anh ấy đưa chìa khóa cho Lan, chứ không ai khác.)
 - Cách thức, lý do: **It was because of the rain that** the match was cancelled. / **It was by working nights that** she paid for college.
 
-Thứ **không** nhấn được bằng It-cleft: động từ chính và tính từ. ~~It was bought that Nam a car~~ vô nghĩa. Muốn nhấn hành động thì dùng Wh-cleft (bài 193): *What Nam did was buy a car.*
+Thứ **không** nhấn được bằng It-cleft: động từ chính và tính từ. ~~It was bought that Nam a car~~ vô nghĩa. Muốn nhấn hành động thì dùng Wh-cleft ([bài 193](/cleft-sentences-part-2/)): *What Nam did was buy a car.*
 
 #### Chọn who hay that
 - Phần nhấn là **người**: <mark>who</mark> hoặc <mark>that</mark>. *It was Nam **who/that** called.* Trong văn viết, <mark>who</mark> phổ biến hơn khi người đó là chủ ngữ của phần sau; <mark>whom</mark> rất trang trọng và hiếm (*It was Nam whom I called*).
@@ -62,7 +62,7 @@ Dịch sát "mãi đến ... mới" của tiếng Việt, nhớ phần sau <mark
 |---|---|---|
 | Câu thường, nhấn bằng giọng | **NAM** bought the car. | văn nói, in đậm hoặc lên giọng |
 | It-cleft | **It was Nam who** bought the car. | văn viết, sửa sai, đối chiếu |
-| Wh-cleft (bài 193) | **What Nam bought was** a car. / **The one who** bought it **was** Nam. | nhấn hành động hoặc dẫn dắt tới thông tin mới |
+| Wh-cleft ([bài 193](/cleft-sentences-part-2/)) | **What Nam bought was** a car. / **The one who** bought it **was** Nam. | nhấn hành động hoặc dẫn dắt tới thông tin mới |
 | Đại từ phản thân | Nam **himself** bought the car. | nhấn "tự mình", không phải nhờ ai |
 | Đảo ngữ | **Not until 2010 was** the bridge finished. | rất trang trọng, văn viết |
 
@@ -100,4 +100,4 @@ Viết lại câu, nhấn vào phần được gạch chân (in đậm).
 - <mark>It + be + phần nhấn + who/that + phần còn lại</mark>; phần còn lại giữ nguyên, không điền lại chỗ đã rút.
 - Người: <mark>who/that</mark>; mọi thứ khác: <mark>that</mark>. <mark>be</mark> luôn số ít, chia thì theo câu gốc.
 - Nghĩa ngầm "chứ không phải cái khác": dùng khi đối chiếu, sửa sai, hoặc <mark>It was not until ... that ...</mark>.
-- Bài 193: Wh-cleft, cách nhấn động từ và hành động mà It-cleft không làm được.
+- [Bài 193](/cleft-sentences-part-2/): Wh-cleft, cách nhấn động từ và hành động mà It-cleft không làm được.

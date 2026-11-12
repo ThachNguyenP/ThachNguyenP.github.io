@@ -52,7 +52,7 @@ Thì này dễ về nghĩa, khó về hình thức: bảng động từ bất qu
 - Shakespeare **wrote** 37 plays.
 - I **visited** five countries **during my years at university**.
 
-**5. Nói về thời điểm cụ thể sau khi đã dùng hiện tại hoàn thành để mở chuyện** (bài 176).
+**5. Nói về thời điểm cụ thể sau khi đã dùng hiện tại hoàn thành để mở chuyện** ([bài 176](/english-tenses-part-3/)).
 - "I've been to Japan." "Oh, when **did** you **go**?" "I **went** last year."
 
 **6. Giả định không có thật ở hiện tại (câu điều kiện loại 2) và câu lịch sự.** Hình thức là quá khứ nhưng nghĩa không phải quá khứ.
@@ -63,7 +63,7 @@ Thì này dễ về nghĩa, khó về hình thức: bảng động từ bất qu
 <mark>yesterday, last night/week/month/year, X days/years ago, in 2019, in the 1990s, when I was..., at that time, then, the other day, once, in those days</mark>. Và mọi câu hỏi bắt đầu bằng <mark>When did...?</mark>
 
 #### So sánh với thì dễ nhầm
-**Quá khứ đơn vs. Hiện tại hoàn thành.** Đã nói kỹ ở bài 176, nhắc lại từ phía quá khứ đơn:
+**Quá khứ đơn vs. Hiện tại hoàn thành.** Đã nói kỹ ở [bài 176](/english-tenses-part-3/), nhắc lại từ phía quá khứ đơn:
 
 | Past Simple | Present Perfect |
 |---|---|
@@ -75,18 +75,18 @@ Thì này dễ về nghĩa, khó về hình thức: bảng động từ bất qu
 
 Một mẹo thực dụng: **nếu bạn có thể hỏi "when?" và câu trả lời có nghĩa, dùng quá khứ đơn.** *I lost my phone. When? Last week.* Nếu "when?" trở nên lạc đề (*I've been to Japan. When? ... à, chuyện đó không quan trọng, tôi chỉ nói đã từng*), thì hiện tại hoàn thành.
 
-**Quá khứ đơn vs. Quá khứ tiếp diễn** (bài 179): quá khứ đơn là hành động *trọn vẹn*, quá khứ tiếp diễn là hành động *đang dở* làm nền.
+**Quá khứ đơn vs. Quá khứ tiếp diễn** ([bài 179](/english-tenses-part-6/)): quá khứ đơn là hành động *trọn vẹn*, quá khứ tiếp diễn là hành động *đang dở* làm nền.
 - When she **called**, I **was cooking**. (Lúc cô ấy gọi, tôi đang nấu ăn: nấu là nền, gọi chen vào.)
 - When she **called**, I **turned off** the stove. (Cô ấy gọi, rồi tôi tắt bếp: hai việc nối tiếp.)
 
-**Quá khứ đơn vs. Quá khứ hoàn thành** (bài 180): khi kể hai việc theo đúng thứ tự thời gian, quá khứ đơn là đủ. Chỉ cần quá khứ hoàn thành khi muốn nhảy ngược về *trước* một mốc quá khứ: *When I arrived, the film **had started**.* (Phim bắt đầu trước khi tôi tới.)
+**Quá khứ đơn vs. Quá khứ hoàn thành** ([bài 180](/english-tenses-part-7/)): khi kể hai việc theo đúng thứ tự thời gian, quá khứ đơn là đủ. Chỉ cần quá khứ hoàn thành khi muốn nhảy ngược về *trước* một mốc quá khứ: *When I arrived, the film **had started**.* (Phim bắt đầu trước khi tôi tới.)
 
 **<mark>used to</mark> vs. quá khứ đơn**: <mark>used to</mark> chỉ dùng cho thói quen hoặc trạng thái kéo dài trong quá khứ và nhấn rằng *giờ không còn*. Không dùng cho việc xảy ra một lần: ~~I used to go to Hue last year~~ → *I went to Hue last year.*
 
 #### Lỗi người Việt hay mắc
 - **Quên chia quá khứ khi nói**, nhất là khi câu đã có "yesterday": *Yesterday I ~~go~~ to the market.* Trong tiếng Việt, "hôm qua" đủ để báo thời gian nên não không bận tâm chia động từ. Tiếng Anh bắt chia bất kể đã có trạng từ.
 - **Chia cả động từ sau <mark>did</mark>**: ~~Did you went?~~, ~~I didn't saw him~~ → *Did you go? I didn't see him.*
-- **Dùng <mark>was/were</mark> với động từ thường**: ~~I was go~~, ~~She was study~~. Đây là lỗi "be + V" của bài 174 chuyển sang quá khứ. *I went. She studied.*
+- **Dùng <mark>was/were</mark> với động từ thường**: ~~I was go~~, ~~She was study~~. Đây là lỗi "be + V" của [bài 174](/english-tenses/) chuyển sang quá khứ. *I went. She studied.*
 - **Hiện tại hoàn thành với thời điểm quá khứ**: ~~I have seen him yesterday~~ → *I saw him yesterday.*
 - **Đọc <mark>-ed</mark> thành một âm tiết thừa**: "work-ed", "stopp-ed". Chỉ <mark>wanted, needed, decided</mark> và các động từ tận cùng /t/, /d/ mới có thêm âm tiết.
 - **Nhầm <mark>read</mark> hiện tại và quá khứ**: viết giống nhau, đọc khác: /riːd/ và /red/.
@@ -109,4 +109,4 @@ Một mẹo thực dụng: **nếu bạn có thể hỏi "when?" và câu trả 
 - <mark>V2 / V-ed</mark>, phủ định và câu hỏi dùng <mark>did</mark> + nguyên mẫu. Mọi ngôi như nhau, trừ <mark>was/were</mark>.
 - Dùng khi việc **đã xong** và **biết lúc nào** (nói ra hoặc ngầm hiểu). Hỏi được "when?" là quá khứ đơn.
 - Đuôi <mark>-ed</mark> đọc /t/, /d/ hoặc /ɪd/; chỉ thêm âm tiết sau t/d.
-- Bài 179: quá khứ tiếp diễn, cách dựng "bối cảnh" khi kể chuyện.
+- [Bài 179](/english-tenses-part-6/): quá khứ tiếp diễn, cách dựng "bối cảnh" khi kể chuyện.

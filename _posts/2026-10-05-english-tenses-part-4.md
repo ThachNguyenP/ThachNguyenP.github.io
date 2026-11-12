@@ -61,7 +61,7 @@ Quy tắc kéo theo: **có số lượng** (how many, three times, ten emails) �
 - I'**ve worked** here for five years. = I'**ve been working** here for five years.
 - It'**s rained** since Monday. = It'**s been raining** since Monday.
 
-*c. Với động từ trạng thái: chỉ hiện tại hoàn thành.* <mark>know, be, have (sở hữu), like, believe, own</mark> không có V-ing (bài 175).
+*c. Với động từ trạng thái: chỉ hiện tại hoàn thành.* <mark>know, be, have (sở hữu), like, believe, own</mark> không có V-ing ([bài 175](/english-tenses-part-2/)).
 - I'**ve known** her for years. Không ~~I've been knowing~~.
 - We'**ve had** this car since 2020. Không ~~We've been having~~.
 - She'**s been** sick for a week. Không ~~She's been being~~.
@@ -74,7 +74,7 @@ Chú ý: *live* và *work* nằm giữa: cả *I've lived* và *I've been living
 
 Người Việt dịch "tôi đợi 20 phút rồi" hay cho ra ~~I'm waiting for 20 minutes~~, vì tiếng Việt không đổi gì ngoài thêm "rồi". Tiếng Anh thì đổi hẳn thì. Hễ có <mark>for/since/how long</mark> với nghĩa "tới bây giờ", không dùng hiện tại tiếp diễn.
 
-**Hiện tại hoàn thành tiếp diễn vs. Quá khứ tiếp diễn** (bài 179): *It's been raining* (tới giờ, hoặc vừa dứt, đất còn ướt) vs. *It was raining when I left* (đang mưa vào một thời điểm quá khứ, giờ không liên quan).
+**Hiện tại hoàn thành tiếp diễn vs. Quá khứ tiếp diễn** ([bài 179](/english-tenses-part-6/)): *It's been raining* (tới giờ, hoặc vừa dứt, đất còn ướt) vs. *It was raining when I left* (đang mưa vào một thời điểm quá khứ, giờ không liên quan).
 
 #### Lỗi người Việt hay mắc
 - **Hiện tại tiếp diễn + for/since**: ~~I'm learning English for 3 years~~ → *I've been learning English for 3 years.*
@@ -102,4 +102,4 @@ Người Việt dịch "tôi đợi 20 phút rồi" hay cho ra ~~I'm waiting for
 - <mark>have/has been + V-ing</mark>: hành động từ quá khứ **kéo dài tới giờ**, nhấn **quá trình/độ dài**, hoặc vừa dứt và còn dấu vết.
 - Độ dài (how long, for, since, all day) → hoàn thành tiếp diễn. Số lượng (how many, X times) → hoàn thành.
 - Động từ trạng thái không bao giờ tiếp diễn: *I've known*, không ~~I've been knowing~~.
-- Bốn khía cạnh đã đủ. Bài 178 dời mốc về quá khứ: quá khứ đơn, thì bạn sẽ dùng nhiều nhất khi kể chuyện.
+- Bốn khía cạnh đã đủ. [Bài 178](/english-tenses-part-5/) dời mốc về quá khứ: quá khứ đơn, thì bạn sẽ dùng nhiều nhất khi kể chuyện.

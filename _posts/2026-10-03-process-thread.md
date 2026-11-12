@@ -44,7 +44,7 @@ cha  51300: [1, 2, 3]
 ```
 Process con sửa <mark>data</mark> nhưng process cha không bị ảnh hưởng, vì mỗi bên có bản copy riêng.
 
-Copy cả vùng nhớ nghe có vẻ tốn kém, nhưng hệ điều hành dùng kỹ thuật **copy-on-write**: ban đầu 2 process dùng chung vùng nhớ vật lý, chỉ khi một bên **ghi** vào trang nhớ nào thì trang đó mới được copy. Đây là lý do Puma <mark>preload_app!</mark> giúp tiết kiệm RAM (bài 103).
+Copy cả vùng nhớ nghe có vẻ tốn kém, nhưng hệ điều hành dùng kỹ thuật **copy-on-write**: ban đầu 2 process dùng chung vùng nhớ vật lý, chỉ khi một bên **ghi** vào trang nhớ nào thì trang đó mới được copy. Đây là lý do Puma <mark>preload_app!</mark> giúp tiết kiệm RAM ([bài 103](/process-thread-part-4/)).
 
 Muốn các process nói chuyện với nhau thì phải qua kênh riêng (IPC): pipe, socket, file, Redis, database...
 ```ruby
@@ -98,8 +98,8 @@ Lưu ý: chương trình kết thúc khi **main thread** kết thúc, các threa
 | Chi phí tạo | Nặng (vài ms, tốn RAM) | Nhẹ (vài chục µs) |
 | Giao tiếp | Phải qua pipe, socket, DB... | Đọc/ghi chung biến, rất dễ |
 | Một bên crash | Bên khác không sao | Có thể kéo sập cả process |
-| Lỗi hay gặp | Tốn RAM | **Race condition** (bài 102) |
-| Chạy song song nhiều CPU trong Ruby | Có | **Không** với code Ruby (bài 101) |
+| Lỗi hay gặp | Tốn RAM | **Race condition** ([bài 102](/process-thread-part-3/)) |
+| Chạy song song nhiều CPU trong Ruby | Có | **Không** với code Ruby ([bài 101](/process-thread-part-2/)) |
 
 Dùng chung bộ nhớ vừa là điểm mạnh, vừa là điểm yếu lớn nhất của thread: dễ chia sẻ dữ liệu, nhưng cũng dễ ghi đè lên nhau.
 

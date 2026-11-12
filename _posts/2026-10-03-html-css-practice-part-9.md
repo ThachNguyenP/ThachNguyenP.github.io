@@ -30,7 +30,7 @@ section#reviews: section-head + reviews (cuộn ngang) > review × 4 (text, auth
 reserve: title + form (field × 3, btn)
 footer
 ```
-<mark>section-head</mark> và <mark>btn</mark> dùng lại từ bài 132. Hai section <mark>menu</mark> và <mark>steps</mark> cùng là <mark>.section</mark>, khác nhau bằng modifier <mark>.section--alt</mark> cho nền.
+<mark>section-head</mark> và <mark>btn</mark> dùng lại từ [bài 132](/html-css-practice-part-4/). Hai section <mark>menu</mark> và <mark>steps</mark> cùng là <mark>.section</mark>, khác nhau bằng modifier <mark>.section--alt</mark> cho nền.
 
 #### Bước 2: Đặt tên
 
@@ -300,7 +300,7 @@ input {
   color: inherit;
 }
 ```
-<mark>scroll-padding-top: 80px</mark>: khi bấm link <mark>#menu</mark>, trang cuộn tới section và chừa 80px cho header dính, thay vì section bị header che. Bài 134 dùng <mark>scroll-margin-top</mark> trên từng heading; đặt trên <mark>html</mark> áp dụng cho mọi anchor.
+<mark>scroll-padding-top: 80px</mark>: khi bấm link <mark>#menu</mark>, trang cuộn tới section và chừa 80px cho header dính, thay vì section bị header che. [Bài 134](/html-css-practice-part-6/) dùng <mark>scroll-margin-top</mark> trên từng heading; đặt trên <mark>html</mark> áp dụng cho mọi anchor.
 ```scss
 /* ===== 2. Layout ===== */
 .container {
@@ -518,7 +518,7 @@ Header, nút, hero
   }
 }
 ```
-- Nền header là <mark>color-mix(in srgb, var(--color-bg) 85%, transparent)</mark>: lấy màu nền **của theme hiện tại** pha 15% trong suốt. Bài 132 viết cứng <mark>rgba(255,255,255,0.9)</mark>, sang dark mode sẽ sai; <mark>color-mix</mark> giải quyết đúng vì nó đọc token.
+- Nền header là <mark>color-mix(in srgb, var(--color-bg) 85%, transparent)</mark>: lấy màu nền **của theme hiện tại** pha 15% trong suốt. [Bài 132](/html-css-practice-part-4/) viết cứng <mark>rgba(255,255,255,0.9)</mark>, sang dark mode sẽ sai; <mark>color-mix</mark> giải quyết đúng vì nó đọc token.
 - Đốm màu: 3 hình tròn lớn, <mark>filter: blur(40px)</mark> làm chúng thành vệt sáng mềm, <mark>pointer-events: none</mark> để không chắn click. Hero có <mark>overflow: hidden</mark> nên phần tràn bị cắt.
 
 Các section còn lại
@@ -873,7 +873,7 @@ Hai chi tiết đáng chú ý:
 - Đường nối giữa các bước là ngang, khi các bước xếp dọc thì bỏ đi (<mark>display: none</mark> trên <mark>::after</mark>).
 - Card đánh giá trên điện thoại rộng <mark>85%</mark> chứ không phải 100%: ló ra một mẩu card kế tiếp để người dùng **biết** có thể kéo sang. Đây là mẹo UX rất nhỏ nhưng nhiều trang quên.
 
-Nav bị giấu dưới tablet mà không có nút menu: trang này chỉ có 3 link nội bộ và nút "Đặt bàn" đã ở header, nên chấp nhận được. Cần menu thì lấy từ bài 132.
+Nav bị giấu dưới tablet mà không có nút menu: trang này chỉ có 3 link nội bộ và nút "Đặt bàn" đã ở header, nên chấp nhận được. Cần menu thì lấy từ [bài 132](/html-css-practice-part-4/).
 ```scss
 @use "tokens";
 @use "reset";
@@ -894,7 +894,7 @@ Nav bị giấu dưới tablet mà không có nút menu: trang này chỉ có 3 
 #### Bài tập thêm
 - Thêm nút chuyển theme ☀️/🌙 ở header: JavaScript đặt <mark>document.documentElement.dataset.theme</mark> và lưu vào <mark>localStorage</mark>. CSS không cần sửa.
 - Thêm nút trái/phải cho carousel: <mark>reviews.scrollBy({ left: 380, behavior: "smooth" })</mark>, CSS scroll-snap lo phần còn lại.
-- Làm section "Thực đơn" lọc theo loại (Món chính / Tráng miệng) bằng radio + <mark>:has()</mark> như công tắc giá ở bài 131.
+- Làm section "Thực đơn" lọc theo loại (Món chính / Tráng miệng) bằng radio + <mark>:has()</mark> như công tắc giá ở [bài 131](/html-css-practice-part-3/).
 
 #### Kết thúc series
 Tám trang, một quy trình. Nhìn lại, những thứ lặp lại nhiều nhất không phải là thuộc tính CSS lạ, mà là vài thói quen:

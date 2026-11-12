@@ -1,15 +1,15 @@
 ---
 layout: post
-title:  "215. NestJS (Bài 10: Lên production: Swagger, health check, helmet, migration lúc khởi động, Docker)."
+title:  "054. NestJS (Bài 10: Lên production: Swagger, health check, helmet, migration lúc khởi động, Docker)."
 date:   2025-11-04 10:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Node, NestJS]
-image: assets/images/post_215/nestjs-production.png
+image: assets/images/post_054/nestjs-production.png
 ---
 API chạy tốt trên máy mình, có test, giờ đến ngày phải đưa cho người khác dùng: bạn frontend hỏi "tài liệu API đâu?", bạn vận hành hỏi "làm sao biết nó sống hay chết?", và server thật thì không có <mark>npm run start:dev</mark>. Bài cuối series gom những việc "trước khi deploy" mà dự án nào cũng cần: tài liệu tự sinh từ code (Swagger), endpoint <mark>/health</mark>, header bảo mật, migration tự chạy khi khởi động, và đóng gói bằng Docker để một lệnh là cả hệ thống lên.
 
-![Docker compose](/assets/images/post_215/compose.png)
+![Docker compose](/assets/images/post_054/compose.png)
 
 #### Bước 1: Swagger không cần viết tay
 ```bash
@@ -316,7 +316,7 @@ Process id trong log là 1: app là tiến trình chính của container, nhận
 - <mark>NODE_ENV=production</mark> trên database trống: migration tự chạy, không cần lệnh tay.
 - <mark>docker compose up --build</mark>: đăng ký được user qua <mark>localhost:3100</mark>; <mark>down -v</mark> dọn sạch.
 
-Mã nguồn cuối bài: [post_215.zip](/assets/code/post_215.zip).
+Mã nguồn cuối bài: [post_054.zip](/assets/code/post_054.zip).
 
 #### Bài tập thêm
 - Thêm một GitHub Actions workflow: cài Postgres service, chạy <mark>npm test</mark> và <mark>npm run test:e2e</mark> ở mỗi pull request.

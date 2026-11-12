@@ -1,15 +1,15 @@
 ---
 layout: post
-title:  "210. NestJS (Bài 5: Đăng ký, đăng nhập với bcrypt và JWT, bảo vệ route bằng Guard)."
+title:  "049. NestJS (Bài 5: Đăng ký, đăng nhập với bcrypt và JWT, bảo vệ route bằng Guard)."
 date:   2025-10-30 10:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Node, NestJS]
-image: assets/images/post_210/nestjs-auth.png
+image: assets/images/post_049/nestjs-auth.png
 ---
 API task của chúng ta hiện ai gọi cũng được: không cần đăng nhập, không biết task của ai. Yêu cầu thật đầu tiên của mọi app có người dùng là **tài khoản**: đăng ký, đăng nhập, và chỉ người đã đăng nhập mới gọi được API. Bài này làm phần đó với bộ ba quen thuộc trong NestJS: <mark>bcrypt</mark> để băm mật khẩu, <mark>JWT</mark> làm "vé" gửi kèm mỗi request, và <mark>Guard</mark> để chặn request không có vé. Bài sau mới gắn task với chủ của nó.
 
-![Luồng đăng nhập và kiểm tra token](/assets/images/post_210/auth-flow.png)
+![Luồng đăng nhập và kiểm tra token](/assets/images/post_049/auth-flow.png)
 
 #### Hiểu trước khi code: JWT là gì và Guard nằm ở đâu
 HTTP không nhớ gì giữa hai request. Để server biết "request này của nolan", client phải gửi kèm một bằng chứng mỗi lần. Cách cổ điển là session: server lưu một bảng session, client gửi id. **JWT** (JSON Web Token) đảo lại: server **ký** một đoạn JSON nhỏ (<mark>{ sub: 1, username: "nolan", exp: ... }</mark>) bằng một khoá bí mật, đưa cho client; mỗi request client gửi lại, server chỉ cần kiểm tra chữ ký, không cần tra bảng nào. Token gồm ba phần cách nhau bởi dấu chấm: header, payload (base64, **ai cũng đọc được**, nên không bao giờ để mật khẩu hay dữ liệu nhạy cảm trong đó), và chữ ký.
@@ -28,7 +28,7 @@ Thêm vào <mark>.env.example</mark> và <mark>.env</mark>:
 JWT_SECRET=
 JWT_EXPIRES_IN=1h
 ```
-Và vào schema Joi (bài 209), để quên khai báo khoá là app không chạy:
+Và vào schema Joi ([bài 048](/nestjs-config/)), để quên khai báo khoá là app không chạy:
 ```typescript
 // src/config/env.validation.ts (thêm)
 
@@ -66,7 +66,7 @@ export class User {
 
 Cột tên là <mark>passwordHash</mark>, không phải <mark>password</mark>, để ai đọc code cũng không bao giờ nghĩ nó chứa mật khẩu thật. <mark>unique: true</mark> để database chặn hai tài khoản trùng tên, kể cả khi hai request đăng ký đến cùng lúc; kiểm tra bằng code (<mark>findOne</mark> rồi mới <mark>save</mark>) không đủ chắc trong trường hợp đó.
 
-Sinh migration (CLI đọc <mark>.env</mark> theo cách bài 209):
+Sinh migration (CLI đọc <mark>.env</mark> theo cách [bài 048](/nestjs-config/)):
 ```bash
 npm run migration:generate -- src/migrations/CreateUsers
 # Migration src/migrations/1793966688163-CreateUsers.ts has been generated successfully.
@@ -263,7 +263,7 @@ import { JwtStrategy } from './jwt.strategy';
 export class AuthModule {}
 ```
 
-<mark>JwtModule.registerAsync</mark> là đúng mẫu <mark>forRootAsync</mark> của bài 209: khoá nằm trong ConfigService nên phải <mark>inject</mark>. Phần <mark>exports</mark> rất quan trọng: module nào muốn dùng <mark>AuthGuard()</mark> phải import <mark>AuthModule</mark>, và AuthModule phải xuất <mark>PassportModule</mark> cùng <mark>JwtStrategy</mark>. Thiếu export là lỗi "Unknown authentication strategy "jwt"" mơ hồ ở runtime.
+<mark>JwtModule.registerAsync</mark> là đúng mẫu <mark>forRootAsync</mark> của [bài 048](/nestjs-config/): khoá nằm trong ConfigService nên phải <mark>inject</mark>. Phần <mark>exports</mark> rất quan trọng: module nào muốn dùng <mark>AuthGuard()</mark> phải import <mark>AuthModule</mark>, và AuthModule phải xuất <mark>PassportModule</mark> cùng <mark>JwtStrategy</mark>. Thiếu export là lỗi "Unknown authentication strategy "jwt"" mơ hồ ở runtime.
 
 Nhớ thêm <mark>AuthModule</mark> vào <mark>imports</mark> của <mark>AppModule</mark>.
 
@@ -281,7 +281,7 @@ import { AuthGuard } from '@nestjs/passport';
 @UseGuards(AuthGuard()) // every route below needs a valid Bearer token
 export class TasksController {
 ```
-Đặt <mark>@UseGuards</mark> ở class là áp cho mọi route trong controller. Đặt ở từng method khi chỉ một vài route cần (như <mark>GET /auth/me</mark> ở bài 212).
+Đặt <mark>@UseGuards</mark> ở class là áp cho mọi route trong controller. Đặt ở từng method khi chỉ một vài route cần (như <mark>GET /auth/me</mark> ở [bài 051](/nestjs-request-lifecycle/)).
 
 #### Chạy thật
 ```bash
@@ -317,7 +317,7 @@ curl localhost:3100/tasks
 
 # có token
 curl localhost:3100/tasks -H "Authorization: Bearer eyJhbGciOi..."
-# [{"id":1,"title":"Học NestJS","description":"Bài 209: cấu hình","status":"OPEN"}]   [200]
+# [{"id":1,"title":"Học NestJS","description":"Bài 048: cấu hình","status":"OPEN"}]   [200]
 ```
 Giải mã phần giữa của token (payload) để thấy nó không bí mật:
 ```bash
@@ -336,7 +336,7 @@ Và trong database chỉ có hash:
 - **Token đúng nhưng vẫn 401**: header phải đúng dạng <mark>Authorization: Bearer &lt;token&gt;</mark> (có chữ Bearer và một dấu cách). Hoặc <mark>JWT_SECRET</mark> lúc ký khác lúc kiểm tra (đổi <mark>.env</mark> mà chưa restart).
 - **Token hết hạn**: <mark>exp</mark> trong payload là giây Unix. Với <mark>1h</mark>, sau một giờ mọi request trả 401 và client phải đăng nhập lại; app thật sẽ thêm refresh token (bài tập).
 - **Lưu mật khẩu rồi mới băm**: thứ tự trong <mark>signUp</mark> là băm trước, tạo entity sau. Đừng bao giờ log <mark>dto.password</mark>.
-- **Trả về entity User từ signup**: ta cố ý chỉ trả <mark>{ id, username }</mark>. Bài 212 sẽ có cách tự động loại <mark>passwordHash</mark> khỏi mọi response.
+- **Trả về entity User từ signup**: ta cố ý chỉ trả <mark>{ id, username }</mark>. [Bài 051](/nestjs-request-lifecycle/) sẽ có cách tự động loại <mark>passwordHash</mark> khỏi mọi response.
 - **Lỗi TypeScript ở <mark>expiresIn</mark>**: các bản <mark>@nestjs/jwt</mark> mới gõ kiểu chặt hơn (<mark>"1h"</mark> phải là kiểu <mark>StringValue</mark>). Cách xử lý trong <mark>auth.module.ts</mark>: ép kiểu <mark>as JwtSignOptions['expiresIn']</mark>.
 
 #### Checklist
@@ -345,9 +345,9 @@ Và trong database chỉ có hash:
 - <mark>GET /tasks</mark> không token: 401. Có token: 200.
 - Trong bảng <mark>users</mark> không có mật khẩu gốc.
 
-Mã nguồn cuối bài: [post_210.zip](/assets/code/post_210.zip).
+Mã nguồn cuối bài: [post_049.zip](/assets/code/post_049.zip).
 
 #### Bài tập thêm
-- Thêm <mark>GET /auth/me</mark> trả về user đang đăng nhập (gợi ý: <mark>@Req() req</mark> rồi <mark>req.user</mark>; bài 211 có cách đẹp hơn với decorator riêng).
+- Thêm <mark>GET /auth/me</mark> trả về user đang đăng nhập (gợi ý: <mark>@Req() req</mark> rồi <mark>req.user</mark>; [bài 050](/nestjs-task-ownership/) có cách đẹp hơn với decorator riêng).
 - Giảm <mark>JWT_EXPIRES_IN=30s</mark>, đăng nhập, đợi, gọi API và xem 401 xuất hiện.
 - Tìm hiểu refresh token: một token sống lâu, chỉ dùng để xin access token mới; thử phác thảo bảng <mark>refresh_tokens</mark> và hai endpoint cần có.

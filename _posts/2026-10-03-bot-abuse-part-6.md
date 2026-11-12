@@ -12,7 +12,7 @@ Bài này về những kiểu lạm dụng làm **mất tiền trực tiếp**: 
 #### 1. Lạm dụng coupon
 Coupon "Giảm 50% cho đơn đầu tiên" hay "Mỗi người chỉ dùng 1 lần" thường bị lạm dụng bằng 2 cách: tạo nhiều tài khoản, hoặc gửi nhiều request cùng lúc.
 
-**Gửi nhiều request cùng lúc**: lại là race condition của bài 081. Dùng unique index cho giới hạn mỗi người, và atomic update cho tổng số lượt dùng
+**Gửi nhiều request cùng lúc**: lại là race condition của [bài 081](/overselling/). Dùng unique index cho giới hạn mỗi người, và atomic update cho tổng số lượt dùng
 ```ruby
 # db/migrate/xxx_create_coupon_redemptions.rb
 
@@ -39,7 +39,7 @@ class RedeemCouponService
 end
 ```
 
-**Nhiều tài khoản**: giống bài 089, giới hạn theo những thứ khó làm giả như số điện thoại, thẻ thanh toán, địa chỉ. Ngoài ra cần **chuẩn hóa email**, vì với Gmail thì các email sau đều là một hộp thư:
+**Nhiều tài khoản**: giống [bài 089](/bot-abuse-part-5/), giới hạn theo những thứ khó làm giả như số điện thoại, thẻ thanh toán, địa chỉ. Ngoài ra cần **chuẩn hóa email**, vì với Gmail thì các email sau đều là một hộp thư:
 - <mark>nolan@gmail.com</mark>
 - <mark>no.lan@gmail.com</mark>
 - <mark>nolan+abc@gmail.com</mark>
@@ -119,7 +119,7 @@ def self.record_failure(user)
 end
 ```
 - Bắt buộc **đăng nhập, xác thực email** trước khi thanh toán.
-- Thêm **Turnstile** (bài 086) ở bước thanh toán.
+- Thêm **Turnstile** ([bài 086](/bot-abuse-part-2/)) ở bước thanh toán.
 - Bật **3D Secure** và các công cụ chống gian lận của cổng thanh toán (ví dụ Stripe Radar). Họ thấy dữ liệu từ hàng triệu merchant, nên phát hiện tốt hơn nhiều so với tự làm.
 
 #### 4. SMS pumping
@@ -148,7 +148,7 @@ if count > 1_000
 end
 ```
 - Theo dõi **tỉ lệ xác thực thành công**: gửi rất nhiều OTP mà gần như không có ai nhập mã, đó là dấu hiệu bị pumping.
-- Cân nhắc dùng **authenticator app** (bài 075) thay vì SMS, vừa an toàn hơn vừa không tốn tiền.
+- Cân nhắc dùng **authenticator app** ([bài 075](/rails-api-2fa/)) thay vì SMS, vừa an toàn hơn vừa không tốn tiền.
 
 Ngoài ra, các nhà cung cấp SMS như Twilio đều có tính năng chặn SMS pumping riêng, hãy bật lên.
 

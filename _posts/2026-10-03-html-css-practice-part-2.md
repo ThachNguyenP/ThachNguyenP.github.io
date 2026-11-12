@@ -7,7 +7,7 @@ categories: [Coding]
 tags: [Css, Front End]
 image: assets/images/post_130/html-css-profile-card.png
 ---
-Bài thực hành đầu tiên: một card hồ sơ người dùng. Nhỏ, nhưng đủ để đi hết 7 bước của bài 129 và làm quen với BEM, token, flexbox, hover.
+Bài thực hành đầu tiên: một card hồ sơ người dùng. Nhỏ, nhưng đủ để đi hết 7 bước của [bài 129](/html-css-practice/) và làm quen với BEM, token, flexbox, hover.
 
 #### Kết quả cần đạt
 ![Card hồ sơ trên desktop](/assets/images/post_130/desktop.jpg "Kết quả trên desktop")
@@ -339,4 +339,4 @@ Kiểm tra bằng DevTools: bật Toggle device toolbar, chọn iPhone SE, xem c
 #### Bài tập thêm
 - Thêm modifier <mark>.card--dark</mark>: nền tối, chữ sáng. Chỉ cần ghi đè vài token bên trong <mark>.card--dark { --color-surface: #111827; ... }</mark>.
 - Thêm một hàng icon mạng xã hội dưới nút (gợi ý: block mới <mark>.social</mark> với <mark>.social__link</mark>).
-- Đặt 3 card cạnh nhau trong một <mark>.team</mark> dùng grid, xem bài 131 để biết cách.
+- Đặt 3 card cạnh nhau trong một <mark>.team</mark> dùng grid, xem [bài 131](/html-css-practice-part-3/) để biết cách.

@@ -9,7 +9,7 @@ image: assets/images/post_187/relative-clauses.png
 ---
 Tiếng Việt nối hai ý về cùng một người bằng chữ "mà" hoặc chẳng bằng gì cả: *người đàn ông (mà) tôi gặp hôm qua*, *cái xe (mà) anh mua*. Tiếng Anh thì có hẳn một bộ đại từ cho việc này: <mark>who, whom, which, that, whose</mark>, cộng ba trạng từ <mark>where, when, why</mark>, và mỗi từ có luật riêng về khi nào dùng, khi nào bỏ được, khi nào phải có dấu phẩy. Cụm đó gọi là **mệnh đề quan hệ** (relative clause), và là cấu trúc xuất hiện trong gần như mọi câu dài của tiếng Anh viết.
 
-Hai bài về mệnh đề quan hệ này là nền cho ba bài rút gọn mệnh đề (bài 189 tới 191). Bài 1 nói về **chọn đúng từ nối** và **khi nào được bỏ**; bài 2 (bài 188) nói về **dấu phẩy**, tức mệnh đề xác định và không xác định, cùng các trường hợp đặc biệt.
+Hai bài về mệnh đề quan hệ này là nền cho ba bài rút gọn mệnh đề ([bài 189](/reduced-clauses/) tới 191). Bài 1 nói về **chọn đúng từ nối** và **khi nào được bỏ**; bài 2 ([bài 188](/relative-clauses-part-2/)) nói về **dấu phẩy**, tức mệnh đề xác định và không xác định, cùng các trường hợp đặc biệt.
 
 #### Mệnh đề quan hệ là gì
 Là một mệnh đề (có chủ ngữ, động từ) đứng **ngay sau một danh từ** để nói rõ danh từ đó là ai, là cái gì. Nó được tạo ra bằng cách ghép hai câu có chung một danh từ:
@@ -31,7 +31,7 @@ Là một mệnh đề (có chủ ngữ, động từ) đứng **ngay sau một 
 | <mark>when</mark> | thời gian (= on/in which) | trạng ngữ | the day **when** we met |
 | <mark>why</mark> | lý do (sau *the reason*) | trạng ngữ | the reason **why** she left |
 
-**who / which / that.** Trong mệnh đề xác định (không dấu phẩy, xem bài 188), <mark>that</mark> dùng được cho cả người lẫn vật, và trong văn nói <mark>that</mark> phổ biến hơn <mark>which</mark>. Người dùng <mark>who</mark> hoặc <mark>that</mark>; vật dùng <mark>which</mark> hoặc <mark>that</mark>.
+**who / which / that.** Trong mệnh đề xác định (không dấu phẩy, xem [bài 188](/relative-clauses-part-2/)), <mark>that</mark> dùng được cho cả người lẫn vật, và trong văn nói <mark>that</mark> phổ biến hơn <mark>which</mark>. Người dùng <mark>who</mark> hoặc <mark>that</mark>; vật dùng <mark>which</mark> hoặc <mark>that</mark>.
 - The people **who/that** live next door are from Hue. (Những người sống cạnh nhà là người Huế.)
 - The phone **which/that** I bought last week is already broken. (Cái điện thoại tôi mua tuần trước đã hỏng.)
 
@@ -80,7 +80,7 @@ Không dùng **cả hai** chỗ: ~~the house in which I grew up in~~. Và không
 - **Lặp lại tân ngữ hoặc chủ ngữ**: ~~the book which I bought it~~, ~~the man who he helped me~~. Đại từ quan hệ đã thay thế rồi.
 - **<mark>where</mark> thay cho tân ngữ**: ~~the city where I visited~~ → *the city (which) I visited*; ~~the restaurant where we tried~~ → *the restaurant (that) we tried*.
 - **<mark>which</mark> cho người, <mark>who</mark> cho vật**: ~~the people which~~, ~~the car who~~. (<mark>that</mark> cho cả hai thì được.)
-- **Bỏ đại từ chủ ngữ**: ~~I have a friend lives in Hue~~ → *a friend **who** lives in Hue* (hoặc rút gọn *a friend living in Hue*, bài 189).
+- **Bỏ đại từ chủ ngữ**: ~~I have a friend lives in Hue~~ → *a friend **who** lives in Hue* (hoặc rút gọn *a friend living in Hue*, [bài 189](/reduced-clauses/)).
 - **Thiếu giới từ**: ~~the man I talked~~, ~~the job I applied~~ → *talked **to***, *applied **for***.
 - **Giới từ + <mark>that/who</mark>**: ~~the man to who~~, ~~the house in that~~ → *to whom*, *in which*.
 - **<mark>whose</mark> và <mark>who's</mark>**: ~~the man who's car~~ → *whose car*.
@@ -113,4 +113,4 @@ Không dùng **cả hai** chỗ: ~~the house in which I grew up in~~. Và không
 - Người: <mark>who/that</mark>; vật: <mark>which/that</mark>; sở hữu: <mark>whose</mark>; nơi, lúc, lý do: <mark>where/when/why</mark> (= giới từ + which).
 - Sau đại từ là động từ → chủ ngữ, **không bỏ**. Sau đại từ là chủ ngữ khác → tân ngữ, **bỏ được**.
 - Giới từ: cuối mệnh đề (văn nói) hoặc trước <mark>whom/which</mark> (trang trọng), không bao giờ cả hai, không bao giờ thiếu.
-- Bài 188: dấu phẩy, mệnh đề xác định và không xác định, <mark>which</mark> chỉ cả câu, *some of whom*.
+- [Bài 188](/relative-clauses-part-2/): dấu phẩy, mệnh đề xác định và không xác định, <mark>which</mark> chỉ cả câu, *some of whom*.

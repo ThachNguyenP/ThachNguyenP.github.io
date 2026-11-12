@@ -323,7 +323,7 @@ Chưa có màu nhưng **mọi thứ đã nằm đúng chỗ**: menu bên phải,
 
 Ba điều đáng học:
 - Reset có thêm <mark>ul { list-style: none }</mark> và <mark>a { color: inherit; text-decoration: none }</mark>, vì trang này gần như không có danh sách hay link "kiểu văn bản". Reset là thứ tùy từng trang, không có bản chuẩn.
-- <mark>.nav { margin-left: auto }</mark> trong flex đẩy nav sang phải, logo ở lại bên trái. Cùng mẹo với <mark>margin-top: auto</mark> ở bài 131, chỉ đổi hướng.
+- <mark>.nav { margin-left: auto }</mark> trong flex đẩy nav sang phải, logo ở lại bên trái. Cùng mẹo với <mark>margin-top: auto</mark> ở [bài 131](/html-css-practice-part-3/), chỉ đổi hướng.
 - <mark>grid-template-columns: 1.1fr 1fr</mark>: cột chữ hơi rộng hơn cột hình, để tiêu đề 3 dòng có chỗ thở. Số lẻ như vậy là bình thường, chỉnh bằng mắt.
 
 **Mẹo:** mọi section đều theo một mẫu: <mark>section.tên</mark> bên ngoài để đặt nền và padding dọc, <mark>div.container</mark> bên trong để giới hạn chiều rộng. Nền (gradient của cta, xám của features) phải tràn hết màn hình, còn nội dung thì không; tách 2 lớp là để làm được cả hai.
@@ -754,7 +754,7 @@ Trang lúc này
 ```
 Tải lại trang: các dòng trong hero lần lượt trôi lên, mỗi dòng trễ hơn dòng trước 0.1 giây (**stagger**), mockup hiện ra sau cùng rồi lơ lửng lên xuống mãi.
 - <mark>@keyframes</mark> định nghĩa hành trình; <mark>animation: tên thời-gian easing độ-trễ fill-mode</mark> gắn vào phần tử. <mark>both</mark> nghĩa là giữ trạng thái đầu trước khi chạy và trạng thái cuối sau khi xong; thiếu nó, phần tử sẽ nhấp nháy ở frame đầu.
-- Gạch chân menu là <mark>::after</mark> cao 2px, bình thường <mark>scaleX(0)</mark> (vô hình), hover thì <mark>scaleX(1)</mark>, với <mark>transform-origin: left</mark> nên nó "mọc" từ trái sang. Rẻ hơn transition <mark>width</mark> rất nhiều (bài 129).
+- Gạch chân menu là <mark>::after</mark> cao 2px, bình thường <mark>scaleX(0)</mark> (vô hình), hover thì <mark>scaleX(1)</mark>, với <mark>transform-origin: left</mark> nên nó "mọc" từ trái sang. Rẻ hơn transition <mark>width</mark> rất nhiều ([bài 129](/html-css-practice/)).
 - Mockup đã có <mark>rotate(-2deg)</mark> ở bước 5; keyframe <mark>float</mark> phải **lặp lại** rotate trong từng frame, vì <mark>transform</mark> trong animation ghi đè toàn bộ transform của phần tử.
 
 **Mẹo:** khi dùng <mark>animation ... both</mark> với <mark>opacity: 0</mark> ở frame đầu, nếu vì lý do gì animation không chạy (lỗi gõ sai tên keyframes, hoặc công cụ chụp màn hình không chờ), nội dung sẽ **tàng hình**. Chính tôi gặp khi chụp ảnh cho bài này: hero trống trơn. Gõ sai tên keyframes là lỗi rất hay gặp, hãy kiểm tra tên trước khi nghi ngờ thứ khác.
@@ -878,7 +878,7 @@ Tải lại trang: các dòng trong hero lần lượt trôi lên, mỗi dòng t
 ```
 Menu di động hoạt động như sau, hoàn toàn bằng CSS:
 1. Dưới 900px, nút 3 gạch (<mark>label</mark>) hiện ra, <mark>.nav</mark> bị <mark>display: none</mark> và chuyển thành khối tuyệt đối nằm ngay dưới header.
-2. Bấm nút = bấm <mark>label</mark> = đổi trạng thái checkbox (cùng kỹ thuật với công tắc ở bài 131).
+2. Bấm nút = bấm <mark>label</mark> = đổi trạng thái checkbox (cùng kỹ thuật với công tắc ở [bài 131](/html-css-practice-part-3/)).
 3. <mark>.nav-toggle:checked ~ .nav</mark>: checkbox được chọn thì **anh em đứng sau** nó (<mark>~</mark>, không cần kề sát) là <mark>.nav</mark> hiện ra.
 4. Ba gạch biến thành dấu X: gạch 1 và 3 xoay 45° và dịch vào giữa, gạch 2 mờ đi.
 

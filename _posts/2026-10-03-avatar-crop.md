@@ -76,7 +76,7 @@ Giao diện gồm một khung vuông 300px, ảnh nằm trong và có thể kéo
 Mẹo lớp phủ: một <mark>div</mark> tròn trong suốt với <mark>box-shadow</mark> rất lớn. Bên trong vòng tròn nhìn xuyên xuống ảnh, bên ngoài bị bóng phủ tối. Không cần canvas, không cần SVG.
 
 #### Phần toán: 4 hàm pure
-Trạng thái của ảnh trong khung là 3 số: <mark>scale</mark> (1 pixel ảnh gốc = bao nhiêu pixel màn hình) và <mark>ox</mark>, <mark>oy</mark> (góc trên trái của ảnh nằm ở đâu trong khung). Mọi thao tác chỉ là tính ra 3 số mới. Viết chúng thành hàm pure (bài 119) để test được không cần trình duyệt
+Trạng thái của ảnh trong khung là 3 số: <mark>scale</mark> (1 pixel ảnh gốc = bao nhiêu pixel màn hình) và <mark>ox</mark>, <mark>oy</mark> (góc trên trái của ảnh nằm ở đâu trong khung). Mọi thao tác chỉ là tính ra 3 số mới. Viết chúng thành hàm pure ([bài 119](/functional-programming/)) để test được không cần trình duyệt
 ```javascript
 // avatar_crop_math.js
 
@@ -272,7 +272,7 @@ Hai dòng đáng chú ý:
 - <mark>drawImage(img, sx, sy, sw, sh, 0, 0, OUTPUT, OUTPUT)</mark>: lấy vùng <mark>cropRect</mark> của ảnh gốc, vẽ co giãn vào canvas 512×512. Đây là toàn bộ phép cắt, và nó cắt từ **ảnh gốc đầy đủ** chứ không phải ảnh nhỏ đang hiển thị, nên avatar sắc nét.
 - <mark>canvas.toBlob(..., "image/jpeg", 0.9)</mark>: ảnh 512×512 JPEG chất lượng 0.9 nặng khoảng 40 - 80KB. Chọn <mark>image/webp</mark> nếu không cần hỗ trợ Safari cũ.
 
-Phần gọi API giống bài 117: <mark>FormData</mark>, không tự đặt <mark>Content-Type</mark>, kiểm tra <mark>response.ok</mark>.
+Phần gọi API giống [bài 117](/jquery-to-es6-part-3/): <mark>FormData</mark>, không tự đặt <mark>Content-Type</mark>, kiểm tra <mark>response.ok</mark>.
 
 #### Rails
 ```sh

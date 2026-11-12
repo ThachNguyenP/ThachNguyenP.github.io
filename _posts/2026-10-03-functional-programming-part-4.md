@@ -7,7 +7,7 @@ categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_122/fp-data-transformation.png
 ---
-Bài 119 nói không nên mutation. Nhưng chương trình thì phải thay đổi dữ liệu: thêm sản phẩm vào giỏ, cập nhật số lượng, gom nhóm báo cáo. Bài này trả lời câu hỏi "không sửa thì làm sao?", với giỏ hàng làm ví dụ xuyên suốt.
+[Bài 119](/functional-programming/) nói không nên mutation. Nhưng chương trình thì phải thay đổi dữ liệu: thêm sản phẩm vào giỏ, cập nhật số lượng, gom nhóm báo cáo. Bài này trả lời câu hỏi "không sửa thì làm sao?", với giỏ hàng làm ví dụ xuyên suốt.
 
 #### Cập nhật bằng cách tạo mới
 ```ruby
@@ -70,7 +70,7 @@ p subtotal(cart5) # => 26000000
 p discount(cart5) # => 2600000
 p total(cart5)    # => 23400000
 ```
-Không bao giờ có chuyện "tổng tiền hiển thị không khớp với các dòng", vì tổng luôn được tính lại từ các dòng. Đây cũng là lý do bài 097 (DDD) tính lại <mark>total</mark> mỗi lần sửa aggregate.
+Không bao giờ có chuyện "tổng tiền hiển thị không khớp với các dòng", vì tổng luôn được tính lại từ các dòng. Đây cũng là lý do [bài 097](/ddd-part-4/) (DDD) tính lại <mark>total</mark> mỗi lần sửa aggregate.
 
 Pattern matching <mark>case in</mark> (Ruby 3.0+) rất hợp với FP: xử lý theo **hình dạng** dữ liệu, không cần <mark>if coupon && coupon[:type] == :percent</mark>.
 
@@ -169,7 +169,7 @@ Thực tế hay dùng lazy khi: đọc file lớn từng dòng (<mark>File.forea
 #### Khi nào mutation vẫn ổn
 - Biến **cục bộ** trong một hàm, không lọt ra ngoài (<mark>each_with_object</mark>, xây chuỗi với <mark><<</mark> rồi trả về).
 - Vòng lặp hiệu năng cao trên mảng lớn (<mark>map!</mark> tiết kiệm bộ nhớ), nhưng chỉ trên mảng do chính hàm tạo ra.
-- Framework yêu cầu: ActiveRecord object vốn là mutable, bài 124 sẽ bàn.
+- Framework yêu cầu: ActiveRecord object vốn là mutable, [bài 124](/functional-programming-part-6/) sẽ bàn.
 
 Nguyên tắc: **mutation là chi tiết hiện thực bên trong, không phải giao diện**. Người gọi hàm không bao giờ thấy dữ liệu của họ bị đổi.
 

@@ -9,7 +9,7 @@ image: assets/images/post_157/go-auth.png
 ---
 Pulse tới giờ là "của chung": ai cũng tạo, xem và xóa được mọi monitor. Bài này thêm tài khoản: đăng ký, đăng nhập, và mỗi người chỉ thấy monitor của mình. Công cụ là **bcrypt** để lưu mật khẩu và **JWT** để chứng minh "tôi đã đăng nhập" ở mỗi request. Qua đó học cách băm mật khẩu đúng, ký và kiểm tra token, viết middleware xác thực, truyền dữ liệu theo request bằng <mark>context</mark>, và quan trọng nhất: **ràng buộc quyền sở hữu ngay trong câu SQL** để không ai đọc được dữ liệu của người khác.
 
-Nếu bạn đã làm bài 145 (better-auth trong Next.js), bạn sẽ thấy ở đây mọi thứ được viết tay. Mục đích không phải để tự viết auth ở mọi dự án, mà để hiểu thư viện làm gì bên dưới.
+Nếu bạn đã làm [bài 145](/nextjs-part-8/) (better-auth trong Next.js), bạn sẽ thấy ở đây mọi thứ được viết tay. Mục đích không phải để tự viết auth ở mọi dự án, mà để hiểu thư viện làm gì bên dưới.
 
 #### Cách hoạt động
 ```
@@ -55,7 +55,7 @@ CREATE INDEX monitors_user_id_idx ON monitors (user_id);
 ALTER TABLE monitors DROP COLUMN user_id;
 DROP TABLE users;
 ```
-Dòng <mark>DELETE FROM monitors</mark> cần nói thẳng: nó **xóa dữ liệu**. Thêm cột <mark>NOT NULL</mark> vào bảng đang có dòng mà không có <mark>DEFAULT</mark> sẽ lỗi, và không có giá trị mặc định nào hợp lý cho "chủ sở hữu" cả. Ở môi trường học, monitor từ bài trước chỉ là dữ liệu thử nên xóa là đơn giản nhất. Ở production bạn làm nhiều bước: thêm cột cho phép NULL, viết script gán chủ cho từng dòng, rồi mới đặt <mark>NOT NULL</mark> (bài 114 bàn về migration an toàn). Ghi chú ngay trong file migration để người sau hiểu.
+Dòng <mark>DELETE FROM monitors</mark> cần nói thẳng: nó **xóa dữ liệu**. Thêm cột <mark>NOT NULL</mark> vào bảng đang có dòng mà không có <mark>DEFAULT</mark> sẽ lỗi, và không có giá trị mặc định nào hợp lý cho "chủ sở hữu" cả. Ở môi trường học, monitor từ bài trước chỉ là dữ liệu thử nên xóa là đơn giản nhất. Ở production bạn làm nhiều bước: thêm cột cho phép NULL, viết script gán chủ cho từng dòng, rồi mới đặt <mark>NOT NULL</mark> ([bài 114](/postgres-index-part-4/) bàn về migration an toàn). Ghi chú ngay trong file migration để người sau hiểu.
 
 #### Bước 2: Package user
 ```go
@@ -137,7 +137,7 @@ func CheckPassword(hash, password string) bool {
 	return bcrypt.CompareHashAndPassword([]byte(hash), []byte(password)) == nil
 }
 ```
-Vì sao không <mark>sha256(mật khẩu)</mark>? SHA-256 được thiết kế để **nhanh**: một card đồ họa tính hàng tỷ hash mỗi giây, nên kẻ có database của bạn dò ra mật khẩu 8 ký tự trong vài giờ. bcrypt được thiết kế để **chậm có chủ đích** (<mark>DefaultCost</mark> = 10, khoảng 50-100ms một lần băm) và có **salt** ngẫu nhiên gắn trong hash, nên hai người cùng mật khẩu "12345678" có hash khác nhau, và bảng tra sẵn (rainbow table) vô dụng. Gọi <mark>HashPassword("abc")</mark> hai lần, bạn nhận hai chuỗi khác nhau; <mark>CheckPassword</mark> đọc salt từ hash ra để so. 100ms cũng là lý do bài 159 sẽ giới hạn số lần đăng nhập: ai đó gửi 1.000 request/giây vào login là CPU của bạn đi hết.
+Vì sao không <mark>sha256(mật khẩu)</mark>? SHA-256 được thiết kế để **nhanh**: một card đồ họa tính hàng tỷ hash mỗi giây, nên kẻ có database của bạn dò ra mật khẩu 8 ký tự trong vài giờ. bcrypt được thiết kế để **chậm có chủ đích** (<mark>DefaultCost</mark> = 10, khoảng 50-100ms một lần băm) và có **salt** ngẫu nhiên gắn trong hash, nên hai người cùng mật khẩu "12345678" có hash khác nhau, và bảng tra sẵn (rainbow table) vô dụng. Gọi <mark>HashPassword("abc")</mark> hai lần, bạn nhận hai chuỗi khác nhau; <mark>CheckPassword</mark> đọc salt từ hash ra để so. 100ms cũng là lý do [bài 159](/golang-part-10/) sẽ giới hạn số lần đăng nhập: ai đó gửi 1.000 request/giây vào login là CPU của bạn đi hết.
 ```go
 // internal/auth/token.go
 package auth
@@ -348,7 +348,7 @@ func (s *Users) Get(ctx context.Context, id int64) (user.User, error) {
 	return u, err
 }
 ```
-Email trùng: cách sai là <mark>SELECT</mark> kiểm tra trước rồi <mark>INSERT</mark>, vì hai request cùng lúc đều thấy "chưa có" rồi cùng chèn (race condition, bài 081). Cách đúng là để ràng buộc <mark>UNIQUE</mark> của database làm trọng tài và **đọc lỗi nó trả về**. pgx bọc lỗi của PostgreSQL trong <mark>*pgconn.PgError</mark> có trường <mark>Code</mark>; <mark>errors.As</mark> (bài 151 đã gặp <mark>errors.Is</mark>) tìm trong chuỗi lỗi xem có lỗi kiểu đó không và gán vào <mark>pgErr</mark>. Mã <mark>23505</mark> là <mark>unique_violation</mark>, tra ở bảng mã lỗi PostgreSQL. Ta đổi nó thành <mark>user.ErrEmailTaken</mark>, để tầng API không phải biết gì về pgx.
+Email trùng: cách sai là <mark>SELECT</mark> kiểm tra trước rồi <mark>INSERT</mark>, vì hai request cùng lúc đều thấy "chưa có" rồi cùng chèn (race condition, [bài 081](/overselling/)). Cách đúng là để ràng buộc <mark>UNIQUE</mark> của database làm trọng tài và **đọc lỗi nó trả về**. pgx bọc lỗi của PostgreSQL trong <mark>*pgconn.PgError</mark> có trường <mark>Code</mark>; <mark>errors.As</mark> ([bài 151](/golang-part-2/) đã gặp <mark>errors.Is</mark>) tìm trong chuỗi lỗi xem có lỗi kiểu đó không và gán vào <mark>pgErr</mark>. Mã <mark>23505</mark> là <mark>unique_violation</mark>, tra ở bảng mã lỗi PostgreSQL. Ta đổi nó thành <mark>user.ErrEmailTaken</mark>, để tầng API không phải biết gì về pgx.
 
 #### Bước 6: Ràng buộc chủ sở hữu trong SQL
 <mark>Monitor</mark> thêm trường <mark>UserID int64</mark> với tag <mark>json:"-"</mark> (client không cần biết, và không được phép gửi lên để chiếm monitor của người khác). Interface <mark>monitor.Store</mark> đổi chữ ký ba hàm:
@@ -377,7 +377,7 @@ func (s *Monitors) Get(ctx context.Context, userID, id int64) (monitor.Monitor, 
 func (s *Monitors) Delete(ctx context.Context, userID, id int64) error {
 	tag, err := s.db.pool.Exec(ctx, `DELETE FROM monitors WHERE id = $1 AND user_id = $2`, id, userID)
 ```
-Tương tự <mark>List</mark> thêm <mark>WHERE user_id = $1</mark>, <mark>Create</mark> chèn thêm <mark>user_id</mark>, <mark>scanMonitor</mark> đọc thêm <mark>&m.UserID</mark>. Đây là cách phòng **IDOR** (bài 092): kẻ xấu đăng nhập bằng tài khoản của mình rồi gọi <mark>/monitors/1</mark>, <mark>/monitors/2</mark>... để dò dữ liệu người khác. Nếu kiểm tra quyền bằng <mark>if m.UserID != userID</mark> trong handler, một ngày nào đó sẽ có handler quên. Đặt điều kiện trong SQL thì **không có đường nào** lấy được dòng của người khác. Monitor của người khác trả về <mark>ErrNotFound</mark>, tức 404 chứ không phải 403, để không tiết lộ "id đó có tồn tại".
+Tương tự <mark>List</mark> thêm <mark>WHERE user_id = $1</mark>, <mark>Create</mark> chèn thêm <mark>user_id</mark>, <mark>scanMonitor</mark> đọc thêm <mark>&m.UserID</mark>. Đây là cách phòng **IDOR** ([bài 092](/bot-abuse-part-8/)): kẻ xấu đăng nhập bằng tài khoản của mình rồi gọi <mark>/monitors/1</mark>, <mark>/monitors/2</mark>... để dò dữ liệu người khác. Nếu kiểm tra quyền bằng <mark>if m.UserID != userID</mark> trong handler, một ngày nào đó sẽ có handler quên. Đặt điều kiện trong SQL thì **không có đường nào** lấy được dòng của người khác. Monitor của người khác trả về <mark>ErrNotFound</mark>, tức 404 chứ không phải 403, để không tiết lộ "id đó có tồn tại".
 
 Trong <mark>internal/api/monitors.go</mark>, các chỗ gọi store lấy user id từ context:
 ```go
@@ -492,9 +492,9 @@ func (s *Server) requireAuth(next http.Handler) http.Handler {
 	})
 }
 ```
-Mã HTTP cho đăng ký: 201 tạo xong, 422 dữ liệu sai (kèm từng trường), **409 Conflict** email đã có. Đăng nhập sai trả **401** với cùng một câu dù email không tồn tại hay mật khẩu sai. Nếu báo riêng "email chưa đăng ký", kẻ xấu dò được danh sách email có tài khoản để đi lừa đảo hoặc thử mật khẩu rò rỉ từ nơi khác (bài 088 về account takeover). Một chi tiết nhỏ: khi email không tồn tại, <mark>u.PasswordHash</mark> rỗng nên <mark>CheckPassword</mark> trả về nhanh hơn hẳn 100ms của bcrypt; kẻ tinh ý đo thời gian cũng đoán được. Bài tập cuối bài bàn tiếp.
+Mã HTTP cho đăng ký: 201 tạo xong, 422 dữ liệu sai (kèm từng trường), **409 Conflict** email đã có. Đăng nhập sai trả **401** với cùng một câu dù email không tồn tại hay mật khẩu sai. Nếu báo riêng "email chưa đăng ký", kẻ xấu dò được danh sách email có tài khoản để đi lừa đảo hoặc thử mật khẩu rò rỉ từ nơi khác ([bài 088](/bot-abuse-part-4/) về account takeover). Một chi tiết nhỏ: khi email không tồn tại, <mark>u.PasswordHash</mark> rỗng nên <mark>CheckPassword</mark> trả về nhanh hơn hẳn 100ms của bcrypt; kẻ tinh ý đo thời gian cũng đoán được. Bài tập cuối bài bàn tiếp.
 
-<mark>requireAuth</mark> là middleware giống <mark>logging</mark> ở bài 154: nhận một handler, trả về handler mới. <mark>strings.CutPrefix</mark> vừa kiểm tra tiền tố <mark>"Bearer "</mark> vừa cắt nó đi. <mark>r.WithContext(...)</mark> tạo bản sao request với context mới có user id, rồi gọi handler thật.
+<mark>requireAuth</mark> là middleware giống <mark>logging</mark> ở [bài 154](/golang-part-5/): nhận một handler, trả về handler mới. <mark>strings.CutPrefix</mark> vừa kiểm tra tiền tố <mark>"Bearer "</mark> vừa cắt nó đi. <mark>r.WithContext(...)</mark> tạo bản sao request với context mới có user id, rồi gọi handler thật.
 
 Đăng ký route với một closure nhỏ:
 ```go
@@ -584,10 +584,10 @@ curl -H "Authorization: Bearer $T2" localhost:3000/monitors
 Bình nhận 404 và danh sách rỗng, dù monitor 5 có thật. Đó là điều kiện <mark>AND user_id = $2</mark> làm việc.
 
 #### Mẹo và lỗi hay gặp
-- **Token để đâu ở client?** Mobile app: secure storage. Web SPA: trong bộ nhớ (biến JS) hoặc cookie <mark>HttpOnly</mark> do server đặt; <mark>localStorage</mark> đọc được bởi bất kỳ script nào chạy trên trang, kể cả script bị chèn (XSS). Bài 145 đã chọn cookie vì lý do này.
+- **Token để đâu ở client?** Mobile app: secure storage. Web SPA: trong bộ nhớ (biến JS) hoặc cookie <mark>HttpOnly</mark> do server đặt; <mark>localStorage</mark> đọc được bởi bất kỳ script nào chạy trên trang, kể cả script bị chèn (XSS). [Bài 145](/nextjs-part-8/) đã chọn cookie vì lý do này.
 - **Đổi <mark>JWT_SECRET</mark>** là mọi token đang có đều mất hiệu lực, mọi người phải đăng nhập lại. Đó cũng là "nút khẩn cấp" khi nghi khóa bị lộ.
 - **Hạn token ngắn + refresh token** là cách thông dụng để giảm rủi ro không thu hồi được: access token 15 phút, refresh token lưu database để đổi lấy access token mới. Pulse dùng 24 giờ cho đơn giản.
-- **bcrypt trong test chậm**: mỗi lần đăng ký mất ~100ms, test có 10 lần đăng ký mất 1 giây. Bài 161 sẽ thấy; cách thường làm là cho phép cấu hình cost thấp khi test.
+- **bcrypt trong test chậm**: mỗi lần đăng ký mất ~100ms, test có 10 lần đăng ký mất 1 giây. [Bài 161](/golang-part-12/) sẽ thấy; cách thường làm là cho phép cấu hình cost thấp khi test.
 - **<mark>ctx.Value</mark> không phải chỗ để truyền tham số nghiệp vụ.** Chỉ dùng cho dữ liệu "theo request" mà mọi tầng đều có thể cần: user id, request id, trace id. Tham số của hàm thì truyền tường minh.
 
 #### Checklist

@@ -7,17 +7,17 @@ categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_125/video-upload.png
 ---
-Tính năng "đăng video" nghe đơn giản: một ô chọn file, một nút gửi. Rồi production xuất hiện đủ thứ: upload 200MB làm treo server, video quay bằng iPhone không xem được trên Chrome, trang có video load 10 giây, 4G xem giật. Series này đi qua cả vòng đời của một video, với số liệu đo thật trên một video mẫu: **upload** (bài này), **xử lý** bằng ffmpeg và HLS (bài 126), và **phát** sao cho nhanh (bài 127).
+Tính năng "đăng video" nghe đơn giản: một ô chọn file, một nút gửi. Rồi production xuất hiện đủ thứ: upload 200MB làm treo server, video quay bằng iPhone không xem được trên Chrome, trang có video load 10 giây, 4G xem giật. Series này đi qua cả vòng đời của một video, với số liệu đo thật trên một video mẫu: **upload** (bài này), **xử lý** bằng ffmpeg và HLS ([bài 126](/video-upload-part-2/)), và **phát** sao cho nhanh ([bài 127](/video-upload-part-3/)).
 
 Version sử dụng: Rails 8, Active Storage, S3 (hoặc dịch vụ tương thích như Cloudflare R2, MinIO), ffmpeg 7.
 
 #### Tại sao không upload qua Rails
 Cách tự nhiên nhất: form <mark>multipart</mark>, file đi vào controller, Active Storage đẩy lên S3. Với ảnh vài trăm KB thì ổn. Với video thì không:
-- Một video 1 phút quay bằng điện thoại khoảng **90MB** (sẽ thấy ở bài 126). Request upload chiếm một **thread Puma** trong suốt thời gian đó, với 4G khoảng 1 - 2 phút. Puma mặc định 3 thread mỗi process (bài 103): 3 người upload cùng lúc là trang web ngừng phục vụ.
+- Một video 1 phút quay bằng điện thoại khoảng **90MB** (sẽ thấy ở [bài 126](/video-upload-part-2/)). Request upload chiếm một **thread Puma** trong suốt thời gian đó, với 4G khoảng 1 - 2 phút. Puma mặc định 3 thread mỗi process ([bài 103](/process-thread-part-4/)): 3 người upload cùng lúc là trang web ngừng phục vụ.
 - File đi 2 chặng: điện thoại → Rails → S3. Tốn băng thông server và gấp đôi thời gian chờ.
 - Nginx/load balancer thường giới hạn body (<mark>client_max_body_size</mark>), timeout (<mark>proxy_read_timeout</mark>), phải nới hết.
 
-Giải pháp chuẩn: **direct upload**. Trình duyệt upload **thẳng lên S3** bằng một URL có chữ ký do Rails cấp; Rails chỉ nhận một request nhỏ lúc đầu (xin URL) và một request nhỏ lúc cuối (lưu form với id của file). Bài 027 đã làm presigned URL bằng tay; Active Storage có sẵn toàn bộ flow này.
+Giải pháp chuẩn: **direct upload**. Trình duyệt upload **thẳng lên S3** bằng một URL có chữ ký do Rails cấp; Rails chỉ nhận một request nhỏ lúc đầu (xin URL) và một request nhỏ lúc cuối (lưu form với id của file). [Bài 027](/s3-presigned-url/) đã làm presigned URL bằng tay; Active Storage có sẵn toàn bộ flow này.
 
 ```
 Trình duyệt ──(1) POST /rails/active_storage/direct_uploads (metadata)──► Rails ──► trả về URL ký sẵn + signed_id
@@ -89,10 +89,10 @@ class Video < ApplicationRecord
 end
 ```
 Vài quyết định quan trọng ở đây:
-- **Không phát file gốc** cho người xem. File gốc có thể là HEVC từ iPhone (Chrome trên Windows không xem được), 12Mbps (4G không tải nổi), hoặc có <mark>moov</mark> ở cuối (bài 126). File gốc chỉ là đầu vào cho bước xử lý.
+- **Không phát file gốc** cho người xem. File gốc có thể là HEVC từ iPhone (Chrome trên Windows không xem được), 12Mbps (4G không tải nổi), hoặc có <mark>moov</mark> ở cuối ([bài 126](/video-upload-part-2/)). File gốc chỉ là đầu vào cho bước xử lý.
 - <mark>status</mark> để giao diện biết video đang ở đâu: vừa upload xong thì hiện "Đang xử lý", không hiện player.
 - Validate <mark>content_type</mark> và <mark>byte_size</mark> **sau khi** file đã nằm trên S3, vì direct upload không đi qua Rails. Nếu không hợp lệ, record không được tạo, blob mồ côi sẽ được <mark>ActiveStorage::Blob.unattached.find_each(&:purge_later)</mark> dọn bằng một job định kỳ.
-- <mark>content_type</mark> ở bước này do **trình duyệt báo**, chưa đáng tin. Bước xử lý ở bài 126 sẽ dùng <mark>ffprobe</mark> để biết chắc file là gì.
+- <mark>content_type</mark> ở bước này do **trình duyệt báo**, chưa đáng tin. Bước xử lý ở [bài 126](/video-upload-part-2/) sẽ dùng <mark>ffprobe</mark> để biết chắc file là gì.
 
 Với file nặng, nên dùng gem <mark>active_storage_validations</mark> để có <mark>validates :original, content_type: [...], size: { less_than: 2.gigabytes }</mark> gọn hơn, nhưng viết tay như trên cũng đủ.
 
@@ -192,7 +192,7 @@ def video_params = params.require(:video).permit(:title, :original)
   <p id="video-status">Đang xử lý, thường mất khoảng 1 phút cho mỗi phút video...</p>
 <% end %>
 ```
-Job ở bài 126 khi xong sẽ <mark>broadcast_replace_to video</mark> để thay đoạn "Đang xử lý" bằng player mà không cần người dùng refresh. Không có Turbo thì poll <mark>GET /videos/:id/status</mark> mỗi 5 giây cũng được.
+Job ở [bài 126](/video-upload-part-2/) khi xong sẽ <mark>broadcast_replace_to video</mark> để thay đoạn "Đang xử lý" bằng player mà không cần người dùng refresh. Không có Turbo thì poll <mark>GET /videos/:id/status</mark> mỗi 5 giây cũng được.
 
 #### File rất lớn và mạng chập chờn
 Direct upload của Active Storage là **một** request <mark>PUT</mark>. Với file vài GB trên mạng di động, rớt ở 95% là phải làm lại từ đầu. Hai cách xử lý:

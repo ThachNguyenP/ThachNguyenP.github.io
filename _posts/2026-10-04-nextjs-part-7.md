@@ -45,7 +45,7 @@ npx prisma migrate dev --name add_orders
 ```
 Hai điều đáng chú ý trong thiết kế:
 - <mark>@relation(fields: [orderId], references: [id])</mark>: <mark>OrderItem.orderId</mark> trỏ tới <mark>Order.id</mark>, Prisma tạo khóa ngoại trong database. Phía <mark>Order</mark> khai báo <mark>items OrderItem[]</mark> để truy vấn được <mark>order.items</mark>.
-- <mark>OrderItem.price</mark> là **giá lúc mua**, copy từ sản phẩm. Mai giá sản phẩm đổi, đơn cũ vẫn đúng. Bài 097 (DDD) đã nói về quyết định này.
+- <mark>OrderItem.price</mark> là **giá lúc mua**, copy từ sản phẩm. Mai giá sản phẩm đổi, đơn cũ vẫn đúng. [Bài 097](/ddd-part-4/) (DDD) đã nói về quyết định này.
 
 #### Bước 2: Luật validate bằng Zod
 ```sh
@@ -66,7 +66,7 @@ export type CheckoutInput = z.infer<typeof checkoutSchema>;
 ```
 Zod là thư viện mô tả "dữ liệu hợp lệ trông như thế nào" rồi kiểm tra một object bất kỳ theo mô tả đó. Mỗi luật kèm thông báo tiếng Việt. <mark>z.infer</mark> sinh luôn kiểu TypeScript từ schema, không phải viết type hai lần.
 
-Validate ở **server** là bắt buộc, vì form từ trình duyệt có thể bị sửa tùy ý (bài 086 trong series Bot & Abuse). Validate ở trình duyệt (<mark>required</mark>, <mark>pattern</mark>) chỉ là tiện cho người dùng, và ta cố tình tắt bằng <mark>noValidate</mark> ở bước 4 để thấy server hoạt động.
+Validate ở **server** là bắt buộc, vì form từ trình duyệt có thể bị sửa tùy ý ([bài 086](/bot-abuse-part-2/) trong series Bot & Abuse). Validate ở trình duyệt (<mark>required</mark>, <mark>pattern</mark>) chỉ là tiện cho người dùng, và ta cố tình tắt bằng <mark>noValidate</mark> ở bước 4 để thấy server hoạt động.
 
 #### Bước 3: Action đặt hàng
 ```ts
@@ -134,13 +134,13 @@ export async function placeOrder(prevState: CheckoutState, formData: FormData): 
   redirect(`/orders/${orderId}`);
 }
 ```
-Action này khác <mark>addToCart</mark> bài 143 ở một điểm: nó nhận **2 tham số** <mark>(prevState, formData)</mark> và **trả về** một object <mark>CheckoutState</mark>. Đó là dạng mà <mark>useActionState</mark> ở bước 4 cần: mỗi lần submit, action trả về trạng thái mới (lỗi gì, thông báo gì, giá trị đã nhập), form hiển thị trạng thái đó.
+Action này khác <mark>addToCart</mark> [bài 143](/nextjs-part-6/) ở một điểm: nó nhận **2 tham số** <mark>(prevState, formData)</mark> và **trả về** một object <mark>CheckoutState</mark>. Đó là dạng mà <mark>useActionState</mark> ở bước 4 cần: mỗi lần submit, action trả về trạng thái mới (lỗi gì, thông báo gì, giá trị đã nhập), form hiển thị trạng thái đó.
 
 Bốn bước trong action:
 1. <mark>safeParse</mark> không ném lỗi mà trả về <mark>{ success, data, error }</mark>. Gom <mark>issues</mark> thành map <mark>{ phone: "Số điện thoại..." }</mark> và trả về **kèm <mark>values</mark>** để form điền lại những gì người dùng đã gõ.
 2. Giỏ và giá đọc từ cookie + database, không tin bất cứ con số nào từ form.
-3. **Transaction**: trừ kho từng sản phẩm bằng <mark>updateMany</mark> với điều kiện <mark>stock &gt;= quantity</mark>. Nếu không đủ hàng, <mark>count</mark> là 0, ném lỗi, Prisma **rollback** toàn bộ: những sản phẩm đã trừ trước đó được trả lại, không có đơn nào được tạo. Đây chính là atomic update của bài 081: hai người cùng mua chiếc cuối cùng, chỉ một người thành công. Đơn và các dòng tạo trong một lệnh <mark>create</mark> lồng nhau.
-4. Chỉ khi mọi thứ xong: xóa giỏ, <mark>revalidatePath</mark> các trang sản phẩm vì tồn kho đã đổi (chúng là trang tĩnh, bài 141), rồi chuyển tới trang đơn.
+3. **Transaction**: trừ kho từng sản phẩm bằng <mark>updateMany</mark> với điều kiện <mark>stock &gt;= quantity</mark>. Nếu không đủ hàng, <mark>count</mark> là 0, ném lỗi, Prisma **rollback** toàn bộ: những sản phẩm đã trừ trước đó được trả lại, không có đơn nào được tạo. Đây chính là atomic update của [bài 081](/overselling/): hai người cùng mua chiếc cuối cùng, chỉ một người thành công. Đơn và các dòng tạo trong một lệnh <mark>create</mark> lồng nhau.
+4. Chỉ khi mọi thứ xong: xóa giỏ, <mark>revalidatePath</mark> các trang sản phẩm vì tồn kho đã đổi (chúng là trang tĩnh, [bài 141](/nextjs-part-4/)), rồi chuyển tới trang đơn.
 
 **Mẹo:** <mark>redirect()</mark> phải nằm **ngoài** <mark>try/catch</mark>. Nó hoạt động bằng cách ném một exception đặc biệt; đặt trong <mark>try</mark> thì <mark>catch</mark> của bạn sẽ nuốt mất nó và báo "Không đặt được hàng" dù đã đặt thành công. Lỗi này rất hay gặp.
 
@@ -259,7 +259,7 @@ export default function CheckoutForm() {
 ```
 <mark>useActionState(action, initialState)</mark> trả về 3 thứ: <mark>state</mark> (kết quả action lần gần nhất), <mark>formAction</mark> (gắn vào form), <mark>pending</mark> (đang gửi). Vòng đời: submit → action chạy ở server → trả về state mới → component vẽ lại với state đó. Không <mark>useState</mark> cho từng ô, không tự <mark>fetch</mark>, không tự quản lý loading.
 
-<mark>defaultValue={values.phone}</mark>: khi action trả lỗi, các ô điền lại giá trị đã nhập (không phải <mark>value=</mark>, vì ta không quản lý state từng phím gõ). <mark>aria-invalid</mark> vừa để CSS tô viền đỏ vừa để trình đọc màn hình biết ô đang lỗi. <mark>useFormStatus</mark> của bài 143 không cần nữa vì <mark>pending</mark> có sẵn.
+<mark>defaultValue={values.phone}</mark>: khi action trả lỗi, các ô điền lại giá trị đã nhập (không phải <mark>value=</mark>, vì ta không quản lý state từng phím gõ). <mark>aria-invalid</mark> vừa để CSS tô viền đỏ vừa để trình đọc màn hình biết ô đang lỗi. <mark>useFormStatus</mark> của [bài 143](/nextjs-part-6/) không cần nữa vì <mark>pending</mark> có sẵn.
 
 #### Bước 5: Trang checkout và trang đơn hàng
 ```tsx
@@ -467,7 +467,7 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
 ```
 <mark>include: { items: { include: { product: true } } }</mark>: lấy đơn kèm các dòng, mỗi dòng kèm sản phẩm, trong **một** truy vấn. Prisma tự JOIN. Không có N+1.
 
-Một lỗ hổng cố ý để lại: ai biết URL <mark>/orders/1</mark> đều xem được đơn số 1, kể cả số điện thoại và địa chỉ (IDOR, bài 092). Bài 145 sẽ gắn đơn với tài khoản và chỉ chủ đơn mới xem được.
+Một lỗ hổng cố ý để lại: ai biết URL <mark>/orders/1</mark> đều xem được đơn số 1, kể cả số điện thoại và địa chỉ (IDOR, [bài 092](/bot-abuse-part-8/)). [Bài 145](/nextjs-part-8/) sẽ gắn đơn với tài khoản và chỉ chủ đơn mới xem được.
 
 #### Build
 ```

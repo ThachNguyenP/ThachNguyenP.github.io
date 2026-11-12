@@ -277,7 +277,7 @@ $ bundle exec ruby bin/smoke.rb | tail -1
 Smoke test: 7/7 OK
 ```
 
-Với Puma nhiều worker, systemd hay Kubernetes, việc "bật lại" là tự động; test của bạn là đo **bao lâu** (giây) và **mất gì** (request đang dở). Bài 168 đã đo chuyện đó với gateway và nhiều instance.
+Với Puma nhiều worker, systemd hay Kubernetes, việc "bật lại" là tự động; test của bạn là đo **bao lâu** (giây) và **mất gì** (request đang dở). [Bài 168](/microservices-part-5/) đã đo chuyện đó với gateway và nhiều instance.
 
 #### Backup phải được restore thử
 Backup chưa restore thử thì chưa phải backup. Hai script, một cái tạo và kiểm tra bản sao lưu, một cái diễn tập khôi phục:
@@ -405,7 +405,7 @@ Một web app, bất kể ngôn ngữ, nên có:
 Trừ dòng đầu, tất cả đều hộp đen. Đó là lý do bạn có thể giữ chúng bằng Ruby cho một backend NestJS, hoặc viết chúng bằng Go cho một backend Rails: công cụ test và hệ thống được test không cần chung ngôn ngữ, chỉ cần chung hợp đồng.
 
 #### Mẹo và lỗi hay gặp
-- **Mọi lời gọi ra ngoài đều phải có timeout.** Không có timeout thì không có chịu lỗi: một dịch vụ treo kéo mọi thread của bạn treo theo (bài 167 đo chuyện này).
+- **Mọi lời gọi ra ngoài đều phải có timeout.** Không có timeout thì không có chịu lỗi: một dịch vụ treo kéo mọi thread của bạn treo theo ([bài 167](/microservices-part-4/) đo chuyện này).
 - Đừng gọi mạng **trong** transaction. Khóa ghi đang giữ + mạng chậm = cả app đứng.
 - Bù trừ phải **idempotent** và phải chạy được nhiều lần: nếu <mark>release</mark> bị gián đoạn giữa chừng, lần chạy sau phải không trả kho hai lần. Bài này chưa làm; đó là bài tập 1.
 - Healthz: **ghi thật**, **không fail theo phụ thuộc**, và **nhanh** (phụ thuộc kiểm tra với timeout 1 giây). Health check 5 giây làm load balancer tưởng app chết.

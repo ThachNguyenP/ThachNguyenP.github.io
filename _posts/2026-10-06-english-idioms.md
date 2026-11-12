@@ -202,7 +202,7 @@ Quy ước: **sb** = somebody, **sth** = something.
 
 #### Dùng idiom sao cho đúng
 - **Giữ nguyên từ ngữ.** Idiom là cụm cố định: *a piece of cake*, không phải ~~a slice of cake~~; *kill two birds with one stone*, không phải ~~two birds with one rock~~. Đổi một chữ là người nghe khựng lại.
-- **Chia động từ bình thường.** Phần cố định là hình ảnh, động từ vẫn chia theo thì (bài 174 tới 185): *she spilled the beans*, *he's been burning the midnight oil*, *we'll call it a day*.
+- **Chia động từ bình thường.** Phần cố định là hình ảnh, động từ vẫn chia theo thì ([bài 174](/english-tenses/) tới 185): *she spilled the beans*, *he's been burning the midnight oil*, *we'll call it a day*.
 - **Đúng ngữ cảnh.** Phần lớn idiom thuộc văn nói và email thân mật. Trong báo cáo, hợp đồng, bài luận học thuật, hãy nói thẳng (*very expensive* thay vì *costs an arm and a leg*). Trong email công việc bình thường, những idiom như *on the same page, up to speed, get straight to the point, the ball is in your court* hoàn toàn ổn và rất hay được dùng.
 - **Đừng rải idiom khắp nơi.** Một câu có hai idiom là nghe như đang diễn. Người bản xứ dùng idiom thưa thớt, đúng lúc; nhiều quá nghe không tự nhiên hơn mà kém tự nhiên đi.
 - **Học theo cụm, kèm giới từ.** *fed up **with***, *in hot water **with** sb*, *take sth **with** a grain of salt*, *jump **on** the bandwagon*. Sai giới từ là idiom gãy.

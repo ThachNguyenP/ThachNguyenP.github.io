@@ -1,15 +1,15 @@
 ---
 layout: post
-title:  "213. NestJS (Bài 8: Realtime với Socket.IO: gateway, xác thực JWT lúc bắt tay, room theo từng user)."
+title:  "052. NestJS (Bài 8: Realtime với Socket.IO: gateway, xác thực JWT lúc bắt tay, room theo từng user)."
 date:   2025-11-02 10:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Node, NestJS]
-image: assets/images/post_213/nestjs-socketio.png
+image: assets/images/post_052/nestjs-socketio.png
 ---
 Yêu cầu nghe rất bình thường: "Em mở app trên điện thoại đánh dấu task xong, trên laptop phải tự đổi theo, không phải F5". HTTP không làm được: server không thể gọi ngược client. Cần một kết nối hai chiều mở sẵn, tức **WebSocket**, và thư viện phổ biến nhất trên Node là **Socket.IO**. NestJS có sẵn khái niệm **Gateway** cho việc này. Bài này đẩy ba sự kiện <mark>task.created</mark>, <mark>task.updated</mark>, <mark>task.deleted</mark> tới **mọi thiết bị của đúng người đó**, và chỉ người đó.
 
-![Luồng realtime](/assets/images/post_213/realtime.png)
+![Luồng realtime](/assets/images/post_052/realtime.png)
 
 #### Hiểu trước khi code
 - **Gateway** là class đánh dấu <mark>@WebSocketGateway()</mark>. Nest tạo một Socket.IO server dùng chung cổng với HTTP. Gateway có thể lắng nghe tin nhắn từ client (<mark>@SubscribeMessage</mark>) và chủ động gửi đi (<mark>server.emit</mark>). Bài này chỉ cần chiều gửi đi.
@@ -265,7 +265,7 @@ node scripts/socket-client.mjs nolan Secret123 &   # thiết bị B
 node scripts/socket-client.mjs linh  Secret123 &   # linh
 
 # nolan tạo, cập nhật, xoá qua HTTP (token của nolan)
-curl -X POST   localhost:3100/tasks   ... -d '{"title":"Realtime","description":"bài 213"}'   # created #5
+curl -X POST   localhost:3100/tasks   ... -d '{"title":"Realtime","description":"bài 052"}'   # created #5
 curl -X PUT    localhost:3100/tasks/5 ... -d '{"status":"IN_PROGRESS"}'                        # [200]
 curl -X DELETE localhost:3100/tasks/5 ...                                                      # [200]
 ```
@@ -299,14 +299,14 @@ WARN [TasksGateway] rejected YxmkJ3Uk4QT3R4g6AAAD: jwt malformed
 - **Token hết hạn giữa chừng**: socket vẫn mở vì chỉ kiểm tra lúc bắt tay. App thật nên ngắt khi token hết hạn (đặt <mark>setTimeout</mark> theo <mark>exp</mark>) hoặc yêu cầu client kết nối lại định kỳ.
 - **Nhiều server (scale ngang)**: room chỉ tồn tại trong bộ nhớ của một process. Chạy hai bản API thì sự kiện ở server này không tới socket ở server kia; cần adapter Redis của Socket.IO (<mark>@socket.io/redis-adapter</mark>). Đây là lý do service phát sự kiện qua emitter: sau này thay emitter trong tiến trình bằng Redis pub/sub mà service không đổi.
 - **Listener ném lỗi**: với <mark>EventEmitter2</mark>, lỗi trong listener không làm request HTTP lỗi theo (sự kiện phát không đợi), nhưng hãy <mark>try/catch</mark> và log trong listener, kẻo lỗi biến mất.
-- **Dùng gateway cho cả chiều ngược (client gửi lên)**: <mark>@SubscribeMessage('task.create')</mark> được, nhưng giữ việc ghi dữ liệu ở HTTP để tận dụng Pipe, Guard, Filter của bài 212; WebSocket chỉ để đẩy thông báo.
+- **Dùng gateway cho cả chiều ngược (client gửi lên)**: <mark>@SubscribeMessage('task.create')</mark> được, nhưng giữ việc ghi dữ liệu ở HTTP để tận dụng Pipe, Guard, Filter của [bài 051](/nestjs-request-lifecycle/); WebSocket chỉ để đẩy thông báo.
 
 #### Checklist
 - Hai client cùng user đều nhận ba sự kiện; client user khác không nhận gì.
 - Token sai: client nhận <mark>error</mark> và bị ngắt; log server có <mark>rejected</mark>.
 - Tắt gateway (bỏ khỏi <mark>providers</mark>): HTTP vẫn chạy bình thường, chứng tỏ service không phụ thuộc gateway.
 
-Mã nguồn cuối bài: [post_213.zip](/assets/code/post_213.zip).
+Mã nguồn cuối bài: [post_052.zip](/assets/code/post_052.zip).
 
 #### Bài tập thêm
 - Thêm người nghe thứ hai: <mark>TaskAuditListener</mark> với <mark>@OnEvent('task.*')</mark> ghi một dòng log "user 1 updated task 5". Không sửa service.

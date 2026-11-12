@@ -232,7 +232,7 @@ func readJSON(r *http.Request, v any) error {
 ```
 - <mark>any</mark> là kiểu "bất kỳ" (tên khác của <mark>interface{}</mark>): <mark>writeJSON</mark> nhận struct, slice, map, gì cũng được, <mark>json.Encoder</mark> tự lo. Thứ tự <mark>Header().Set</mark> → <mark>WriteHeader</mark> → ghi body là bắt buộc; đặt header sau khi đã <mark>WriteHeader</mark> sẽ bị bỏ qua không báo lỗi.
 - Mọi lỗi đều có dạng <mark>{"error": "..."}</mark>: client (web, mobile) viết một hàm xử lý lỗi dùng cho mọi endpoint.
-- <mark>io.LimitReader(r.Body, 1&lt;&lt;20)</mark> chỉ đọc tối đa 1MB (<mark>1&lt;&lt;20</mark> là 2 mũ 20): ai gửi body 2GB cũng không làm server hết RAM. Bài 085-093 về bot và abuse có nói kỹ hơn vì sao mọi đầu vào đều phải có giới hạn.
+- <mark>io.LimitReader(r.Body, 1&lt;&lt;20)</mark> chỉ đọc tối đa 1MB (<mark>1&lt;&lt;20</mark> là 2 mũ 20): ai gửi body 2GB cũng không làm server hết RAM. [Bài 085](/bot-abuse/)-093 về bot và abuse có nói kỹ hơn vì sao mọi đầu vào đều phải có giới hạn.
 - <mark>DisallowUnknownFields</mark>: gửi trường không có trong struct là lỗi, giúp bắt sớm lỗi gõ sai tên (<mark>"interval"</mark> thay vì <mark>"interval_seconds"</mark>) thay vì lặng lẽ bỏ qua.
 - <mark>errors.As(err, &amp;syntaxErr)</mark> hỏi "trong chuỗi lỗi này có cái nào là <mark>*json.SyntaxError</mark> không, nếu có thì gán vào <mark>syntaxErr</mark>". Khác với <mark>errors.Is</mark> (so với một giá trị cụ thể), <mark>errors.As</mark> so **kiểu**, dùng khi lỗi có thêm thông tin cần đọc (ở đây là vị trí <mark>Offset</mark>).
 
@@ -283,7 +283,7 @@ func (s *Server) healthz(w http.ResponseWriter, r *http.Request) {
 
 **Mẫu route mới.** <mark>"GET /monitors/{id}"</mark> gồm method và đường dẫn có tham số. Gửi <mark>PUT /monitors</mark> là mux tự trả <mark>405 Method Not Allowed</mark>; đường dẫn không khớp gì thì 404. Tham số đọc bằng <mark>r.PathValue("id")</mark>. Đường dẫn khớp **chính xác** (không có dấu <mark>/</mark> cuối thừa), và mẫu cụ thể hơn thắng mẫu chung hơn.
 
-**Handler là method của <mark>*Server</mark>.** Mọi handler cần store và checker. Thay vì biến toàn cục (khó test, khó có hai server trong cùng test), gói chúng vào struct <mark>Server</mark> và handler là method; <mark>s.listMonitors</mark> là **method value**, tự mang theo <mark>s</mark>, truyền thẳng vào <mark>HandleFunc</mark>. Đây là cách tiêm phụ thuộc (dependency injection) của Go: không cần framework, chỉ là tham số của hàm <mark>New</mark>. Nếu bạn làm Next.js, bài 147 có Route Handler và middleware với ý tưởng tương tự.
+**Handler là method của <mark>*Server</mark>.** Mọi handler cần store và checker. Thay vì biến toàn cục (khó test, khó có hai server trong cùng test), gói chúng vào struct <mark>Server</mark> và handler là method; <mark>s.listMonitors</mark> là **method value**, tự mang theo <mark>s</mark>, truyền thẳng vào <mark>HandleFunc</mark>. Đây là cách tiêm phụ thuộc (dependency injection) của Go: không cần framework, chỉ là tham số của hàm <mark>New</mark>. Nếu bạn làm Next.js, [bài 147](/nextjs-part-10/) có Route Handler và middleware với ý tưởng tương tự.
 
 **<mark>Handler()</mark> trả về <mark>http.Handler</mark>**, không tự <mark>ListenAndServe</mark>. Nhờ vậy main quyết định cổng và cách chạy, còn test (bài 12) đưa thẳng handler này vào <mark>httptest.NewServer</mark> mà không cần cổng thật.
 
@@ -515,7 +515,7 @@ Nhiều tutorial kết thúc bằng một dòng <mark>http.ListenAndServe(":3000
 
 **Timeout.** <mark>http.Server</mark> mặc định chờ vô hạn. Một client mở kết nối rồi gửi header nhỏ giọt sẽ giữ goroutine mãi (tấn công Slowloris). <mark>ReadHeaderTimeout</mark> 5 giây cắt những kết nối như vậy. Thời gian xử lý cả request thì để context của từng handler lo.
 
-**Tắt êm (graceful shutdown).** Khi bạn deploy bản mới, Docker hay Kubernetes gửi <mark>SIGTERM</mark> cho tiến trình cũ. Nếu tiến trình chết ngay, mọi request đang xử lý dở nhận lỗi kết nối: người dùng đang bấm "Tạo monitor" thấy lỗi dù không làm gì sai. <mark>srv.Shutdown(ctx)</mark> làm đúng việc: ngừng nhận kết nối mới, chờ request đang chạy xong, hết 10 giây thì cắt. Bài 149 deploy Next.js cũng dựa vào cơ chế này của nền tảng; với Go bạn tự viết và hiểu nó.
+**Tắt êm (graceful shutdown).** Khi bạn deploy bản mới, Docker hay Kubernetes gửi <mark>SIGTERM</mark> cho tiến trình cũ. Nếu tiến trình chết ngay, mọi request đang xử lý dở nhận lỗi kết nối: người dùng đang bấm "Tạo monitor" thấy lỗi dù không làm gì sai. <mark>srv.Shutdown(ctx)</mark> làm đúng việc: ngừng nhận kết nối mới, chờ request đang chạy xong, hết 10 giây thì cắt. [Bài 149](/nextjs-part-12/) deploy Next.js cũng dựa vào cơ chế này của nền tảng; với Go bạn tự viết và hiểu nó.
 
 Cách ghép: <mark>ListenAndServe</mark> **chặn** cho tới khi server dừng, nên phải chạy trong goroutine và báo kết quả qua channel <mark>errCh</mark> (buffer 1 để goroutine gửi xong là thoát, không chờ ai nhận). <mark>signal.NotifyContext</mark> (bài 3) cho một context bị hủy khi nhận Ctrl+C hoặc <mark>SIGTERM</mark>. <mark>select</mark> chờ cái nào tới trước: server lỗi (cổng bận chẳng hạn) thì trả lỗi; tín hiệu tắt thì đi vào <mark>Shutdown</mark>.
 

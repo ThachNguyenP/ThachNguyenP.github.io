@@ -40,7 +40,7 @@ pricing
         │   └── feature × n   có dấu ✓ phía trước
         └── btn
 ```
-Câu hỏi tách: 3 gói giống nhau về cấu trúc, khác về nội dung và một gói được nhấn mạnh → một block <mark>plan</mark> với modifier <mark>plan--featured</mark>. Nút tái sử dụng từ bài 130.
+Câu hỏi tách: 3 gói giống nhau về cấu trúc, khác về nội dung và một gói được nhấn mạnh → một block <mark>plan</mark> với modifier <mark>plan--featured</mark>. Nút tái sử dụng từ [bài 130](/html-css-practice-part-2/).
 
 #### Bước 2: Đặt tên
 
@@ -144,7 +144,7 @@ Mở trang
 **Mẹo:** viết HTML cho **một** gói trước, kiểm tra kỹ, rồi mới copy thành 3 và sửa nội dung. Copy sớm là sửa lỗi 3 lần.
 
 #### Bước 4: Layout
-Token và reset giống bài 130 (thêm <mark>--color-success</mark> cho badge xanh), chỉ liệt kê phần mới
+Token và reset giống [bài 130](/html-css-practice-part-2/) (thêm <mark>--color-success</mark> cho badge xanh), chỉ liệt kê phần mới
 ```css
 /* ===== 1. Token & reset ===== */
 :root {

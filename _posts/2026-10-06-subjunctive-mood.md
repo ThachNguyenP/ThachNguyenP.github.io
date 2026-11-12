@@ -30,7 +30,7 @@ Chú ý: <mark>suggest</mark> và <mark>recommend</mark> **không** đi với <m
 
 #### Giả định quá khứ: were cho mọi ngôi
 <mark>were</mark> (không <mark>was</mark>) cho *I/he/she/it* khi nói về điều không có thật ở hiện tại:
-- If I **were** you, I'd apologise. (bài 197)
+- If I **were** you, I'd apologise. ([bài 197](/conditional-sentences/))
 - I wish he **were** here.
 - She talks as if she **were** the boss.
 - Suppose it **were** true. / If only I **were** taller.

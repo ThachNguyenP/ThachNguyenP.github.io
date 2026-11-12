@@ -36,7 +36,7 @@ GET /products/_search
 5  1.45  Điện thoại Xiaomi Redmi Note 14
 6  1.23  Sạc nhanh Samsung 45W
 ```
-Gõ không dấu vẫn ra (nhờ analyzer bài 106), và sản phẩm khớp đủ 3 từ xếp đầu tiên. Số bên cạnh là <mark>_score</mark>, độ liên quan.
+Gõ không dấu vẫn ra (nhờ analyzer [bài 106](/elasticsearch-part-2/)), và sản phẩm khớp đủ 3 từ xếp đầu tiên. Số bên cạnh là <mark>_score</mark>, độ liên quan.
 
 #### multi_match và boost
 Tìm trên nhiều field cùng lúc, và cho field quan trọng hơn **trọng số cao hơn**: khớp ở tên quan trọng gấp 3 lần khớp ở mô tả.
@@ -228,7 +228,7 @@ Vài điểm đáng chú ý:
 #### Phân trang
 <mark>from</mark>/<mark>size</mark> có giới hạn: <mark>from + size</mark> không được vượt quá **10.000**. Lý do: muốn lấy kết quả thứ 10.000, mỗi shard phải sắp xếp 10.000 kết quả đầu rồi gửi về để gộp lại, rất tốn.
 
-Với giao diện người dùng thì đây không phải vấn đề, không ai lật tới trang 400. Chỉ cần giới hạn số trang tối đa. Nếu cần duyệt **toàn bộ** kết quả (xuất file, infinite scroll), dùng <mark>search_after</mark>, sẽ nói ở bài 109.
+Với giao diện người dùng thì đây không phải vấn đề, không ai lật tới trang 400. Chỉ cần giới hạn số trang tối đa. Nếu cần duyệt **toàn bộ** kết quả (xuất file, infinite scroll), dùng <mark>search_after</mark>, sẽ nói ở [bài 109](/elasticsearch-part-5/).
 
 #### Tóm tắt
 - <mark>match</mark>/<mark>multi_match</mark> cho ô tìm kiếm, boost field quan trọng với <mark>^</mark>.

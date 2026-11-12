@@ -7,7 +7,7 @@ categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_075/rails-api-2fa.png
 ---
-Ở bài 041 tôi đã có một bài về 2FA cho Rails dạng web (session, view). Bài này làm lại cho **Rails API** (FE/Mobile gọi vào), và tận dụng các tính năng mới của Rails 8 để code gọn và an toàn hơn.
+Ở [bài 041](/rails-2fa/) tôi đã có một bài về 2FA cho Rails dạng web (session, view). Bài này làm lại cho **Rails API** (FE/Mobile gọi vào), và tận dụng các tính năng mới của Rails 8 để code gọn và an toàn hơn.
 
 #### Authenticator app hoạt động thế nào
 Các app như Google Authenticator, Microsoft Authenticator, 1Password... đều dùng chuẩn **TOTP** (Time-based One-Time Password):

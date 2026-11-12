@@ -75,7 +75,7 @@ Phát âm đuôi <mark>-s</mark> cũng có ba cách, và người Việt hay b�
 Trạng từ tần suất: <mark>always, usually, often, sometimes, rarely, never</mark> (đứng **trước** động từ thường, **sau** <mark>be</mark>: *She **is always** late.* / *She **always comes** late.*). Cụm chỉ lặp lại: <mark>every day/week/year</mark>, <mark>once a week</mark>, <mark>on Mondays</mark>, <mark>in the morning</mark>.
 
 #### So sánh với thì dễ nhầm
-**Hiện tại đơn vs. Hiện tại tiếp diễn** (bài 175) là cặp đầu tiên cần tách bạch, vì tiếng Việt dùng "đang" cho cả hai trường hợp mà tiếng Anh thì không:
+**Hiện tại đơn vs. Hiện tại tiếp diễn** ([bài 175](/english-tenses-part-2/)) là cặp đầu tiên cần tách bạch, vì tiếng Việt dùng "đang" cho cả hai trường hợp mà tiếng Anh thì không:
 
 | | Present Simple | Present Continuous |
 |---|---|---|
@@ -86,7 +86,7 @@ Trạng từ tần suất: <mark>always, usually, often, sometimes, rarely, neve
 
 Hai câu hỏi cuối là ví dụ kinh điển: *What do you do?* hỏi nghề nghiệp, *What are you doing?* hỏi đang làm gì. Trả lời nhầm là chuyện thường gặp.
 
-**Hiện tại đơn vs. Tương lai đơn** cho lịch trình: *The meeting **is** at 3 pm* (lịch cố định) vs. *I **will be** there at 3* (ý định/lời hứa của tôi). Bài 182 nói kỹ hơn.
+**Hiện tại đơn vs. Tương lai đơn** cho lịch trình: *The meeting **is** at 3 pm* (lịch cố định) vs. *I **will be** there at 3* (ý định/lời hứa của tôi). [Bài 182](/english-tenses-part-9/) nói kỹ hơn.
 
 #### Lỗi người Việt hay mắc
 - **Quên <mark>-s</mark>** ở ngôi thứ ba: ~~She work here~~. Lỗi này hầu như không gây hiểu lầm nhưng lộ ngay trình độ. Mẹo: mỗi khi chủ ngữ là *he/she/it* hoặc một người, một vật, tự hỏi "đã thêm s chưa".
@@ -114,4 +114,4 @@ Chọn dạng đúng rồi bôi đen để xem đáp án.
 - Hiện tại đơn = **sự thật và thói quen**, không phải "đang xảy ra".
 - Ngôi thứ ba số ít: động từ thêm <mark>-s/-es</mark>; phủ định và câu hỏi dùng <mark>do/does</mark> và động từ trở về nguyên mẫu.
 - Không dùng <mark>will</mark> sau <mark>when/if/until...</mark> khi nói tương lai.
-- Bài 175: hiện tại tiếp diễn, và vì sao *I'm loving it* của McDonald's là cố tình sai ngữ pháp.
+- [Bài 175](/english-tenses-part-2/): hiện tại tiếp diễn, và vì sao *I'm loving it* của McDonald's là cố tình sai ngữ pháp.

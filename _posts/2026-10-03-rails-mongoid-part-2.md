@@ -138,6 +138,6 @@ Theo kinh nghiệm của tôi:
 - Cần transaction chặt chẽ: tiền, thanh toán, kho hàng.
 - Cần report, thống kê bằng SQL.
 
-Nếu chỉ có **một vài field** linh hoạt, thì PostgreSQL với <mark>jsonb</mark> (bài 039 - Json Field) thường là đủ, không cần thêm hẳn một database mới. Còn với các dự án Rails, đa số các gem đều viết cho ActiveRecord trước, nên trước khi chọn Mongoid, các bro nên kiểm tra các gem mình cần có hỗ trợ Mongoid không (Devise, Pundit, Kaminari với <mark>kaminari-mongoid</mark> thì có).
+Nếu chỉ có **một vài field** linh hoạt, thì PostgreSQL với <mark>jsonb</mark> ([bài 039](/json-field/) - Json Field) thường là đủ, không cần thêm hẳn một database mới. Còn với các dự án Rails, đa số các gem đều viết cho ActiveRecord trước, nên trước khi chọn Mongoid, các bro nên kiểm tra các gem mình cần có hỗ trợ Mongoid không (Devise, Pundit, Kaminari với <mark>kaminari-mongoid</mark> thì có).
 
 Vậy là đủ để các bro bắt đầu một dự án Rails với MongoDB rồi.

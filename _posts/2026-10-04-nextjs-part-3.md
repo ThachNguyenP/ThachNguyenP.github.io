@@ -10,7 +10,7 @@ image: assets/images/post_140/nextjs-components.png
 Đây là khái niệm quan trọng nhất của Next.js hiện đại, và cũng là thứ làm người mới rối nhất: có **hai loại component**, một loại chạy trên server, một loại chạy trong trình duyệt. Bài này làm rõ bằng 3 tính năng nhỏ: menu có mục đang chọn, menu di động bấm mở, và nút chọn số lượng ở trang sản phẩm.
 
 #### Hai loại component
-Mọi component trong <mark>app/</mark> mặc định là **Server Component**: hàm chạy trên server (hoặc lúc build), trả về HTML, và **JavaScript của nó không được gửi tới trình duyệt**. Đó là lý do bài 138 thấy trang của bạn tốn <mark>0 B</mark> JavaScript.
+Mọi component trong <mark>app/</mark> mặc định là **Server Component**: hàm chạy trên server (hoặc lúc build), trả về HTML, và **JavaScript của nó không được gửi tới trình duyệt**. Đó là lý do [bài 138](/nextjs/) thấy trang của bạn tốn <mark>0 B</mark> JavaScript.
 
 Server Component làm được mọi thứ không cần tương tác: đọc database, đọc file, gọi API bí mật (có API key), <mark>async/await</mark>. Nhưng nó **không** làm được những thứ chỉ có ở trình duyệt: <mark>onClick</mark>, <mark>useState</mark>, <mark>useEffect</mark>, <mark>window</mark>, <mark>localStorage</mark>.
 
@@ -128,7 +128,7 @@ export default function NavLinks() {
 Những thứ React cơ bản trong file này, nếu bạn chưa học React:
 - <mark>useState(false)</mark> tạo một **state**: giá trị <mark>open</mark> và hàm <mark>setOpen</mark> để đổi nó. Mỗi lần gọi <mark>setOpen</mark>, React chạy lại hàm component và vẽ lại phần thay đổi. Đây là cách duy nhất để giao diện "nhớ" gì đó giữa các lần bấm; dùng biến thường sẽ bị reset mỗi lần render.
 - <mark>onClick={() => setOpen(!open)}</mark>: hàm chạy khi bấm. Phải truyền **hàm** (<mark>() =&gt; ...</mark>), không phải kết quả gọi hàm.
-- <mark>className={open ? styles.open : ""}</mark>: thêm class theo điều kiện; CSS làm phần hiện/ẩn. Cùng cách nghĩ với menu checkbox ở bài 132, chỉ là state nằm trong JavaScript thay vì checkbox.
+- <mark>className={open ? styles.open : ""}</mark>: thêm class theo điều kiện; CSS làm phần hiện/ẩn. Cùng cách nghĩ với menu checkbox ở [bài 132](/html-css-practice-part-4/), chỉ là state nằm trong JavaScript thay vì checkbox.
 - <mark>usePathname()</mark> trả về <mark>"/products/galaxy-s24"</mark>; <mark>startsWith</mark> để link "Sản phẩm" vẫn sáng khi đang ở trang chi tiết.
 
 Header vẫn là Server Component, chỉ **nhúng** Client Component vào
@@ -280,7 +280,7 @@ import AddToCart from "@/components/add-to-cart";
 ```
 ![Trang sản phẩm với nút thêm vào giỏ](/assets/images/post_140/product-add.jpg "Bộ chọn số lượng là Client Component")
 
-Bấm +/−, số đổi ngay không cần server. Bấm "Thêm vào giỏ", dòng thông báo hiện. Bài 143 sẽ thay <mark>setMessage</mark> bằng việc lưu giỏ hàng thật trên server.
+Bấm +/−, số đổi ngay không cần server. Bấm "Thêm vào giỏ", dòng thông báo hiện. [Bài 143](/nextjs-part-6/) sẽ thay <mark>setMessage</mark> bằng việc lưu giỏ hàng thật trên server.
 
 **Props từ server sang client phải là dữ liệu thuần**: chuỗi, số, boolean, mảng, object đơn giản. Ở đây truyền <mark>productName</mark> và <mark>stock</mark> chứ không truyền cả object <mark>product</mark> (cũng được, vì nó là object thuần) và tuyệt đối không truyền **hàm** hay instance class. Lý do: props phải được **serialize** thành JSON để gửi qua mạng tới trình duyệt.
 
@@ -295,7 +295,7 @@ Xem lại kết quả build
 ```
 └ ● /products/[slug]               643 B         123 kB
 ```
-Trang sản phẩm giờ tốn <mark>643 B</mark> JavaScript riêng (so với <mark>0 B</mark> ở bài 139): đó chính là <mark>AddToCart</mark> và <mark>NavLinks</mark>. Mọi thứ khác của trang (tên, giá, mô tả) vẫn là HTML thuần. Hãy giữ thói quen nhìn cột này: nó cho biết bạn đang đẩy bao nhiêu code xuống điện thoại người dùng.
+Trang sản phẩm giờ tốn <mark>643 B</mark> JavaScript riêng (so với <mark>0 B</mark> ở [bài 139](/nextjs-part-2/)): đó chính là <mark>AddToCart</mark> và <mark>NavLinks</mark>. Mọi thứ khác của trang (tên, giá, mô tả) vẫn là HTML thuần. Hãy giữ thói quen nhìn cột này: nó cho biết bạn đang đẩy bao nhiêu code xuống điện thoại người dùng.
 
 #### Ba lỗi hay gặp
 1. **Đặt <mark>"use client"</mark> ở layout hoặc trang**: mọi thứ bên dưới thành client, mất hết lợi ích. Chỉ đặt ở component lá.
@@ -313,4 +313,4 @@ Mã nguồn cuối bài: [post_140.zip](/assets/code/post_140.zip).
 #### Bài tập thêm
 - Thêm nút "Lên đầu trang" hiện khi cuộn xuống quá 300px (cần <mark>useEffect</mark> lắng nghe <mark>scroll</mark>, và chỉ chạy ở trình duyệt).
 - Làm <mark>AddToCart</mark> nhận thêm prop <mark>price</mark> và hiển thị tổng tiền <mark>quantity × price</mark> cập nhật theo số lượng.
-- Tạo component <mark>&lt;ThemeToggle /&gt;</mark> đổi <mark>data-theme</mark> trên <mark>html</mark> (bài 137), lưu lựa chọn vào <mark>localStorage</mark> trong <mark>useEffect</mark>.
+- Tạo component <mark>&lt;ThemeToggle /&gt;</mark> đổi <mark>data-theme</mark> trên <mark>html</mark> ([bài 137](/html-css-practice-part-9/)), lưu lựa chọn vào <mark>localStorage</mark> trong <mark>useEffect</mark>.

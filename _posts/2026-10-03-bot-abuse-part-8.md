@@ -15,7 +15,7 @@ Bài này về 2 vấn đề liên quan tới việc dữ liệu bị lấy ra n
 Cần nói trước: dữ liệu đã **công khai** thì không thể chặn scraping hoàn toàn. Người thật xem được thì bot cũng xem được. Mục tiêu là làm cho việc scrape **chậm, tốn kém và dễ bị phát hiện**.
 
 **1. Rate limit và giới hạn page size**
-Rack::Attack ở bài 087 là lớp đầu tiên. Ngoài ra, đừng để API trả về quá nhiều dữ liệu trong một lần
+Rack::Attack ở [bài 087](/bot-abuse-part-3/) là lớp đầu tiên. Ngoài ra, đừng để API trả về quá nhiều dữ liệu trong một lần
 ```ruby
 # app/controllers/products_controller.rb
 
@@ -51,7 +51,7 @@ end
 <mark>id</mark> vẫn được dùng bên trong cho foreign key, chỉ có <mark>public_id</mark> được đưa ra ngoài. Cách khác là dùng UUID làm primary key ngay từ đầu.
 
 **3. Chỉ trả về những gì cần thiết**
-Đây là lỗi rất phổ biến: API trả về cả object user, gồm email, số điện thoại, ngày sinh, trong khi FE chỉ hiển thị tên và avatar. Dùng serializer hoặc Entity (bài 013) để chỉ expose những field thật sự cần. Thông tin chi tiết thì bắt buộc đăng nhập mới xem được.
+Đây là lỗi rất phổ biến: API trả về cả object user, gồm email, số điện thoại, ngày sinh, trong khi FE chỉ hiển thị tên và avatar. Dùng serializer hoặc Entity ([bài 013](/ruby-grape-api-part-3/)) để chỉ expose những field thật sự cần. Thông tin chi tiết thì bắt buộc đăng nhập mới xem được.
 
 **4. Honeypot link**
 Đặt một link ẩn mà người thật không nhìn thấy, nhưng bot scrape thì sẽ đi theo. Ai vào link đó thì gần như chắc chắn là bot.
@@ -70,7 +70,7 @@ class TrapsController < ApplicationController
   end
 end
 ```
-Nhớ thêm đường dẫn này vào <mark>robots.txt</mark> với <mark>Disallow</mark>, để Google và các bot đàng hoàng không đi vào và bị chặn nhầm. Blocklist ở bài 087 sẽ chặn các IP này.
+Nhớ thêm đường dẫn này vào <mark>robots.txt</mark> với <mark>Disallow</mark>, để Google và các bot đàng hoàng không đi vào và bị chặn nhầm. Blocklist ở [bài 087](/bot-abuse-part-3/) sẽ chặn các IP này.
 
 **5. robots.txt và điều khoản sử dụng**
 <mark>robots.txt</mark> chỉ là lời đề nghị, bot xấu sẽ không tuân theo. Nhưng nó giúp chặn các bot đàng hoàng, ví dụ các bot thu thập dữ liệu AI

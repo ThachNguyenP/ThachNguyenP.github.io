@@ -26,7 +26,7 @@ Các kiểu khác hay dùng: <mark>integer</mark>, <mark>long</mark>, <mark>floa
 #### Đừng dựa vào dynamic mapping
 Bài trước, Elasticsearch tự đoán kiểu cho chúng ta. Nó đoán chuỗi là <mark>text</mark> kèm thêm một field con <mark>keyword</mark>, tốn gấp đôi chỗ. Tệ hơn, field đầu tiên nhận giá trị <mark>"123"</mark> sẽ bị đoán là <mark>text</mark>, sau này muốn lọc theo khoảng số thì không được.
 
-Và quan trọng nhất: **mapping của một field đã tạo thì không sửa được**. Muốn đổi phải tạo index mới và đưa lại dữ liệu vào (bài 107 có cách làm không downtime).
+Và quan trọng nhất: **mapping của một field đã tạo thì không sửa được**. Muốn đổi phải tạo index mới và đưa lại dữ liệu vào ([bài 107](/elasticsearch-part-3/) có cách làm không downtime).
 
 Vì vậy, luôn **khai báo mapping trước**, và đặt <mark>"dynamic": "strict"</mark>: gửi lên field lạ thì báo lỗi, thay vì âm thầm tạo field mới.
 
@@ -70,10 +70,10 @@ GET /products_v1/_analyze
 ```
 Giờ khách gõ "dien thoai" hay "điện thoại" đều khớp. Tại sao giữ bản gốc? Vì khi khách gõ **có dấu**, ví dụ "bàn", thì sản phẩm "Bàn làm việc" nên xếp trên "Bán lẻ ...". Có bản gốc, "bàn" khớp cả <mark>bàn</mark> lẫn <mark>ban</mark> nên điểm cao hơn "bán" chỉ khớp <mark>ban</mark>.
 
-Lưu ý: tiếng Việt có nhiều từ ghép ("điện thoại", "máy tính"), mà tokenizer <mark>standard</mark> tách theo khoảng trắng nên "điện thoại" thành 2 từ riêng. Trong thực tế với tìm kiếm sản phẩm, điều này gần như không thành vấn đề, vì query <mark>match_phrase</mark> hoặc tăng điểm cho cụm từ ở bài 108 sẽ xử lý. Nếu cần tách từ tiếng Việt chuẩn hơn, có thể tìm hiểu plugin <mark>elasticsearch-analysis-vietnamese</mark>, nhưng nó phải cài vào Elasticsearch và kén version, tôi thường không dùng.
+Lưu ý: tiếng Việt có nhiều từ ghép ("điện thoại", "máy tính"), mà tokenizer <mark>standard</mark> tách theo khoảng trắng nên "điện thoại" thành 2 từ riêng. Trong thực tế với tìm kiếm sản phẩm, điều này gần như không thành vấn đề, vì query <mark>match_phrase</mark> hoặc tăng điểm cho cụm từ ở [bài 108](/elasticsearch-part-4/) sẽ xử lý. Nếu cần tách từ tiếng Việt chuẩn hơn, có thể tìm hiểu plugin <mark>elasticsearch-analysis-vietnamese</mark>, nhưng nó phải cài vào Elasticsearch và kén version, tôi thường không dùng.
 
 #### Multi-fields
-Một field có thể được index theo **nhiều cách cùng lúc**. Tên sản phẩm cần: tìm full-text, sắp xếp theo ABC, và autocomplete (bài 110)
+Một field có thể được index theo **nhiều cách cùng lúc**. Tên sản phẩm cần: tìm full-text, sắp xếp theo ABC, và autocomplete ([bài 110](/elasticsearch-part-6/))
 ```json
 "name": {
   "type": "text",
@@ -91,7 +91,7 @@ Một field có thể được index theo **nhiều cách cùng lúc**. Tên s�
 Gửi lên một giá trị <mark>name</mark>, Elasticsearch tạo ra 3 field: <mark>name</mark>, <mark>name.raw</mark>, <mark>name.autocomplete</mark>.
 
 #### Mapping hoàn chỉnh
-Đặt vào code Ruby để dùng ở bài sau. Lưu ý field <mark>id</mark>: Elasticsearch 9 không cho sắp xếp theo <mark>_id</mark>, nên lưu thêm id dạng số để làm tiêu chí phụ khi sắp xếp (bài 109).
+Đặt vào code Ruby để dùng ở bài sau. Lưu ý field <mark>id</mark>: Elasticsearch 9 không cho sắp xếp theo <mark>_id</mark>, nên lưu thêm id dạng số để làm tiêu chí phụ khi sắp xếp ([bài 109](/elasticsearch-part-5/)).
 ```ruby
 # app/search/product_index.rb
 

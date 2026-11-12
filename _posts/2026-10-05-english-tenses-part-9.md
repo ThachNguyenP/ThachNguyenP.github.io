@@ -44,7 +44,7 @@ Mọi ngôi đều <mark>will</mark> + nguyên mẫu, không <mark>to</mark>, kh
 - I'**ll be** 40 next year.
 
 **5. Vế chính của câu điều kiện loại 1** và sau mệnh đề thời gian.
-- If it rains, we'**ll stay** home. (Vế <mark>if</mark> dùng hiện tại đơn, bài 174.)
+- If it rains, we'**ll stay** home. (Vế <mark>if</mark> dùng hiện tại đơn, [bài 174](/english-tenses/).)
 - I'**ll call** you when I get there.
 
 #### will vs. be going to
@@ -65,8 +65,8 @@ Hai câu sau đây cùng dịch là "tôi sẽ học tiếng Nhật", nhưng ngh
 Khi ai đó hỏi về kế hoạch của bạn (*What are you going to do this summer?*), trả lời bằng <mark>will</mark> nghe như bạn chưa hề nghĩ tới. Trong văn nói, <mark>be going to</mark> đọc nhanh thành *gonna*; hiểu được là đủ, viết thì đừng.
 
 #### Bốn cách nói tương lai, xếp theo mức "chắc"
-1. **Hiện tại đơn**: lịch trình cố định, thời gian biểu. *The train **leaves** at 6.* (bài 174)
-2. **Hiện tại tiếp diễn**: sắp xếp đã chốt với người khác, có thời gian. *I'**m meeting** Linh at 7.* (bài 175)
+1. **Hiện tại đơn**: lịch trình cố định, thời gian biểu. *The train **leaves** at 6.* ([bài 174](/english-tenses/))
+2. **Hiện tại tiếp diễn**: sắp xếp đã chốt với người khác, có thời gian. *I'**m meeting** Linh at 7.* ([bài 175](/english-tenses-part-2/))
 3. **be going to**: ý định cá nhân, hoặc dự đoán có bằng chứng. *I'**m going to meet** Linh soon.*
 4. **will**: quyết định tức thì, dự đoán theo ý kiến, hứa hẹn. *I'**ll meet** Linh sometime.*
 
@@ -80,9 +80,9 @@ Hiện tại tiếp diễn và <mark>be going to</mark> gần nhau và nhiều k
 - The meeting **starts** at 9. (Lịch.) / I'**ll be** there at 9. (Tôi hứa.)
 - Và tuyệt đối không <mark>will</mark> sau <mark>when, if, until, as soon as, before, after</mark>: *I'll text you when I **arrive**.*
 
-**Tương lai đơn vs. Tương lai tiếp diễn** (bài 183): *I'll work tomorrow* (quyết định/dự đoán) vs. *I'll be working at 9 tomorrow* (vào lúc 9 giờ đang làm dở).
+**Tương lai đơn vs. Tương lai tiếp diễn** ([bài 183](/english-tenses-part-10/)): *I'll work tomorrow* (quyết định/dự đoán) vs. *I'll be working at 9 tomorrow* (vào lúc 9 giờ đang làm dở).
 
-**Tương lai đơn vs. Tương lai hoàn thành** (bài 184): *I'll finish the report tomorrow* vs. *I'll have finished the report by tomorrow* (xong trước hạn).
+**Tương lai đơn vs. Tương lai hoàn thành** ([bài 184](/english-tenses-part-11/)): *I'll finish the report tomorrow* vs. *I'll have finished the report by tomorrow* (xong trước hạn).
 
 #### Lỗi người Việt hay mắc
 - **<mark>will</mark> cho mọi câu tương lai.** Lỗi không sai ngữ pháp, nhưng khiến bạn nghe như chưa bao giờ có kế hoạch gì. Hỏi mình: đã quyết chưa? Đã sắp xếp chưa? Có bằng chứng không? Có thì không dùng <mark>will</mark>.
@@ -110,4 +110,4 @@ Hiện tại tiếp diễn và <mark>be going to</mark> gần nhau và nhiều k
 - <mark>will + V</mark>: quyết định *tại chỗ*, dự đoán *theo ý kiến*, hứa hẹn, đề nghị, sự thật tương lai, vế chính điều kiện loại 1.
 - <mark>be going to</mark>: ý định *có sẵn*, dự đoán *có bằng chứng*. Hiện tại tiếp diễn: sắp xếp đã chốt. Hiện tại đơn: lịch trình.
 - Không <mark>will</mark> sau <mark>when/if/until</mark>. Quá khứ của <mark>will</mark> là <mark>would</mark>.
-- Bài 183: tương lai tiếp diễn, và cách dùng nó để hỏi han cho lịch sự.
+- [Bài 183](/english-tenses-part-10/): tương lai tiếp diễn, và cách dùng nó để hỏi han cho lịch sự.

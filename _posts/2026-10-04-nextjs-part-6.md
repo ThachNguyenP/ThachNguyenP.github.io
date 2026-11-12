@@ -7,7 +7,7 @@ categories: [Coding]
 tags: [Javascript, Next.js]
 image: assets/images/post_143/nextjs-server-action.png
 ---
-Nút "Thêm vào giỏ" ở bài 140 mới chỉ đổi state trong trình duyệt. Bài này làm giỏ hàng thật: thêm, sửa số lượng, xóa, lưu lại để tải lại trang vẫn còn. Công cụ là **Server Action**, cách Next.js xử lý form mà không cần viết API, và **cookie** để lưu giỏ của người chưa đăng nhập.
+Nút "Thêm vào giỏ" ở [bài 140](/nextjs-part-3/) mới chỉ đổi state trong trình duyệt. Bài này làm giỏ hàng thật: thêm, sửa số lượng, xóa, lưu lại để tải lại trang vẫn còn. Công cụ là **Server Action**, cách Next.js xử lý form mà không cần viết API, và **cookie** để lưu giỏ của người chưa đăng nhập.
 
 #### Kết quả cuối bài
 ![Trang giỏ hàng](/assets/images/post_143/cart.jpg "Giỏ hàng với 2 sản phẩm")
@@ -30,7 +30,7 @@ Khi submit, trình duyệt gửi POST tới Next.js, Next.js gọi đúng hàm �
 Quy ước: đặt các action vào file riêng có <mark>"use server"</mark> ở đầu, để cả Server Component lẫn Client Component đều import được.
 
 #### Lưu giỏ hàng ở đâu
-Người dùng chưa đăng nhập (bài 145 mới có tài khoản). Hai lựa chọn: lưu trong database kèm một mã phiên, hoặc lưu trong **cookie**. Cookie đơn giản hơn nhiều cho giỏ nhỏ: <mark>{ "galaxy-s24": 2, "flip-7": 1 }</mark> chỉ vài chục byte, giới hạn 4KB của cookie thừa sức. Chỉ lưu **slug và số lượng**, giá luôn đọc lại từ database lúc hiển thị, để người dùng không sửa cookie mà đổi được giá.
+Người dùng chưa đăng nhập ([bài 145](/nextjs-part-8/) mới có tài khoản). Hai lựa chọn: lưu trong database kèm một mã phiên, hoặc lưu trong **cookie**. Cookie đơn giản hơn nhiều cho giỏ nhỏ: <mark>{ "galaxy-s24": 2, "flip-7": 1 }</mark> chỉ vài chục byte, giới hạn 4KB của cookie thừa sức. Chỉ lưu **slug và số lượng**, giá luôn đọc lại từ database lúc hiển thị, để người dùng không sửa cookie mà đổi được giá.
 
 #### Bước 1: Đọc và ghi giỏ
 ```ts
@@ -121,7 +121,7 @@ export async function removeFromCart(formData: FormData) {
 }
 ```
 - <mark>"use server"</mark> ở đầu file: **mọi** hàm export trong file là Server Action.
-- Action nhận <mark>FormData</mark>, đọc field bằng <mark>formData.get("tên")</mark>. Giá trị luôn là chuỗi (hoặc file), nên phải <mark>Number()</mark>; và vì dữ liệu từ người dùng có thể là bất kỳ gì, <mark>|| 1</mark> và <mark>Math.max(1, ...)</mark> chặn số âm hay chữ. Bài 144 sẽ validate nghiêm túc hơn với Zod.
+- Action nhận <mark>FormData</mark>, đọc field bằng <mark>formData.get("tên")</mark>. Giá trị luôn là chuỗi (hoặc file), nên phải <mark>Number()</mark>; và vì dữ liệu từ người dùng có thể là bất kỳ gì, <mark>|| 1</mark> và <mark>Math.max(1, ...)</mark> chặn số âm hay chữ. [Bài 144](/nextjs-part-7/) sẽ validate nghiêm túc hơn với Zod.
 - <mark>redirect("/cart")</mark>: sau khi thêm, chuyển sang trang giỏ. <mark>redirect</mark> ném exception đặc biệt giống <mark>notFound</mark>, không cần <mark>return</mark>.
 - <mark>revalidatePath("/cart")</mark>: báo Next.js trang <mark>/cart</mark> đã đổi, render lại. Không có dòng này, sau khi sửa số lượng trang vẫn hiện số cũ (cache). Quy tắc: action làm đổi dữ liệu của trang nào thì <mark>revalidatePath</mark> trang đó (hoặc <mark>redirect</mark>, cũng render trang mới).
 
@@ -377,7 +377,7 @@ Thử tắt JavaScript trong DevTools (Ctrl+Shift+P → "Disable JavaScript") r�
 ```
 <mark>/cart</mark> là động vì đọc <mark>cookies()</mark>: hiển nhiên, giỏ mỗi người khác nhau. Trang sản phẩm vẫn tĩnh dù có form thêm giỏ, vì form chỉ **gửi** chứ không đọc cookie khi render.
 
-**Bẫy:** sẽ có lúc bạn muốn hiện số sản phẩm trong giỏ ở header. Nếu Header (nằm trong layout) đọc <mark>cookies()</mark>, thì **mọi trang** dùng layout đó thành động, mất hết lợi ích tĩnh của trang chủ và trang sản phẩm. Cách xử lý: để số đó trong một Client Component tự gọi một Route Handler (bài 147) sau khi trang hiện, hoặc chấp nhận động nếu site nhỏ. Hãy cân nhắc trước khi đọc cookie/header ở layout.
+**Bẫy:** sẽ có lúc bạn muốn hiện số sản phẩm trong giỏ ở header. Nếu Header (nằm trong layout) đọc <mark>cookies()</mark>, thì **mọi trang** dùng layout đó thành động, mất hết lợi ích tĩnh của trang chủ và trang sản phẩm. Cách xử lý: để số đó trong một Client Component tự gọi một Route Handler ([bài 147](/nextjs-part-10/)) sau khi trang hiện, hoặc chấp nhận động nếu site nhỏ. Hãy cân nhắc trước khi đọc cookie/header ở layout.
 
 #### Checklist
 - Thêm 2 sản phẩm khác nhau, tải lại trang, đóng mở trình duyệt: giỏ vẫn còn (cookie 7 ngày).
@@ -391,4 +391,4 @@ Mã nguồn cuối bài: [post_143.zip](/assets/code/post_143.zip).
 #### Bài tập thêm
 - Thêm nút "Xóa hết giỏ" ở trang giỏ với action <mark>clearCart</mark>.
 - Thêm nút "Mua ngay" ở trang sản phẩm: action thêm vào giỏ rồi <mark>redirect("/checkout")</mark>.
-- Chặn thêm quá tồn kho: trong <mark>addToCart</mark>, đọc sản phẩm từ database và không cho tổng vượt <mark>stock</mark>. Bài 144 sẽ làm phần báo lỗi về cho người dùng.
+- Chặn thêm quá tồn kho: trong <mark>addToCart</mark>, đọc sản phẩm từ database và không cho tổng vượt <mark>stock</mark>. [Bài 144](/nextjs-part-7/) sẽ làm phần báo lỗi về cho người dùng.

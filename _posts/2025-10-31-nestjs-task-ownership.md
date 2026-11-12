@@ -1,13 +1,13 @@
 ---
 layout: post
-title:  "211. NestJS (Bài 6: Task của ai người nấy thấy: quan hệ User–Task, decorator @GetUser, migration trên bảng đã có dữ liệu)."
+title:  "050. NestJS (Bài 6: Task của ai người nấy thấy: quan hệ User–Task, decorator @GetUser, migration trên bảng đã có dữ liệu)."
 date:   2025-10-31 10:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Node, NestJS]
-image: assets/images/post_211/nestjs-ownership.png
+image: assets/images/post_050/nestjs-ownership.png
 ---
-Bài 210 bắt mọi người đăng nhập, nhưng đăng nhập xong thì ai cũng thấy **toàn bộ** task của mọi người, và xoá được task của người khác. Đây là lỗi bảo mật phổ biến nhất mà người mới (và cả người cũ) mắc: kiểm tra "đã đăng nhập chưa" nhưng quên kiểm tra "có phải của người này không". Bài này gắn mỗi task với một chủ sở hữu, lấy user hiện tại ra một cách sạch sẽ bằng decorator tự viết, và xử lý một tình huống rất thật: thêm cột bắt buộc vào bảng **đã có dữ liệu**.
+[Bài 049](/nestjs-auth-jwt/) bắt mọi người đăng nhập, nhưng đăng nhập xong thì ai cũng thấy **toàn bộ** task của mọi người, và xoá được task của người khác. Đây là lỗi bảo mật phổ biến nhất mà người mới (và cả người cũ) mắc: kiểm tra "đã đăng nhập chưa" nhưng quên kiểm tra "có phải của người này không". Bài này gắn mỗi task với một chủ sở hữu, lấy user hiện tại ra một cách sạch sẽ bằng decorator tự viết, và xử lý một tình huống rất thật: thêm cột bắt buộc vào bảng **đã có dữ liệu**.
 
 #### Bước 1: quan hệ trong TypeORM
 Một user có nhiều task, một task thuộc đúng một user. TypeORM gọi đó là <mark>OneToMany</mark> ở phía User và <mark>ManyToOne</mark> ở phía Task. Khoá ngoại nằm ở bảng <mark>tasks</mark> (cột <mark>userId</mark>).
@@ -82,7 +82,7 @@ npm run migration:run
 # query failed: ALTER TABLE "tasks" ADD "userId" integer NOT NULL
 # error: column "userId" of relation "tasks" contains null values
 ```
-Bảng <mark>tasks</mark> đã có một dòng từ bài 209. Thêm cột NOT NULL mà không có giá trị mặc định thì dòng cũ lấy gì điền vào? Postgres từ chối, và nó đúng. Trên production, bảng có hàng triệu dòng, tình huống này gặp **mỗi tuần**. Cách xử lý chuẩn gồm ba bước, viết tay vào migration:
+Bảng <mark>tasks</mark> đã có một dòng từ [bài 048](/nestjs-config/). Thêm cột NOT NULL mà không có giá trị mặc định thì dòng cũ lấy gì điền vào? Postgres từ chối, và nó đúng. Trên production, bảng có hàng triệu dòng, tình huống này gặp **mỗi tuần**. Cách xử lý chuẩn gồm ba bước, viết tay vào migration:
 
 ```typescript
 // src/migrations/1793966794813-AddUserToTasks.ts
@@ -127,7 +127,7 @@ npm run migration:generate -- src/migrations/Check
 Dòng cuối xác nhận database và entity đã khớp nhau sau khi sửa tay.
 
 #### Bước 3: decorator @GetUser
-Bài 210 nói Nest gắn user vào <mark>request.user</mark>. Lấy ra bằng <mark>@Req() req</mark> rồi <mark>req.user</mark> được, nhưng lặp lại ở mọi handler và lộ cả object request của Express. NestJS cho phép viết **param decorator** riêng:
+[Bài 049](/nestjs-auth-jwt/) nói Nest gắn user vào <mark>request.user</mark>. Lấy ra bằng <mark>@Req() req</mark> rồi <mark>req.user</mark> được, nhưng lặp lại ở mọi handler và lộ cả object request của Express. NestJS cho phép viết **param decorator** riêng:
 
 ```typescript
 // src/auth/get-user.decorator.ts
@@ -228,7 +228,7 @@ Nguyên tắc của cả file: **mọi method nhận <mark>user</mark> và mọi
 
 - <mark>getTaskById</mark> trả **404** chứ không phải 403 khi task thuộc người khác. 403 nghĩa là "có tồn tại nhưng bạn không được xem", vô tình tiết lộ id nào có thật. Với người ngoài, task không phải của họ nên "không tồn tại".
 - <mark>ILIKE</mark> thay cho <mark>LIKE</mark>: Postgres so sánh không phân biệt hoa thường.
-- <mark>createTask</mark> gán <mark>userId: user.id</mark> thay vì <mark>user: user</mark>. Nếu gán object, <mark>save()</mark> trả về task **kèm cả object user, có <mark>passwordHash</mark>**, và nó đi thẳng ra JSON. Bài 212 có lưới an toàn cho chuyện này, nhưng không gán ngay từ đầu vẫn tốt hơn.
+- <mark>createTask</mark> gán <mark>userId: user.id</mark> thay vì <mark>user: user</mark>. Nếu gán object, <mark>save()</mark> trả về task **kèm cả object user, có <mark>passwordHash</mark>**, và nó đi thẳng ra JSON. [Bài 051](/nestjs-request-lifecycle/) có lưới an toàn cho chuyện này, nhưng không gán ngay từ đầu vẫn tốt hơn.
 - <mark>delete({ id, userId })</mark>: xoá với điều kiện, rồi nhìn <mark>affected</mark>. Một câu SQL thay vì hai (tìm rồi xoá).
 
 #### Bước 5: controller truyền user xuống
@@ -322,7 +322,7 @@ curl -X POST localhost:3100/tasks -H 'content-type: application/json' -H "Author
 
 # nolan chỉ thấy task của nolan
 curl localhost:3100/tasks -H "Authorization: Bearer $T1"
-# [{"id":2,"title":"Viết bài 211",...,"userId":1},{"id":1,"title":"Học NestJS",...,"userId":1}]
+# [{"id":2,"title":"Viết bài 050",...,"userId":1},{"id":1,"title":"Học NestJS",...,"userId":1}]
 
 # linh chỉ thấy task của linh
 curl localhost:3100/tasks -H "Authorization: Bearer $T2"
@@ -344,7 +344,7 @@ Bảng sau cùng:
 ```
  id |    title     | status | userId
 ----+--------------+--------+--------
-  2 | Viết bài 211 | DONE   |      1
+  2 | Viết bài 050 | DONE   |      1
   3 | Đi chợ       | OPEN   |      3
 ```
 
@@ -353,7 +353,7 @@ Bảng sau cùng:
 - **Migration sinh tự động với cột NOT NULL**: luôn đọc lại. Ba bước "thêm nullable, điền dữ liệu, set NOT NULL" là mẫu bạn sẽ dùng rất nhiều.
 - **Lỗi "Cannot access 'User' before initialization"** hay import vòng: dùng <mark>() => User</mark> trong decorator quan hệ, không dùng <mark>User</mark> trực tiếp.
 - **<mark>eager: true</mark> trên quan hệ**: tiện (tự load user mỗi khi lấy task) nhưng tốn query và dễ lộ dữ liệu. Mặc định không eager, join khi cần bằng <mark>relations: ['user']</mark> hoặc query builder.
-- **<mark>userId</mark> xuất hiện trong JSON trả về**: với app này chấp nhận được; nếu không muốn, bài 212 có <mark>@Exclude()</mark>.
+- **<mark>userId</mark> xuất hiện trong JSON trả về**: với app này chấp nhận được; nếu không muốn, [bài 051](/nestjs-request-lifecycle/) có <mark>@Exclude()</mark>.
 
 #### Checklist
 - Migration chạy được trên bảng có dòng cũ; <mark>migration:generate</mark> sau đó báo không có thay đổi.
@@ -361,7 +361,7 @@ Bảng sau cùng:
 - Đọc, xoá, cập nhật task của người khác: 404.
 - Response của <mark>POST /tasks</mark> không chứa object user.
 
-Mã nguồn cuối bài: [post_211.zip](/assets/code/post_211.zip).
+Mã nguồn cuối bài: [post_050.zip](/assets/code/post_050.zip).
 
 #### Bài tập thêm
 - Thêm <mark>GET /tasks/stats</mark> trả về <mark>{ open, inProgress, done }</mark> của riêng user hiện tại (gợi ý: query builder với <mark>select('task.status').addSelect('COUNT(*)').groupBy</mark>).

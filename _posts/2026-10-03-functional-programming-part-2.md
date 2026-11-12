@@ -173,7 +173,7 @@ by_status = orders.reduce({}) do |acc, o|
 end
 p by_status # => {"paid" => 450000, "pending" => 90000, "cancelled" => 50000}
 ```
-<mark>reduce(giá_trị_đầu) { |tích_lũy, phần_tử| giá_trị_tích_lũy_mới }</mark>. Để ý <mark>acc.merge</mark> trả về hash mới thay vì <mark>acc[key] = ...</mark>, giữ đúng tinh thần không mutation. Bài 122 sẽ bàn khi nào nên và không nên làm vậy.
+<mark>reduce(giá_trị_đầu) { |tích_lũy, phần_tử| giá_trị_tích_lũy_mới }</mark>. Để ý <mark>acc.merge</mark> trả về hash mới thay vì <mark>acc[key] = ...</mark>, giữ đúng tinh thần không mutation. [Bài 122](/functional-programming-part-4/) sẽ bàn khi nào nên và không nên làm vậy.
 
 #### Thay vòng lặp bằng hàm
 Code kiểu mệnh lệnh (imperative)

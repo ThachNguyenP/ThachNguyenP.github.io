@@ -39,7 +39,7 @@ end
 ```
 
 #### Giữ hàng
-Phần trừ kho dùng lại atomic update ở bài 081.
+Phần trừ kho dùng lại atomic update ở [bài 081](/overselling/).
 ```ruby
 # app/services/reserve_service.rb
 

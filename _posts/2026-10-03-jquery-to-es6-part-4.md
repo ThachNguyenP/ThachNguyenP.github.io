@@ -86,7 +86,7 @@ $.now()                                Date.now()
 $.unique(arr)                          [...new Set(arr)]
 $.proxy(fn, ctx)                       fn.bind(ctx)  hoặc arrow function
 ```
-<mark>$.Deferred</mark> thay bằng <mark>Promise</mark>, <mark>$.when</mark> thay bằng <mark>Promise.all</mark> (bài 117).
+<mark>$.Deferred</mark> thay bằng <mark>Promise</mark>, <mark>$.when</mark> thay bằng <mark>Promise.all</mark> ([bài 117](/jquery-to-es6-part-3/)).
 
 #### Kích thước và vị trí
 ```javascript

@@ -7,7 +7,7 @@ categories: [English]
 tags: [Grammar]
 image: assets/images/post_183/future-continuous.png
 ---
-Tương lai tiếp diễn là quá khứ tiếp diễn (bài 179) lật sang phía bên kia của "bây giờ": **một hành động sẽ đang dở vào một thời điểm trong tương lai**. "Giờ này ngày mai tôi đang ngồi trên máy bay." Ngoài nghĩa đó, nó còn có một công dụng rất hay trong giao tiếp mà sách ít dạy: nói về tương lai một cách *nhẹ nhàng, không ép buộc*, và hỏi kế hoạch người khác mà không nghe như đang xin xỏ.
+Tương lai tiếp diễn là quá khứ tiếp diễn ([bài 179](/english-tenses-part-6/)) lật sang phía bên kia của "bây giờ": **một hành động sẽ đang dở vào một thời điểm trong tương lai**. "Giờ này ngày mai tôi đang ngồi trên máy bay." Ngoài nghĩa đó, nó còn có một công dụng rất hay trong giao tiếp mà sách ít dạy: nói về tương lai một cách *nhẹ nhàng, không ép buộc*, và hỏi kế hoạch người khác mà không nghe như đang xin xỏ.
 
 ![Future Continuous](/assets/images/post_183/timeline.png)
 
@@ -61,9 +61,9 @@ So sánh: *Will you come to the party?* dễ bị hiểu là lời mời hoặc 
 | **Will** you **be coming**? (hỏi thông tin) | **Will** you **come**? (mời, yêu cầu) |
 | At 8 I'**ll be having** dinner. (đang ăn dở) | At 8 I'**ll have** dinner. (8 giờ bắt đầu ăn) |
 
-**Tương lai tiếp diễn vs. Hiện tại tiếp diễn cho tương lai** (bài 175): *I'm meeting Nam at 7* (sắp xếp đã chốt) vs. *I'll be meeting Nam at 7* (gần như cùng nghĩa, nhẹ hơn, hoặc nhấn vào "vào lúc 7 giờ tôi đang ở trong cuộc gặp đó"). Hai cách gần nhau; hiện tại tiếp diễn phổ biến hơn trong hội thoại thường ngày.
+**Tương lai tiếp diễn vs. Hiện tại tiếp diễn cho tương lai** ([bài 175](/english-tenses-part-2/)): *I'm meeting Nam at 7* (sắp xếp đã chốt) vs. *I'll be meeting Nam at 7* (gần như cùng nghĩa, nhẹ hơn, hoặc nhấn vào "vào lúc 7 giờ tôi đang ở trong cuộc gặp đó"). Hai cách gần nhau; hiện tại tiếp diễn phổ biến hơn trong hội thoại thường ngày.
 
-**Tương lai tiếp diễn vs. Tương lai hoàn thành** (bài 184): *At 6 I'll be cooking* (đang nấu) vs. *By 6 I'll have cooked dinner* (6 giờ đã nấu xong). <mark>at</mark> hay đi với tiếp diễn, <mark>by</mark> hay đi với hoàn thành.
+**Tương lai tiếp diễn vs. Tương lai hoàn thành** ([bài 184](/english-tenses-part-11/)): *At 6 I'll be cooking* (đang nấu) vs. *By 6 I'll have cooked dinner* (6 giờ đã nấu xong). <mark>at</mark> hay đi với tiếp diễn, <mark>by</mark> hay đi với hoàn thành.
 
 **Động từ trạng thái** vẫn không chia tiếp diễn: *I'll **be** at home at 8* (không ~~I'll be being~~), *She'll **know** by then* (không ~~will be knowing~~).
 
@@ -92,4 +92,4 @@ So sánh: *Will you come to the party?* dễ bị hiểu là lời mời hoặc 
 - <mark>will be + V-ing</mark>: đang dở **tại một thời điểm tương lai**; việc xảy ra "theo lẽ thường"; hỏi kế hoạch cho lịch sự.
 - <mark>at + giờ</mark> → tiếp diễn; vế <mark>when</mark> → hiện tại đơn.
 - *Will you be coming?* hỏi thông tin; *Will you come?* mời hoặc yêu cầu.
-- Bài 184: tương lai hoàn thành, "tới lúc đó thì xong rồi".
+- [Bài 184](/english-tenses-part-11/): tương lai hoàn thành, "tới lúc đó thì xong rồi".

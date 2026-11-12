@@ -19,7 +19,7 @@ Go có ba tầng để chọn:
 | Kiểu PostgreSQL (jsonb, array, timestamptz) | Qua driver, hơi vướng | Đầy đủ, nhanh | Tùy |
 | Dùng khi | Cần đổi database (SQLite ↔ Postgres) | Chỉ dùng PostgreSQL | Dự án CRUD lớn, đội quen ORM |
 
-Series chọn **pgx dùng trực tiếp**, SQL viết tay. Lý do: bạn thấy chính xác câu lệnh nào chạy, học được SQL thật (series 111-114 về index PostgreSQL áp dụng ngay), và khi sau này dùng GORM hay sqlc, bạn hiểu chúng sinh ra cái gì. Nếu bạn đã học Prisma ở bài 142, thì pgx là tầng thấp hơn: không có schema file, không sinh client, chỉ có SQL và <mark>Scan</mark> vào struct.
+Series chọn **pgx dùng trực tiếp**, SQL viết tay. Lý do: bạn thấy chính xác câu lệnh nào chạy, học được SQL thật (series 111-114 về index PostgreSQL áp dụng ngay), và khi sau này dùng GORM hay sqlc, bạn hiểu chúng sinh ra cái gì. Nếu bạn đã học Prisma ở [bài 142](/nextjs-part-5/), thì pgx là tầng thấp hơn: không có schema file, không sinh client, chỉ có SQL và <mark>Scan</mark> vào struct.
 
 Migration dùng **goose**: mỗi thay đổi schema là một file SQL đánh số, goose ghi nhớ file nào đã chạy trong bảng <mark>goose_db_version</mark>. Cấu hình từ <mark>.env</mark> dùng **godotenv**.
 
@@ -278,7 +278,7 @@ Ba hàm của pgx bạn sẽ dùng mãi:
 - <mark>Query</mark>: nhiều dòng. Lặp <mark>rows.Next()</mark>, <mark>Scan</mark> từng dòng, và **luôn** <mark>defer rows.Close()</mark> để trả kết nối về pool; quên là pool cạn dần, server treo sau vài trăm request. <mark>rows.Err()</mark> ở cuối báo lỗi xảy ra giữa chừng (mất kết nối).
 - <mark>Exec</mark>: câu lệnh không trả dòng (<mark>DELETE</mark>, <mark>UPDATE</mark>). Trả về <mark>tag</mark> với <mark>RowsAffected()</mark>: xóa mà 0 dòng bị ảnh hưởng nghĩa là id không tồn tại, trả <mark>ErrNotFound</mark> để API vẫn ra 404 như bài trước.
 
-**<mark>$1, $2</mark> là tham số**, giá trị gửi riêng khỏi câu lệnh, PostgreSQL không bao giờ hiểu nhầm chúng là SQL. **Không bao giờ** ghép chuỗi kiểu <mark>"WHERE name = '" + name + "'"</mark>: một cái tên chứa <mark>'; DROP TABLE monitors; --</mark> là mất bảng. Đây là SQL injection, lỗi bảo mật phổ biến nhất mà series bot & abuse (bài 085-093) đã cảnh báo; với tham số thì không thể xảy ra.
+**<mark>$1, $2</mark> là tham số**, giá trị gửi riêng khỏi câu lệnh, PostgreSQL không bao giờ hiểu nhầm chúng là SQL. **Không bao giờ** ghép chuỗi kiểu <mark>"WHERE name = '" + name + "'"</mark>: một cái tên chứa <mark>'; DROP TABLE monitors; --</mark> là mất bảng. Đây là SQL injection, lỗi bảo mật phổ biến nhất mà series bot & abuse ([bài 085](/bot-abuse/)-093) đã cảnh báo; với tham số thì không thể xảy ra.
 
 **<mark>RETURNING id, created_at</mark>** lấy luôn giá trị database sinh ra trong cùng câu <mark>INSERT</mark>, thay vì insert rồi select lại. Vì <mark>m</mark> là con trỏ, <mark>Scan(&amp;m.ID, ...)</mark> điền thẳng vào struct người gọi đưa, giống <mark>Memory.Create</mark> bài trước.
 

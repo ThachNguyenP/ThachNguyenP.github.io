@@ -68,7 +68,7 @@ Chú ý: phủ định của <mark>must</mark> suy đoán là <mark>can't</mark>
 Với động từ hành động đang diễn ra: modal + <mark>be + V-ing</mark>: *She must **be sleeping**. They might **be waiting** outside.*
 
 #### will, would, shall
-- <mark>will</mark>: tương lai, quyết định, hứa (bài 182); thói quen hiện tại (*He **will** sit there for hours*); từ chối (*The door **won't** open*).
+- <mark>will</mark>: tương lai, quyết định, hứa ([bài 182](/english-tenses-part-9/)); thói quen hiện tại (*He **will** sit there for hours*); từ chối (*The door **won't** open*).
 - <mark>would</mark>: quá khứ của <mark>will</mark> trong tường thuật và điều kiện; **thói quen quá khứ** (*Every summer we **would** go to the beach*, gần như *used to* nhưng không dùng cho trạng thái: ~~We would live in Hue~~); lịch sự (*I **would** like..., **Would** you...*).
 - <mark>shall</mark>: đề nghị với *I/we* (*Shall we go?*), văn bản pháp lý (*The tenant shall pay...*).
 

@@ -112,7 +112,7 @@ Vài node hay gặp:
 | <mark>Bitmap Index Scan</mark> + <mark>Bitmap Heap Scan</mark> | Đi theo index gom danh sách địa chỉ trước, rồi vào bảng đọc theo thứ tự vật lý. Dùng khi kết quả vừa phải |
 | <mark>Index Only Scan</mark> | Mọi cột cần lấy đều có trong index, không cần vào bảng. Nhanh nhất |
 | <mark>Sort</mark> | Sắp xếp trong bộ nhớ (hoặc trên đĩa nếu quá lớn). Dấu hiệu nên có index theo cột <mark>ORDER BY</mark> |
-| <mark>Nested Loop</mark>, <mark>Hash Join</mark>, <mark>Merge Join</mark> | Các cách join, bài 113 |
+| <mark>Nested Loop</mark>, <mark>Hash Join</mark>, <mark>Merge Join</mark> | Các cách join, [bài 113](/postgres-index-part-3/) |
 
 Trong Rails console có thể xem plan trực tiếp
 ```ruby

@@ -80,7 +80,7 @@ discount = ->(percent, price) { price * (100 - percent) / 100 }
 
 puts discount.(10, 200_000) # => 180000
 ```
-Muốn một hàm "giảm 10%" để truyền vào <mark>map</mark>, bài 120 đã làm bằng closure (<mark>make_discount</mark>). <mark>curry</mark> làm việc đó tự động
+Muốn một hàm "giảm 10%" để truyền vào <mark>map</mark>, [bài 120](/functional-programming-part-2/) đã làm bằng closure (<mark>make_discount</mark>). <mark>curry</mark> làm việc đó tự động
 ```ruby
 ten_off = discount.curry[10]
 
@@ -143,7 +143,7 @@ Code như <mark>paid >> in_month.curry[10] >> sum_total</mark> không nhắc t�
 - Mỗi hàm trong chuỗi phải có **tên rõ nghĩa**. <mark>f >> g >> h</mark> thì không ai hiểu.
 - Chuỗi dài quá 5 - 6 bước thì chia thành chuỗi con có tên.
 - Nếu một bước cần 2 - 3 giá trị từ các bước trước, composition không hợp, viết hàm thường với biến tạm sẽ rõ hơn.
-- <mark>curry</mark> hay, nhưng closure thường (<mark>make_discount</mark> ở bài 120) nhiều khi dễ hiểu hơn với người mới đọc code.
+- <mark>curry</mark> hay, nhưng closure thường (<mark>make_discount</mark> ở [bài 120](/functional-programming-part-2/)) nhiều khi dễ hiểu hơn với người mới đọc code.
 
 #### Tóm tắt
 - <mark>f >> g</mark>: ghép hàm, chạy trái sang phải. Dùng với lambda, <mark>method(:x)</mark>, object có <mark>call</mark>.

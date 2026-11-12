@@ -45,7 +45,7 @@ Khi A gọi B **đồng bộ** (HTTP request, chờ response), A phụ thuộc B
 
 Nhưng email và báo cáo thì **không cần có trước khi trả lời khách**. Chúng chỉ cần "rồi sẽ xảy ra". Với loại việc này, cách đúng là A **phát một sự kiện** "đơn 3 đã thanh toán, 450.000đ, email an@example.com", rồi đi tiếp. Notify đọc sự kiện và gửi email. Report đọc cùng sự kiện và cộng doanh thu. Mai thêm service tích điểm thì nó cũng đọc sự kiện đó, **order service không sửa một dòng**. Đây là lợi ích "thêm tính năng không sửa service cũ" trong bảng bài 1. Nếu bạn đã dùng Sidekiq, ý tưởng không lạ: Rails đẩy job vào Redis rồi trả lời ngay. Khác biệt là ở đây **nhiều service khác nhau** cùng đọc một luồng sự kiện, và mỗi service tự quyết định làm gì với nó.
 
-Cách thường gặp là đẩy sự kiện vào message broker (RabbitMQ, Kafka, bài 076 - 080). Nhưng broker không giải quyết câu hỏi khó nhất: **làm sao bảo đảm đơn đã lưu thì sự kiện chắc chắn được phát, và ngược lại?**
+Cách thường gặp là đẩy sự kiện vào message broker (RabbitMQ, Kafka, [bài 076](/message-broker/) - 080). Nhưng broker không giải quyết câu hỏi khó nhất: **làm sao bảo đảm đơn đã lưu thì sự kiện chắc chắn được phát, và ngược lại?**
 
 #### Vấn đề hai lần ghi
 Thử viết ngây thơ:
@@ -317,7 +317,7 @@ curl -s localhost:8085/report
 Một thứ bạn sẽ thấy trong log của order: mỗi giây hai dòng <mark>GET /events</mark>, một của notify, một của report. Đó là cái giá của polling. Với vài consumer và chu kỳ một giây thì không đáng kể; với 50 consumer thì nên chuyển sang broker thật hoặc long-polling.
 
 #### Khi nào dùng broker thật
-Feed HTTP + outbox ở đây về bản chất là một **Kafka thu nhỏ**: log chỉ ghi thêm, consumer tự giữ offset, đọc lại được từ đầu. Nó đủ cho vài service và vài nghìn sự kiện mỗi phút, và quan trọng hơn, nó dạy bạn đúng mô hình để sau này dùng Kafka (bài 079 - 080) không bỡ ngỡ. Chuyển sang broker khi: nhiều consumer polling làm phiền service phát; cần xử lý song song một feed bằng nhiều instance (partition, bài 080); hoặc sự kiện cần đi qua nhiều đội và nhiều ngôn ngữ. Lúc chuyển, outbox vẫn giữ nguyên; chỉ thay "cho kéo qua HTTP" bằng "một relay đọc outbox và publish lên broker" (Debezium làm việc này bằng cách đọc thẳng WAL của PostgreSQL).
+Feed HTTP + outbox ở đây về bản chất là một **Kafka thu nhỏ**: log chỉ ghi thêm, consumer tự giữ offset, đọc lại được từ đầu. Nó đủ cho vài service và vài nghìn sự kiện mỗi phút, và quan trọng hơn, nó dạy bạn đúng mô hình để sau này dùng Kafka ([bài 079](/kafka-ruby/) - 080) không bỡ ngỡ. Chuyển sang broker khi: nhiều consumer polling làm phiền service phát; cần xử lý song song một feed bằng nhiều instance (partition, [bài 080](/kafka-ruby-part-2/)); hoặc sự kiện cần đi qua nhiều đội và nhiều ngôn ngữ. Lúc chuyển, outbox vẫn giữ nguyên; chỉ thay "cho kéo qua HTTP" bằng "một relay đọc outbox và publish lên broker" (Debezium làm việc này bằng cách đọc thẳng WAL của PostgreSQL).
 
 #### Mẹo và lỗi hay gặp
 - Payload của sự kiện là **hợp đồng công khai**. Đổi tên key trong JSON là làm hỏng mọi consumer, kể cả consumer chưa viết. Chỉ thêm key, không đổi, không xóa (bài 5 nói kỹ).

@@ -232,7 +232,7 @@ Trang lúc này
 
 - Token mới: <mark>--ring</mark>, vòng sáng khi focus, định nghĩa một lần và dùng cho mọi thứ focus được (ô nhập, nút, checkbox, link). Trang nào có form cũng nên có token này.
 - <mark>.auth { min-height: 100vh }</mark> với grid 2 cột: hai nửa cao bằng màn hình. <mark>.brand</mark> là flex cột với <mark>justify-content: space-between</mark> để logo dính trên, nội dung dính dưới.
-- <mark>.panel { display: grid; place-items: center }</mark>: form nằm giữa cả hai chiều, cùng mẹo bài 130.
+- <mark>.panel { display: grid; place-items: center }</mark>: form nằm giữa cả hai chiều, cùng mẹo [bài 130](/html-css-practice-part-2/).
 
 #### Bước 5: Style component
 Nửa thương hiệu

@@ -44,7 +44,7 @@ pro     -> 2, 3
 ```
 Tìm "iphone pro" chỉ cần tra 2 dòng <mark>iphone</mark> và <mark>pro</mark>, lấy giao/hợp, không cần quét từng sản phẩm. Từ đó cũng tính được **độ liên quan** (score): document chứa nhiều từ khóa hơn, từ khóa hiếm hơn, field ngắn hơn thì điểm cao hơn (thuật toán BM25).
 
-Trước khi đưa vào index, chữ được xử lý qua **analyzer**: tách từ, viết thường, bỏ dấu... Đây là chỗ giải quyết bài toán "dien thoai", nội dung chính của bài 106.
+Trước khi đưa vào index, chữ được xử lý qua **analyzer**: tách từ, viết thường, bỏ dấu... Đây là chỗ giải quyết bài toán "dien thoai", nội dung chính của [bài 106](/elasticsearch-part-2/).
 
 #### Các khái niệm
 So sánh với database quen thuộc
@@ -117,7 +117,7 @@ PUT /products_demo/_doc/1
   "price": 18990000
 }
 ```
-Chưa tạo index, chưa khai báo mapping, Elasticsearch vẫn tự tạo hết (**dynamic mapping**). Rất tiện để thử, nhưng ở bài 106 chúng ta sẽ thấy không nên dựa vào nó.
+Chưa tạo index, chưa khai báo mapping, Elasticsearch vẫn tự tạo hết (**dynamic mapping**). Rất tiện để thử, nhưng ở [bài 106](/elasticsearch-part-2/) chúng ta sẽ thấy không nên dựa vào nó.
 
 Lấy lại theo id
 ```
@@ -165,14 +165,14 @@ Một nguyên tắc quan trọng: **PostgreSQL/MySQL vẫn là nơi lưu dữ li
 - Dữ liệu mới ghi vào cần khoảng **1 giây** mới tìm thấy được (near real-time).
 - Index hỏng hay cần đổi cấu trúc thì xóa đi, **đồng bộ lại** từ database.
 
-Flow chuẩn: tìm kiếm trên Elasticsearch để lấy danh sách id, rồi lấy dữ liệu đầy đủ (giá mới nhất, tồn kho) từ database. Bài 107 sẽ đi vào chi tiết.
+Flow chuẩn: tìm kiếm trên Elasticsearch để lấy danh sách id, rồi lấy dữ liệu đầy đủ (giá mới nhất, tồn kho) từ database. [Bài 107](/elasticsearch-part-3/) sẽ đi vào chi tiết.
 
 #### Khi nào không cần Elasticsearch
 Elasticsearch là thêm một hệ thống phải vận hành, tốn RAM (tối thiểu vài GB), phải đồng bộ dữ liệu. Nếu:
 - Dữ liệu ít (vài chục nghìn record).
 - Chỉ cần tìm theo tên đơn giản.
 
-thì full-text search của PostgreSQL (bài 019, gem <mark>pg_search</mark>) kết hợp extension <mark>unaccent</mark> là đủ. Elasticsearch đáng dùng khi dữ liệu lớn, cần tìm kiếm thông minh (sai chính tả, gợi ý, xếp hạng), hoặc cần lọc và đếm theo nhiều tiêu chí cùng lúc như trang danh sách sản phẩm.
+thì full-text search của PostgreSQL ([bài 019](/full-text-search/), gem <mark>pg_search</mark>) kết hợp extension <mark>unaccent</mark> là đủ. Elasticsearch đáng dùng khi dữ liệu lớn, cần tìm kiếm thông minh (sai chính tả, gợi ý, xếp hạng), hoặc cần lọc và đếm theo nhiều tiêu chí cùng lúc như trang danh sách sản phẩm.
 
 #### Nội dung series
 

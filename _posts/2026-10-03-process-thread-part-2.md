@@ -85,7 +85,7 @@ Nhưng phần Ruby không phải bằng 0. Nếu dùng quá nhiều thread, chú
 | Loại công việc | Ví dụ | Dùng |
 |---|---|---|
 | **IO-bound**: phần lớn thời gian chờ | Gọi API, query DB, gửi email, tải file | **Thread** |
-| **CPU-bound**: phần lớn thời gian tính toán | Resize ảnh, xuất PDF, tính toán lớn, parse file lớn | **Process** (hoặc Ractor, bài 104) |
+| **CPU-bound**: phần lớn thời gian tính toán | Resize ảnh, xuất PDF, tính toán lớn, parse file lớn | **Process** (hoặc Ractor, [bài 104](/process-thread-part-5/)) |
 | Kết hợp | Web server | Nhiều process, mỗi process vài thread |
 
 Ví dụ thực tế: gọi 10 API để tổng hợp dữ liệu, tuần tự mất 10 × 300ms = 3s. Dùng thread
@@ -98,7 +98,7 @@ responses = urls.map do |url|
   Thread.new { Net::HTTP.get(url) }
 end.map(&:value)
 ```
-Còn khoảng 300ms. Lưu ý nên giới hạn số thread nếu danh sách lớn (dùng thread pool, bài 102), đừng tạo 1000 thread cho 1000 URL.
+Còn khoảng 300ms. Lưu ý nên giới hạn số thread nếu danh sách lớn (dùng thread pool, [bài 102](/process-thread-part-3/)), đừng tạo 1000 thread cho 1000 URL.
 
 #### Tóm tắt
 - GVL: mỗi process chỉ một thread chạy code Ruby tại một thời điểm.

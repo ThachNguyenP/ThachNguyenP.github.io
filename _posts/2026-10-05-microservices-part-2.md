@@ -34,7 +34,7 @@ Câu hỏi đầu tiên không phải "tách thế nào" mà là "tách **ở đ
 | order | bảng <mark>orders</mark> | tạo đơn, xem đơn |
 | payment | giao dịch thẻ | thu tiền |
 
-Để ý hai API mới của catalog: **giữ hàng** (reserve) và **trả hàng** (release). Trong monolith không cần "trả hàng" vì rollback làm hộ. Tách ra rồi thì mỗi hành động cần một hành động ngược, và việc **thiết kế API theo cặp thuận/nghịch** là thói quen đầu tiên phải có. Bài 095 (bounded context) nói kỹ về cách tìm ranh giới; ở đây ranh giới đã có sẵn từ cách chia module bài trước, đó là lý do tôi nhấn mạnh modular monolith.
+Để ý hai API mới của catalog: **giữ hàng** (reserve) và **trả hàng** (release). Trong monolith không cần "trả hàng" vì rollback làm hộ. Tách ra rồi thì mỗi hành động cần một hành động ngược, và việc **thiết kế API theo cặp thuận/nghịch** là thói quen đầu tiên phải có. [Bài 095](/ddd-part-2/) (bounded context) nói kỹ về cách tìm ranh giới; ở đây ranh giới đã có sẵn từ cách chia module bài trước, đó là lý do tôi nhấn mạnh modular monolith.
 
 Cấu trúc mới:
 ```
@@ -367,7 +367,7 @@ Tắt payment và thử lại: vẫn 10. Tắt luôn catalog thì order trả 50
 
 #### Saga chưa phải là transaction
 Vẫn còn một lỗ: order service **chết** đúng giữa reserve và release (ai đó <mark>kill -9</mark>, máy mất điện, deploy đúng lúc). Hàng đã giữ, không ai trả. Hai cách vá, bạn sẽ gặp cả hai trong thực tế:
-- **Giữ hàng có hạn**: reserve tạo một bản ghi có <mark>expires_at</mark>, một job định kỳ trả lại các reservation hết hạn mà không có đơn. Bài 083 làm đúng việc này cho flash sale.
+- **Giữ hàng có hạn**: reserve tạo một bản ghi có <mark>expires_at</mark>, một job định kỳ trả lại các reservation hết hạn mà không có đơn. [Bài 083](/overselling-part-3/) làm đúng việc này cho flash sale.
 - **Outbox**: ghi "việc cần làm" vào database của chính mình trong cùng transaction với đơn hàng, một tiến trình khác bảo đảm việc đó rồi sẽ được làm. Bài 3 xây cái này.
 
 Điều cần nhớ: trong microservices, "đúng" không còn nghĩa là "đúng ngay lập tức". Nó nghĩa là **rồi sẽ đúng** (eventually consistent), và nhiệm vụ của bạn là làm cho khoảng "rồi sẽ" ngắn và có thể quan sát.

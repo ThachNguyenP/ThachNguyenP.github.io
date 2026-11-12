@@ -7,7 +7,7 @@ categories: [English]
 tags: [Grammar]
 image: assets/images/post_207/parallel-structure.png
 ---
-*I like swimming, to run and bike.* Ba sở thích, ba dạng từ khác nhau, và người đọc tiếng Anh khựng lại ở từ thứ hai. Tiếng Việt không có vấn đề này vì từ không đổi dạng: *tôi thích bơi, chạy và đạp xe*. Tiếng Anh thì mỗi động từ phải chọn dạng (bài 198), và khi xếp nhiều thứ cạnh nhau, **tất cả phải cùng dạng**: *swimming, running and cycling* hoặc *to swim, run and cycle*. Đó là **cấu trúc song song** (parallel structure, parallelism). Nó không phải luật "đúng sai" cứng như chia thì, nhưng là thứ người chấm IELTS, người đọc CV, người duyệt tài liệu kỹ thuật nhận ra ngay, và là một trong những khác biệt lớn nhất giữa văn "đúng ngữ pháp" và văn "đọc trôi".
+*I like swimming, to run and bike.* Ba sở thích, ba dạng từ khác nhau, và người đọc tiếng Anh khựng lại ở từ thứ hai. Tiếng Việt không có vấn đề này vì từ không đổi dạng: *tôi thích bơi, chạy và đạp xe*. Tiếng Anh thì mỗi động từ phải chọn dạng ([bài 198](/gerunds-infinitives/)), và khi xếp nhiều thứ cạnh nhau, **tất cả phải cùng dạng**: *swimming, running and cycling* hoặc *to swim, run and cycle*. Đó là **cấu trúc song song** (parallel structure, parallelism). Nó không phải luật "đúng sai" cứng như chia thì, nhưng là thứ người chấm IELTS, người đọc CV, người duyệt tài liệu kỹ thuật nhận ra ngay, và là một trong những khác biệt lớn nhất giữa văn "đúng ngữ pháp" và văn "đọc trôi".
 
 #### Nguyên tắc
 Các phần tử được nối bởi <mark>and, or, but</mark>, bởi liên từ tương quan (<mark>both ... and, either ... or, not only ... but also</mark>), hoặc xếp trong một danh sách, một phép so sánh, phải có **cùng dạng ngữ pháp**: cùng là danh từ, cùng là V-ing, cùng là to V, cùng là mệnh đề, cùng là tính từ.

@@ -66,7 +66,7 @@ routes.draw do
   end
 end
 ```
-Mỗi message <mark>orders</mark> sẽ được xử lý bởi **cả** <mark>OrderEmailConsumer</mark> **và** <mark>OrderAnalyticsConsumer</mark>, mỗi bên tự quản lý offset của mình. Giống topic exchange của RabbitMQ ở bài 078, nhưng đơn giản hơn nhiều.
+Mỗi message <mark>orders</mark> sẽ được xử lý bởi **cả** <mark>OrderEmailConsumer</mark> **và** <mark>OrderAnalyticsConsumer</mark>, mỗi bên tự quản lý offset của mình. Giống topic exchange của RabbitMQ ở [bài 078](/rabbitmq-ruby-part-2/), nhưng đơn giản hơn nhiều.
 
 #### Khi consumer bị lỗi
 Nếu <mark>consume</mark> raise exception, Karafka sẽ:

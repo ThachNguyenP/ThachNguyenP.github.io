@@ -94,7 +94,7 @@ else
 end
 ```
 
-Mỗi thread giữ **một kết nối keep-alive**, vì mở kết nối mới cho từng request thì trên macOS hết cổng ephemeral sau khoảng 16 nghìn request (chuyện có thật ở bài 168). <mark>--steps</mark> là stress test: chạy từng bậc concurrency, in một dòng mỗi bậc. <mark>-H</mark> truyền cookie để test trang cần đăng nhập, <mark>-m POST -b</mark> để test đường ghi.
+Mỗi thread giữ **một kết nối keep-alive**, vì mở kết nối mới cho từng request thì trên macOS hết cổng ephemeral sau khoảng 16 nghìn request (chuyện có thật ở [bài 168](/microservices-part-5/)). <mark>--steps</mark> là stress test: chạy từng bậc concurrency, in một dòng mỗi bậc. <mark>-H</mark> truyền cookie để test trang cần đăng nhập, <mark>-m POST -b</mark> để test đường ghi.
 
 Dữ liệu lớn: 50 khách, mỗi khách 400 đơn, sản phẩm tồn kho một triệu để test ghi không bị hết hàng:
 
@@ -255,7 +255,7 @@ c=20    375 req/s  lỗi=0      p50=40.9ms  p95=159.4ms  p99=240.1ms  max=585.9m
 c=40    375 req/s  lỗi=0      p50=42.4ms  p95=698.0ms  p99=768.7ms  max=926.9ms
 ```
 
-Từ 8 lên 375 req/s, p95 từ 6,4 giây xuống 54ms, bằng hai câu SQL và hai index. Bảng stress vẫn có cùng hình dạng (thông lượng phẳng, độ trễ tăng theo concurrency), vì vẫn là một process Ruby; nhưng giờ trần là 375 req/s thay vì 8. Muốn cao hơn nữa là chuyện của nhiều process/nhiều máy (bài 168), không phải của code.
+Từ 8 lên 375 req/s, p95 từ 6,4 giây xuống 54ms, bằng hai câu SQL và hai index. Bảng stress vẫn có cùng hình dạng (thông lượng phẳng, độ trễ tăng theo concurrency), vì vẫn là một process Ruby; nhưng giờ trần là 375 req/s thay vì 8. Muốn cao hơn nữa là chuyện của nhiều process/nhiều máy ([bài 168](/microservices-part-5/)), không phải của code.
 
 #### Spike test
 ```sh

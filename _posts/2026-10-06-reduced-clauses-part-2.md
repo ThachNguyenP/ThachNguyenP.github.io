@@ -7,7 +7,7 @@ categories: [English]
 tags: [Grammar]
 image: assets/images/post_190/reduced-adverbial.png
 ---
-Bài 189 rút gọn mệnh đề *bổ nghĩa cho danh từ*. Bài này rút gọn mệnh đề *bổ nghĩa cho cả câu*: mệnh đề trạng ngữ chỉ thời gian, nguyên nhân, điều kiện, nhượng bộ, kết quả, bắt đầu bằng <mark>when, while, because, if, although, after, before...</mark>. Dạng rút gọn gọi là **mệnh đề phân từ** (participle clause): *Walking home, I saw an accident. Having finished the report, he left. Built in 1900, the house needs repairs.*
+[Bài 189](/reduced-clauses/) rút gọn mệnh đề *bổ nghĩa cho danh từ*. Bài này rút gọn mệnh đề *bổ nghĩa cho cả câu*: mệnh đề trạng ngữ chỉ thời gian, nguyên nhân, điều kiện, nhượng bộ, kết quả, bắt đầu bằng <mark>when, while, because, if, although, after, before...</mark>. Dạng rút gọn gọi là **mệnh đề phân từ** (participle clause): *Walking home, I saw an accident. Having finished the report, he left. Built in 1900, the house needs repairs.*
 
 Đây là cấu trúc mà IELTS Writing band 7 trở lên dùng thường xuyên, và cũng là nơi sinh ra lỗi nổi tiếng nhất của tiếng Anh viết: **dangling participle**, phân từ "treo" không có chủ ngữ. Toàn bộ bài này xoay quanh một quy tắc duy nhất giúp bạn tránh lỗi đó.
 
@@ -124,4 +124,4 @@ Rút gọn nếu được; nếu không, sửa cho đúng.
 - <mark>V-ing</mark> chủ động cùng lúc; <mark>having V3</mark> chủ động xong trước; <mark>V3</mark> bị động. Phủ định: <mark>not</mark> lên đầu.
 - Thời gian: giữ hoặc bỏ liên từ. Nguyên nhân: bỏ liên từ. Điều kiện, nhượng bộ: **giữ** liên từ.
 - Cụm phân từ sau mệnh đề chính nói kết quả hoặc hành động kèm theo: *..., causing / leaving / reaching...*
-- Bài 191: rút gọn mệnh đề danh từ (*what to do, hope to pass*) và tổng kết cả ba bài.
+- [Bài 191](/reduced-clauses-part-3/): rút gọn mệnh đề danh từ (*what to do, hope to pass*) và tổng kết cả ba bài.

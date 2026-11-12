@@ -1,15 +1,15 @@
 ---
 layout: post
-title:  "214. NestJS (Bài 9: Test: unit test với repository giả, e2e test với database thật)."
+title:  "053. NestJS (Bài 9: Test: unit test với repository giả, e2e test với database thật)."
 date:   2025-11-03 10:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Node, NestJS]
-image: assets/images/post_214/nestjs-testing.png
+image: assets/images/post_053/nestjs-testing.png
 ---
 Đến bài này API đã có 6 endpoint, guard, filter, realtime. Mỗi lần sửa một chỗ, bạn lại mở Postman bấm lại từng cái để chắc không hỏng chỗ khác? Tuần đầu còn chịu được, tháng sau thì bỏ bấm, và bug lọt. Test tự động giải quyết đúng chuyện đó: **viết một lần, chạy mỗi lần sửa, vài giây**. NestJS sinh sẵn Jest; bài này dùng nó ở hai tầng: **unit test** cho logic trong service, không cần database, và **e2e test** chạy cả app thật với Postgres test, gọi HTTP như frontend.
 
-![Hai tầng test](/assets/images/post_214/test-layers.png)
+![Hai tầng test](/assets/images/post_053/test-layers.png)
 
 #### Unit test: đây là lúc Dependency Injection trả ơn
 <mark>TasksService</mark> cần <mark>Repository&lt;Task&gt;</mark> và <mark>EventEmitter2</mark>. Nhờ DI, trong test ta dựng một module **giả** và đưa vào hai object giả do ta kiểm soát: <mark>findOne</mark> trả gì, <mark>save</mark> trả gì là do test quyết định. Không database, không mạng, mỗi test vài mili giây.
@@ -41,7 +41,7 @@ const user = { id: 7, username: 'nolan' } as User;
 const task: Task = {
   id: 1,
   title: 'Học NestJS',
-  description: 'bài 214',
+  description: 'bài 053',
   status: TaskStatus.OPEN,
   userId: user.id,
   user,
@@ -150,7 +150,7 @@ describe('TasksService', () => {
 Đọc từng phần:
 - <mark>Test.createTestingModule({ providers: [...] })</mark>: giống một module Nest thật nhưng ta tự chọn provider. <mark>getRepositoryToken(Task)</mark> là "tên" mà <mark>@InjectRepository(Task)</mark> dùng để xin repository; ta đăng ký object giả dưới đúng tên đó.
 - <mark>jest.fn()</mark> là hàm giả: ghi lại mọi lần được gọi (<mark>toHaveBeenCalledWith</mark>) và trả về thứ ta đặt (<mark>mockResolvedValue</mark>).
-- Test quan trọng nhất là **"does not touch the database when the task is not ours"**: khẳng định <mark>save</mark> và <mark>emit</mark> không được gọi khi 404. Đây chính là quy tắc bảo mật của bài 211, giờ được ghi thành test; ai đó sửa service làm hỏng quy tắc là test đỏ.
+- Test quan trọng nhất là **"does not touch the database when the task is not ours"**: khẳng định <mark>save</mark> và <mark>emit</mark> không được gọi khi 404. Đây chính là quy tắc bảo mật của [bài 050](/nestjs-task-ownership/), giờ được ghi thành test; ai đó sửa service làm hỏng quy tắc là test đỏ.
 - Query builder là chuỗi <mark>.where().andWhere().orderBy().getMany()</mark>; giả lập bằng object mà mỗi method <mark>mockReturnThis()</mark> (trả về chính nó).
 
 Một bộ nữa cho <mark>AuthService</mark>:
@@ -263,7 +263,7 @@ import jsonwebtoken from 'jsonwebtoken';
 ^^^^^^
 SyntaxError: Cannot use import statement outside a module
 ```
-Bài 210 cài <mark>@nestjs/jwt</mark> không ghi version nên lấy bản 12, bản này là **ESM-only** (chỉ <mark>import/export</mark>). App build bằng <mark>nest build</mark> vẫn chạy, nhưng Jest + ts-jest ở chế độ CommonJS không nạp được. Nguyên nhân gốc là lệch major như đã cảnh báo ở bài 209. Sửa tận gốc:
+[Bài 049](/nestjs-auth-jwt/) cài <mark>@nestjs/jwt</mark> không ghi version nên lấy bản 12, bản này là **ESM-only** (chỉ <mark>import/export</mark>). App build bằng <mark>nest build</mark> vẫn chạy, nhưng Jest + ts-jest ở chế độ CommonJS không nạp được. Nguyên nhân gốc là lệch major như đã cảnh báo ở [bài 048](/nestjs-config/). Sửa tận gốc:
 ```bash
 npm install @nestjs/jwt@^11 @nestjs/passport@^11 @nestjs/config@^4
 ```
@@ -435,7 +435,7 @@ describe('Tasks (e2e)', () => {
     const created = await request(http)
       .post('/tasks')
       .set('Authorization', token)
-      .send({ title: 'Write tests', description: 'post 214' })
+      .send({ title: 'Write tests', description: 'post 053' })
       .expect(201);
     expect(created.body).toMatchObject({ title: 'Write tests', status: 'OPEN', userId: 2 });
 
@@ -484,7 +484,7 @@ describe('Tasks (e2e)', () => {
 
 - <mark>beforeAll</mark> khởi động app một lần, <mark>TRUNCATE</mark> hai bảng để mỗi lần chạy bắt đầu từ trống (<mark>RESTART IDENTITY</mark> để id lại từ 1, nên test có thể khẳng định <mark>userId: 2</mark>).
 - <mark>signUpAndIn</mark> là helper: hầu hết test cần một user có token.
-- Bài test "never shows one user the tasks of another" là phiên bản e2e của quy tắc bài 211; cùng với unit test ở trên, quy tắc được bảo vệ ở hai tầng.
+- Bài test "never shows one user the tasks of another" là phiên bản e2e của quy tắc [bài 050](/nestjs-task-ownership/); cùng với unit test ở trên, quy tắc được bảo vệ ở hai tầng.
 - Bài "never leaks the password hash" chỉ chạy được ở e2e vì serializer là interceptor toàn cục.
 
 ```bash
@@ -519,9 +519,9 @@ Lần chạy thứ hai, migration báo "No migrations are pending" và đi thẳ
 - Cố ý xoá điều kiện <mark>userId</mark> trong <mark>getTaskById</mark>: cả unit test lẫn e2e test đỏ. Trả lại.
 - <mark>git status</mark>: <mark>.env.test</mark> được commit, <mark>.env</mark> thì không.
 
-Mã nguồn cuối bài: [post_214.zip](/assets/code/post_214.zip).
+Mã nguồn cuối bài: [post_053.zip](/assets/code/post_053.zip).
 
 #### Bài tập thêm
 - Viết unit test cho <mark>JwtStrategy.validate</mark>: user tồn tại thì trả user, không thì ném <mark>UnauthorizedException</mark>.
-- E2E cho đăng ký trùng tên (409) và đăng nhập sai (401), kiểm tra format lỗi của bài 212.
+- E2E cho đăng ký trùng tên (409) và đăng nhập sai (401), kiểm tra format lỗi của [bài 051](/nestjs-request-lifecycle/).
 - Thêm <mark>npm run test:cov</mark> vào thói quen và xem file nào chưa có test; <mark>tasks.gateway.ts</mark> là ứng viên cho bài tập khó: giả <mark>Socket</mark> và kiểm tra <mark>join</mark> được gọi với <mark>user:1</mark>.

@@ -374,7 +374,7 @@ Trang lúc này
 
 Ba điều đáng học:
 - Reset có thêm <mark>button, input, select { font: inherit }</mark>. Mặc định các control dùng font riêng của hệ điều hành, nhỏ hơn và khác font trang. Hầu như trang nào có form cũng cần dòng này.
-- <mark>grid-template-columns: 240px 1fr</mark>: sidebar cố định 240px, phần còn lại cho danh sách. Khác bài 131 dùng toàn <mark>fr</mark>.
+- <mark>grid-template-columns: 240px 1fr</mark>: sidebar cố định 240px, phần còn lại cho danh sách. Khác [bài 131](/html-css-practice-part-3/) dùng toàn <mark>fr</mark>.
 - <mark>repeat(auto-fill, minmax(220px, 1fr))</mark>: "xếp **nhiều cột nhất có thể**, mỗi cột ít nhất 220px, dư bao nhiêu chia đều". Màn hình rộng ra thì tự thêm cột, hẹp lại tự bớt, **không cần media query**. Đây là dòng CSS đáng nhớ nhất của bài.
 
 **Mẹo:** <mark>auto-fill</mark> và <mark>auto-fit</mark> chỉ khác nhau khi có ít sản phẩm hơn số cột: <mark>auto-fit</mark> kéo giãn các card cho đầy hàng, <mark>auto-fill</mark> giữ cỡ card và để trống. Với lưới sản phẩm, <mark>auto-fill</mark> đúng hơn: 2 sản phẩm không nên to gấp 3 lần bình thường.
@@ -546,7 +546,7 @@ Header và bộ lọc trước
 ```
 - **Sidebar dính** khi cuộn: <mark>position: sticky; top: 24px</mark> cộng <mark>align-self: start</mark>. Thiếu <mark>align-self: start</mark>, grid kéo sidebar cao bằng cột bên cạnh và sticky không có chỗ để "dính".
 - **Checkbox và range đổi màu** chỉ bằng một dòng <mark>accent-color</mark>. Trước đây phải vẽ lại checkbox từ đầu; giờ giữ nguyên control gốc (bàn phím, trình đọc màn hình đều hoạt động) mà vẫn đúng màu thương hiệu.
-- **Swatch màu** là radio ẩn + chấm tròn (cùng kỹ thuật công tắc bài 131). Chấm được chọn có viền xanh bằng <mark>box-shadow</mark>, không dùng <mark>border</mark> để kích thước không đổi khi chọn.
+- **Swatch màu** là radio ẩn + chấm tròn (cùng kỹ thuật công tắc [bài 131](/html-css-practice-part-3/)). Chấm được chọn có viền xanh bằng <mark>box-shadow</mark>, không dùng <mark>border</mark> để kích thước không đổi khi chọn.
 - Dấu <mark>+</mark>/<mark>−</mark> ở tiêu đề nhóm lọc là <mark>::after</mark>, đổi theo <mark>details[open]</mark>. <mark>list-style: none</mark> trên <mark>summary</mark> để bỏ mũi tên mặc định.
 
 Tiếp theo là toolbar, card sản phẩm và phân trang
@@ -829,7 +829,7 @@ Khối cuối là điểm quan trọng nhất của bước này: nút "Thêm v�
 
 <mark>:focus-within</mark> hiện nút khi người dùng **Tab** vào bất kỳ thứ gì trong card (nút trái tim chẳng hạn), để người dùng bàn phím cũng tới được nút mua.
 
-**Mẹo:** hover làm ảnh <mark>scale</mark> nhưng khung <mark>.product</mark> đã có <mark>overflow: hidden</mark> nên ảnh phóng to không tràn ra ngoài bo góc. Muốn thấy hiệu ứng trong lúc sửa CSS, dùng nút <mark>:hov</mark> trong DevTools như bài 130.
+**Mẹo:** hover làm ảnh <mark>scale</mark> nhưng khung <mark>.product</mark> đã có <mark>overflow: hidden</mark> nên ảnh phóng to không tràn ra ngoài bo góc. Muốn thấy hiệu ứng trong lúc sửa CSS, dùng nút <mark>:hov</mark> trong DevTools như [bài 130](/html-css-practice-part-2/).
 
 #### Bước 7: Responsive
 ```css
@@ -913,6 +913,6 @@ Hai mốc:
 - 360px: không cuộn ngang, tên dài hiện "…".
 
 #### Bài tập thêm
-- Thêm chế độ xem danh sách (ảnh bên trái, thông tin bên phải) bằng modifier <mark>.catalog__grid--list</mark> và một công tắc như bài 131.
+- Thêm chế độ xem danh sách (ảnh bên trái, thông tin bên phải) bằng modifier <mark>.catalog__grid--list</mark> và một công tắc như [bài 131](/html-css-practice-part-3/).
 - Thêm "skeleton" loading: card xám nhấp nháy bằng <mark>@keyframes</mark> đổi <mark>opacity</mark>, dùng khi chờ dữ liệu.
 - Thay emoji bằng ảnh thật với <mark>object-fit: cover</mark> và <mark>loading="lazy"</mark>.

@@ -7,7 +7,7 @@ categories: [English]
 tags: [Grammar]
 image: assets/images/post_180/past-perfect.png
 ---
-Quá khứ hoàn thành hay được gọi là "quá khứ của quá khứ". Khi câu chuyện đã ở trong quá khứ (quá khứ đơn), và bạn cần nhảy ngược thêm một bước nữa, **về trước mốc đó**, thì dùng <mark>had + V3</mark>. Nó là hiện tại hoàn thành (bài 176) dời mốc "bây giờ" về một điểm trong quá khứ: thay vì "trước bây giờ, còn liên quan tới bây giờ" thì thành "trước lúc đó, còn liên quan tới lúc đó".
+Quá khứ hoàn thành hay được gọi là "quá khứ của quá khứ". Khi câu chuyện đã ở trong quá khứ (quá khứ đơn), và bạn cần nhảy ngược thêm một bước nữa, **về trước mốc đó**, thì dùng <mark>had + V3</mark>. Nó là hiện tại hoàn thành ([bài 176](/english-tenses-part-3/)) dời mốc "bây giờ" về một điểm trong quá khứ: thay vì "trước bây giờ, còn liên quan tới bây giờ" thì thành "trước lúc đó, còn liên quan tới lúc đó".
 
 Tiếng Việt không có gì tương đương; ta nói "trước đó đã", "rồi mới", hoặc dựa vào thứ tự kể. Vì vậy thì này hiếm khi bị dùng sai, mà thường bị **không dùng** khi cần, hoặc **lạm dụng** cho mọi thứ xa xưa.
 
@@ -70,7 +70,7 @@ Người mới học hay đi qua hai giai đoạn: lúc đầu không bao giờ 
 
 Nếu câu đang nói về hiện tại thì không có lý do gì dùng <mark>had</mark>. ~~I had already eaten, I'm not hungry~~ là lỗi; phải là *I've already eaten*.
 
-**Quá khứ hoàn thành vs. Quá khứ hoàn thành tiếp diễn** (bài 181): *He had worked there for ten years when it closed* (nhấn con số, sự kiện) vs. *He had been working there for ten years when it closed* (nhấn quá trình). Với <mark>for</mark> cả hai đều được; với động từ trạng thái chỉ dùng hoàn thành.
+**Quá khứ hoàn thành vs. Quá khứ hoàn thành tiếp diễn** ([bài 181](/english-tenses-part-8/)): *He had worked there for ten years when it closed* (nhấn con số, sự kiện) vs. *He had been working there for ten years when it closed* (nhấn quá trình). Với <mark>for</mark> cả hai đều được; với động từ trạng thái chỉ dùng hoàn thành.
 
 #### Lỗi người Việt hay mắc
 - **Không dùng khi cần**: *When I arrived, the film ~~started~~* nếu ý là phim đã chiếu được một lúc → *had started.*
@@ -98,4 +98,4 @@ Nếu câu đang nói về hiện tại thì không có lý do gì dùng <mark>h
 - <mark>had + V3</mark>: việc xảy ra **trước một mốc khác trong quá khứ**. Cần có mốc đó (thường là quá khứ đơn).
 - Kể đúng thứ tự → quá khứ đơn. Kể ngược hoặc nhấn "xong trước" → quá khứ hoàn thành.
 - Tường thuật, điều kiện loại 3, <mark>wish</mark> về quá khứ đều dùng thì này.
-- Bài 181: quá khứ hoàn thành tiếp diễn, thì ít dùng nhất trong nhóm quá khứ.
+- [Bài 181](/english-tenses-part-8/): quá khứ hoàn thành tiếp diễn, thì ít dùng nhất trong nhóm quá khứ.

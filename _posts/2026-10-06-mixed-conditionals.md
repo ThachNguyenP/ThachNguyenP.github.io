@@ -7,7 +7,7 @@ categories: [English]
 tags: [Grammar]
 image: assets/images/post_205/mixed-conditionals.png
 ---
-Bài 197 trình bày bốn loại câu điều kiện như bốn ô riêng biệt. Đời thật thì không gọn thế: *nếu hồi đó tôi học y thì **bây giờ** tôi đã là bác sĩ*; *nếu tôi không lười như **bây giờ** thì **hôm qua** đã làm xong*. Điều kiện ở một thời điểm, kết quả ở thời điểm khác. Tiếng Anh xử lý bằng cách **ghép vế if của loại này với vế chính của loại kia**: đó là câu điều kiện hỗn hợp. Không có gì mới phải học, chỉ cần nhìn mỗi vế một cách độc lập và hỏi "vế này nói về lúc nào?". Nhưng vì các bài thi thích hỏi, và vì người học hay máy móc "loại 3 thì cả hai vế phải loại 3", bài này đáng có riêng.
+[Bài 197](/conditional-sentences/) trình bày bốn loại câu điều kiện như bốn ô riêng biệt. Đời thật thì không gọn thế: *nếu hồi đó tôi học y thì **bây giờ** tôi đã là bác sĩ*; *nếu tôi không lười như **bây giờ** thì **hôm qua** đã làm xong*. Điều kiện ở một thời điểm, kết quả ở thời điểm khác. Tiếng Anh xử lý bằng cách **ghép vế if của loại này với vế chính của loại kia**: đó là câu điều kiện hỗn hợp. Không có gì mới phải học, chỉ cần nhìn mỗi vế một cách độc lập và hỏi "vế này nói về lúc nào?". Nhưng vì các bài thi thích hỏi, và vì người học hay máy móc "loại 3 thì cả hai vế phải loại 3", bài này đáng có riêng.
 
 #### Nguyên tắc: mỗi vế tự chọn thì theo thời gian của nó
 Nhắc lại hai thành phần của loại 2 và loại 3:
@@ -50,7 +50,7 @@ Chọn câu nào là chọn bạn đang nhìn vào **điều kiện** ở thời
 
 #### Các biến thể hay gặp
 - <mark>could / might</mark> thay <mark>would</mark>: *If I had saved more, I **could** buy a house now. If he weren't so stubborn, he **might have** agreed.*
-- Đảo ngữ bỏ if (bài 203): *Had I studied medicine, I would be a doctor now. Were I not so lazy, I would have finished.*
+- Đảo ngữ bỏ if ([bài 203](/inversion/)): *Had I studied medicine, I would be a doctor now. Were I not so lazy, I would have finished.*
 - <mark>If it weren't for / If it hadn't been for + danh từ</mark> ("nếu không nhờ"): *If it **weren't for** my parents, I wouldn't have gone to university.* (hiện tại: họ vẫn hỗ trợ) / *If it **hadn't been for** your help, I'd be unemployed now.* (quá khứ: một lần giúp)
 - <mark>wish</mark> cũng trộn được: *I wish I **had taken** that job; I **would be** earning twice as much now.*
 - Với <mark>but for</mark> (trang trọng): ***But for** your help, I would have failed.*

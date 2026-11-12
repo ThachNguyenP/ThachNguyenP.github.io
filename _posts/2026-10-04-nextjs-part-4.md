@@ -7,7 +7,7 @@ categories: [Coding]
 tags: [Javascript, Next.js]
 image: assets/images/post_141/nextjs-data.png
 ---
-Tới giờ dữ liệu là một mảng có sẵn, lấy ra tức thì. Database thật thì mất thời gian, có thể lỗi, và thay đổi liên tục. Bài này giả lập điều đó bằng cách thêm độ trễ vào hàm lấy dữ liệu, rồi học cách Next.js xử lý: trang chờ dữ liệu thì hiện gì, lỗi thì sao, phần nào nên tạo sẵn lúc build, phần nào render mỗi request. Bài 142 thay mảng bằng database thật và **không phải sửa trang nào**, vì mọi thứ đã đi qua hàm.
+Tới giờ dữ liệu là một mảng có sẵn, lấy ra tức thì. Database thật thì mất thời gian, có thể lỗi, và thay đổi liên tục. Bài này giả lập điều đó bằng cách thêm độ trễ vào hàm lấy dữ liệu, rồi học cách Next.js xử lý: trang chờ dữ liệu thì hiện gì, lỗi thì sao, phần nào nên tạo sẵn lúc build, phần nào render mỗi request. [Bài 142](/nextjs-part-5/) thay mảng bằng database thật và **không phải sửa trang nào**, vì mọi thứ đã đi qua hàm.
 
 #### Bước 1: Hàm lấy dữ liệu có độ trễ
 ```ts
@@ -341,12 +341,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 ```
 Mỗi trang rơi vào một trong ba loại, và Next.js **tự quyết** dựa vào code của bạn:
 - <mark>○ Static</mark>: trang chủ và about. Dù trang chủ <mark>await getProducts()</mark>, Next.js vẫn chạy nó **một lần lúc build** và lưu HTML, vì không có gì phụ thuộc vào request cụ thể. Nhanh nhất, không tốn server, nhưng dữ liệu là dữ liệu lúc build.
-- <mark>● SSG</mark>: trang sản phẩm, nhờ <mark>generateStaticParams</mark> trả về danh sách 8 slug, Next.js build sẵn 8 trang HTML. Bài 139 trang này là <mark>ƒ</mark> vì không biết trước slug nào. Slug lạ vẫn được render lúc request (rồi 404).
+- <mark>● SSG</mark>: trang sản phẩm, nhờ <mark>generateStaticParams</mark> trả về danh sách 8 slug, Next.js build sẵn 8 trang HTML. [Bài 139](/nextjs-part-2/) trang này là <mark>ƒ</mark> vì không biết trước slug nào. Slug lạ vẫn được render lúc request (rồi 404).
 - <mark>ƒ Dynamic</mark>: trang danh sách, vì đọc <mark>searchParams</mark>: mỗi URL một kết quả khác nhau, không thể build sẵn. Những thứ làm trang thành động: <mark>searchParams</mark>, <mark>cookies()</mark>, <mark>headers()</mark>, hoặc khai báo <mark>export const dynamic = "force-dynamic"</mark>.
 
 Vấn đề của tĩnh: trang chủ hiện "Đang giảm giá" lúc build; mai đổi giá trong DB, trang vẫn hiện giá cũ cho tới lần build sau. Giải pháp ở giữa là <mark>export const revalidate = 60</mark> (đã thêm ở trang chủ): trang vẫn tĩnh, nhưng tối đa 60 giây một lần Next.js sẽ render lại ở lần request kế tiếp và cache bản mới. Gọi là **ISR** (Incremental Static Regeneration). Với shop: trang chủ, trang sản phẩm dùng ISR vài chục giây tới vài phút; trang có tìm kiếm, giỏ hàng, tài khoản thì động.
 
-**Mẹo:** khi dữ liệu đổi vì **hành động của chính bạn** (admin sửa giá ở bài 146), không cần chờ 60 giây: gọi <mark>revalidatePath("/products/galaxy-s24")</mark> trong Server Action để xóa cache ngay. Bài 143 sẽ dùng.
+**Mẹo:** khi dữ liệu đổi vì **hành động của chính bạn** (admin sửa giá ở [bài 146](/nextjs-part-9/)), không cần chờ 60 giây: gọi <mark>revalidatePath("/products/galaxy-s24")</mark> trong Server Action để xóa cache ngay. [Bài 143](/nextjs-part-6/) sẽ dùng.
 
 #### Nếu dữ liệu đến từ API ngoài
 Series dùng database trực tiếp, nhưng nếu bạn gọi API bên ngoài bằng <mark>fetch</mark>, Next.js có cache riêng cho từng lời gọi:
@@ -374,4 +374,4 @@ Mã nguồn cuối bài: [post_141.zip](/assets/code/post_141.zip).
 #### Bài tập thêm
 - Thêm <mark>loading.tsx</mark> cho trang sản phẩm (<mark>[slug]/loading.tsx</mark>) dạng skeleton 2 cột.
 - Thêm lọc theo danh mục bằng <mark>&lt;select name="category"&gt;</mark> trong cùng form tìm kiếm, đọc từ <mark>searchParams</mark>.
-- Đổi <mark>revalidate</mark> của trang chủ thành 10, chạy <mark>npm run build &amp;&amp; npm run start</mark>, sửa giá trong <mark>lib/products.ts</mark>... và nhận ra sửa file không đủ, vì dữ liệu nằm trong code đã build. Bài 142 giải quyết bằng database.
+- Đổi <mark>revalidate</mark> của trang chủ thành 10, chạy <mark>npm run build &amp;&amp; npm run start</mark>, sửa giá trong <mark>lib/products.ts</mark>... và nhận ra sửa file không đủ, vì dữ liệu nằm trong code đã build. [Bài 142](/nextjs-part-5/) giải quyết bằng database.

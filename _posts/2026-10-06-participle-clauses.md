@@ -7,7 +7,7 @@ categories: [English]
 tags: [Grammar]
 image: assets/images/post_202/participle-clauses.png
 ---
-Phân từ (participle) là hai dạng của động từ: **hiện tại phân từ** <mark>V-ing</mark> và **quá khứ phân từ** <mark>V3</mark>. Chúng xuất hiện trong các thì tiếp diễn, hoàn thành, bị động, và còn đứng riêng như **tính từ** (*a boring film, a broken window*) hay mở đầu **mệnh đề phân từ** (*Walking home, I saw...*). Bài 189 và 190 đã dùng phân từ để rút gọn mệnh đề quan hệ và mệnh đề trạng ngữ. Bài này nhìn phân từ như một chủ đề riêng: cặp tính từ <mark>-ing/-ed</mark> mà người Việt hay đảo (*I'm boring* thay vì *I'm bored*), các dạng hoàn thành và bị động của mệnh đề phân từ, mệnh đề phân từ có chủ ngữ riêng (*The weather being bad, ...*), và cấu trúc <mark>with + N + phân từ</mark> rất hay dùng trong văn miêu tả và IELTS.
+Phân từ (participle) là hai dạng của động từ: **hiện tại phân từ** <mark>V-ing</mark> và **quá khứ phân từ** <mark>V3</mark>. Chúng xuất hiện trong các thì tiếp diễn, hoàn thành, bị động, và còn đứng riêng như **tính từ** (*a boring film, a broken window*) hay mở đầu **mệnh đề phân từ** (*Walking home, I saw...*). [Bài 189](/reduced-clauses/) và 190 đã dùng phân từ để rút gọn mệnh đề quan hệ và mệnh đề trạng ngữ. Bài này nhìn phân từ như một chủ đề riêng: cặp tính từ <mark>-ing/-ed</mark> mà người Việt hay đảo (*I'm boring* thay vì *I'm bored*), các dạng hoàn thành và bị động của mệnh đề phân từ, mệnh đề phân từ có chủ ngữ riêng (*The weather being bad, ...*), và cấu trúc <mark>with + N + phân từ</mark> rất hay dùng trong văn miêu tả và IELTS.
 
 #### Phân từ làm tính từ: -ing và -ed
 Rất nhiều động từ chỉ cảm xúc (<mark>bore, interest, excite, tire, surprise, confuse, annoy, frighten, embarrass, disappoint, satisfy, amuse, shock, worry, relax</mark>) có hai tính từ:
@@ -40,7 +40,7 @@ Phân từ khác cũng làm tính từ: *a **sleeping** baby* (đang ngủ, ch�
 
 Phủ định: <mark>not</mark> trước phân từ: *Not having heard the news, I...* / *Not wanting to disturb her, I left.*
 
-Mệnh đề phân từ thay cho mệnh đề trạng ngữ (thời gian, nguyên nhân, điều kiện, kết quả; bài 190) và mệnh đề quan hệ (bài 189). Nhắc lại quy tắc duy nhất phải nhớ: **chủ ngữ ngầm của phân từ là chủ ngữ mệnh đề chính.** Khác chủ ngữ là phân từ treo (dangling): ~~Walking home, the rain started~~.
+Mệnh đề phân từ thay cho mệnh đề trạng ngữ (thời gian, nguyên nhân, điều kiện, kết quả; [bài 190](/reduced-clauses-part-2/)) và mệnh đề quan hệ ([bài 189](/reduced-clauses/)). Nhắc lại quy tắc duy nhất phải nhớ: **chủ ngữ ngầm của phân từ là chủ ngữ mệnh đề chính.** Khác chủ ngữ là phân từ treo (dangling): ~~Walking home, the rain started~~.
 
 **Vị trí**: đầu câu (dấu phẩy sau), cuối câu (dấu phẩy trước nếu nói về cả mệnh đề), hoặc ngay sau danh từ (không phẩy nếu xác định).
 - **Smiling**, she handed me the letter. (đầu)
@@ -74,7 +74,7 @@ Cấu trúc <mark>With + N + V-ing/V3</mark> ở đầu câu là một cách IEL
 #### Phân từ sau động từ tri giác và một số động từ khác
 - <mark>see, hear, watch, notice, feel, find, catch, leave, keep</mark> + tân ngữ + <mark>V-ing</mark>: *I **saw him crossing** the road. She **caught them stealing**. Don't **keep me waiting**. I **found her sitting** in the dark.*
 - + tân ngữ + <mark>V3</mark> (bị động): *I **heard my name called**. She **found the window broken**. We **want the job finished** by Friday.*
-- <mark>have/get + tân ngữ + V3</mark> (nhờ, bị): *I **had my car repaired**. He **got his phone stolen**.* (bài 196)
+- <mark>have/get + tân ngữ + V3</mark> (nhờ, bị): *I **had my car repaired**. He **got his phone stolen**.* ([bài 196](/passive-voice/))
 - <mark>go/come + V-ing</mark>: *go shopping, go swimming, come running.*
 - <mark>spend/waste + thời gian + V-ing</mark>, <mark>be busy V-ing</mark>, <mark>have trouble V-ing</mark>.
 
@@ -83,7 +83,7 @@ Cấu trúc <mark>With + N + V-ing/V3</mark> ở đầu câu là một cách IEL
 - **Phân từ treo**: ~~Having finished the report, the computer was switched off~~ → *Having finished the report, she switched off the computer.*
 - **Chọn sai chủ động / bị động**: ~~Seen from above, you can see the whole city~~ (bạn không "bị nhìn") → *Seen from above, the city looks tiny.* / *Looking down from above, you can see the whole city.*
 - **<mark>Having V3</mark> cho việc cùng lúc**: ~~Having walked home, I saw an accident~~ → *Walking home...*
-- **<mark>being</mark> thừa**: ~~Being tired, so I went to bed~~ (thừa <mark>so</mark>); ~~The man being in the car~~ (bài 189).
+- **<mark>being</mark> thừa**: ~~Being tired, so I went to bed~~ (thừa <mark>so</mark>); ~~The man being in the car~~ ([bài 189](/reduced-clauses/)).
 - **Chủ ngữ riêng không có phân từ**: ~~The weather bad, we stayed in~~ → *The weather being bad...*
 - **<mark>with + mệnh đề</mark>**: ~~with the prices are rising~~ → *with prices rising.*
 - **Động từ tri giác + <mark>to V</mark>**: ~~I saw him to cross~~ → *saw him cross / crossing.*

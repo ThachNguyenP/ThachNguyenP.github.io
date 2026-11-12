@@ -27,7 +27,7 @@ ffmpeg -f lavfi -i "testsrc2=size=1920x1080:rate=30" -f lavfi -i "sine=frequency
 ```
 
 #### Bước 1: Xem file gốc là gì
-Trước khi xử lý, hỏi <mark>ffprobe</mark>. Đây cũng là cách kiểm tra file **thật sự** là video (bài 125 chỉ tin <mark>content_type</mark> trình duyệt báo)
+Trước khi xử lý, hỏi <mark>ffprobe</mark>. Đây cũng là cách kiểm tra file **thật sự** là video ([bài 125](/video-upload/) chỉ tin <mark>content_type</mark> trình duyệt báo)
 ```sh
 ffprobe -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,width,height,r_frame_rate \
   -of default=noprint_wrappers=1 source.mp4
@@ -67,7 +67,7 @@ free tại byte 32 (8 bytes)
 mdat tại byte 40 (90,991,405 bytes)      <- dữ liệu hình và tiếng
 moov tại byte 90,991,445 (66,023 bytes)  <- mục lục, nằm cuối!
 ```
-Trình duyệt tải 90MB xong mới thấy mục lục, hoặc phải mò bằng Range request tới cuối file (bài 127). Sửa chỉ mất 1 giây vì không encode lại gì, chỉ sắp xếp lại khối
+Trình duyệt tải 90MB xong mới thấy mục lục, hoặc phải mò bằng Range request tới cuối file ([bài 127](/video-upload-part-3/)). Sửa chỉ mất 1 giây vì không encode lại gì, chỉ sắp xếp lại khối
 ```sh
 ffmpeg -i source.mp4 -c copy -movflags +faststart faststart.mp4
 ```
@@ -155,12 +155,12 @@ hls/360p/   init_3.mp4 + 15 đoạn  6.7MB
 #EXT-X-STREAM-INF:BANDWIDTH=954718,AVERAGE-BANDWIDTH=931477,RESOLUTION=640x360,CODECS="avc1.64001e,mp4a.40.2"
 360p/index.m3u8
 ```
-Player đọc file này, đo tốc độ mạng, chọn phiên bản có <mark>BANDWIDTH</mark> phù hợp, rồi tải lần lượt các đoạn trong <mark>index.m3u8</mark> của phiên bản đó. Để bắt đầu phát ở 360p chỉ cần <mark>init_3.mp4</mark> (1.3KB) và đoạn đầu tiên <mark>seg_000.m4s</mark> (**444KB**), so với tải cả file 91MB ban đầu. Bài 127 sẽ đo điều này từ phía trình duyệt.
+Player đọc file này, đo tốc độ mạng, chọn phiên bản có <mark>BANDWIDTH</mark> phù hợp, rồi tải lần lượt các đoạn trong <mark>index.m3u8</mark> của phiên bản đó. Để bắt đầu phát ở 360p chỉ cần <mark>init_3.mp4</mark> (1.3KB) và đoạn đầu tiên <mark>seg_000.m4s</mark> (**444KB**), so với tải cả file 91MB ban đầu. [Bài 127](/video-upload-part-3/) sẽ đo điều này từ phía trình duyệt.
 
 Chọn số phiên bản theo người dùng: video ngắn cho mạng xã hội thì 360/720 là đủ; khóa học xem trên laptop thì thêm 1080. Mỗi phiên bản thêm là thêm thời gian encode và dung lượng lưu trữ.
 
 #### Bước 5: Chạy trong Rails
-Việc này tốn CPU (bài 101), chạy trong background job, ở **queue riêng** với ít thread (bài 103) để không chiếm hết CPU của các job khác
+Việc này tốn CPU ([bài 101](/process-thread-part-2/)), chạy trong background job, ở **queue riêng** với ít thread ([bài 103](/process-thread-part-4/)) để không chiếm hết CPU của các job khác
 ```ruby
 # app/jobs/transcode_video_job.rb
 
@@ -242,7 +242,7 @@ end
 Những điểm cần để ý:
 - Gọi ffmpeg bằng **mảng tham số** (<mark>system("ffmpeg", "-i", source, ...)</mark>), không ghép chuỗi. Tên file do người dùng đặt mà ghép vào chuỗi lệnh là lỗ hổng command injection.
 - <mark>key:</mark> khi attach để các file HLS nằm **cùng thư mục** trên S3 (<mark>videos/42/720p/seg_000.m4s</mark>), vì <mark>index.m3u8</mark> tham chiếu các đoạn bằng đường dẫn tương đối. Active Storage mặc định đặt key ngẫu nhiên, sẽ làm hỏng tham chiếu này.
-- <mark>content_type</mark> đúng cho từng loại file, bài 127 sẽ thấy tại sao quan trọng.
+- <mark>content_type</mark> đúng cho từng loại file, [bài 127](/video-upload-part-3/) sẽ thấy tại sao quan trọng.
 - Video 10 phút mất khoảng 5 - 6 phút CPU với <mark>preset medium</mark>. Worker chạy job này nên là máy riêng có nhiều core, hoặc dùng <mark>-preset veryfast</mark> nếu cần nhanh.
 - Video gốc giữ lại hay xóa tùy nhu cầu (muốn encode lại sau này với codec mới thì giữ). Nếu giữ, chuyển sang S3 storage class rẻ hơn (Glacier) bằng lifecycle rule.
 

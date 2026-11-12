@@ -161,7 +161,7 @@ Mở trang
 
 ![Trang khi mới có HTML](/assets/images/post_136/step-html.jpg "Bước 3: chỉ có HTML")
 
-- Số liệu của biểu đồ và xếp hạng nằm trong <mark>style="--value: 32"</mark>, <mark>style="--percent: 72%"</mark>: cùng cách của bài 133, HTML chỉ chở **dữ liệu**, CSS quyết định vẽ thế nào. Server sinh trang chỉ cần điền số.
+- Số liệu của biểu đồ và xếp hạng nằm trong <mark>style="--value: 32"</mark>, <mark>style="--percent: 72%"</mark>: cùng cách của [bài 133](/html-css-practice-part-5/), HTML chỉ chở **dữ liệu**, CSS quyết định vẽ thế nào. Server sinh trang chỉ cần điền số.
 - Bảng dùng đúng <mark>table</mark>/<mark>thead</mark>/<mark>tbody</mark>/<mark>th</mark>/<mark>td</mark>, bọc trong một <mark>div.table-wrap</mark> để cuộn ngang ở bước 7. Đừng làm bảng dữ liệu bằng <mark>div</mark>: mất hết tính năng đọc màn hình và cũng khó style hơn.
 - Thứ tự trong HTML là sidebar → topbar → content, nhưng vị trí hiển thị sẽ do grid quyết định ở bước 4.
 
@@ -440,7 +440,7 @@ Sidebar, menu, topbar
   }
 }
 ```
-Sidebar tối với chữ trắng mờ 70%, mục đang chọn sáng hơn và có nền trắng 10%. <mark>.sidebar__user { margin-top: auto }</mark> đẩy khối người dùng xuống đáy sidebar (flex cột), mẹo quen thuộc từ bài 131. Chấm đỏ thông báo có viền trắng để tách khỏi icon phía sau.
+Sidebar tối với chữ trắng mờ 70%, mục đang chọn sáng hơn và có nền trắng 10%. <mark>.sidebar__user { margin-top: auto }</mark> đẩy khối người dùng xuống đáy sidebar (flex cột), mẹo quen thuộc từ [bài 131](/html-css-practice-part-3/). Chấm đỏ thông báo có viền trắng để tách khỏi icon phía sau.
 
 Card, số liệu, biểu đồ, bảng
 ```scss
@@ -618,7 +618,7 @@ Bốn kỹ thuật trong khối này:
 
 **Mẹo (lỗi tôi gặp):** lúc đầu thanh xếp hạng **không hiện**. <mark>z-index: -1</mark> đẩy <mark>::before</mark> ra sau... **cả card trắng**, vì nó so z-index với mọi thứ trong stacking context gần nhất, mà <mark>.ranking__item</mark> chưa tạo stacking context. Thêm <mark>isolation: isolate</mark> cho item: nó thành một "lớp" riêng, <mark>z-index: -1</mark> chỉ đi xuống đáy của lớp đó, tức là ngay sau chữ. Khi <mark>z-index</mark> âm làm thứ gì biến mất, hãy nghĩ tới <mark>isolation: isolate</mark>.
 
-**Mẹo:** <mark>.card { min-width: 0 }</mark> là cùng bài học bài 133: card chứa bảng rộng nằm trong grid, không có dòng này thì trên điện thoại card bị kéo rộng theo bảng và trang cuộn ngang. Tôi đã quên và phải sửa lại.
+**Mẹo:** <mark>.card { min-width: 0 }</mark> là cùng bài học [bài 133](/html-css-practice-part-5/): card chứa bảng rộng nằm trong grid, không có dòng này thì trên điện thoại card bị kéo rộng theo bảng và trang cuộn ngang. Tôi đã quên và phải sửa lại.
 
 #### Bước 6: Hiệu ứng
 ```scss
@@ -676,7 +676,7 @@ Bốn kỹ thuật trong khối này:
   }
 }
 ```
-Khi tải trang, các cột "mọc" lên từ đáy, cột sau trễ hơn cột trước 50ms. Dùng <mark>transform: scaleY</mark> với <mark>transform-origin: bottom</mark> thay vì animate <mark>height</mark>: rẻ hơn nhiều cho trình duyệt (bài 129) và nhãn ngày nằm ngoài cột không bị co theo. Hàng bảng đổi nền khi rê chuột để dễ dò theo hàng.
+Khi tải trang, các cột "mọc" lên từ đáy, cột sau trễ hơn cột trước 50ms. Dùng <mark>transform: scaleY</mark> với <mark>transform-origin: bottom</mark> thay vì animate <mark>height</mark>: rẻ hơn nhiều cho trình duyệt ([bài 129](/html-css-practice/)) và nhãn ngày nằm ngoài cột không bị co theo. Hàng bảng đổi nền khi rê chuột để dễ dò theo hàng.
 
 #### Bước 7: Responsive
 ```scss
@@ -794,4 +794,4 @@ Bảng trên điện thoại không ép vừa (6 cột không thể vừa 390px)
 #### Bài tập thêm
 - Thêm biểu đồ tròn "tỷ lệ theo danh mục" chỉ bằng CSS: <mark>background: conic-gradient(...)</mark> trên một hình tròn, với một hình tròn nhỏ màu nền đè giữa để thành vòng (donut).
 - Thêm tooltip giá trị khi rê vào cột: <mark>::after { content: attr(data-value) }</mark> hiện trên đỉnh cột khi <mark>:hover</mark>.
-- Làm sidebar có nút thu gọn/mở rộng bằng checkbox như menu bài 132, thay vì chỉ theo breakpoint.
+- Làm sidebar có nút thu gọn/mở rộng bằng checkbox như menu [bài 132](/html-css-practice-part-4/), thay vì chỉ theo breakpoint.

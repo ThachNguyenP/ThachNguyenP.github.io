@@ -56,7 +56,7 @@ puts price_after_discount(200_000, 10) # => 180000, mãi mãi là vậy
 Chỉ cần đưa <mark>discount</mark> thành tham số. Giờ hàm này:
 - Test được bằng một dòng, không cần setup gì.
 - Đọc chữ ký hàm là biết nó cần gì.
-- Gọi ở đâu, lúc nào, bao nhiêu lần, chạy song song (bài 102) đều cho kết quả như nhau.
+- Gọi ở đâu, lúc nào, bao nhiêu lần, chạy song song ([bài 102](/process-thread-part-3/)) đều cho kết quả như nhau.
 
 #### Side effect ẩn
 Side effect không phải lúc nào cũng rõ như biến global. Vài dạng hay gặp:
@@ -98,7 +98,7 @@ puts greeting(9)  # => Chào buổi sáng
 puts greeting(15) # => Chào buổi chiều
 puts greeting(Time.now.hour) # chỗ gọi mới quyết định lấy giờ thật
 ```
-Quy tắc chung: **đẩy side effect ra chỗ gọi**. Hàm pure nhận dữ liệu đã có; việc lấy giờ hiện tại, đọc database, gọi API là việc của lớp ngoài cùng. Bài 124 sẽ nói kỹ cách tổ chức này trong Rails.
+Quy tắc chung: **đẩy side effect ra chỗ gọi**. Hàm pure nhận dữ liệu đã có; việc lấy giờ hiện tại, đọc database, gọi API là việc của lớp ngoài cùng. [Bài 124](/functional-programming-part-6/) sẽ nói kỹ cách tổ chức này trong Rails.
 
 **In ra màn hình, ghi log** cũng là side effect. Một hàm vừa tính vừa <mark>puts</mark> thì không tái sử dụng được ở chỗ không muốn in. Tách ra: hàm tính trả về giá trị, chỗ gọi quyết định in hay không.
 
@@ -139,13 +139,13 @@ p b # => #<data Point x=1, y=10>
 a.x = 5
 # => NoMethodError: undefined method 'x=' for an instance of Point
 ```
-<mark>with</mark> là cách FP "cập nhật": không sửa cái cũ, trả về cái mới. Ai đang giữ <mark>a</mark> không bị ảnh hưởng. Bài 096 (DDD) đã dùng cách này cho value object <mark>Money</mark>.
+<mark>with</mark> là cách FP "cập nhật": không sửa cái cũ, trả về cái mới. Ai đang giữ <mark>a</mark> không bị ảnh hưởng. [Bài 096](/ddd-part-3/) (DDD) đã dùng cách này cho value object <mark>Money</mark>.
 
 #### Tại sao đáng làm
 - **Test**: pure function test bằng <mark>assert_equal expected, f(input)</mark>, không mock, không setup database.
 - **Đọc code**: không cần nhớ trạng thái. Nhìn vào input là biết output.
 - **Tái sử dụng**: hàm không gắn với biến global hay object cụ thể nào.
-- **Chạy song song**: không có dữ liệu chung bị sửa thì không có race condition (bài 102).
+- **Chạy song song**: không có dữ liệu chung bị sửa thì không có race condition ([bài 102](/process-thread-part-3/)).
 - **Cache**: cùng input cùng output, nên cache được kết quả (memoization) mà không sợ sai.
 
 #### Không phải tất cả đều pure được

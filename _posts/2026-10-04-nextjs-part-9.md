@@ -182,7 +182,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 }
 ```
-Thư mục <mark>admin/</mark> nằm **trong** group <mark>(admin)</mark>, nên URL là <mark>/admin</mark> (group không vào URL) và layout này chỉ áp dụng cho khu admin. Bố cục sidebar là bài 136 thu gọn.
+Thư mục <mark>admin/</mark> nằm **trong** group <mark>(admin)</mark>, nên URL là <mark>/admin</mark> (group không vào URL) và layout này chỉ áp dụng cho khu admin. Bố cục sidebar là [bài 136](/html-css-practice-part-8/) thu gọn.
 
 #### Bước 4: Trang tổng quan
 ```tsx
@@ -460,7 +460,7 @@ export default async function AdminProductsPage() {
   );
 }
 ```
-Mỗi dòng là một form nhỏ với action, giống trang giỏ hàng bài 143. Không có JavaScript riêng nào: Server Component + form + action là đủ cho một trang quản trị cơ bản.
+Mỗi dòng là một form nhỏ với action, giống trang giỏ hàng [bài 143](/nextjs-part-6/). Không có JavaScript riêng nào: Server Component + form + action là đủ cho một trang quản trị cơ bản.
 
 #### Kiểm tra bằng curl
 Với 3 loại người (không đăng nhập, khách thường, admin), cùng URL <mark>/admin</mark>:
@@ -469,7 +469,7 @@ chưa đăng nhập  -> 307 http://localhost:3000/login
 khách thường    -> 307 http://localhost:3000/
 admin           -> 200
 ```
-Cách lấy cookie cho từng loại xem bài 145. Đây là bài test tối thiểu cho bất kỳ khu vực cần quyền nào; hãy làm nó mỗi khi thêm trang mới vào admin.
+Cách lấy cookie cho từng loại xem [bài 145](/nextjs-part-8/). Đây là bài test tối thiểu cho bất kỳ khu vực cần quyền nào; hãy làm nó mỗi khi thêm trang mới vào admin.
 
 #### Checklist
 - Vào <mark>/admin</mark> bằng tài khoản thường: về trang chủ. Chạy <mark>make-admin</mark>, đăng nhập lại: vào được.
@@ -481,6 +481,6 @@ Cách lấy cookie cho từng loại xem bài 145. Đây là bài test tối thi
 Mã nguồn cuối bài: [post_146.zip](/assets/code/post_146.zip).
 
 #### Bài tập thêm
-- Thêm trang tạo sản phẩm mới <mark>/admin/products/new</mark> với form đầy đủ, dùng <mark>useActionState</mark> như bài 144 để báo lỗi từng ô, và tự sinh <mark>slug</mark> từ tên.
+- Thêm trang tạo sản phẩm mới <mark>/admin/products/new</mark> với form đầy đủ, dùng <mark>useActionState</mark> như [bài 144](/nextjs-part-7/) để báo lỗi từng ô, và tự sinh <mark>slug</mark> từ tên.
 - Thêm nút xóa sản phẩm, chỉ cho xóa khi chưa có trong đơn nào (<mark>orderItems</mark> rỗng).
 - Phân trang bảng đơn hàng bằng <mark>searchParams.page</mark> và <mark>skip</mark>/<mark>take</mark> của Prisma.

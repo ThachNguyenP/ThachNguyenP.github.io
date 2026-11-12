@@ -28,7 +28,7 @@ Và hai file <mark>results.json</mark>, <mark>results.csv</mark> xuất hiện b
 #### Một package, nhiều file
 Code hôm nay dài hơn, nên chia thành 4 file trong cùng thư mục: <mark>main.go</mark>, <mark>check.go</mark>, <mark>sites.go</mark>, <mark>report.go</mark>. Tất cả cùng bắt đầu bằng <mark>package main</mark>. Với Go, **thư mục là package**: mọi file <mark>.go</mark> trong một thư mục được ghép lại như một file lớn, hàm ở file này gọi hàm ở file kia không cần import gì. Không có <mark>require_relative</mark> hay <mark>import "./check"</mark>. Vì vậy từ giờ luôn chạy <mark>go run .</mark> chứ không phải <mark>go run main.go</mark>.
 
-Chia file theo "chủ đề": <mark>check.go</mark> lo việc kiểm tra, <mark>sites.go</mark> lo đọc danh sách, <mark>report.go</mark> lo in ra. Bài 153 sẽ nâng mỗi chủ đề thành một package riêng.
+Chia file theo "chủ đề": <mark>check.go</mark> lo việc kiểm tra, <mark>sites.go</mark> lo đọc danh sách, <mark>report.go</mark> lo in ra. [Bài 153](/golang-part-4/) sẽ nâng mỗi chủ đề thành một package riêng.
 
 #### Bước 1: Kiểu dữ liệu cho kết quả
 ```go
@@ -84,7 +84,7 @@ func check(client *http.Client, url string) Result {
 ```
 **Kiểu tự đặt tên**: <mark>type Status string</mark> tạo kiểu mới tên <mark>Status</mark>, bên trong là chuỗi. Vì sao không dùng <mark>string</mark> luôn? Vì khi hàm khai báo tham số kiểu <mark>Status</mark>, trình biên dịch chặn bạn truyền nhầm <mark>"UP"</mark> hay <mark>"ok"</mark>; chỉ hai hằng <mark>StatusUp</mark> và <mark>StatusDown</mark> là hợp lệ về mặt ý nghĩa, và gõ <mark>Status</mark> trong VS Code là thấy ngay có những giá trị nào. Hằng số khai báo bằng <mark>const</mark>, gom trong ngoặc giống <mark>import</mark>.
 
-**Struct** là cách Go gom nhiều trường thành một kiểu. Không có class: struct chỉ là dữ liệu, hành vi là các hàm nhận struct đó (bài 153 sẽ gắn hàm vào struct bằng method). Mỗi trường có tên, kiểu, và tùy chọn một **tag** trong dấu backtick. Tag <mark>json:"status_code"</mark> bảo package <mark>encoding/json</mark>: khi xuất JSON, đặt tên trường này là <mark>status_code</mark> thay vì <mark>StatusCode</mark>. <mark>omitempty</mark> nghĩa là bỏ qua trường nếu rỗng, nên site đang sống không có dòng <mark>"error": ""</mark> thừa.
+**Struct** là cách Go gom nhiều trường thành một kiểu. Không có class: struct chỉ là dữ liệu, hành vi là các hàm nhận struct đó ([bài 153](/golang-part-4/) sẽ gắn hàm vào struct bằng method). Mỗi trường có tên, kiểu, và tùy chọn một **tag** trong dấu backtick. Tag <mark>json:"status_code"</mark> bảo package <mark>encoding/json</mark>: khi xuất JSON, đặt tên trường này là <mark>status_code</mark> thay vì <mark>StatusCode</mark>. <mark>omitempty</mark> nghĩa là bỏ qua trường nếu rỗng, nên site đang sống không có dòng <mark>"error": ""</mark> thừa.
 
 **Zero value**: <mark>r := Result{URL: url, CheckedAt: time.Now()}</mark> chỉ gán 2 trường, các trường còn lại tự có **giá trị zero**: chuỗi là <mark>""</mark>, số là <mark>0</mark>, bool là <mark>false</mark>, con trỏ là <mark>nil</mark>. Go không có biến "chưa khởi tạo", mọi biến luôn có giá trị dùng được. Vì vậy <mark>StatusCode</mark> bằng 0 khi không kết nối được, và <mark>printTable</mark> bên dưới dựa vào đó để in dấu <mark>-</mark>.
 
@@ -376,4 +376,4 @@ Mã nguồn cuối bài: [post_151.zip](/assets/code/post_151.zip).
 - Thêm flag <mark>-only down</mark> để bảng chỉ in site có vấn đề. Gợi ý: lọc slice bằng một vòng <mark>for</mark> và <mark>append</mark> vào slice mới.
 - Cho <mark>readSites</mark> đọc từ <mark>os.Stdin</mark> khi <mark>-file -</mark>, để chạy được <mark>cat sites.txt | go run . -file -</mark>. Gợi ý: <mark>os.Stdin</mark> và file mở bằng <mark>os.Open</mark> đều đưa vào <mark>bufio.NewScanner</mark> được.
 
-Bài tiếp theo: 5 site mất 4 giây vì kiểm tra lần lượt; 200 site sẽ mất hơn một phút. Bài 152 dùng goroutine để kiểm tra song song và xong trong 1.5 giây.
+Bài tiếp theo: 5 site mất 4 giây vì kiểm tra lần lượt; 200 site sẽ mất hơn một phút. [Bài 152](/golang-part-3/) dùng goroutine để kiểm tra song song và xong trong 1.5 giây.

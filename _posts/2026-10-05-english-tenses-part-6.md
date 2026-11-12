@@ -7,7 +7,7 @@ categories: [English]
 tags: [Grammar]
 image: assets/images/post_179/past-continuous.png
 ---
-Quá khứ tiếp diễn là hiện tại tiếp diễn (bài 175) dời về quá khứ: một hành động **đang dở vào một thời điểm trong quá khứ**. Nó hiếm khi đứng một mình; nhiệm vụ chính của nó là làm **nền** cho một việc khác xảy ra, hoặc trả lời câu hỏi "lúc đó anh đang làm gì". Tiếng Việt: "đang ... thì ...", "lúc đó đang ...".
+Quá khứ tiếp diễn là hiện tại tiếp diễn ([bài 175](/english-tenses-part-2/)) dời về quá khứ: một hành động **đang dở vào một thời điểm trong quá khứ**. Nó hiếm khi đứng một mình; nhiệm vụ chính của nó là làm **nền** cho một việc khác xảy ra, hoặc trả lời câu hỏi "lúc đó anh đang làm gì". Tiếng Việt: "đang ... thì ...", "lúc đó đang ...".
 
 ![Past Continuous](/assets/images/post_179/timeline.png)
 
@@ -19,7 +19,7 @@ Quá khứ tiếp diễn là hiện tại tiếp diễn (bài 175) dời về qu
 | Phủ định | I **wasn't working**. They **weren't working**. |
 | Câu hỏi | **Was** she **working**? **Were** you **working**? What **were** you **doing** at 8? |
 
-Chia <mark>was/were</mark> theo ngôi giống bài 178, V-ing theo quy tắc bài 175.
+Chia <mark>was/were</mark> theo ngôi giống [bài 178](/english-tenses-part-5/), V-ing theo quy tắc [bài 175](/english-tenses-part-2/).
 
 #### Khi nào dùng
 **1. Hành động đang diễn ra tại một thời điểm cụ thể trong quá khứ.** Thời điểm là một giờ, một ngày, hoặc "lúc đó".
@@ -44,11 +44,11 @@ Nguyên tắc: hành động **dài, đang dở** → quá khứ tiếp diễn; 
 - The sun **was shining** and the birds **were singing**. Then I **got** the phone call. (Nắng đẹp, chim hót. Rồi tôi nhận cuộc gọi.)
 - It **was getting** dark and people **were hurrying** home.
 
-**5. Yêu cầu lịch sự, dè dặt** (giống bài 178 mục 6).
+**5. Yêu cầu lịch sự, dè dặt** (giống [bài 178](/english-tenses-part-5/) mục 6).
 - I **was wondering** if you could help me. (Không biết anh giúp tôi được không.)
 - I **was hoping** to borrow your car.
 
-**6. Than phiền với <mark>always</mark>**, phiên bản quá khứ của bài 175.
+**6. Than phiền với <mark>always</mark>**, phiên bản quá khứ của [bài 175](/english-tenses-part-2/).
 - He **was always leaving** his dirty dishes in the sink.
 
 #### Dấu hiệu nhận biết
@@ -66,9 +66,9 @@ Nguyên tắc: hành động **dài, đang dở** → quá khứ tiếp diễn; 
 
 Chuỗi sự kiện nối tiếp nhau *luôn* là quá khứ đơn: *I **got** up, **had** a shower and **left**.* Dùng tiếp diễn cho chuỗi (~~I was getting up, was having a shower...~~) là lỗi hay gặp của người mới học, vì nghĩ "kể chuyện quá khứ là đang".
 
-**Quá khứ tiếp diễn vs. Hiện tại hoàn thành tiếp diễn** (bài 177): *It was raining* (đang mưa vào lúc đó) vs. *It's been raining* (mưa tới giờ, hoặc vừa dứt và còn ướt). Thì đầu đứng trong quá khứ, thì sau nối với hiện tại.
+**Quá khứ tiếp diễn vs. Hiện tại hoàn thành tiếp diễn** ([bài 177](/english-tenses-part-4/)): *It was raining* (đang mưa vào lúc đó) vs. *It's been raining* (mưa tới giờ, hoặc vừa dứt và còn ướt). Thì đầu đứng trong quá khứ, thì sau nối với hiện tại.
 
-**Quá khứ tiếp diễn vs. Quá khứ hoàn thành tiếp diễn** (bài 181): *When I arrived, they were eating* (đang ăn lúc tôi tới) vs. *When I arrived, they had been eating for an hour* (đã ăn được một tiếng tính tới lúc tôi tới). Thêm độ dài "bao lâu rồi tính tới mốc" thì dùng hoàn thành tiếp diễn.
+**Quá khứ tiếp diễn vs. Quá khứ hoàn thành tiếp diễn** ([bài 181](/english-tenses-part-8/)): *When I arrived, they were eating* (đang ăn lúc tôi tới) vs. *When I arrived, they had been eating for an hour* (đã ăn được một tiếng tính tới lúc tôi tới). Thêm độ dài "bao lâu rồi tính tới mốc" thì dùng hoàn thành tiếp diễn.
 
 **Động từ trạng thái** vẫn không chia tiếp diễn: *I **knew** him then* (không ~~was knowing~~), *She **wanted** to leave* (không ~~was wanting~~).
 
@@ -98,4 +98,4 @@ Chuỗi sự kiện nối tiếp nhau *luôn* là quá khứ đơn: *I **got** u
 - <mark>was/were + V-ing</mark>: đang dở **tại một thời điểm quá khứ**, làm **nền** cho hành động ngắn (quá khứ đơn) chen vào.
 - Hành động dài → tiếp diễn, đi với <mark>while</mark>. Hành động ngắn, chuỗi sự kiện → quá khứ đơn, đi với <mark>when</mark>.
 - Động từ trạng thái vẫn là quá khứ đơn: *I knew, she wanted.*
-- Bài 180: quá khứ hoàn thành, "quá khứ của quá khứ".
+- [Bài 180](/english-tenses-part-7/): quá khứ hoàn thành, "quá khứ của quá khứ".

@@ -87,7 +87,7 @@ Một số động từ có tân ngữ nhưng cũng hiếm bị động: <mark>h
 **Cụm động từ** giữ nguyên giới từ ở cuối: *They **looked after** the kids.* → *The kids **were looked after**.* / *Someone **broke into** the office.* → *The office **was broken into**.*
 
 #### Lỗi người Việt hay mắc
-- **Quên <mark>be</mark>**: ~~The letter sent yesterday~~, ~~The car repaired~~ (nếu là câu hoàn chỉnh) → *was sent, was repaired*. (Dạng không <mark>be</mark> chỉ đúng khi là mệnh đề quan hệ rút gọn: *the letter sent yesterday was...*, bài 189.)
+- **Quên <mark>be</mark>**: ~~The letter sent yesterday~~, ~~The car repaired~~ (nếu là câu hoàn chỉnh) → *was sent, was repaired*. (Dạng không <mark>be</mark> chỉ đúng khi là mệnh đề quan hệ rút gọn: *the letter sent yesterday was...*, [bài 189](/reduced-clauses/).)
 - **V2 thay V3**: ~~was wrote~~, ~~was took~~, ~~been chose~~ → *written, taken, chosen.*
 - **Bị động hóa nội động từ**: ~~was happened, was occurred, was died, was arrived, was appeared~~.
 - **Thì của <mark>be</mark> sai so với câu gốc**: *They have built the bridge* → ~~The bridge was built~~ → *has been built.*

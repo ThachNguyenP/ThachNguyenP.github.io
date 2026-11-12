@@ -71,7 +71,7 @@ Trong Rails:
 #### Ractor
 Ractor (Ruby actor), có từ Ruby 3.0, cho phép chạy code Ruby **song song thật sự** trên nhiều core trong **một process**. Mỗi Ractor có GVL riêng.
 
-Chạy lại bài toán fib ở bài 101
+Chạy lại bài toán fib ở [bài 101](/process-thread-part-2/)
 ```ruby
 # ractor.rb
 

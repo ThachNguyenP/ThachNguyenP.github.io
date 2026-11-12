@@ -46,7 +46,7 @@ Cái "đời" này chưa kết thúc, nên có thể còn thêm lần nữa. Khi
 - **How long have** you **worked** there? (Làm ở đó bao lâu rồi?)
 - She **hasn't called** me **since** Monday.
 
-Với động từ hành động (<mark>work, study, wait, rain</mark>), nghĩa này thường dùng hiện tại hoàn thành tiếp diễn (bài 177). Với động từ trạng thái (<mark>be, know, have, live, like</mark>), bắt buộc dùng hiện tại hoàn thành vì chúng không có dạng tiếp diễn.
+Với động từ hành động (<mark>work, study, wait, rain</mark>), nghĩa này thường dùng hiện tại hoàn thành tiếp diễn ([bài 177](/english-tenses-part-4/)). Với động từ trạng thái (<mark>be, know, have, live, like</mark>), bắt buộc dùng hiện tại hoàn thành vì chúng không có dạng tiếp diễn.
 
 **4. Việc vừa mới xảy ra, hoặc trong khoảng thời gian chưa kết thúc.** Với <mark>just, already, yet, recently, lately, today, this week, this year, so far</mark>.
 - I'**ve just had** lunch. (Vừa ăn trưa xong.)
@@ -113,4 +113,4 @@ Một lưu ý về Anh-Mỹ: người Mỹ hay dùng quá khứ đơn với <mar
 - <mark>have/has + V3</mark>: quá khứ **không rõ lúc nào**, nhìn từ **bây giờ**: kết quả, kinh nghiệm, kéo dài tới giờ, vừa mới.
 - Có <mark>yesterday, last..., ago, in 2019</mark> → quá khứ đơn, không ngoại lệ.
 - <mark>for</mark> + độ dài, <mark>since</mark> + mốc. <mark>been</mark> = đã đi và về, <mark>gone</mark> = đi chưa về.
-- Bài 177: hiện tại hoàn thành tiếp diễn, khi nào *I've been working* và khi nào *I've worked*.
+- [Bài 177](/english-tenses-part-4/): hiện tại hoàn thành tiếp diễn, khi nào *I've been working* và khi nào *I've worked*.

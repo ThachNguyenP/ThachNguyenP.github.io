@@ -7,7 +7,7 @@ categories: [English]
 tags: [Grammar]
 image: assets/images/post_185/future-perfect-continuous.png
 ---
-Thì thứ 12, và là thì bạn sẽ gặp ít nhất trong đời: **một hành động sẽ đã kéo dài được bao lâu tính tới một mốc trong tương lai**. "Tới tháng sau là tôi làm ở đây được tròn năm năm." Nó là hiện tại hoàn thành tiếp diễn (bài 177) với mốc dời tới tương lai, và gần như chỉ xuất hiện khi người nói muốn nhấn **độ dài**: for five years, for three hours, all day.
+Thì thứ 12, và là thì bạn sẽ gặp ít nhất trong đời: **một hành động sẽ đã kéo dài được bao lâu tính tới một mốc trong tương lai**. "Tới tháng sau là tôi làm ở đây được tròn năm năm." Nó là hiện tại hoàn thành tiếp diễn ([bài 177](/english-tenses-part-4/)) với mốc dời tới tương lai, và gần như chỉ xuất hiện khi người nói muốn nhấn **độ dài**: for five years, for three hours, all day.
 
 Nửa sau bài là **bảng tổng kết 12 thì** và một bộ câu hỏi để chọn thì, thứ bạn nên in ra dán lên tường hơn bất kỳ bảng công thức nào.
 
@@ -40,7 +40,7 @@ Hết. Thì này thật sự chỉ có hai cách dùng.
 Phải có đủ hai thứ: một mốc tương lai (<mark>by next year, by the time, when + hiện tại đơn, in 2030</mark>) và một độ dài (<mark>for X years, since, how long, all day</mark>). Thiếu độ dài, dùng tương lai hoàn thành hoặc tiếp diễn thì tự nhiên hơn.
 
 #### So sánh với thì dễ nhầm
-**Tương lai hoàn thành tiếp diễn vs. Tương lai hoàn thành.** Giống cặp ở bài 177 và 181: quá trình/độ dài vs. kết quả/số lượng.
+**Tương lai hoàn thành tiếp diễn vs. Tương lai hoàn thành.** Giống cặp ở [bài 177](/english-tenses-part-4/) và 181: quá trình/độ dài vs. kết quả/số lượng.
 - By June, I'**ll have been learning** Japanese for two years. (Học được hai năm, nhấn thời gian.)
 - By June, I'**ll have passed** the N3 exam. (Thi đậu, nhấn kết quả.)
 - By 5, she'**ll have been writing** for six hours. (Viết sáu tiếng.)
@@ -48,7 +48,7 @@ Phải có đủ hai thứ: một mốc tương lai (<mark>by next year, by the 
 
 Với <mark>for</mark> và động từ hành động, cả hai đều được: *I'll have worked here for five years* = *I'll have been working here for five years*. Với động từ trạng thái, chỉ hoàn thành: *We'll **have been** married for 20 years* (không ~~will have been being~~), *I'll **have known** her for a decade*.
 
-**Tương lai hoàn thành tiếp diễn vs. Tương lai tiếp diễn** (bài 183): *At 8 I'll be working* (đang làm) vs. *By 8 I'll have been working for 12 hours* (đang làm, và nhấn đã được 12 tiếng). Thêm "bao lâu rồi" là đổi thì.
+**Tương lai hoàn thành tiếp diễn vs. Tương lai tiếp diễn** ([bài 183](/english-tenses-part-10/)): *At 8 I'll be working* (đang làm) vs. *By 8 I'll have been working for 12 hours* (đang làm, và nhấn đã được 12 tiếng). Thêm "bao lâu rồi" là đổi thì.
 
 **Ba mốc của hoàn thành tiếp diễn**, đặt cạnh nhau:
 - I'**ve been working** here for five years. (Tới *bây giờ*.)

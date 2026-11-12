@@ -7,10 +7,10 @@ categories: [Coding]
 tags: [Javascript, Front End]
 image: assets/images/post_127/video-playback.png
 ---
-Đã có MP4 faststart và bộ HLS từ bài 126. Bài cuối nói về phía người xem: trình duyệt thật sự tải gì khi gặp thẻ <mark>&lt;video&gt;</mark>, cách để trang không bị chậm vì video, và cách phát HLS. Phần đo đạc dùng nginx chạy bằng Docker để thấy đúng những gì server trả về.
+Đã có MP4 faststart và bộ HLS từ [bài 126](/video-upload-part-2/). Bài cuối nói về phía người xem: trình duyệt thật sự tải gì khi gặp thẻ <mark>&lt;video&gt;</mark>, cách để trang không bị chậm vì video, và cách phát HLS. Phần đo đạc dùng nginx chạy bằng Docker để thấy đúng những gì server trả về.
 
 #### Trình duyệt tải video như thế nào
-Chạy một web server tĩnh trong thư mục có các file của bài 126
+Chạy một web server tĩnh trong thư mục có các file của [bài 126](/video-upload-part-2/)
 ```sh
 docker run --rm -d --name video-nginx -p 8089:80 -v "$PWD":/usr/share/nginx/html:ro nginx:alpine
 curl -sI http://localhost:8089/faststart.mp4
@@ -87,7 +87,7 @@ if (video.canPlayType("application/vnd.apple.mpegurl")) {
   video.src = "https://cdn.myapp.com/videos/42/web720.mp4"; // trình duyệt rất cũ: fallback MP4
 }
 ```
-Mở DevTools, tab Network, khi phát thấy đúng những gì bài 126 mô tả: <mark>master.m3u8</mark>, rồi <mark>360p/index.m3u8</mark> hoặc <mark>720p/index.m3u8</mark> tùy mạng, rồi <mark>init_1.mp4</mark> (1.3KB) và <mark>seg_000.m4s</mark> (444KB ở 360p, 1.4MB ở 720p), và cứ vài giây một đoạn mới. Bật throttling "Slow 4G" trong DevTools sẽ thấy hls.js tự chuyển xuống 360p, log in ra <mark>đang phát 360p</mark>.
+Mở DevTools, tab Network, khi phát thấy đúng những gì [bài 126](/video-upload-part-2/) mô tả: <mark>master.m3u8</mark>, rồi <mark>360p/index.m3u8</mark> hoặc <mark>720p/index.m3u8</mark> tùy mạng, rồi <mark>init_1.mp4</mark> (1.3KB) và <mark>seg_000.m4s</mark> (444KB ở 360p, 1.4MB ở 720p), và cứ vài giây một đoạn mới. Bật throttling "Slow 4G" trong DevTools sẽ thấy hls.js tự chuyển xuống 360p, log in ra <mark>đang phát 360p</mark>.
 
 Nếu không muốn tự ghép, các player như **Video.js**, **Plyr**, **Vidstack** đã tích hợp hls.js, có giao diện đẹp và phụ đề, tốc độ phát.
 
@@ -112,7 +112,7 @@ types {
     video/mp4                      mp4;
 }
 ```
-Với S3 thì <mark>content_type</mark> được set lúc upload, đó là lý do bài 126 có hàm <mark>content_type_for</mark>.
+Với S3 thì <mark>content_type</mark> được set lúc upload, đó là lý do [bài 126](/video-upload-part-2/) có hàm <mark>content_type_for</mark>.
 
 #### CDN và cache
 Video là thứ nặng nhất trên trang, luôn đặt sau CDN (CloudFront, Cloudflare, Bunny). Hai quy tắc cache:
@@ -138,7 +138,7 @@ Khóa học trả phí, video nội bộ: không thể để URL công khai. Cá
 Lưu ý: đây là chống **chia sẻ link**, không chống **tải về**. Người có quyền xem luôn có thể ghi lại; DRM thật (Widevine, FairPlay) là một thế giới khác và hiếm khi đáng công với ứng dụng thông thường.
 
 #### Lazy load và nhiều video trên trang
-Trang feed có hàng chục video, chỉ tải cái đang nhìn thấy. Dùng <mark>IntersectionObserver</mark> (bài 118), và chỉ giữ **một** player hls.js hoạt động tại một thời điểm, vì mỗi instance giữ buffer vài MB
+Trang feed có hàng chục video, chỉ tải cái đang nhìn thấy. Dùng <mark>IntersectionObserver</mark> ([bài 118](/jquery-to-es6-part-4/)), và chỉ giữ **một** player hls.js hoạt động tại một thời điểm, vì mỗi instance giữ buffer vài MB
 ```javascript
 let active = null;
 
@@ -170,7 +170,7 @@ Câu hỏi hay gặp: người xem kéo thanh thời gian tới phút 30 của v
 
 **HLS**: <mark>index.m3u8</mark> ghi rõ từng đoạn dài bao nhiêu giây. Kéo tới 30:00 với đoạn 4 giây, hls.js tính ngay cần đoạn số 450, tải <mark>seg_450.m4s</mark> (khoảng 1.4MB ở 720p) và phát. Các đoạn trước đó không được tải. Nếu mạng lúc đó yếu, nó còn có thể lấy đoạn 450 của phiên bản 360p (444KB) để hiện hình nhanh rồi mới nâng chất lượng.
 
-Ba tham số ở bài 126 quyết định tua nhanh hay chậm:
+Ba tham số ở [bài 126](/video-upload-part-2/) quyết định tua nhanh hay chậm:
 
 | Tham số | Ảnh hưởng khi tua |
 |---|---|
@@ -211,7 +211,7 @@ let stalls = 0;
 video.addEventListener("waiting", () => stalls++);   // hết buffer, phải chờ
 video.addEventListener("ended", () => console.log("rebuffer:", stalls, "lần"));
 ```
-Gửi 2 số này về analytics (bài 073). **Time to first frame** dưới 1 giây và **rebuffer** gần 0 là mục tiêu; nếu rebuffer cao ở 4G, thêm phiên bản 360p hoặc giảm bitrate.
+Gửi 2 số này về analytics ([bài 073](/rails-observability-part-3/)). **Time to first frame** dưới 1 giây và **rebuffer** gần 0 là mục tiêu; nếu rebuffer cao ở 4G, thêm phiên bản 360p hoặc giảm bitrate.
 
 #### Tổng kết series
 

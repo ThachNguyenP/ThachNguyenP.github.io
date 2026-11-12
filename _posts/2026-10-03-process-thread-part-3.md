@@ -39,7 +39,7 @@ p account.balance                  # => -100
 2. Thread 2, 3, ... 20 lần lượt kiểm tra, ai cũng thấy 100, ai cũng đi tiếp.
 3. Sau đó cả 20 thread cùng trừ tiền.
 
-Đây là kiểu **check-then-act**: kiểm tra một điều kiện, rồi hành động dựa trên điều kiện đó, nhưng giữa 2 bước thì dữ liệu đã bị thread khác thay đổi. Giống hệt bài toán overselling (bài 081), chỉ khác là lần này nằm trong bộ nhớ thay vì database.
+Đây là kiểu **check-then-act**: kiểm tra một điều kiện, rồi hành động dựa trên điều kiện đó, nhưng giữa 2 bước thì dữ liệu đã bị thread khác thay đổi. Giống hệt bài toán overselling ([bài 081](/overselling/)), chỉ khác là lần này nằm trong bộ nhớ thay vì database.
 
 <mark>sleep</mark> chỉ để lỗi xảy ra 100%. Bỏ đi thì lỗi xuất hiện ít hơn, nhưng **vẫn có thể xảy ra**, và đó mới là điều đáng sợ: test pass, lên production thỉnh thoảng sai, không tái hiện được.
 
@@ -75,7 +75,7 @@ Vài lưu ý khi dùng Mutex:
 - **Khóa càng ít càng tốt**: chỉ bọc đoạn đọc/ghi dữ liệu chung. Bọc cả lời gọi HTTP 2 giây vào trong thì các thread khác phải chờ 2 giây, mất hết ý nghĩa của thread.
 - **Deadlock**: thread A giữ khóa 1, chờ khóa 2. Thread B giữ khóa 2, chờ khóa 1. Cả 2 chờ nhau mãi mãi. Tránh bằng cách luôn lấy các khóa theo **cùng một thứ tự**, hoặc tốt nhất là đừng giữ nhiều khóa cùng lúc.
 - Mutex của Ruby **không reentrant**: gọi <mark>synchronize</mark> lồng nhau trên cùng một mutex sẽ raise <mark>ThreadError: deadlock; recursive locking</mark>. Cần lồng nhau thì dùng <mark>Monitor</mark>.
-- Mutex chỉ có tác dụng **trong một process**. Puma chạy 4 worker là 4 process, mỗi process một Mutex riêng. Dữ liệu dùng chung giữa các process (database, Redis) phải dùng lock của database (bài 082) hoặc Redis.
+- Mutex chỉ có tác dụng **trong một process**. Puma chạy 4 worker là 4 process, mỗi process một Mutex riêng. Dữ liệu dùng chung giữa các process (database, Redis) phải dùng lock của database ([bài 082](/overselling-part-2/)) hoặc Redis.
 
 #### Queue
 Cách tốt nhất để tránh lỗi khi chia sẻ dữ liệu là... **không chia sẻ**. Thay vào đó, các thread gửi dữ liệu cho nhau qua <mark>Queue</mark>, một hàng đợi đã thread-safe sẵn.

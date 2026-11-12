@@ -134,7 +134,7 @@ Bốn điểm cần đọc kỹ:
 - Lỗi ở đây là **lỗi kết nối** (exception của <mark>Net::HTTP</mark>), không phải HTTP 500. Instance trả 500 là instance đang sống và đang nói với bạn một điều gì đó; chuyển sang instance khác không giúp gì.
 - <mark>http_for</mark> giữ **kết nối keep-alive** tới từng instance, mỗi thread một bộ. Phiên bản đầu tôi mở kết nối mới cho mỗi request, và sau khoảng 16 nghìn request thì macOS cạn cổng TCP tạm (mỗi kết nối đóng để lại một <mark>TIME_WAIT</mark> 30 giây). Mọi proxy thật đều pool kết nối tới backend vì lý do này.
 
-Có thêm hai dòng <mark>set :server_settings, { Threads: "0:16" }</mark>: một ở gateway, một ở catalog. Puma mặc định 5 thread. Gateway chỉ ngồi chờ mạng nên cần nhiều thread hơn; còn catalog nhận 16 kết nối keep-alive từ gateway, mà chỉ có 5 thread trả lời thì các kết nối còn lại phải xếp hàng. Tôi đo được cùng 3 instance, 5 thread cho 500 request/giây, 16 thread cho 3000. Số thread Puma là một tham số vận hành, không phải chi tiết, nhớ bài 103.
+Có thêm hai dòng <mark>set :server_settings, { Threads: "0:16" }</mark>: một ở gateway, một ở catalog. Puma mặc định 5 thread. Gateway chỉ ngồi chờ mạng nên cần nhiều thread hơn; còn catalog nhận 16 kết nối keep-alive từ gateway, mà chỉ có 5 thread trả lời thì các kết nối còn lại phải xếp hàng. Tôi đo được cùng 3 instance, 5 thread cho 500 request/giây, 16 thread cho 3000. Số thread Puma là một tham số vận hành, không phải chi tiết, nhớ [bài 103](/process-thread-part-4/).
 
 #### Bước 2: Công cụ bắn tải
 <mark>ab</mark> có sẵn trên macOS nhưng mặc định không dùng keep-alive, bắn vài chục nghìn request là hết cổng tạm, cùng lý do ở trên. Viết 30 dòng Ruby cho chắc, và để bạn chạy được trên mọi máy:

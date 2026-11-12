@@ -206,7 +206,7 @@ class Breaker
   end
 end
 ```
-Ba trạng thái gói trong hai biến: <mark>@failures</mark> và <mark>@opened_at</mark>. Đóng khi <mark>@failures < @threshold</mark>. Mở khi đủ ngưỡng và chưa hết <mark>@cooldown</mark>. Nửa mở khi hết cooldown: cho đúng một lời gọi (cờ <mark>@probing</mark>), thành công thì reset về 0, thất bại thì tính lại cooldown từ đầu. <mark>Mutex</mark> bảo vệ vì nhiều thread Puma (nhiều request) dùng chung một breaker, nhớ bài 102.
+Ba trạng thái gói trong hai biến: <mark>@failures</mark> và <mark>@opened_at</mark>. Đóng khi <mark>@failures < @threshold</mark>. Mở khi đủ ngưỡng và chưa hết <mark>@cooldown</mark>. Nửa mở khi hết cooldown: cho đúng một lời gọi (cờ <mark>@probing</mark>), thành công thì reset về 0, thất bại thì tính lại cooldown từ đầu. <mark>Mutex</mark> bảo vệ vì nhiều thread Puma (nhiều request) dùng chung một breaker, nhớ [bài 102](/process-thread-part-3/).
 
 Mỗi service đích có **breaker riêng** (<mark>CatalogClient</mark> và <mark>PaymentClient</mark> mỗi cái tạo một <mark>RemoteClient</mark>). Payment hỏng không được làm breaker của catalog mở.
 
@@ -225,7 +225,7 @@ error RuntimeError do json_error 502, env["sinatra.error"].message end
 ```
 
 #### Bước 4: Request ID, sợi chỉ xuyên qua các service
-Trong monolith, một lỗi là một stack trace. Trong microservices, một lỗi là năm dòng log ở năm file, không có gì nối chúng. Cách rẻ nhất: gateway gắn một id ngẫu nhiên vào header <mark>X-Request-ID</mark>, mọi service đọc header đó, ghi vào **mọi** dòng log, và **chuyền tiếp** khi gọi service khác. Rails làm sẵn nửa đầu (<mark>ActionDispatch::RequestId</mark> và <mark>config.log_tags = [:request_id]</mark>); nửa sau, chuyền tiếp sang service khác, bạn vẫn phải tự làm. Đây là phiên bản thủ công của tracing bài 074; OpenTelemetry làm đúng việc này với nhiều thông tin hơn.
+Trong monolith, một lỗi là một stack trace. Trong microservices, một lỗi là năm dòng log ở năm file, không có gì nối chúng. Cách rẻ nhất: gateway gắn một id ngẫu nhiên vào header <mark>X-Request-ID</mark>, mọi service đọc header đó, ghi vào **mọi** dòng log, và **chuyền tiếp** khi gọi service khác. Rails làm sẵn nửa đầu (<mark>ActionDispatch::RequestId</mark> và <mark>config.log_tags = [:request_id]</mark>); nửa sau, chuyền tiếp sang service khác, bạn vẫn phải tự làm. Đây là phiên bản thủ công của tracing [bài 074](/rails-observability-part-4/); OpenTelemetry làm đúng việc này với nhiều thông tin hơn.
 ```ruby
 # lib/web.rb
 # Vài thứ dùng chung cho mọi service: log dạng key=value có service và request id, helper JSON cho Sinatra.
@@ -353,7 +353,7 @@ end
 ```
 Phần quan trọng là 5 dòng route: route nào không có ở đây thì bên ngoài không gọi được, kể cả khi service phía sau có. <mark>/events</mark>, <mark>/reserve</mark>, <mark>/release</mark>, <mark>/charges</mark> là chuyện nội bộ.
 
-Ngoài đời gateway còn gánh xác thực (kiểm JWT một lần ở cửa, chuyền <mark>user_id</mark> vào header cho các service), rate limit (bài 024, 087), TLS, CORS. Nginx, Caddy, Kong, hay API Gateway của cloud đều làm được; viết tay 50 dòng ở đây là để thấy nó không có gì bí ẩn.
+Ngoài đời gateway còn gánh xác thực (kiểm JWT một lần ở cửa, chuyền <mark>user_id</mark> vào header cho các service), rate limit ([bài 024](/rate-limit/), 087), TLS, CORS. Nginx, Caddy, Kong, hay API Gateway của cloud đều làm được; viết tay 50 dòng ở đây là để thấy nó không có gì bí ẩn.
 
 #### Bước 6: Phá thử
 Chạy 5 process: catalog, payment, order, report, gateway. Một đơn bình thường qua gateway:
@@ -460,6 +460,6 @@ Thư viện làm sẵn cả bốn: Ruby có <mark>faraday</mark> + <mark>faraday
 #### Bài tập thêm
 1. Thêm header <mark>Idempotency-Key</mark> cho <mark>POST /charges</mark>: payment lưu <mark>key → kết quả</mark>, nhận lại cùng key thì trả kết quả cũ. Sau đó cho phép retry POST trong <mark>RemoteClient#call</mark>.
 2. Đưa breaker lên gateway: mỗi backend một breaker, backend mở thì gateway trả 503 ngay, không đụng tới order service.
-3. Thay request id tự chế bằng OpenTelemetry (bài 074) với gem <mark>opentelemetry-instrumentation-sinatra</mark> và <mark>-net_http</mark>, xem hành trình trên Jaeger. So sánh thông tin có được với cách <mark>grep</mark>.
+3. Thay request id tự chế bằng OpenTelemetry ([bài 074](/rails-observability-part-4/)) với gem <mark>opentelemetry-instrumentation-sinatra</mark> và <mark>-net_http</mark>, xem hành trình trên Jaeger. So sánh thông tin có được với cách <mark>grep</mark>.
 
 Mã nguồn cuối bài: [post_167.zip](/assets/code/post_167.zip)

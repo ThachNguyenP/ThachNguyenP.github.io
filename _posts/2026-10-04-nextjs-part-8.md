@@ -14,7 +14,7 @@ Tới giờ ai cũng là khách vãng lai. Bài này thêm tài khoản: đăng 
 ![Đơn hàng của tôi](/assets/images/post_145/my-orders.jpg "Header hiện tên và nút Thoát, trang đơn hàng của tài khoản")
 
 #### Vì sao không tự viết đăng nhập
-Tự viết nghe đơn giản: bảng user, hash mật khẩu, cookie. Nhưng làm **đúng** thì phải lo: thuật toán hash đủ chậm, session hết hạn và thu hồi, cookie <mark>HttpOnly</mark>/<mark>SameSite</mark>, chống CSRF, rate limit, đổi mật khẩu, quên mật khẩu, đăng nhập Google... Mỗi thứ sai một chút là lộ tài khoản người dùng (series bài 085 - 093). better-auth làm sẵn tất cả, chạy trong chính ứng dụng Next.js (không gửi dữ liệu đi đâu), và dùng Prisma để lưu.
+Tự viết nghe đơn giản: bảng user, hash mật khẩu, cookie. Nhưng làm **đúng** thì phải lo: thuật toán hash đủ chậm, session hết hạn và thu hồi, cookie <mark>HttpOnly</mark>/<mark>SameSite</mark>, chống CSRF, rate limit, đổi mật khẩu, quên mật khẩu, đăng nhập Google... Mỗi thứ sai một chút là lộ tài khoản người dùng (series [bài 085](/bot-abuse/) - 093). better-auth làm sẵn tất cả, chạy trong chính ứng dụng Next.js (không gửi dữ liệu đi đâu), và dùng Prisma để lưu.
 
 Phiên bản: better-auth **1.7**. Thư viện này thay đổi nhanh; nếu bạn dùng bản mới hơn mà tên hàm khác, tài liệu tại better-auth.com là nguồn đúng nhất.
 
@@ -85,7 +85,7 @@ npx prisma migrate dev --name add_auth
 ```
 
 #### Bước 3: API và client
-better-auth cần một endpoint nhận mọi request đăng nhập/đăng xuất. Trong Next.js đó là một **Route Handler** bắt tất cả đường dẫn dưới <mark>/api/auth/</mark> (bài 147 nói kỹ về Route Handler):
+better-auth cần một endpoint nhận mọi request đăng nhập/đăng xuất. Trong Next.js đó là một **Route Handler** bắt tất cả đường dẫn dưới <mark>/api/auth/</mark> ([bài 147](/nextjs-part-10/) nói kỹ về Route Handler):
 ```ts
 // app/api/auth/[...all]/route.ts
 import { toNextJsHandler } from "better-auth/next-js";
@@ -261,7 +261,7 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
   font-weight: 600;
 }
 ```
-Form này **không** dùng Server Action như bài 143 - 144, mà gọi <mark>signIn.email()</mark> của better-auth từ trình duyệt, vì thư viện đã có sẵn API và cần đặt cookie từ response của chính nó. Vì vậy có <mark>onSubmit</mark>, <mark>e.preventDefault()</mark> và tự quản lý <mark>pending</mark>/<mark>error</mark> bằng <mark>useState</mark>, kiểu React "cổ điển". Bạn sẽ gặp cả hai kiểu trong các dự án thật.
+Form này **không** dùng Server Action như [bài 143](/nextjs-part-6/) - 144, mà gọi <mark>signIn.email()</mark> của better-auth từ trình duyệt, vì thư viện đã có sẵn API và cần đặt cookie từ response của chính nó. Vì vậy có <mark>onSubmit</mark>, <mark>e.preventDefault()</mark> và tự quản lý <mark>pending</mark>/<mark>error</mark> bằng <mark>useState</mark>, kiểu React "cổ điển". Bạn sẽ gặp cả hai kiểu trong các dự án thật.
 
 Sau khi đăng nhập xong: <mark>router.push("/orders")</mark> chuyển trang và <mark>router.refresh()</mark> bảo Next.js render lại các Server Component với cookie mới (nếu không, trang vẫn cache trạng thái "chưa đăng nhập").
 
@@ -351,12 +351,12 @@ export default function UserMenu() {
   cursor: pointer;
 }
 ```
-Đặt <mark>&lt;UserMenu /&gt;</mark> vào Header ngay sau <mark>&lt;NavLinks /&gt;</mark> (và xóa dòng <mark>console.log</mark> của bài 140 đi).
+Đặt <mark>&lt;UserMenu /&gt;</mark> vào Header ngay sau <mark>&lt;NavLinks /&gt;</mark> (và xóa dòng <mark>console.log</mark> của [bài 140](/nextjs-part-3/) đi).
 
-Đây là chỗ áp dụng cảnh báo cuối bài 143: Header nằm trong layout, nếu đọc phiên bằng <mark>getSession()</mark> (server, đọc cookie) thì **mọi trang thành động**. Thay vào đó <mark>UserMenu</mark> là Client Component dùng hook <mark>useSession()</mark>: trang tĩnh vẫn tĩnh, chỉ riêng góc này gọi <mark>/api/auth/get-session</mark> sau khi trang hiện và vẽ tên người dùng. Cái giá là một khoảng trắng nhỏ trong vài chục mili giây (<mark>isPending</mark>), chấp nhận được.
+Đây là chỗ áp dụng cảnh báo cuối [bài 143](/nextjs-part-6/): Header nằm trong layout, nếu đọc phiên bằng <mark>getSession()</mark> (server, đọc cookie) thì **mọi trang thành động**. Thay vào đó <mark>UserMenu</mark> là Client Component dùng hook <mark>useSession()</mark>: trang tĩnh vẫn tĩnh, chỉ riêng góc này gọi <mark>/api/auth/get-session</mark> sau khi trang hiện và vẽ tên người dùng. Cái giá là một khoảng trắng nhỏ trong vài chục mili giây (<mark>isPending</mark>), chấp nhận được.
 
 #### Bước 6: Gắn đơn với tài khoản
-Trong <mark>placeOrder</mark> (bài 144), thêm 3 dòng: import <mark>getSession</mark>, đọc phiên trước transaction, và ghi <mark>userId</mark> vào đơn
+Trong <mark>placeOrder</mark> ([bài 144](/nextjs-part-7/)), thêm 3 dòng: import <mark>getSession</mark>, đọc phiên trước transaction, và ghi <mark>userId</mark> vào đơn
 ```ts
 // app/actions/order.ts (thêm)
 import { getSession } from "@/lib/session";
@@ -365,7 +365,7 @@ const session = await getSession();
 // ... trong tx.order.create, data:
 userId: session?.user.id,
 ```
-Trang đơn hàng (bài 144) chỉ cho chủ đơn xem
+Trang đơn hàng ([bài 144](/nextjs-part-7/)) chỉ cho chủ đơn xem
 ```tsx
 // app/(shop)/orders/[id]/page.tsx (thêm sau notFound)
 // Đơn của tài khoản nào thì chỉ tài khoản đó xem được (đơn khách vãng lai thì ai có link cũng xem được)
@@ -374,7 +374,7 @@ if (order.userId) {
   if (session?.user.id !== order.userId) notFound();
 }
 ```
-Trả 404 thay vì 403 để người lạ không biết đơn đó có tồn tại. Đây là cách sửa lỗi IDOR cố ý để lại ở bài 144.
+Trả 404 thay vì 403 để người lạ không biết đơn đó có tồn tại. Đây là cách sửa lỗi IDOR cố ý để lại ở [bài 144](/nextjs-part-7/).
 
 Và trang danh sách đơn của tôi
 ```tsx
@@ -499,7 +499,7 @@ curl -H 'Content-Type: application/json' -d '{"email":"thach@example.com","passw
   http://localhost:3000/api/auth/sign-in/email
 # {"message":"Invalid email or password","code":"INVALID_EMAIL_OR_PASSWORD"}
 ```
-Trong Prisma Studio, bảng <mark>account</mark> có cột <mark>password</mark> là chuỗi hash dài, không phải mật khẩu thật. Thông báo lỗi "Invalid email or password" cố tình không nói rõ sai cái nào, để kẻ dò không biết email có tồn tại hay không (bài 088).
+Trong Prisma Studio, bảng <mark>account</mark> có cột <mark>password</mark> là chuỗi hash dài, không phải mật khẩu thật. Thông báo lỗi "Invalid email or password" cố tình không nói rõ sai cái nào, để kẻ dò không biết email có tồn tại hay không ([bài 088](/bot-abuse-part-4/)).
 
 #### Checklist
 - Đăng ký tài khoản mới: được chuyển tới <mark>/orders</mark>, header hiện tên và nút Thoát.

@@ -88,7 +88,7 @@ add_index :limited_purchases, [:sale_id, :phone], unique: true
 add_index :limited_purchases, [:sale_id, :address_hash], unique: true
 add_index :limited_purchases, [:sale_id, :card_fingerprint], unique: true
 ```
-Dùng **unique index** thay vì kiểm tra bằng code, để 2 request cùng lúc cũng không lọt qua được (nhớ lại bài 081). Trùng bất kỳ thứ gì thì <mark>create!</mark> sẽ raise <mark>ActiveRecord::RecordNotUnique</mark>, chúng ta từ chối đơn hàng.
+Dùng **unique index** thay vì kiểm tra bằng code, để 2 request cùng lúc cũng không lọt qua được (nhớ lại [bài 081](/overselling/)). Trùng bất kỳ thứ gì thì <mark>create!</mark> sẽ raise <mark>ActiveRecord::RecordNotUnique</mark>, chúng ta từ chối đơn hàng.
 
 Để tính <mark>address_hash</mark>, chuẩn hóa địa chỉ trước: viết thường, bỏ dấu, bỏ khoảng trắng thừa, rồi mới hash. Nếu không thì "12 Nguyễn Huệ" và "12 nguyen hue" sẽ được tính là 2 địa chỉ khác nhau.
 
@@ -107,7 +107,7 @@ Một vài dấu hiệu của bot:
 - Nhiều tài khoản dùng chung thiết bị, chung thẻ, chung địa chỉ.
 - User agent là <mark>python-requests</mark>, <mark>curl</mark>, trình duyệt headless.
 
-Không nên chặn ngay vì có thể chặn nhầm. Thay vào đó, ghi lại điểm nghi ngờ, rồi yêu cầu thêm Turnstile (bài 086) hoặc OTP với những request đáng ngờ.
+Không nên chặn ngay vì có thể chặn nhầm. Thay vào đó, ghi lại điểm nghi ngờ, rồi yêu cầu thêm Turnstile ([bài 086](/bot-abuse-part-2/)) hoặc OTP với những request đáng ngờ.
 
 #### 5. Bốc thăm thay vì ai nhanh thì được
 Với những sản phẩm cực hot, nhiều thương hiệu lớn đã bỏ hẳn cách "ai nhanh thì được". Thay vào đó cho đăng ký trong vài ngày, rồi **bốc thăm** người được mua. Tốc độ không còn ý nghĩa, và có cả mấy ngày để lọc tài khoản ảo trước khi bốc thăm.

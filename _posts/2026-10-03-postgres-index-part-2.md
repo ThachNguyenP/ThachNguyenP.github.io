@@ -7,7 +7,7 @@ categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_112/postgres-index-gin.png
 ---
-B-tree chỉ giúp được khi query so sánh **trực tiếp** giá trị của cột: <mark>=</mark>, <mark><</mark>, <mark>></mark>, <mark>BETWEEN</mark>, <mark>IN</mark>, <mark>ORDER BY</mark>. Bài này đi qua những trường hợp B-tree thường không giúp được và cách xử lý từng trường hợp. Dữ liệu mẫu tiếp tục từ bài 111.
+B-tree chỉ giúp được khi query so sánh **trực tiếp** giá trị của cột: <mark>=</mark>, <mark><</mark>, <mark>></mark>, <mark>BETWEEN</mark>, <mark>IN</mark>, <mark>ORDER BY</mark>. Bài này đi qua những trường hợp B-tree thường không giúp được và cách xử lý từng trường hợp. Dữ liệu mẫu tiếp tục từ [bài 111](/postgres-index/).
 
 #### Hàm trên cột
 Đăng nhập không phân biệt hoa thường
@@ -37,7 +37,7 @@ add_index :users, "lower(email)", name: "users_lower_email_idx", unique: true
 ```
 Query phải viết **y hệt** biểu thức trong index. <mark>LOWER(email)</mark> và <mark>lower(email)</mark> thì giống nhau, nhưng <mark>lower(trim(email))</mark> thì không.
 
-Lưu ý: với email, cách tốt hơn là chuẩn hóa về chữ thường **trước khi lưu** (bài 096 có ví dụ với value object), rồi chỉ cần index thường. Expression index hợp lý hơn với những thứ như <mark>date(created_at)</mark>, <mark>(attrs->>'brand')</mark>.
+Lưu ý: với email, cách tốt hơn là chuẩn hóa về chữ thường **trước khi lưu** ([bài 096](/ddd-part-3/) có ví dụ với value object), rồi chỉ cần index thường. Expression index hợp lý hơn với những thứ như <mark>date(created_at)</mark>, <mark>(attrs->>'brand')</mark>.
 
 #### LIKE theo tiền tố
 ```sql
@@ -92,10 +92,10 @@ class AddTrgmIndexToUsers < ActiveRecord::Migration[8.0]
   end
 end
 ```
-Chuỗi tìm nên từ 3 ký tự trở lên, ngắn hơn thì trigram không lọc được gì. Nếu cần tìm kiếm thật sự (nhiều cột, xếp hạng, không dấu), xem full-text search của PostgreSQL (bài 019, 020) hoặc Elasticsearch (bài 105 - 110).
+Chuỗi tìm nên từ 3 ký tự trở lên, ngắn hơn thì trigram không lọc được gì. Nếu cần tìm kiếm thật sự (nhiều cột, xếp hạng, không dấu), xem full-text search của PostgreSQL ([bài 019](/full-text-search/), 020) hoặc Elasticsearch ([bài 105](/elasticsearch/) - 110).
 
 #### GIN cho JSONB và mảng
-Bài 038 và 039 đã dùng cột <mark>text[]</mark> và <mark>jsonb</mark>. B-tree không index được **bên trong** chúng. GIN (Generalized Inverted Index) thì được: nó lập chỉ mục cho **từng phần tử** (mỗi key/value của JSON, mỗi phần tử của mảng), giống inverted index của Elasticsearch.
+[Bài 038](/array-field/) và 039 đã dùng cột <mark>text[]</mark> và <mark>jsonb</mark>. B-tree không index được **bên trong** chúng. GIN (Generalized Inverted Index) thì được: nó lập chỉ mục cho **từng phần tử** (mỗi key/value của JSON, mỗi phần tử của mảng), giống inverted index của Elasticsearch.
 ```sql
 CREATE TABLE products (id bigserial PRIMARY KEY, name text, attrs jsonb, tags text[]);
 -- 300.000 sản phẩm, attrs dạng {"brand": "Sony", "color": "blue", "weight": 120}, tags dạng {sale,phone}
@@ -165,13 +165,13 @@ Execution Time: 1.301 ms
 ```
 BRIN chỉ khoanh vùng 128 block có thể chứa kết quả, rồi đọc và lọc lại (<mark>Rows Removed by Index Recheck</mark>). Chậm hơn B-tree một chút nhưng với log hàng trăm triệu dòng thì tiết kiệm được rất nhiều.
 
-BRIN **chỉ hiệu quả khi giá trị tương quan với vị trí trên đĩa**. Bảng <mark>orders</mark> ở bài 111 có <mark>created_at</mark> ngẫu nhiên nên BRIN vô dụng. Kiểm tra bằng <mark>SELECT correlation FROM pg_stats WHERE tablename = 'events' AND attname = 'created_at';</mark>, gần 1 là tốt.
+BRIN **chỉ hiệu quả khi giá trị tương quan với vị trí trên đĩa**. Bảng <mark>orders</mark> ở [bài 111](/postgres-index/) có <mark>created_at</mark> ngẫu nhiên nên BRIN vô dụng. Kiểm tra bằng <mark>SELECT correlation FROM pg_stats WHERE tablename = 'events' AND attname = 'created_at';</mark>, gần 1 là tốt.
 ```ruby
 add_index :events, :created_at, using: :brin
 ```
 
 #### Unique index
-<mark>validates :email, uniqueness: true</mark> của Rails **không đủ**: 2 request cùng lúc đều kiểm tra "chưa có" rồi cùng insert (race condition, bài 081). Chỉ có unique index ở database mới chặn được chắc chắn
+<mark>validates :email, uniqueness: true</mark> của Rails **không đủ**: 2 request cùng lúc đều kiểm tra "chưa có" rồi cùng insert (race condition, [bài 081](/overselling/)). Chỉ có unique index ở database mới chặn được chắc chắn
 ```ruby
 add_index :users, :email, unique: true, algorithm: :concurrently
 ```
@@ -187,7 +187,7 @@ Rails sẽ raise <mark>ActiveRecord::RecordNotUnique</mark> khi vi phạm, bắt
 | <mark>LIKE '%abc%'</mark>, <mark>ILIKE</mark>, tìm gần đúng | GIN với <mark>pg_trgm</mark> |
 | <mark>jsonb @></mark>, <mark>text[] @></mark>, full-text <mark>tsvector</mark> | GIN |
 | Bảng log rất lớn, chỉ insert, lọc theo thời gian | BRIN |
-| Chỉ cần một phần dòng (<mark>status = 'pending'</mark>, <mark>deleted_at IS NULL</mark>) | Partial (bài 111) |
+| Chỉ cần một phần dòng (<mark>status = 'pending'</mark>, <mark>deleted_at IS NULL</mark>) | Partial ([bài 111](/postgres-index/)) |
 | Dữ liệu không gian, khoảng (<mark>tstzrange</mark>), tìm lân cận | GiST |
 
 Chưa nhắc tới GiST ở trên: nó dùng cho tọa độ (PostGIS), kiểu khoảng (<mark>daterange</mark> với ràng buộc không trùng lịch), và cũng có <mark>gist_trgm_ops</mark>. Với ứng dụng web thông thường, B-tree, partial, expression và GIN là đủ dùng 95% trường hợp.

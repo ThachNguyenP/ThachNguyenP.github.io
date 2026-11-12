@@ -60,7 +60,7 @@ $el.prev()                     el.previousElementSibling
 $el.is('.active')              el.matches('.active')
 $el.siblings()                 [...el.parentElement.children].filter(c => c !== el)
 ```
-<mark>closest</mark> và <mark>matches</mark> là hai method quan trọng nhất, bài 116 sẽ dùng rất nhiều cho event delegation.
+<mark>closest</mark> và <mark>matches</mark> là hai method quan trọng nhất, [bài 116](/jquery-to-es6-part-2/) sẽ dùng rất nhiều cho event delegation.
 
 #### Class và thuộc tính
 ```javascript

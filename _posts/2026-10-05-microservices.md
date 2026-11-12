@@ -78,8 +78,8 @@ Hai chữ quan trọng nhất của định nghĩa trên là **database riêng**
 Kinh nghiệm của tôi, tính theo thứ tự quan trọng:
 - **Đội dưới 10 lập trình viên: đừng.** Microservices giải quyết vấn đề của tổ chức (nhiều đội dẫm chân nhau) nhiều hơn vấn đề kỹ thuật. Đội nhỏ không có vấn đề đó, chỉ nhận chi phí.
 - **Chưa hiểu rõ nghiệp vụ: đừng.** Ranh giới service sai thì sửa cực kỳ đắt (đổi API, chuyển dữ liệu giữa hai database). Trong monolith, chuyển một bảng sang module khác chỉ là một migration. Hãy làm **modular monolith** trước: chia namespace theo nghiệp vụ, cấm namespace này đọc bảng của namespace kia (gem <mark>packwerk</mark> làm việc này cho Rails), rồi tách khi ranh giới đã ổn định 6 tháng.
-- **Chưa có CI/CD, log tập trung, metrics (bài 071 - 074): đừng.** Một monolith thiếu monitoring còn sống được nhờ nhìn một log. 8 service thiếu monitoring là mù.
-- **Nên** khi: nhiều đội cần deploy độc lập; một phần hệ thống có tải hoặc yêu cầu khác hẳn phần còn lại (ví dụ xử lý video bài 126 so với CRUD); một phần cần ngôn ngữ khác (ML bằng Python cạnh app Rails); hoặc đã có monolith và đang đau thật ở những điểm kể trên.
+- **Chưa có CI/CD, log tập trung, metrics ([bài 071](/rails-observability/) - 074): đừng.** Một monolith thiếu monitoring còn sống được nhờ nhìn một log. 8 service thiếu monitoring là mù.
+- **Nên** khi: nhiều đội cần deploy độc lập; một phần hệ thống có tải hoặc yêu cầu khác hẳn phần còn lại (ví dụ xử lý video [bài 126](/video-upload-part-2/) so với CRUD); một phần cần ngôn ngữ khác (ML bằng Python cạnh app Rails); hoặc đã có monolith và đang đau thật ở những điểm kể trên.
 
 Và một con đường giữa, hay được dùng nhất trong thực tế: monolith + **tách đúng một hay hai service** cho phần thật sự khác biệt. App Rails gọi sang một service nhỏ xử lý ảnh. Không cần "chuyển sang microservices" toàn bộ để hưởng lợi.
 
@@ -250,7 +250,7 @@ module Catalog
   end
 end
 ```
-<mark>reserve</mark> trừ kho bằng một câu <mark>UPDATE ... WHERE stock >= ?</mark>, là cách chống overselling của bài 081: hai người cùng mua món cuối thì chỉ một <mark>UPDATE</mark> có <mark>changes == 1</mark>.
+<mark>reserve</mark> trừ kho bằng một câu <mark>UPDATE ... WHERE stock >= ?</mark>, là cách chống overselling của [bài 081](/overselling/): hai người cùng mua món cuối thì chỉ một <mark>UPDATE</mark> có <mark>changes == 1</mark>.
 
 Payment giả lập: thẻ bắt đầu bằng <mark>4000</mark> bị từ chối, còn lại được:
 ```ruby
@@ -429,10 +429,10 @@ Hãy nhìn con số <mark>ms=5</mark>: bốn bước nghiệp vụ, hai bảng, 
 #### Monolith này đã "modular" ở chỗ nào
 Nếu nhìn kỹ, các module không hề đụng vào bảng của nhau: <mark>Order</mark> không viết SQL lên bảng <mark>products</mark>, nó gọi <mark>Catalog.reserve</mark>. <mark>Payment</mark> không biết đơn hàng là gì, chỉ nhận số tiền. Ranh giới này là thứ **bạn nên có trong mọi monolith**, kể cả khi không bao giờ tách: code dễ đọc hơn, test dễ hơn, và nếu có ngày tách thì bạn tách theo đúng đường này. Ngoại lệ duy nhất là method <mark>report</mark> với câu JOIN, tôi cố tình để lại để bài sau có cái mà mất.
 
-Trong Rails, tương đương là: mỗi nghiệp vụ một namespace (<mark>Catalog::Product</mark>, <mark>Orders::Order</mark>), <mark>packwerk</mark> để cấm namespace này gọi thẳng model của namespace kia, và các điểm gọi chéo đi qua một service object. Bài 099 (DDD trong Rails) đã làm việc này.
+Trong Rails, tương đương là: mỗi nghiệp vụ một namespace (<mark>Catalog::Product</mark>, <mark>Orders::Order</mark>), <mark>packwerk</mark> để cấm namespace này gọi thẳng model của namespace kia, và các điểm gọi chéo đi qua một service object. [Bài 099](/ddd-part-6/) (DDD trong Rails) đã làm việc này.
 
 #### Mẹo và lỗi hay gặp
-- "Microservices" không có kích thước chuẩn. Tách theo **nghiệp vụ** (bounded context, bài 095), không theo bảng, không theo tầng (một "service DB", một "service API" là sai hoàn toàn).
+- "Microservices" không có kích thước chuẩn. Tách theo **nghiệp vụ** (bounded context, [bài 095](/ddd-part-2/)), không theo bảng, không theo tầng (một "service DB", một "service API" là sai hoàn toàn).
 - Hai service dùng chung một database là lỗi phổ biến nhất khi mới tách. Ai cũng sửa schema được thì không ai deploy độc lập được.
 - Đừng đánh giá monolith qua kích thước code. Shopify, GitHub, Basecamp chạy monolith Rails hàng triệu dòng. Thứ làm monolith khó sống là **ranh giới bên trong bị mục**, không phải số dòng.
 - Khi so sánh hai kiến trúc, hãy so sánh **chi phí vận hành** chứ không chỉ chi phí viết code. Viết 5 service mất một tuần; chạy 5 service tử tế trong hai năm mới là phần khó.

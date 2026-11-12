@@ -7,7 +7,7 @@ categories: [Coding]
 tags: [Javascript, Front End]
 image: assets/images/post_117/jquery-to-es6-fetch.png
 ---
-<mark>$.ajax</mark>, <mark>$.get</mark>, <mark>$.post</mark> là lý do nhiều dự án vẫn giữ jQuery. <mark>fetch</mark> có trong mọi trình duyệt từ lâu và kết hợp với <mark>async/await</mark> (bài 044) thì còn dễ đọc hơn. Bài này đi qua các trường hợp hay gặp, đặc biệt là những chỗ <mark>fetch</mark> hành xử **khác** <mark>$.ajax</mark> và gây bug nếu không biết.
+<mark>$.ajax</mark>, <mark>$.get</mark>, <mark>$.post</mark> là lý do nhiều dự án vẫn giữ jQuery. <mark>fetch</mark> có trong mọi trình duyệt từ lâu và kết hợp với <mark>async/await</mark> ([bài 044](/javascript-async-await/)) thì còn dễ đọc hơn. Bài này đi qua các trường hợp hay gặp, đặc biệt là những chỗ <mark>fetch</mark> hành xử **khác** <mark>$.ajax</mark> và gây bug nếu không biết.
 
 #### GET và JSON
 ```javascript
@@ -90,7 +90,7 @@ await fetch('/orders', {
 <mark>Accept: application/json</mark> để Rails chạy vào <mark>format.json</mark> trong <mark>respond_to</mark>. Cookie (session) được gửi tự động với request cùng domain; gọi sang domain khác và cần cookie thì thêm <mark>credentials: 'include'</mark>.
 
 #### Hủy và timeout
-<mark>$.ajax</mark> có <mark>timeout</mark> và <mark>xhr.abort()</mark>. <mark>fetch</mark> dùng <mark>AbortController</mark> (bài 116 đã gặp)
+<mark>$.ajax</mark> có <mark>timeout</mark> và <mark>xhr.abort()</mark>. <mark>fetch</mark> dùng <mark>AbortController</mark> ([bài 116](/jquery-to-es6-part-2/) đã gặp)
 ```javascript
 const response = await fetch('/api/products', { signal: AbortSignal.timeout(5000) }); // hủy sau 5s
 ```

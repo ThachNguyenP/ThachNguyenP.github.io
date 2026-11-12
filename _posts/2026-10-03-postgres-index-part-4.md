@@ -224,7 +224,7 @@ missing_unique_indexes: add a unique index on users(email) - validating uniquene
 missing_non_null_constraint: add `NOT NULL` to orders.status - models validates its presence but it's not non-NULL in the database
 extraneous_indexes: remove index_orders_on_user_id - can be replaced by index_orders_on_user_id_and_created_at
 ```
-Từng dòng tương ứng với một bài học của bài 111 và 112. Chạy nó trong CI để không ai thêm <mark>belongs_to</mark> mà quên index. Có thể bỏ qua các cảnh báo đã biết bằng file <mark>.active_record_doctor.rb</mark>.
+Từng dòng tương ứng với một bài học của [bài 111](/postgres-index/) và 112. Chạy nó trong CI để không ai thêm <mark>belongs_to</mark> mà quên index. Có thể bỏ qua các cảnh báo đã biết bằng file <mark>.active_record_doctor.rb</mark>.
 
 Gem <mark>database_consistency</mark> làm việc tương tự nhưng tập trung vào sự lệch giữa validation của Rails và constraint của database.
 
@@ -238,7 +238,7 @@ gem "pg_query"   # để pghero gợi ý index
 # config/routes.rb
 mount PgHero::Engine, at: "pghero"
 ```
-Nhớ bảo vệ route này (chỉ admin). pghero cần <mark>pg_stat_statements</mark> đã bật (bài 113) và cho một giao diện web với:
+Nhớ bảo vệ route này (chỉ admin). pghero cần <mark>pg_stat_statements</mark> đã bật ([bài 113](/postgres-index-part-3/)) và cho một giao diện web với:
 - **Queries**: query tốn nhiều thời gian nhất, chính là <mark>pg_stat_statements</mark> nhưng dễ đọc, và có nút xem <mark>EXPLAIN</mark>.
 - **Index**: index chưa dùng (<mark>idx_scan = 0</mark>), index trùng lặp, và **gợi ý index còn thiếu** dựa trên query thực tế.
 - **Space**: bảng và index nào chiếm nhiều đĩa, bloat.
@@ -257,7 +257,7 @@ production:
 1. Setup một lần: <mark>strong_migrations</mark>, <mark>bullet</mark> (raise ở test), <mark>active_record_doctor</mark> trong CI, <mark>pghero</mark> ở production.
 2. Khi code: nhìn footer của bullet và rack-mini-profiler trên trang đang làm.
 3. Trước khi merge: <mark>bin/rails active_record_doctor</mark>, và đọc migration một lần với câu hỏi "lệnh này lock bảng bao lâu?".
-4. Mỗi tuần: mở pghero, lấy 5 query tốn nhiều thời gian nhất, <mark>EXPLAIN (ANALYZE, BUFFERS)</mark>, sửa theo bài 113.
+4. Mỗi tuần: mở pghero, lấy 5 query tốn nhiều thời gian nhất, <mark>EXPLAIN (ANALYZE, BUFFERS)</mark>, sửa theo [bài 113](/postgres-index-part-3/).
 
 #### Tổng kết series
 

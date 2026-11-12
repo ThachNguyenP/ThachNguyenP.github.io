@@ -9,13 +9,13 @@ image: assets/images/post_129/html-css-method.png
 ---
 Nhiều bạn mới học biết thẻ <mark>div</mark> là gì, biết <mark>flex</mark> là gì, nhưng đưa cho một tấm ảnh thiết kế thì không biết bắt đầu từ đâu, và kết quả là một trang có 40 cái <mark>div</mark> lồng nhau với class tên <mark>box1</mark>, <mark>box2</mark>. Series này là 8 bài thực hành, mỗi bài một trang web từ dễ tới khó, làm theo **cùng một quy trình 7 bước**. Bài này mô tả quy trình đó, các bài sau chỉ áp dụng.
 
-Không framework, không JavaScript (trừ khi ghi rõ), chỉ HTML và CSS (từ bài 134 dùng thêm SCSS). Mọi bài đều có ảnh kết quả, mã nguồn đầy đủ để tải về, và chạy được bằng cách mở file <mark>index.html</mark>.
+Không framework, không JavaScript (trừ khi ghi rõ), chỉ HTML và CSS (từ [bài 134](/html-css-practice-part-6/) dùng thêm SCSS). Mọi bài đều có ảnh kết quả, mã nguồn đầy đủ để tải về, và chạy được bằng cách mở file <mark>index.html</mark>.
 
 #### Quy trình 7 bước
 1. **Nhìn thiết kế, tách thành component.** Khoanh từng khối lặp lại hoặc độc lập: header, card, nút, danh sách... Viết ra giấy dưới dạng cây.
 2. **Đặt tên** cho từng khối theo quy ước BEM (bên dưới).
 3. **Viết HTML khung**: đúng thẻ ngữ nghĩa, đúng class, chưa có CSS. Trang lúc này xấu nhưng đọc được.
-4. **Layout**: đặt các khối lớn vào đúng chỗ bằng flexbox và grid (bài 009), chưa quan tâm màu sắc.
+4. **Layout**: đặt các khối lớn vào đúng chỗ bằng flexbox và grid ([bài 009](/layout-css/)), chưa quan tâm màu sắc.
 5. **Style component**: màu, chữ, khoảng cách, bo góc, bóng cho từng khối, dùng token.
 6. **Hiệu ứng**: hover, transition, animation. Làm sau cùng, vì chúng là phần "thêm", không phải nền tảng.
 7. **Responsive**: thu nhỏ trình duyệt, sửa những chỗ vỡ bằng media query. Chỉ sửa những gì vỡ.
@@ -23,7 +23,7 @@ Không framework, không JavaScript (trừ khi ghi rõ), chỉ HTML và CSS (t�
 Thứ tự này quan trọng: layout trước, màu sau. Người mới hay làm ngược lại, chỉnh màu nút rất đẹp rồi mới phát hiện cả trang không căn được.
 
 #### Bước 1: Tách component
-Lấy ví dụ một card hồ sơ (bài 130). Nhìn vào ảnh và liệt kê
+Lấy ví dụ một card hồ sơ ([bài 130](/html-css-practice-part-2/)). Nhìn vào ảnh và liệt kê
 ```
 card
 ├── cover (ảnh bìa)
@@ -106,7 +106,7 @@ File <mark>style.css</mark> của mỗi bài được chia đúng theo các bư�
 /* ===== 4. Hiệu ứng ===== */
 /* ===== 5. Responsive ===== */
 ```
-Từ bài 134 dùng SCSS, mỗi phần thành một file riêng (<mark>_tokens.scss</mark>, <mark>_layout.scss</mark>, <mark>components/_card.scss</mark>...) và một file <mark>main.scss</mark> gom lại.
+Từ [bài 134](/html-css-practice-part-6/) dùng SCSS, mỗi phần thành một file riêng (<mark>_tokens.scss</mark>, <mark>_layout.scss</mark>, <mark>components/_card.scss</mark>...) và một file <mark>main.scss</mark> gom lại.
 
 Khoảng cách và cỡ chữ theo **thang**, không chọn số ngẫu nhiên: khoảng cách là bội số của 4 (4, 8, 12, 16, 24, 32, 48, 64); cỡ chữ theo rem (0.875, 1, 1.125, 1.25, 1.5, 2.25). Nhìn thiết kế thấy khoảng cách 13px thì làm tròn thành 12.
 
@@ -119,12 +119,12 @@ Ba quy tắc để hiệu ứng không rẻ tiền:
 #### Bước 7: Responsive
 Làm cho desktop trước (vì thiết kế thường cho desktop), rồi thu nhỏ cửa sổ và sửa từng chỗ vỡ bằng <mark>@media (max-width: ...)</mark>. Ba mốc là đủ cho hầu hết trường hợp: <mark>900px</mark> (tablet), <mark>600px</mark> (điện thoại ngang), <mark>400px</mark> (điện thoại nhỏ). Nguyên tắc: nhiều cột thành một cột, menu ngang thành menu dọc, cỡ chữ tiêu đề giảm, padding giảm. Và luôn có <mark>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</mark>, thiếu dòng này điện thoại sẽ hiển thị như desktop thu nhỏ.
 
-Dùng grid với <mark>repeat(auto-fill, minmax(260px, 1fr))</mark> thì nhiều layout tự responsive mà không cần media query, bài 133 sẽ dùng.
+Dùng grid với <mark>repeat(auto-fill, minmax(260px, 1fr))</mark> thì nhiều layout tự responsive mà không cần media query, [bài 133](/html-css-practice-part-5/) sẽ dùng.
 
 #### Công cụ
 - **VS Code** với extension **Live Server**: mở <mark>index.html</mark>, sửa là trình duyệt tự tải lại.
 - **DevTools** (F12): tab Elements để xem và sửa thử CSS ngay trên trang; nút **Toggle device toolbar** (Ctrl+Shift+M) để xem ở kích thước điện thoại. Học cách dùng DevTools quan trọng ngang với học CSS.
-- Từ bài 134: **Node.js** và <mark>npx sass --watch scss:css</mark> để biên dịch SCSS.
+- Từ [bài 134](/html-css-practice-part-6/): **Node.js** và <mark>npx sass --watch scss:css</mark> để biên dịch SCSS.
 - Lấy màu từ ảnh thiết kế: công cụ chọn màu trong DevTools (bấm vào ô màu) hoặc extension ColorZilla.
 
 #### 8 bài thực hành

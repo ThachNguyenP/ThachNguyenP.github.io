@@ -82,7 +82,7 @@ end
 Kết quả là trên Jaeger, các bro sẽ thấy một trace đi xuyên qua cả 2 service. Với microservices (như các service gọi nhau bằng gRPC ở series trước), đây gần như là cách duy nhất để biết request chậm ở service nào. Instrumentation cho gRPC cũng có sẵn trong <mark>opentelemetry-instrumentation-all</mark>.
 
 #### Nối log với trace
-Thêm <mark>trace_id</mark> vào log ở bài 071, từ một dòng log lỗi các bro có thể tìm ngay ra trace tương ứng.
+Thêm <mark>trace_id</mark> vào log ở [bài 071](/rails-observability/), từ một dòng log lỗi các bro có thể tìm ngay ra trace tương ứng.
 ```ruby
 # config/initializers/lograge.rb
 

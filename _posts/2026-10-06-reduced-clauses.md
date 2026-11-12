@@ -9,7 +9,7 @@ image: assets/images/post_189/reduced-relative.png
 ---
 *The man who is standing over there* và *the man standing over there* nghĩa như nhau; câu sau ngắn hơn hai chữ. Nhân lên cả bài viết, "rút gọn mệnh đề" (reduced clauses) là thứ làm cho văn tiếng Anh của người bản xứ gọn và trôi, còn văn của người học thì dài và lặp *who is, which was, because he, when she*. Nó cũng là một trong những điểm ngữ pháp được hỏi nhiều nhất trong đề thi THPT và là tiêu chí "range of grammatical structures" trong IELTS Writing.
 
-Series ngắn này có ba bài: rút gọn mệnh đề quan hệ (bài này), rút gọn mệnh đề trạng ngữ (bài 190, cái mà sách Việt hay gọi là "mệnh đề phân từ"), và rút gọn mệnh đề danh từ cộng tổng kết (bài 191). Tôi giả định bạn đã đọc hai bài về mệnh đề quan hệ (bài 187 và 188) và nắm các thì (bài 174 tới 185).
+Series ngắn này có ba bài: rút gọn mệnh đề quan hệ (bài này), rút gọn mệnh đề trạng ngữ ([bài 190](/reduced-clauses-part-2/), cái mà sách Việt hay gọi là "mệnh đề phân từ"), và rút gọn mệnh đề danh từ cộng tổng kết ([bài 191](/reduced-clauses-part-3/)). Tôi giả định bạn đã đọc hai bài về mệnh đề quan hệ ([bài 187](/relative-clauses/) và 188) và nắm các thì ([bài 174](/english-tenses/) tới 185).
 
 ![Rút gọn mệnh đề quan hệ](/assets/images/post_189/reduction.png)
 
@@ -105,4 +105,4 @@ Rút gọn mệnh đề quan hệ nếu có thể; nếu không, nói vì sao.
 - Chủ động → <mark>V-ing</mark>; bị động → <mark>V3</mark> (hỏi: danh từ *làm* hay *bị*?).
 - Số thứ tự, <mark>only/last/next</mark>, so sánh nhất, nghĩa "có thể/nên/phải" → <mark>to V</mark> / <mark>to be V3</mark>.
 - <mark>who/which + be + tính từ/giới từ/danh từ</mark>: chỉ bỏ đại từ và <mark>be</mark>, không thêm <mark>being</mark>.
-- Bài 190: rút gọn mệnh đề trạng ngữ, nơi quy tắc "cùng chủ ngữ" quyết định tất cả.
+- [Bài 190](/reduced-clauses-part-2/): rút gọn mệnh đề trạng ngữ, nơi quy tắc "cùng chủ ngữ" quyết định tất cả.

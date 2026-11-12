@@ -48,7 +48,7 @@ module Pricing
   end
 end
 ```
-Lõi nhận <mark>now</mark> làm tham số (bài 119), trả về Result (bài 123). Test nó không cần Rails
+Lõi nhận <mark>now</mark> làm tham số ([bài 119](/functional-programming/)), trả về Result ([bài 123](/functional-programming-part-5/)). Test nó không cần Rails
 ```ruby
 # test/domains/pricing_test.rb
 
@@ -92,7 +92,7 @@ end
 ```
 Vỏ chỉ có đọc, gọi lõi, ghi. Gần như không có <mark>if</mark> nghiệp vụ, nên không cần test kỹ; một integration test là đủ. Phần có nhiều logic nhất (lõi) thì test nhanh và dễ nhất. Đây là điểm được lớn nhất của FP trong Rails.
 
-Controller xử lý Result ở cuối (bài 123)
+Controller xử lý Result ở cuối ([bài 123](/functional-programming-part-5/))
 ```ruby
 def update
   case ApplyCoupon.new.call(@order, params[:code])
@@ -113,7 +113,7 @@ end
 
 Order.paid.in_month(Date.current).expensive
 ```
-Mỗi scope là một hàm pure nhận relation trả về relation. Và **relation là immutable**: <mark>Order.paid</mark> không sửa gì, trả về relation mới, nên ghép bao nhiêu cũng được, giống <mark>>></mark> ở bài 121. Query object chỉ là mở rộng ý này
+Mỗi scope là một hàm pure nhận relation trả về relation. Và **relation là immutable**: <mark>Order.paid</mark> không sửa gì, trả về relation mới, nên ghép bao nhiêu cũng được, giống <mark>>></mark> ở [bài 121](/functional-programming-part-3/). Query object chỉ là mở rộng ý này
 ```ruby
 class OrderQuery
   def initialize(scope = Order.all) = @scope = scope
@@ -129,24 +129,24 @@ end
 
 OrderQuery.new.call(status: "paid", min_total: 500_000)
 ```
-Mảng các lambda, <mark>reduce</mark> qua relation: đúng pipeline của bài 121, và mỗi filter test riêng được.
+Mảng các lambda, <mark>reduce</mark> qua relation: đúng pipeline của [bài 121](/functional-programming-part-3/), và mỗi filter test riêng được.
 
-**Value object thay cho primitive**: <mark>Money</mark>, <mark>Email</mark>, <mark>DateRange</mark> ở bài 096 đều là <mark>Data</mark> bất biến với method pure.
+**Value object thay cho primitive**: <mark>Money</mark>, <mark>Email</mark>, <mark>DateRange</mark> ở [bài 096](/ddd-part-3/) đều là <mark>Data</mark> bất biến với method pure.
 
-**Callback là nơi FP bị vi phạm nhiều nhất**: <mark>after_save :send_email, :sync_search, :update_stats</mark> là side effect ẩn, chạy mỗi khi ai đó <mark>save</mark>, kể cả trong console hay seed. Chuyển chúng vào shell (service) hoặc domain event (bài 098), model chỉ còn validation và scope.
+**Callback là nơi FP bị vi phạm nhiều nhất**: <mark>after_save :send_email, :sync_search, :update_stats</mark> là side effect ẩn, chạy mỗi khi ai đó <mark>save</mark>, kể cả trong console hay seed. Chuyển chúng vào shell (service) hoặc domain event ([bài 098](/ddd-part-5/)), model chỉ còn validation và scope.
 
 #### Những thói quen nhỏ áp dụng ngay
 - **Truyền dữ liệu, không truyền model** vào hàm tính toán: <mark>Pricing.total(lines)</mark> với <mark>lines</mark> là mảng <mark>Data</mark>, không phải <mark>Pricing.total(order)</mark> rồi bên trong gọi <mark>order.lines.includes(...)</mark>.
 - **Thời gian và random là tham số**: <mark>now:</mark>, <mark>today:</mark>, <mark>token:</mark>. Không <mark>Time.current</mark> trong lõi.
-- **<mark>map</mark>/<mark>select</mark>/<mark>sum</mark> thay <mark>each</mark> với biến tạm** (bài 120).
+- **<mark>map</mark>/<mark>select</mark>/<mark>sum</mark> thay <mark>each</mark> với biến tạm** ([bài 120](/functional-programming-part-2/)).
 - **<mark>freeze</mark> hằng số**, <mark># frozen_string_literal: true</mark> ở mọi file.
 - **<mark>Data</mark> thay <mark>Struct</mark> và hash tự do** cho dữ liệu đi qua nhiều hàm. Hash thì ai cũng sửa được và không biết có key gì.
-- **Result thay vì raise** cho lỗi nghiệp vụ trong service (bài 123). Dùng <mark>dry-monads</mark> nếu team đồng ý.
+- **Result thay vì raise** cho lỗi nghiệp vụ trong service ([bài 123](/functional-programming-part-5/)). Dùng <mark>dry-monads</mark> nếu team đồng ý.
 - **Một service, một việc, trả về một giá trị**. Không <mark>@instance_variable</mark> làm trạng thái tạm giữa các method private; truyền tham số.
 
 #### Khi nào không nên ép FP
 - **ActiveRecord model** vốn mutable và có identity, đó là thiết kế của nó. Không cần biến model thành Data; chỉ cần đừng nhét logic tính toán vào model.
-- **Hiệu năng**: vòng lặp xử lý triệu phần tử thì <mark>each_with_object</mark> hay <mark>map!</mark> cục bộ hợp lý hơn <mark>reduce</mark> với <mark>merge</mark> (bài 122).
+- **Hiệu năng**: vòng lặp xử lý triệu phần tử thì <mark>each_with_object</mark> hay <mark>map!</mark> cục bộ hợp lý hơn <mark>reduce</mark> với <mark>merge</mark> ([bài 122](/functional-programming-part-4/)).
 - **Team chưa quen**: <mark>curry</mark>, point-free, monad có thể làm code khó đọc hơn với người mới. Pure function, immutability và Result là 3 thứ ai cũng hiểu được nhanh, bắt đầu từ đó.
 - **Code CRUD đơn giản**: controller gọi <mark>Model.create</mark> rồi redirect thì không cần core/shell gì cả.
 

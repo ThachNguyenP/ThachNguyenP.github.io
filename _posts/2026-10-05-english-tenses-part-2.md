@@ -7,7 +7,7 @@ categories: [English]
 tags: [Grammar]
 image: assets/images/post_175/present-continuous.png
 ---
-Nếu hiện tại đơn (bài 174) là "nói chung", thì hiện tại tiếp diễn là "ngay lúc này". Tiếng Việt diễn đạt nó bằng chữ "đang", nên thoạt nhìn thì dễ: thấy "đang" là chia <mark>be + V-ing</mark>. Rắc rối ở chỗ tiếng Anh dùng thì này cho nhiều thứ *không* có chữ "đang" (kế hoạch tương lai, than phiền), và ngược lại có những chữ "đang" trong tiếng Việt lại *không* được dùng thì này (đang hiểu, đang thích, đang có). Bài này đi qua từng trường hợp.
+Nếu hiện tại đơn ([bài 174](/english-tenses/)) là "nói chung", thì hiện tại tiếp diễn là "ngay lúc này". Tiếng Việt diễn đạt nó bằng chữ "đang", nên thoạt nhìn thì dễ: thấy "đang" là chia <mark>be + V-ing</mark>. Rắc rối ở chỗ tiếng Anh dùng thì này cho nhiều thứ *không* có chữ "đang" (kế hoạch tương lai, than phiền), và ngược lại có những chữ "đang" trong tiếng Việt lại *không* được dùng thì này (đang hiểu, đang thích, đang có). Bài này đi qua từng trường hợp.
 
 ![Present Continuous](/assets/images/post_175/timeline.png)
 
@@ -77,14 +77,14 @@ Còn *I'm loving it* của McDonald's? Cố tình phá luật để gây chú ý
 <mark>now, right now, at the moment, at present, currently, today, this week, these days, Look!, Listen!</mark>. Kế hoạch tương lai: <mark>tonight, tomorrow, on Friday, next week</mark> đi kèm động từ chuyển động hoặc gặp gỡ (<mark>go, come, leave, meet, fly, have dinner</mark>).
 
 #### So sánh với thì dễ nhầm
-**Hiện tại tiếp diễn vs. Hiện tại đơn** (đã bắt đầu ở bài 174). Thêm vài cặp để thấy sự khác nhau không phải ở thời gian mà ở *tạm thời vs. lâu dài*:
+**Hiện tại tiếp diễn vs. Hiện tại đơn** (đã bắt đầu ở [bài 174](/english-tenses/)). Thêm vài cặp để thấy sự khác nhau không phải ở thời gian mà ở *tạm thời vs. lâu dài*:
 - *I **live** in Hanoi* (nhà tôi ở đó) / *I'**m living** in Hanoi* (tạm thời, sẽ chuyển).
 - *He **doesn't drink*** (anh ấy không uống rượu, nguyên tắc sống) / *He **isn't drinking** tonight* (tối nay không uống, vì lái xe chẳng hạn).
 - *The river **flows** into the sea* (sự thật địa lý) / *The river **is flowing** very fast today* (hôm nay, sau mưa).
 
-**Hiện tại tiếp diễn vs. <mark>be going to</mark>** cho tương lai: cả hai đều nói kế hoạch. Tiếp diễn nhấn vào việc đã *sắp xếp* với người khác (*I'm having dinner with Nam*), <mark>be going to</mark> nhấn vào *ý định* của bản thân (*I'm going to learn Japanese*). Bài 182 so sánh cả ba cách nói tương lai.
+**Hiện tại tiếp diễn vs. <mark>be going to</mark>** cho tương lai: cả hai đều nói kế hoạch. Tiếp diễn nhấn vào việc đã *sắp xếp* với người khác (*I'm having dinner with Nam*), <mark>be going to</mark> nhấn vào *ý định* của bản thân (*I'm going to learn Japanese*). [Bài 182](/english-tenses-part-9/) so sánh cả ba cách nói tương lai.
 
-**Hiện tại tiếp diễn vs. Hiện tại hoàn thành tiếp diễn** (bài 177): *I'm working on the report* (đang làm) vs. *I've been working on the report since 8* (đang làm, và nhấn đã làm từ 8 giờ tới giờ). Khi muốn nói **bao lâu rồi** thì phải chuyển sang hoàn thành tiếp diễn.
+**Hiện tại tiếp diễn vs. Hiện tại hoàn thành tiếp diễn** ([bài 177](/english-tenses-part-4/)): *I'm working on the report* (đang làm) vs. *I've been working on the report since 8* (đang làm, và nhấn đã làm từ 8 giờ tới giờ). Khi muốn nói **bao lâu rồi** thì phải chuyển sang hoàn thành tiếp diễn.
 
 #### Lỗi người Việt hay mắc
 - **Bỏ <mark>be</mark>**: ~~She working now~~. Hoặc ngược lại, **bỏ <mark>-ing</mark>**: ~~She is work now~~. Cả hai phải đi cùng nhau.
@@ -109,4 +109,4 @@ Còn *I'm loving it* của McDonald's? Cố tình phá luật để gây chú ý
 - <mark>am/is/are + V-ing</mark>: ngay lúc này, dạo này, xu hướng, kế hoạch đã chốt, than phiền với <mark>always</mark>.
 - Động từ trạng thái (<mark>know, like, want, have = có, see = hiểu</mark>) không chia tiếp diễn, bất kể tiếng Việt có "đang".
 - Tạm thời → tiếp diễn; lâu dài, thói quen → hiện tại đơn.
-- Bài 176: hiện tại hoàn thành, thì khó nhất trong 12 thì đối với người Việt.
+- [Bài 176](/english-tenses-part-3/): hiện tại hoàn thành, thì khó nhất trong 12 thì đối với người Việt.

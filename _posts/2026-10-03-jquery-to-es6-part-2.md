@@ -116,7 +116,7 @@ document.querySelector('#checkout').addEventListener('submit', (event) => {
   const data = Object.fromEntries(formData);            // { email: '...', quantity: '2' }
 });
 ```
-<mark>FormData</mark> gửi thẳng được cho <mark>fetch</mark> (bài 117), kể cả file. Muốn chuỗi query như <mark>serialize()</mark>: <mark>new URLSearchParams(formData).toString()</mark>.
+<mark>FormData</mark> gửi thẳng được cho <mark>fetch</mark> ([bài 117](/jquery-to-es6-part-3/)), kể cả file. Muốn chuỗi query như <mark>serialize()</mark>: <mark>new URLSearchParams(formData).toString()</mark>.
 
 Sự kiện trên input
 ```javascript
@@ -171,7 +171,7 @@ document.addEventListener('cart:updated', (event) => console.log(event.detail.to
 Dispatch trên một phần tử cụ thể và muốn cha nghe được thì thêm <mark>bubbles: true</mark>.
 
 #### Ví dụ: giỏ hàng (tiếp)
-Thêm xóa sản phẩm và chỉnh số lượng vào ví dụ ở bài 115
+Thêm xóa sản phẩm và chỉnh số lượng vào ví dụ ở [bài 115](/jquery-to-es6/)
 ```html
 <template id="cart-item">
   <li class="item">

@@ -22,7 +22,7 @@ Mệnh đề **cần thiết để biết đang nói về ai, cái gì**. Bỏ �
 Trong mệnh đề xác định:
 - Dùng được <mark>who, which, that, whose, where, when, why</mark>; <mark>that</mark> rất phổ biến.
 - Đại từ tân ngữ **bỏ được**: *the film (that) we saw*.
-- Mệnh đề có thể rút gọn theo cả bốn cách của bài 189.
+- Mệnh đề có thể rút gọn theo cả bốn cách của [bài 189](/reduced-clauses/).
 
 #### Mệnh đề không xác định (non-defining, non-restrictive)
 Danh từ phía trước **đã rõ là ai, cái gì** (tên riêng, danh từ duy nhất, *my mother*, *the Eiffel Tower*, hoặc đã nhắc đến trước đó); mệnh đề chỉ **thêm thông tin phụ**. Bỏ đi câu vẫn nguyên nghĩa. Có dấu phẩy ở hai đầu (hoặc một dấu phẩy nếu mệnh đề ở cuối câu).
@@ -54,7 +54,7 @@ Trong mệnh đề không xác định, <mark>which</mark> có thể thay cho **
 - The train was cancelled, **which meant we had to take a taxi**. (Tàu bị hủy, nghĩa là bọn tôi phải đi taxi.)
 - She passed the exam, **which I knew she would**.
 
-Người Việt dịch "điều đó" thành ~~what~~ hoặc ~~that~~: ~~He arrived on time, what surprised everyone~~. Đây là lỗi hay gặp vì tiếng Đức, tiếng Tây Ban Nha dùng từ tương đương "what", nhưng tiếng Anh thì không. Cách rút gọn của câu này (*He arrived on time, **surprising** everyone*) ở bài 190.
+Người Việt dịch "điều đó" thành ~~what~~ hoặc ~~that~~: ~~He arrived on time, what surprised everyone~~. Đây là lỗi hay gặp vì tiếng Đức, tiếng Tây Ban Nha dùng từ tương đương "what", nhưng tiếng Anh thì không. Cách rút gọn của câu này (*He arrived on time, **surprising** everyone*) ở [bài 190](/reduced-clauses-part-2/).
 
 #### Lượng từ + of + whom/which
 Trong văn viết, để nói "một số trong đó", "hầu hết trong số họ", dùng <mark>some/most/many/all/none/one/two/half/the majority + of + whom/which</mark>. Luôn có dấu phẩy, luôn không xác định.
@@ -126,4 +126,4 @@ Thêm dấu phẩy nếu cần, chọn từ nối, hoặc sửa lỗi.
 - Không xác định: không <mark>that</mark>, không bỏ đại từ, phẩy ở cả hai đầu khi nằm giữa câu.
 - <mark>, which</mark> chỉ cả mệnh đề trước; <mark>, most of whom / one of which</mark> thay cho "most of them / one of it".
 - <mark>what</mark> = *the thing that*, không đứng sau danh từ. Sau <mark>everything, the only, so sánh nhất</mark> dùng <mark>that</mark>.
-- Bài 189: rút gọn mệnh đề quan hệ, biến *who is standing* thành *standing*.
+- [Bài 189](/reduced-clauses/): rút gọn mệnh đề quan hệ, biến *who is standing* thành *standing*.
