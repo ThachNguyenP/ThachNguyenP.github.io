@@ -602,6 +602,17 @@ img, img:hover {
     tr:last-child td { border-bottom: 0; }
 }
 
+// movie posters in posts: markdown image followed by {: .movie-poster}
+.article-post .movie-poster {
+    text-align: center;
+    img {
+        width: 260px;
+        border-radius: 6px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+    &.movie-poster--wide img { width: 300px; } // landscape title cards
+}
+
 // series navigation (_includes/series.html)
 $series-ink: var(--link, #{color.adjust($primary, $lightness: -24%)});
 .series-box {
