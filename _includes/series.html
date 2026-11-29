@@ -47,7 +47,10 @@ Parts are ordered by post date.
             <span class="series-nav__title">{{ series_label }}</span>
         </a>
         {%- else %}
-        <span class="series-nav__card series-nav__card--empty" aria-hidden="true"></span>
+        <a class="series-nav__card series-nav__card--top" href="#">
+            <span class="series-nav__dir">↑ First part</span>
+            <span class="series-nav__title">Back to top</span>
+        </a>
         {%- endif %}
 
         {%- if series_index < series_total %}

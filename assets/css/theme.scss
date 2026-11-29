@@ -679,8 +679,9 @@ $series-ink: color.adjust($primary, $lightness: -24%);
         &:focus-visible { outline:2px solid $series-ink; outline-offset:2px; }
     }
     .series-nav__card--next { text-align:right; }
-    .series-nav__card--empty {
-        visibility:hidden;
+    .series-nav__card--top {
+        background: transparent;
+        border-style: dashed;
     }
     .series-nav__card--done {
         background: rgba($primary, .12);
@@ -696,7 +697,8 @@ $series-ink: color.adjust($primary, $lightness: -24%);
     }
     @media (max-width: 575px) {
         .series-nav__cards { grid-template-columns:1fr; }
-        .series-nav__card--empty { display:none; }
+        // when stacked, "Next" matters more than "Back to top"
+        .series-nav__card--top { order:2; }
     }
 }
 
