@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_175/present-continuous.png
+series: english-tenses
 ---
 Nếu hiện tại đơn ([bài 174](/english-tenses/)) là "nói chung", thì hiện tại tiếp diễn là "ngay lúc này". Tiếng Việt diễn đạt nó bằng chữ "đang", nên thoạt nhìn thì dễ: thấy "đang" là chia <mark>be + V-ing</mark>. Rắc rối ở chỗ tiếng Anh dùng thì này cho nhiều thứ *không* có chữ "đang" (kế hoạch tương lai, than phiền), và ngược lại có những chữ "đang" trong tiếng Việt lại *không* được dùng thì này (đang hiểu, đang thích, đang có). Bài này đi qua từng trường hợp.
 

@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_120/fp-first-class-function.png
+series: functional-programming
 ---
 Trong FP, hàm là **giá trị** như số hay chuỗi: gán được vào biến, truyền vào hàm khác, trả về từ hàm khác. Nghe trừu tượng, nhưng bạn đã dùng nó mỗi ngày: <mark>[1, 2, 3].map { |x| x * 2 }</mark> chính là truyền một hàm (block) vào <mark>map</mark>. Bài này làm rõ cơ chế đó.
 

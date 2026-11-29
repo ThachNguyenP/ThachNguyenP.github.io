@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Css, Front End]
 image: assets/images/post_133/html-css-products.png
+series: html-css-practice
 ---
 Bài 4 là trang danh sách sản phẩm của một shop: thanh tìm kiếm, bộ lọc bên trái, lưới sản phẩm tự co giãn theo màn hình, phân trang. Kỹ năng mới: <mark>aspect-ratio</mark>, grid <mark>auto-fill</mark>, <mark>details</mark> làm nhóm lọc đóng mở, style checkbox/radio bằng CSS, vẽ sao đánh giá, và cách xử lý card trên thiết bị cảm ứng.
 

@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_107/elasticsearch-sync.png
+series: elasticsearch
 ---
 Dữ liệu gốc nằm ở PostgreSQL, Elasticsearch chỉ là bản sao ([bài 105](/elasticsearch/)). Bài này giải quyết 3 việc: đưa toàn bộ dữ liệu vào lần đầu, giữ cho bản sao luôn cập nhật, và đổi mapping mà không bị downtime.
 

@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_017/rspec_cover.jpg
+series: rails-rspec
 ---
 Chăm chỉ viết unit test để được gì, để tối về có thể an tâm ngủ ngon giấc.
 

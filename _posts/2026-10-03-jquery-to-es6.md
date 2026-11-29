@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Javascript, Front End]
 image: assets/images/post_115/jquery-to-es6-dom.png
+series: jquery-to-es6
 ---
 jQuery ra đời năm 2006 để giải quyết hai việc: trình duyệt mỗi ông một kiểu, và DOM API quá dài dòng. Gần 20 năm sau, trình duyệt đã thống nhất và chính DOM API đã học lại những gì jQuery làm hay. Phần lớn những gì bạn viết với <mark>$</mark> giờ viết được bằng JavaScript thuần, ngắn gần bằng, không cần tải thêm 30KB và không phụ thuộc vào một thư viện đang ít được cập nhật.
 

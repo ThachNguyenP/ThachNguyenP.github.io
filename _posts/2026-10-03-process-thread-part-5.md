@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_104/process-thread-fiber-ractor.png
+series: process-thread
 ---
 Process và thread chưa phải là tất cả. Ruby còn 2 công cụ nữa, giải quyết 2 điểm yếu của thread:
 - **Fiber**: thread vẫn khá nặng, không tạo được 10.000 cái. Fiber nhẹ hơn rất nhiều, phù hợp cho số lượng lớn kết nối IO.

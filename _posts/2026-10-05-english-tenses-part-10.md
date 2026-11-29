@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_183/future-continuous.png
+series: english-tenses
 ---
 Tương lai tiếp diễn là quá khứ tiếp diễn ([bài 179](/english-tenses-part-6/)) lật sang phía bên kia của "bây giờ": **một hành động sẽ đang dở vào một thời điểm trong tương lai**. "Giờ này ngày mai tôi đang ngồi trên máy bay." Ngoài nghĩa đó, nó còn có một công dụng rất hay trong giao tiếp mà sách ít dạy: nói về tương lai một cách *nhẹ nhàng, không ép buộc*, và hỏi kế hoạch người khác mà không nghe như đang xin xỏ.
 

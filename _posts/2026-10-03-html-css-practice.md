@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Css, Front End]
 image: assets/images/post_129/html-css-method.png
+series: html-css-practice
 ---
 Nhiều bạn mới học biết thẻ <mark>div</mark> là gì, biết <mark>flex</mark> là gì, nhưng đưa cho một tấm ảnh thiết kế thì không biết bắt đầu từ đâu, và kết quả là một trang có 40 cái <mark>div</mark> lồng nhau với class tên <mark>box1</mark>, <mark>box2</mark>. Series này là 8 bài thực hành, mỗi bài một trang web từ dễ tới khó, làm theo **cùng một quy trình 7 bước**. Bài này mô tả quy trình đó, các bài sau chỉ áp dụng.
 

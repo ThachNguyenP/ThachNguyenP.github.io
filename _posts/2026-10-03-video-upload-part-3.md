@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Javascript, Front End]
 image: assets/images/post_127/video-playback.png
+series: video-upload
 ---
 Đã có MP4 faststart và bộ HLS từ [bài 126](/video-upload-part-2/). Bài cuối nói về phía người xem: trình duyệt thật sự tải gì khi gặp thẻ <mark>&lt;video&gt;</mark>, cách để trang không bị chậm vì video, và cách phát HLS. Phần đo đạc dùng nginx chạy bằng Docker để thấy đúng những gì server trả về.
 

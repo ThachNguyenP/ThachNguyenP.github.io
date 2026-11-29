@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_091/bot-abuse-click-fraud.png
+series: bot-abuse
 ---
 Nếu app của các bro có tính năng quảng cáo, affiliate, hay trả tiền theo lượt click, chắc chắn sẽ gặp **click fraud**: click ảo để ăn tiền, hoặc để đốt tiền quảng cáo của đối thủ.
 

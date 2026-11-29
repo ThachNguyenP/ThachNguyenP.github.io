@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_103/process-thread-puma.png
+series: process-thread
 ---
 Đã hiểu process, thread và GVL, giờ xem chúng được dùng như thế nào trong một ứng dụng Rails thật, và quan trọng hơn: **chọn số workers, threads, pool bao nhiêu**.
 

@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_073/observability-metrics.png
+series: rails-observability
 ---
 Log cho biết từng chuyện đã xảy ra, còn **metrics** là các con số theo thời gian, cho biết tổng thể hệ thống đang thế nào: mỗi giây có bao nhiêu request, tỉ lệ lỗi bao nhiêu phần trăm, API phản hồi mất bao lâu...
 

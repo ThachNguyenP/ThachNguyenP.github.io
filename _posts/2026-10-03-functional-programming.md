@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_119/fp-pure-function.png
+series: functional-programming
 ---
 Bạn không cần Haskell hay Elixir để học lập trình hàm (functional programming, FP). FP trước hết là một **cách suy nghĩ** về code: hàm nhận dữ liệu vào, trả dữ liệu ra, không làm gì khác. Cách suy nghĩ này dùng được trong Ruby, JavaScript, Python, và nó làm code dễ test, dễ đọc, ít bug hơn ngay cả khi bạn vẫn viết OOP hằng ngày.
 

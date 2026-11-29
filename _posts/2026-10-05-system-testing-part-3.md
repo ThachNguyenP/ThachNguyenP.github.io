@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_171/load-test.png
+series: system-testing
 ---
 Bài này không chỉ "chạy load test cho biết". Nó cho shop 20 nghìn đơn hàng, bắn tải vào, đọc con số, **tìm ra bốn lỗi thật** (N+1, ghi đồng thời làm "database is locked", busy timeout giữ GVL, trang không phân trang làm bộ nhớ phình), sửa từng cái và đo lại. Công cụ là một file Ruby 60 dòng chỉ dùng <mark>Net::HTTP</mark>; nó bắn vào URL, nên dùng cho app Go hay NestJS y hệt, và cuối bài sẽ bắn thử vào bản Go của bài 2 để so.
 

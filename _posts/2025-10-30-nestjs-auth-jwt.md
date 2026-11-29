@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Node, NestJS]
 image: assets/images/post_049/nestjs-auth.png
+series: nestjs
 ---
 API task của chúng ta hiện ai gọi cũng được: không cần đăng nhập, không biết task của ai. Yêu cầu thật đầu tiên của mọi app có người dùng là **tài khoản**: đăng ký, đăng nhập, và chỉ người đã đăng nhập mới gọi được API. Bài này làm phần đó với bộ ba quen thuộc trong NestJS: <mark>bcrypt</mark> để băm mật khẩu, <mark>JWT</mark> làm "vé" gửi kèm mỗi request, và <mark>Guard</mark> để chặn request không có vé. Bài sau mới gắn task với chủ của nó.
 

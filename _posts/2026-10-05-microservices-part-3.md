@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_166/event-outbox.png
+series: microservices
 ---
 Sau bài 2, shop còn thiếu hai thứ so với monolith: gửi email khi đơn thanh toán xong, và trang báo cáo doanh thu. Cách dễ nhất là order service gọi thêm hai lời HTTP nữa: <mark>POST /emails</mark> rồi <mark>POST /sales</mark>. Đừng. Mỗi lời gọi đồng bộ thêm vào là thêm một service mà khi nó sập thì **khách không đặt hàng được**, dù email hay báo cáo chẳng liên quan gì tới việc đặt hàng. Bài này đổi cách nói chuyện: order service chỉ **ghi lại chuyện đã xảy ra** (event), ai cần thì tự đọc. Và để làm điều đó **không mất event** mà không cần cài Kafka hay RabbitMQ, ta dùng pattern **outbox** với một feed HTTP đơn giản.
 

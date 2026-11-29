@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_188/defining-non-defining.png
+series: relative-clauses
 ---
 *My brother who lives in Hue is a teacher* và *My brother, who lives in Hue, is a teacher* khác nhau đúng hai dấu phẩy, và khác nhau về số anh em tôi có. Câu đầu nói tôi có nhiều anh em, và người ở Huế là giáo viên. Câu sau nói tôi có một anh, anh ấy là giáo viên, tiện thể kể thêm là anh ở Huế. Tiếng Việt không có cơ chế này; ta nói "anh tôi ở Huế" và để ngữ cảnh lo phần còn lại. Tiếng Anh viết thì đặt gánh nặng đó lên dấu phẩy.
 

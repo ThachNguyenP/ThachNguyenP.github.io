@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_082/overselling-locking.png
+series: overselling
 ---
 Bài trước dùng atomic update cho trường hợp đơn giản. Khi logic phức tạp hơn, ví dụ phải kiểm tra giới hạn mua của từng user, tính giá theo khuyến mãi, rồi mới trừ kho, thì chúng ta cần **lock**. Rails hỗ trợ sẵn 2 kiểu: **pessimistic** và **optimistic**.
 

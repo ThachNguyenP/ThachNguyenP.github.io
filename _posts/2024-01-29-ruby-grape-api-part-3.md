@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_011/ruby_grape_cover.png
+series: ruby-grape-api
 ---
 Phần này về cơ bản giúp các bạn dựng serializer, nôm na là làm sao để định dạng cục json được trả ra.
 

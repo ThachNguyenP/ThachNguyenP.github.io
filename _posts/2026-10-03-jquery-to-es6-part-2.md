@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Javascript, Front End]
 image: assets/images/post_116/jquery-to-es6-events.png
+series: jquery-to-es6
 ---
 Phần lớn code jQuery trong một dự án là xử lý sự kiện: <mark>$(document).ready</mark>, <mark>.on('click')</mark>, <mark>.on('submit')</mark>. Bài này chuyển toàn bộ sang <mark>addEventListener</mark>, kể cả những tính năng tiện nhất của jQuery như delegation và <mark>.one()</mark>.
 

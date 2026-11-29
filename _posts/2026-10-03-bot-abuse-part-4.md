@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_088/bot-abuse-account.png
+series: bot-abuse
 ---
 Tài khoản bị chiếm là thứ user sợ nhất, và cũng ảnh hưởng tới uy tín của app nhiều nhất. Bài này nói về **credential stuffing**, **account takeover** và **user enumeration**.
 

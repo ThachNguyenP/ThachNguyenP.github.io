@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_101/process-thread-gvl.png
+series: process-thread
 ---
 Máy có 8 core, tạo 4 thread để tính toán, kỳ vọng nhanh gấp 4 lần. Kết quả: **không nhanh hơn chút nào**. Thủ phạm là **GVL**.
 

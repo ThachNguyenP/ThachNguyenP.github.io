@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_074/observability-tracing.png
+series: rails-observability
 ---
 Phần cuối trong series Observability. Metrics báo API <mark>GET /orders</mark> chậm, nhưng chậm vì query DB, vì gọi Redis, hay vì gọi sang một service khác? **Tracing** sẽ trả lời câu hỏi này.
 

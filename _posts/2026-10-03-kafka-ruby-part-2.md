@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_080/kafka-partition.png
+series: kafka-ruby
 ---
 Phần cuối trong series message broker. Bài này giải thích 3 thứ hay gây nhầm lẫn nhất khi mới dùng Kafka: thứ tự message, cách scale consumer, và xử lý lỗi.
 

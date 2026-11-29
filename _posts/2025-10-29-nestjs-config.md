@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Node, NestJS]
 image: assets/images/post_048/nestjs-config.png
+series: nestjs
 ---
 Ba bài đầu (045, 046, 047) dựng được một API quản lý task bằng NestJS: CRUD, validation, và lưu vào Postgres qua TypeORM. Nhưng nếu mở <mark>src/config/typeorm.config.ts</mark> ra sẽ thấy username, password và tên database viết thẳng vào code. Ở máy mình thì chạy, nhưng ngày đầu tiên deploy lên server staging, hoặc ngày đồng nghiệp mới clone về với Postgres có password khác, là mọi thứ vỡ. Tệ hơn, password nằm trong git mãi mãi. Bài này sửa chuyện đó bằng cách chuẩn: **biến môi trường**, đọc qua <mark>ConfigModule</mark>, và **kiểm tra ngay lúc khởi động** để thiếu biến nào là app từ chối chạy, thay vì chạy rồi lỗi mờ mịt ở request đầu tiên.
 

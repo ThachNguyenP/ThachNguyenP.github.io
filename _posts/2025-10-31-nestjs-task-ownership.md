@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Node, NestJS]
 image: assets/images/post_050/nestjs-ownership.png
+series: nestjs
 ---
 [Bài 049](/nestjs-auth-jwt/) bắt mọi người đăng nhập, nhưng đăng nhập xong thì ai cũng thấy **toàn bộ** task của mọi người, và xoá được task của người khác. Đây là lỗi bảo mật phổ biến nhất mà người mới (và cả người cũ) mắc: kiểm tra "đã đăng nhập chưa" nhưng quên kiểm tra "có phải của người này không". Bài này gắn mỗi task với một chủ sở hữu, lấy user hiện tại ra một cách sạch sẽ bằng decorator tự viết, và xử lý một tình huống rất thật: thêm cột bắt buộc vào bảng **đã có dữ liệu**.
 

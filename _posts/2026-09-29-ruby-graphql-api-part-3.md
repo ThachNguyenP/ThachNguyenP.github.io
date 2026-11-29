@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_063/graphql-mutation.png
+series: ruby-graphql-api
 ---
 Query dùng để đọc, còn muốn tạo, sửa, xóa dữ liệu thì dùng <mark>Mutation</mark>.
 

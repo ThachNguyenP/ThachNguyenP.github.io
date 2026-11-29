@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Css, Front End]
 image: assets/images/post_131/html-css-pricing.png
+series: html-css-practice
 ---
 Bài 2: bảng giá 3 gói, gói giữa nổi bật, có công tắc chuyển giá theo tháng/năm **không cần JavaScript**. Kỹ năng mới: grid nhiều cột, modifier cho biến thể, pseudo-element, và <mark>:has()</mark>.
 

@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Node, NestJS]
 image: assets/images/post_051/nestjs-lifecycle.png
+series: nestjs
 ---
 Ba yêu cầu thật đến cùng một tuần. Bạn frontend: "lỗi của API mỗi kiểu một format, có cái <mark>message</mark> là chuỗi, có cái là mảng, có cái không có <mark>error</mark>, em không biết hiện gì". Bạn vận hành: "có request nào chậm không, log đâu?". Và chính bạn phát hiện: gửi <mark>status: "INVALID"</mark> thì API trả **500**, còn gửi thêm trường <mark>isAdmin: true</mark> thì API im lặng nhận. Cả ba đều giải quyết bằng những thành phần NestJS chạy **xung quanh** handler, và để dùng đúng, cần biết một request đi qua chúng theo thứ tự nào.
 

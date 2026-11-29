@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_093/bot-abuse-webhook.png
+series: bot-abuse
 ---
 Phần cuối của series Bot & Abuse. Bài này về 3 lỗ hổng hay gặp khi app làm việc với hệ thống bên ngoài: **webhook giả mạo**, **replay attack** và **SSRF**.
 

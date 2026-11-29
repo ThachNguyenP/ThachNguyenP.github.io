@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_079/kafka-karafka.png
+series: kafka-ruby
 ---
 Sau RabbitMQ, giờ tới Kafka. Với Ruby, gem phổ biến và đầy đủ nhất là <mark>karafka</mark>, tích hợp rất tốt với Rails.
 

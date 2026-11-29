@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Css, Front End]
 image: assets/images/post_134/html-css-blog.png
+series: html-css-practice
 ---
 Bài 5 là trang đọc một bài viết: tiêu đề lớn, ảnh bìa, mục lục dính bên trái, nội dung với heading, danh sách, trích dẫn, code, bảng; cuối bài có tác giả và bài liên quan. Hai thứ mới: **typography** (làm chữ dễ đọc) và **SCSS**, từ bài này trở đi CSS được chia thành nhiều file nhỏ.
 

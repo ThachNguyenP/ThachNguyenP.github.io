@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_108/elasticsearch-full-text.png
+series: elasticsearch
 ---
 Dữ liệu đã vào index, giờ là lúc tìm kiếm. Các ví dụ dùng 6 sản phẩm sau
 

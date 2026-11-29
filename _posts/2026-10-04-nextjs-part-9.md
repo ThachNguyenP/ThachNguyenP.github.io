@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Javascript, Next.js]
 image: assets/images/post_146/nextjs-admin.png
+series: nextjs
 ---
 Shop cần người quản lý: xem mọi đơn, đổi trạng thái, sửa giá và tồn kho. Bài này tạo khu <mark>/admin</mark> chỉ dành cho tài khoản có vai trò admin, với layout riêng, và quan trọng nhất: **kiểm tra quyền ở đúng chỗ** để không ai gọi thẳng action mà sửa được dữ liệu.
 

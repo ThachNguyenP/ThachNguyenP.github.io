@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_178/past-simple.png
+series: english-tenses
 ---
 Bốn bài trước là bốn khía cạnh ở mốc hiện tại. Từ bài này, mốc dời về quá khứ. Quá khứ đơn là thì bạn dùng nhiều nhất khi **kể chuyện**: đã xảy ra, đã xong, và người nói biết (hoặc coi như biết) nó xảy ra **lúc nào**. Nó là cái "đã" của tiếng Việt khi câu chuyện có thời điểm: hôm qua, năm ngoái, hồi nhỏ, lúc 5 giờ.
 

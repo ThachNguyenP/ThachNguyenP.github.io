@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_067/grpc-error-auth.png
+series: ruby-grpc
 ---
 Tiếp tục với project Rails ở bài trước, bài này về 2 thứ không thể thiếu: trả lỗi và authentication.
 

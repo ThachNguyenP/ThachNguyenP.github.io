@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_092/bot-abuse-scraping.png
+series: bot-abuse
 ---
 Bài này về 2 vấn đề liên quan tới việc dữ liệu bị lấy ra ngoài: **web scraping** (lấy dữ liệu công khai với số lượng lớn) và **IDOR** (lấy được dữ liệu không phải của mình).
 

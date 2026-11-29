@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Javascript, Front End]
 image: assets/images/post_118/jquery-to-es6-effects.png
+series: jquery-to-es6
 ---
 Bài cuối gom những gì còn lại: hiệu ứng, các hàm tiện ích <mark>$.xxx</mark>, plugin, và quan trọng nhất là làm sao gỡ jQuery khỏi một dự án đang chạy mà không phải viết lại từ đầu.
 

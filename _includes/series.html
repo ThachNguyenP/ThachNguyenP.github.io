@@ -1,0 +1,71 @@
+{%- comment -%}
+Series navigation for posts with `series: <key>` (names live in _data/series.yml).
+  {% include series.html position="top" %}     -> "Series: X · Part 2 of 9" with the full list
+  {% include series.html position="bottom" %}  -> previous / next part cards
+Parts are ordered by post date.
+{%- endcomment -%}
+{%- if page.series -%}
+{%- assign series_posts = site.posts | where: "series", page.series | sort: "date" -%}
+{%- assign series_total = series_posts | size -%}
+{%- if series_total > 1 -%}
+{%- assign series_info = site.data.series[page.series] -%}
+{%- assign series_name = series_info.title | default: page.series -%}
+{%- for p in series_posts -%}
+  {%- if p.url == page.url -%}{%- assign series_index = forloop.index -%}{%- endif -%}
+{%- endfor -%}
+
+{%- if include.position == "top" -%}
+<details class="series-box">
+    <summary>
+        <span class="series-box__kicker">Series</span>
+        <span class="series-box__name">{{ series_name }}</span>
+        <span class="series-box__count">Part {{ series_index }} of {{ series_total }}</span>
+    </summary>
+    <ol class="series-box__list">
+        {%- for p in series_posts %}
+        {%- include series-label.html post=p %}
+        {%- if p.url == page.url %}
+        <li class="is-current" aria-current="page"><span>{{ series_label }}</span></li>
+        {%- else %}
+        <li><a href="{{ site.baseurl }}{{ p.url }}">{{ series_label }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+    </ol>
+</details>
+
+{%- else -%}
+{%- assign prev_i = series_index | minus: 2 -%}
+{%- assign next_i = series_index -%}
+<nav class="series-nav" aria-label="{{ series_name }} series">
+    <p class="series-nav__heading">{{ series_name }} · Part {{ series_index }} of {{ series_total }}</p>
+    <div class="series-nav__cards">
+        {%- if series_index > 1 %}
+        {%- assign p = series_posts[prev_i] %}
+        {%- include series-label.html post=p %}
+        <a class="series-nav__card series-nav__card--prev" href="{{ site.baseurl }}{{ p.url }}">
+            <span class="series-nav__dir">← Previous · Part {{ series_index | minus: 1 }}</span>
+            <span class="series-nav__title">{{ series_label }}</span>
+        </a>
+        {%- else %}
+        <span class="series-nav__card series-nav__card--empty" aria-hidden="true"></span>
+        {%- endif %}
+
+        {%- if series_index < series_total %}
+        {%- assign p = series_posts[next_i] %}
+        {%- include series-label.html post=p %}
+        <a class="series-nav__card series-nav__card--next" href="{{ site.baseurl }}{{ p.url }}">
+            <span class="series-nav__dir">Next · Part {{ series_index | plus: 1 }} →</span>
+            <span class="series-nav__title">{{ series_label }}</span>
+        </a>
+        {%- else %}
+        {%- assign p = series_posts.first %}
+        <a class="series-nav__card series-nav__card--next series-nav__card--done" href="{{ site.baseurl }}{{ p.url }}">
+            <span class="series-nav__dir">Series complete ✓</span>
+            <span class="series-nav__title">Back to Part 1</span>
+        </a>
+        {%- endif %}
+    </div>
+</nav>
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}

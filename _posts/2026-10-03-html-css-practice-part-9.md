@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Css, Front End]
 image: assets/images/post_137/html-css-restaurant.png
+series: html-css-practice
 ---
 Bài cuối gom lại mọi thứ của series vào một trang giới thiệu nhà hàng, và thêm 3 kỹ năng chưa có ở các bài trước: **animation nền** chạy liên tục, **carousel bằng scroll-snap** không cần JavaScript, và **dark mode** tự theo hệ điều hành hoặc bật tay, chỉ bằng cách đổi token.
 

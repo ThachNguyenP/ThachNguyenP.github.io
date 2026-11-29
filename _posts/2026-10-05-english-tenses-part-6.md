@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_179/past-continuous.png
+series: english-tenses
 ---
 Quá khứ tiếp diễn là hiện tại tiếp diễn ([bài 175](/english-tenses-part-2/)) dời về quá khứ: một hành động **đang dở vào một thời điểm trong quá khứ**. Nó hiếm khi đứng một mình; nhiệm vụ chính của nó là làm **nền** cho một việc khác xảy ra, hoặc trả lời câu hỏi "lúc đó anh đang làm gì". Tiếng Việt: "đang ... thì ...", "lúc đó đang ...".
 

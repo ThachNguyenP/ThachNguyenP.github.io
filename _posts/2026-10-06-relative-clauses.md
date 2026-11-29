@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_187/relative-clauses.png
+series: relative-clauses
 ---
 Tiếng Việt nối hai ý về cùng một người bằng chữ "mà" hoặc chẳng bằng gì cả: *người đàn ông (mà) tôi gặp hôm qua*, *cái xe (mà) anh mua*. Tiếng Anh thì có hẳn một bộ đại từ cho việc này: <mark>who, whom, which, that, whose</mark>, cộng ba trạng từ <mark>where, when, why</mark>, và mỗi từ có luật riêng về khi nào dùng, khi nào bỏ được, khi nào phải có dấu phẩy. Cụm đó gọi là **mệnh đề quan hệ** (relative clause), và là cấu trúc xuất hiện trong gần như mọi câu dài của tiếng Anh viết.
 

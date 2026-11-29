@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Javascript, Next.js]
 image: assets/images/post_142/nextjs-prisma.png
+series: nextjs
 ---
 Sản phẩm vẫn nằm trong một mảng trong code: thêm sản phẩm phải sửa code và build lại. Bài này đưa dữ liệu vào **database thật** với Prisma. Và vì [bài 141](/nextjs-part-4/) đã gói mọi truy cập dữ liệu vào 3 hàm trong <mark>lib/products.ts</mark>, hôm nay chỉ sửa đúng file đó, **không trang nào phải đổi**.
 

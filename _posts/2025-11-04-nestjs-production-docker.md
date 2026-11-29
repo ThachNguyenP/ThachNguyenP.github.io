@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Node, NestJS]
 image: assets/images/post_054/nestjs-production.png
+series: nestjs
 ---
 API chạy tốt trên máy mình, có test, giờ đến ngày phải đưa cho người khác dùng: bạn frontend hỏi "tài liệu API đâu?", bạn vận hành hỏi "làm sao biết nó sống hay chết?", và server thật thì không có <mark>npm run start:dev</mark>. Bài cuối series gom những việc "trước khi deploy" mà dự án nào cũng cần: tài liệu tự sinh từ code (Swagger), endpoint <mark>/health</mark>, header bảo mật, migration tự chạy khi khởi động, và đóng gói bằng Docker để một lệnh là cả hệ thống lên.
 

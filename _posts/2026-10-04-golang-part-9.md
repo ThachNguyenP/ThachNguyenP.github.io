@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Golang]
 image: assets/images/post_158/go-notify.png
+series: golang
 ---
 Pulse đã biết kiểm tra và lưu lịch sử, nhưng một hệ thống giám sát chỉ có giá trị khi nó **gọi bạn dậy lúc 3 giờ sáng** khi web sập. Bài này thêm hai thứ: **phát hiện sự cố** (khi nào thì gọi là sập, khi nào thì hồi phục, không báo loạn vì một lần mạng chập chờn) và **gửi thông báo** qua Telegram hoặc webhook, có thử lại khi gửi lỗi. Qua đó học cách gọi API bên thứ ba cho đúng, mẫu decorator bằng interface, <mark>errors.Join</mark>, backoff theo cấp số nhân, để database đảm bảo bất biến thay vì code Go, và cách viết test cho logic nghiệp vụ mà không cần database.
 

@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Postgres]
 image: assets/images/post_019/full_text_search.png
+series: full-text-search
 ---
 #### 1. Gem pg_search
 Đây là cái gem dễ dùng nhất rồi, nếu mà các bạn thích dùng PostgreSQL, còn một vài gem khác như **search_cop**, **litesearch** thì bạn có thể mó tay vào thử.

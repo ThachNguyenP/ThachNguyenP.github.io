@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_189/reduced-relative.png
+series: reduced-clauses
 ---
 *The man who is standing over there* và *the man standing over there* nghĩa như nhau; câu sau ngắn hơn hai chữ. Nhân lên cả bài viết, "rút gọn mệnh đề" (reduced clauses) là thứ làm cho văn tiếng Anh của người bản xứ gọn và trôi, còn văn của người học thì dài và lặp *who is, which was, because he, when she*. Nó cũng là một trong những điểm ngữ pháp được hỏi nhiều nhất trong đề thi THPT và là tiêu chí "range of grammatical structures" trong IELTS Writing.
 

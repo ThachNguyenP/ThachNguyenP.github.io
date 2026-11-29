@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Postgres]
 image: assets/images/post_019/full_text_search.png
+series: full-text-search
 ---
 #### 1. Vì sao lại cần full text search
 Có 2 trường hợp mình nghĩ tới **full text search**, đó là khi mình cần query với từ khóa mềm dẻo hơn, hoặc là khi mình cần cần tốc độ với những table chứa lượng lớn record.

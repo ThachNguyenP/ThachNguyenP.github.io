@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Node, NestJS]
 image: assets/images/post_046/nestjs-validation.png
+series: nestjs
 ---
 
 Tiếp theo phần 1, trong bài này sẽ tìm hiểu về Validation và Pipe.

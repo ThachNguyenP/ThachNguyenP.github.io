@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_185/future-perfect-continuous.png
+series: english-tenses
 ---
 Thì thứ 12, và là thì bạn sẽ gặp ít nhất trong đời: **một hành động sẽ đã kéo dài được bao lâu tính tới một mốc trong tương lai**. "Tới tháng sau là tôi làm ở đây được tròn năm năm." Nó là hiện tại hoàn thành tiếp diễn ([bài 177](/english-tenses-part-4/)) với mốc dời tới tương lai, và gần như chỉ xuất hiện khi người nói muốn nhấn **độ dài**: for five years, for three hours, all day.
 

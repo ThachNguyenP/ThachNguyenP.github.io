@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_114/postgres-index-rails-tools.png
+series: postgres-index
 ---
 Ba bài trước nói về index và query. Bài này về hai thứ còn lại để áp dụng chúng trong một dự án Rails thật: viết **migration không làm sập production**, và dùng **gem** để máy tìm query dở thay vì chờ khách phàn nàn.
 

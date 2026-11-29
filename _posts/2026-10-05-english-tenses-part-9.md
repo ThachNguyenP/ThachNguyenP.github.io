@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_182/future-simple.png
+series: english-tenses
 ---
 Người Việt học <mark>will</mark> = "sẽ" từ bài đầu tiên, và từ đó mọi câu tương lai đều có <mark>will</mark>. Người bản xứ thì khác: họ nói về tương lai bằng ít nhất bốn cách (<mark>will</mark>, <mark>be going to</mark>, hiện tại tiếp diễn, hiện tại đơn), và <mark>will</mark> không phải cách phổ biến nhất trong hội thoại. Bài này nói về tương lai đơn, nhưng phần lớn thời lượng dành cho câu hỏi thực sự quan trọng: **khi nào dùng <mark>will</mark> và khi nào không**.
 

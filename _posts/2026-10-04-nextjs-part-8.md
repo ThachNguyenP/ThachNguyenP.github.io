@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Javascript, Next.js]
 image: assets/images/post_145/nextjs-auth.png
+series: nextjs
 ---
 Tới giờ ai cũng là khách vãng lai. Bài này thêm tài khoản: đăng ký, đăng nhập, đăng xuất, trang "Đơn hàng của tôi", và chỉ chủ đơn mới xem được đơn. Thư viện là **better-auth**: cài một lần, có sẵn bảng user/session, mã hóa mật khẩu, cookie an toàn, API và hook cho React.
 

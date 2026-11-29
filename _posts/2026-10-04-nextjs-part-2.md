@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Javascript, Next.js]
 image: assets/images/post_139/nextjs-routing.png
+series: nextjs
 ---
 Bài này xây 4 trang của TechShop: trang chủ, danh sách sản phẩm, chi tiết từng sản phẩm, và trang 404. Qua đó học cách Next.js biến **thư mục thành URL**, layout lồng nhau, route động <mark>[slug]</mark>, và chuyển trang bằng <mark>Link</mark>. Dữ liệu tạm thời là một mảng trong code, [bài 142](/nextjs-part-5/) mới thay bằng database.
 

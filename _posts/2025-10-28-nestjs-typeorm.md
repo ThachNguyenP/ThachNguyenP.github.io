@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Node, NestJS]
 image: assets/images/post_047/nestjs-typeorm.png
+series: nestjs
 ---
 
 Dạo này có cơ hội làm dựa án NestJs, nên là note lại để về sau đỡ quên.

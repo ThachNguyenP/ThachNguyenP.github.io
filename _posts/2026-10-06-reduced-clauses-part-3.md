@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_191/reduced-noun.png
+series: reduced-clauses
 ---
 Hai bài trước rút gọn mệnh đề quan hệ (bổ nghĩa danh từ) và mệnh đề trạng ngữ (bổ nghĩa câu). Còn một loại mệnh đề nữa: **mệnh đề danh từ** (noun clause), đóng vai trò tân ngữ hoặc chủ ngữ: *I don't know **what I should do**. She hopes **that she will pass**.* Chúng cũng rút gọn được, về dạng <mark>wh- + to V</mark> và <mark>to V</mark>, và trong văn nói hằng ngày dạng rút gọn còn phổ biến hơn dạng đầy đủ.
 

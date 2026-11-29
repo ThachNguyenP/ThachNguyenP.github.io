@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_176/present-perfect.png
+series: english-tenses
 ---
 Nếu phải chọn một thì khiến người Việt khổ nhất, tôi chọn hiện tại hoàn thành. Lý do rất cụ thể: tiếng Việt dịch nó là "đã", mà "đã" cũng dùng cho quá khứ đơn. *Tôi đã ăn* có thể là *I ate* hoặc *I have eaten*, và tiếng Việt không bắt bạn phân biệt. Tiếng Anh thì bắt, và chọn sai là một trong những lỗi người bản xứ nhận ra ngay.
 

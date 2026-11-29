@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_068/grpc-streaming.png
+series: ruby-grpc
 ---
 Phần cuối trong series gRPC. Nhờ chạy trên HTTP/2, gRPC hỗ trợ **streaming**: gửi hoặc nhận nhiều message trong cùng một lần gọi.
 

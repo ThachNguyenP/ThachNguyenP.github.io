@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_105/elasticsearch-intro.png
+series: elasticsearch
 ---
 Ô tìm kiếm của shop thường bắt đầu như thế này
 ```ruby

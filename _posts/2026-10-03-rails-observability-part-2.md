@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_072/observability-sentry.png
+series: rails-observability
 ---
 Bài trước chúng ta đã có log. Nhưng đọc log để tìm lỗi thì quá mệt. Cái chúng ta cần là: **có lỗi thì được báo ngay**, kèm đầy đủ thông tin để fix. Đó là việc của **Sentry**.
 

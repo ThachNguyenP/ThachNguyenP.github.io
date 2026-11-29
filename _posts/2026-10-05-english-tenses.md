@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_174/present-simple.png
+series: english-tenses
 ---
 Tiếng Việt không chia động từ. "Tôi ăn cơm" đúng cho hôm qua, hôm nay, ngày mai; muốn rõ thời gian thì thêm "đã", "đang", "sẽ", "rồi", "vừa", hoặc chẳng thêm gì vì người nghe tự hiểu. Tiếng Anh thì ngược lại: **động từ bắt buộc phải mang thời gian**, và không chỉ thời gian mà còn cả "góc nhìn" của người nói với hành động đó (xong chưa, đang dở, có liên quan tới bây giờ không). Đó là lý do người Việt học tiếng Anh gần như ai cũng vấp ở các thì: không phải vì công thức khó, mà vì trong đầu chúng ta không có thói quen phải quyết định chuyện này mỗi khi mở miệng.
 

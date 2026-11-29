@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_184/future-perfect.png
+series: english-tenses
 ---
 Tương lai hoàn thành là khía cạnh "hoàn thành" đặt ở mốc tương lai: **tới một thời điểm nào đó trong tương lai, việc này sẽ đã xong**. Tiếng Việt diễn đạt bằng "tới lúc đó thì ... xong rồi", "trước ... sẽ hoàn thành". Nó không nói việc xảy ra *lúc nào*, chỉ cam kết rằng *trước mốc* đó nó đã nằm trong quá khứ.
 

@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_090/bot-abuse-money.png
+series: bot-abuse
 ---
 Bài này về những kiểu lạm dụng làm **mất tiền trực tiếp**: lạm dụng coupon, referral, card testing và SMS pumping.
 

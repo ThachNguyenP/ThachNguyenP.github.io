@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Node, NestJS]
 image: assets/images/post_052/nestjs-socketio.png
+series: nestjs
 ---
 Yêu cầu nghe rất bình thường: "Em mở app trên điện thoại đánh dấu task xong, trên laptop phải tự đổi theo, không phải F5". HTTP không làm được: server không thể gọi ngược client. Cần một kết nối hai chiều mở sẵn, tức **WebSocket**, và thư viện phổ biến nhất trên Node là **Socket.IO**. NestJS có sẵn khái niệm **Gateway** cho việc này. Bài này đẩy ba sự kiện <mark>task.created</mark>, <mark>task.updated</mark>, <mark>task.deleted</mark> tới **mọi thiết bị của đúng người đó**, và chỉ người đó.
 

@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_124/fp-rails.png
+series: functional-programming
 ---
 Rails là framework OOP, model là object có trạng thái và tự lưu vào database. Vậy FP đặt vào đâu? Bài cuối trả lời bằng một cách tổ chức có tên **functional core, imperative shell**, và chỉ ra những chỗ Rails vốn đã là FP mà có thể bạn chưa để ý.
 

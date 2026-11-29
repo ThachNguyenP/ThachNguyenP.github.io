@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_061/graphql-hello-world.png
+series: ruby-graphql-api
 ---
 Sau series Grape, lần này tới lượt GraphQL. Series này sẽ đi từ cơ bản tới mức đủ dùng cho một dự án Rails API.
 

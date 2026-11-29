@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_084/overselling-flash-sale.png
+series: overselling
 ---
 Phần cuối trong series overselling. Flash sale 12h trưa: 100 chiếc iPhone giá 1 triệu, 50.000 người cùng bấm mua trong vài giây.
 

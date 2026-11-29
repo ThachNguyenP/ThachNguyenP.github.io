@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_177/present-perfect-continuous.png
+series: english-tenses
 ---
 Đây là thì cuối trong nhóm hiện tại và là nơi hai khía cạnh "hoàn thành" và "tiếp diễn" gặp nhau. Hoàn thành cho ta góc nhìn *từ quá khứ tới bây giờ*; tiếp diễn cho ta *quá trình, hành động đang dở*. Cộng lại: **một hành động bắt đầu trong quá khứ, kéo dài liên tục tới bây giờ, và người nói muốn nhấn vào quá trình hoặc độ dài của nó**. Tiếng Việt: "đã ... suốt từ ...", "... bao lâu rồi", "nãy giờ ...".
 

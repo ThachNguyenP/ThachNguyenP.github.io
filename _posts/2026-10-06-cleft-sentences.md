@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_192/it-cleft.png
+series: cleft-sentences
 ---
 Tiếng Việt nhấn mạnh bằng từ: *chính* Nam mua xe, Nam mua *đúng* cái xe đó, Nam mua xe *mới* tuần trước. Tiếng Anh cũng có *Nam himself*, *that very car*, nhưng cách nhấn mạnh phổ biến nhất trong văn viết và văn nói trang trọng là **chẻ câu** (cleft sentence): tách một câu bình thường thành hai mệnh đề, đưa phần muốn nhấn lên trước <mark>It was ... who/that ...</mark>. Người bản xứ dùng nó mỗi khi muốn sửa một hiểu lầm (*It was Nam who bought the car, not Lan*), trả lời câu hỏi có đối chiếu, hoặc mở đầu bài viết bằng một ý trọng tâm.
 

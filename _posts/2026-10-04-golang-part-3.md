@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Golang]
 image: assets/images/post_152/go-concurrency.png
+series: golang
 ---
 Pulse đang kiểm tra lần lượt: site này xong mới tới site kia. 5 site mất 4 giây, 200 site mất hơn một phút, mà phần lớn thời gian chương trình chỉ **ngồi chờ mạng**. Bài này cho Pulse kiểm tra nhiều site **cùng lúc**, và đi qua đúng con đường mà mọi lập trình viên Go đều đi: thử ngây thơ, gặp data race, sửa bằng mutex, giới hạn bằng worker pool, rồi hủy được bằng Ctrl+C với context. Đây là phần Go khác biệt nhất so với Ruby và Node, và là lý do chính người ta chọn Go.
 

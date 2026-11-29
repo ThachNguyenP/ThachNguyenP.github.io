@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_011/ruby_grape_cover.png
+series: ruby-grape-api
 ---
 Tiếp theo phần Grape cơ bản, post này nói về các khai báo route trong ruby grape.
 

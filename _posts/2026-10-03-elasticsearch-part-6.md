@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_110/elasticsearch-autocomplete.png
+series: elasticsearch
 ---
 Bài cuối của series gồm 2 phần: hai tính năng làm ô tìm kiếm "thông minh" hơn (gợi ý khi đang gõ, "có phải bạn muốn tìm"), và những điều cần biết khi đưa Elasticsearch lên production.
 

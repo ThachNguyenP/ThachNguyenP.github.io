@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_083/overselling-reservation.png
+series: overselling
 ---
 Thực tế, mua hàng không xong ngay sau một cú click. User bấm mua, chuyển sang trang thanh toán, nhập thẻ, xác thực OTP... có thể mất vài phút. Câu hỏi là: **trừ kho lúc nào?**
 

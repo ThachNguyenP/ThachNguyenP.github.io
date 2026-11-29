@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_069/mongoid-basic.png
+series: rails-mongoid
 ---
 Nhắc tới MongoDB thì người ta hay nghĩ ngay tới Node.js, nhưng thực ra Ruby làm việc với MongoDB cũng rất ổn. Chính MongoDB Inc. đang maintain gem <mark>mongo</mark> (driver) và <mark>Mongoid</mark> (ODM) cho Ruby.
 

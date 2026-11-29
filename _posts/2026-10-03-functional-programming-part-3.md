@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_121/fp-composition.png
+series: functional-programming
 ---
 Lệnh shell <mark>cat log.txt | grep ERROR | sort | uniq -c</mark> là FP: mỗi lệnh nhỏ làm một việc, nối lại bằng ống. Bài này làm điều tương tự với hàm: viết hàm nhỏ, pure, rồi **ghép** thành hàm lớn.
 

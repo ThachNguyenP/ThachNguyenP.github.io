@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_123/fp-result.png
+series: functional-programming
 ---
 Đăng ký tài khoản: kiểm tra email, kiểm tra mật khẩu, tạo user, gửi email chào mừng. Bước nào cũng có thể thất bại. Cách viết hay gặp
 ```ruby

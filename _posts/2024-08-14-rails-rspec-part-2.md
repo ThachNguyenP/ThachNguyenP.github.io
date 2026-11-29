@@ -7,6 +7,7 @@ tags: [Ruby]
 image: assets/images/post_017/rspec_cover.jpg
 beforetoc: "Ở bài này chúng ta sẽ cùng thử viết unit test cho api CRUD. Dành cho các bạn mới thì phần đầu sẽ hướng dẫn tạo api CURD, bạn nào chỉ quan tâm phần viết test thì có thể tới luôn phần 2"
 toc: true
+series: rails-rspec
 ---
 #### 1. Tạo api CRUD
 Để cho gọn gàng, thì mình sẽ dùng luôn những hàm hỗ trợ của **Rails**, module User với 2 trường đơn giản là **name** và **email** chắc là đủ.

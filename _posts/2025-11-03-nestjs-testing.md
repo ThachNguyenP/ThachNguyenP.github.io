@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Node, NestJS]
 image: assets/images/post_053/nestjs-testing.png
+series: nestjs
 ---
 Đến bài này API đã có 6 endpoint, guard, filter, realtime. Mỗi lần sửa một chỗ, bạn lại mở Postman bấm lại từng cái để chắc không hỏng chỗ khác? Tuần đầu còn chịu được, tháng sau thì bỏ bấm, và bug lọt. Test tự động giải quyết đúng chuyện đó: **viết một lần, chạy mỗi lần sửa, vài giây**. NestJS sinh sẵn Jest; bài này dùng nó ở hai tầng: **unit test** cho logic trong service, không cần database, và **e2e test** chạy cả app thật với Postgres test, gọi HTTP như frontend.
 

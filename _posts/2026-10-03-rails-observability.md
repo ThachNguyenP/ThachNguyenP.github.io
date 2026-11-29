@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_071/observability-logging.png
+series: rails-observability
 ---
 Code chạy ngon ở local, deploy lên production thì user báo lỗi, API chậm, mà mình không biết chuyện gì đang xảy ra. Series này nói về **Observability**: làm sao để "nhìn thấy" bên trong ứng dụng khi nó đang chạy trên production.
 

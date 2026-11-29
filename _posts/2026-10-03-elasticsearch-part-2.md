@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_106/elasticsearch-mapping.png
+series: elasticsearch
 ---
 Bài trước, tìm "dien thoai" không ra "Điện thoại". Để sửa, cần hiểu 2 thứ: **mapping** (field nào kiểu gì) và **analyzer** (chữ được xử lý thế nào trước khi vào index).
 

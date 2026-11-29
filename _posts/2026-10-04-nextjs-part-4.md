@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Javascript, Next.js]
 image: assets/images/post_141/nextjs-data.png
+series: nextjs
 ---
 Tới giờ dữ liệu là một mảng có sẵn, lấy ra tức thì. Database thật thì mất thời gian, có thể lỗi, và thay đổi liên tục. Bài này giả lập điều đó bằng cách thêm độ trễ vào hàm lấy dữ liệu, rồi học cách Next.js xử lý: trang chờ dữ liệu thì hiện gì, lỗi thì sao, phần nào nên tạo sẵn lúc build, phần nào render mỗi request. [Bài 142](/nextjs-part-5/) thay mảng bằng database thật và **không phải sửa trang nào**, vì mọi thứ đã đi qua hàm.
 

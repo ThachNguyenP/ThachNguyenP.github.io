@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_064/graphql-pagination.png
+series: ruby-graphql-api
 ---
 Phần cuối trong series GraphQL, 2 vấn đề gần như dự án nào cũng gặp: phân trang và N+1 query.
 

@@ -1,0 +1,58 @@
+# Series shown on post pages. Tag a post with `series: <key>`;
+# parts are ordered by post date. Optional per-post `series_label:` overrides the short label.
+ruby-grape-api:
+  title: "Making api with grape"
+rails-rspec:
+  title: "Unit test cho Rails"
+full-text-search:
+  title: "Full text search in PostgreSQL"
+nestjs:
+  title: "NestJS"
+ruby-graphql-api:
+  title: "Making api with GraphQL"
+ruby-grpc:
+  title: "Making api with gRPC"
+bot-abuse:
+  title: "Bot & Abuse protection"
+ddd:
+  title: "Domain-Driven Design"
+elasticsearch:
+  title: "Elasticsearch"
+functional-programming:
+  title: "Functional Programming"
+html-css-practice:
+  title: "HTML & CSS thực hành"
+jquery-to-es6:
+  title: "Thay jQuery bằng JavaScript hiện đại"
+kafka-ruby:
+  title: "Kafka with Ruby"
+overselling:
+  title: "Overselling"
+postgres-index:
+  title: "PostgreSQL Index"
+process-thread:
+  title: "Process & Thread"
+rabbitmq-ruby:
+  title: "RabbitMQ with Ruby"
+rails-mongoid:
+  title: "MongoDB with Rails"
+rails-observability:
+  title: "Observability"
+video-upload:
+  title: "Video"
+golang:
+  title: "Go cho người mới"
+nextjs:
+  title: "Next.js cho người mới"
+english-tenses:
+  title: "12 thì tiếng Anh"
+microservices:
+  title: "Microservices"
+system-testing:
+  title: "Kiểm thử hệ thống"
+cleft-sentences:
+  title: "Câu chẻ"
+reduced-clauses:
+  title: "Rút gọn mệnh đề"
+relative-clauses:
+  title: "Mệnh đề quan hệ"

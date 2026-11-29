@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_011/ruby_grape_cover.png
+series: ruby-grape-api
 ---
 Thực ra vẫn thích và quen dùng rails + active_model_serializer hơn, nhưng cty hiện tại đang dùng Grape nên là làm một bài luôn. Nếu quan tâm về tốc độ thì Grape nhanh hơn.
 #### Vài đường cơ bản

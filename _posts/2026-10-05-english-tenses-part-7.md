@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_180/past-perfect.png
+series: english-tenses
 ---
 Quá khứ hoàn thành hay được gọi là "quá khứ của quá khứ". Khi câu chuyện đã ở trong quá khứ (quá khứ đơn), và bạn cần nhảy ngược thêm một bước nữa, **về trước mốc đó**, thì dùng <mark>had + V3</mark>. Nó là hiện tại hoàn thành ([bài 176](/english-tenses-part-3/)) dời mốc "bây giờ" về một điểm trong quá khứ: thay vì "trước bây giờ, còn liên quan tới bây giờ" thì thành "trước lúc đó, còn liên quan tới lúc đó".
 

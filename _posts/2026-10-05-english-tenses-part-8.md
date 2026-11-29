@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_181/past-perfect-continuous.png
+series: english-tenses
 ---
 Nếu bạn đã hiểu hiện tại hoàn thành tiếp diễn ([bài 177](/english-tenses-part-4/)) và quá khứ hoàn thành ([bài 180](/english-tenses-part-7/)), thì bài này gần như không có gì mới: lấy "hành động kéo dài tới bây giờ" và dời "bây giờ" về một mốc trong quá khứ. Kết quả là **một hành động đã diễn ra liên tục trong một khoảng thời gian, tính tới một thời điểm trong quá khứ**, thường để giải thích tình trạng tại thời điểm đó.
 

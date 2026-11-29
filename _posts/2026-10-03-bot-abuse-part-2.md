@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
 image: assets/images/post_086/bot-abuse-spam.png
+series: bot-abuse
 ---
 Spam là thứ đầu tiên mà gần như app nào cũng gặp: form đăng ký, comment, review, form liên hệ... Bài này dùng 3 lớp đơn giản: **honeypot**, **Cloudflare Turnstile** và **chặn email tạm thời**.
 

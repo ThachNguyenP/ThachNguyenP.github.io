@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_102/process-thread-safety.png
+series: process-thread
 ---
 Thread dùng chung bộ nhớ, và Ruby có thể chuyển sang thread khác ở bất kỳ đâu. Kết hợp 2 điều đó lại sẽ có **race condition**: kết quả phụ thuộc vào việc thread nào chạy trước, và mỗi lần chạy có thể ra một kết quả khác.
 

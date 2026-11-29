@@ -6,6 +6,7 @@ author: thach
 categories: [English]
 tags: [Grammar]
 image: assets/images/post_190/reduced-adverbial.png
+series: reduced-clauses
 ---
 [Bài 189](/reduced-clauses/) rút gọn mệnh đề *bổ nghĩa cho danh từ*. Bài này rút gọn mệnh đề *bổ nghĩa cho cả câu*: mệnh đề trạng ngữ chỉ thời gian, nguyên nhân, điều kiện, nhượng bộ, kết quả, bắt đầu bằng <mark>when, while, because, if, although, after, before...</mark>. Dạng rút gọn gọi là **mệnh đề phân từ** (participle clause): *Walking home, I saw an accident. Having finished the report, he left. Built in 1900, the house needs repairs.*
 

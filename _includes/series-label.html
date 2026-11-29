@@ -1,0 +1,21 @@
+{%- comment -%}
+Short label for a series part, assigned to `series_label`.
+"086. Bot & Abuse protection (Spam)."   -> "Spam"
+"150. Go cho người mới (Bài 1: Go là gì)." -> "Go là gì"
+Falls back to the series title; a post can set `series_label:` to override.
+{%- endcomment -%}
+{%- assign p = include.post -%}
+{%- if p.series_label -%}
+  {%- assign series_label = p.series_label -%}
+{%- else -%}
+  {%- assign head = p.title | split: "(" | first -%}
+  {%- assign series_label = p.title | remove_first: head | remove_first: "(" | append: "§" | replace: ").§", "" | replace: ")§", "" | remove: "§" | strip -%}
+  {%- assign bai = series_label | slice: 0, 4 -%}
+  {%- if bai == "Bài " and series_label contains ": " -%}
+    {%- assign bai_head = series_label | split: ": " | first -%}
+    {%- assign series_label = series_label | remove_first: bai_head | remove_first: ": " -%}
+  {%- endif -%}
+  {%- if series_label == "" -%}
+    {%- assign series_label = site.data.series[p.series].title -%}
+  {%- endif -%}
+{%- endif -%}

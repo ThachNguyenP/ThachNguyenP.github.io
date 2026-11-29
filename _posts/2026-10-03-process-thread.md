@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_100/process-thread.png
+series: process-thread
 ---
 Cấu hình Puma có <mark>workers</mark> và <mark>threads</mark>, Sidekiq có <mark>concurrency</mark>, database.yml có <mark>pool</mark>. Để chỉnh mấy con số này cho đúng, thay vì copy từ đâu đó, cần hiểu **process** và **thread** là gì. Series này đi từ khái niệm cơ bản tới cách chúng chạy trong Rails.
 

@@ -5,6 +5,7 @@ author: thach
 categories: [Coding]
 tags: [Ruby]
 image: assets/images/post_011/ruby_grape_cover.png
+series: ruby-grape-api
 ---
 Phần cuối trong series grape, hướng dẫn các bạn cách tạo trang **api document**.
 #### Setup api document page

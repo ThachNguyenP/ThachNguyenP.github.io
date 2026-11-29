@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Golang]
 image: assets/images/post_154/go-http.png
+series: golang
 ---
 <mark>pulse</mark> là công cụ chạy một lần rồi thoát. Thứ người ta thật sự cần ở một hệ thống giám sát là một **dịch vụ chạy liên tục**: đăng ký URL qua API, nó tự kiểm tra định kỳ, lưu lịch sử, báo khi sập. Bài này viết chương trình thứ hai của dự án, server <mark>pulsed</mark> (chữ *d* cuối là "daemon", quy ước đặt tên cho tiến trình chạy nền), với một JSON API để thêm, xem, xóa monitor và kiểm tra ngay. Dữ liệu tạm giữ trong bộ nhớ, bài sau mới đưa vào PostgreSQL. Qua đó học <mark>net/http</mark>: router, handler, JSON, middleware, và tắt server đúng cách.
 

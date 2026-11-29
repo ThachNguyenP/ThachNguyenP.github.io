@@ -6,6 +6,7 @@ author: thach
 categories: [Coding]
 tags: [Css, Front End]
 image: assets/images/post_130/html-css-profile-card.png
+series: html-css-practice
 ---
 Bài thực hành đầu tiên: một card hồ sơ người dùng. Nhỏ, nhưng đủ để đi hết 7 bước của [bài 129](/html-css-practice/) và làm quen với BEM, token, flexbox, hover.
 
