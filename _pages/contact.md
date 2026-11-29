@@ -2,7 +2,6 @@
 layout: page
 title: Contact
 permalink: /contact
-comments: false
 ---
 
 <form action="https://formspree.io/{{site.email}}" method="POST">    

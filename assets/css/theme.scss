@@ -27,10 +27,11 @@ body, input, button, select, optgroup, textarea {
 }
 body {
     line-height:1.7;
-    background: #f4f4f4;
+    background: var(--bg, #f4f4f4);
+    color: var(--fg, #212529);
 }
 a {
-    color: color.adjust($primary, $lightness: -24%);
+    color: var(--link, #{color.adjust($primary, $lightness: -24%)});
 }
 img {
     max-width:100%;
@@ -43,7 +44,7 @@ h1,h2,h3,h4,h5,h6 {
 
 .article-post {
     h3,h4 {
-        border-bottom: 1px solid DarkCyan;
+        border-bottom: 1px solid var(--rule, DarkCyan);
     }
 }
 .site-content {
@@ -74,7 +75,7 @@ blockquote {
     font-style: italic;
     font-size: 20px;
     position:relative;
-    border-left:1px solid $dark;
+    border-left:1px solid var(--fg, #{$dark});
     margin-left:30px;
     padding-left:15px;
     cite {
@@ -137,9 +138,9 @@ img, img:hover {
     top: 0px;
     width: 80px;
     height: 100%;
-    border-right: solid rgba(0, 0, 0, 0.07) 1px;
+    border-right: solid rgba(var(--ink, 0,0,0), 0.07) 1px;
     z-index: 1022;
-    background:#fff;
+    background: var(--surface, #fff);
 }
 .nav-icon {
     position: fixed;
@@ -163,7 +164,7 @@ img, img:hover {
             position: absolute;
             width: 18px;
             height: 2px;
-            background: #292C30;
+            background: var(--fg, #292C30);
             border-radius: 1px;
         }
         &:before {
@@ -206,7 +207,7 @@ img, img:hover {
     left: 0;
     height: 100%;
     width: 420px;
-    background: #fff;
+    background: var(--surface, #fff);
     padding: 0;
     margin: 0;
     transform: translate(-100%, 0);
@@ -257,7 +258,7 @@ img, img:hover {
     grid-gap: 30px;
 }
 .blog-grid-item {
-    color: #333;
+    color: var(--fg, #333);
     padding: 0;
     display: flex;
     align-items:center;
@@ -359,8 +360,8 @@ img, img:hover {
     flex-wrap:wrap;
     gap:6px;
     a {
-        background: rgba(0,0,0,0.05);
-        color:#000;
+        background: rgba(var(--ink, 0,0,0), 0.05);
+        color:var(--fg, #000);
         cursor:pointer;
         transition: background .15s;
         &:hover, &:focus-visible {
@@ -387,18 +388,18 @@ img, img:hover {
         font-weight:600;
     }
     .disabled {
-        color: rgba(0,0,0,0.25);
+        color: rgba(var(--ink, 0,0,0), 0.25);
     }
     button.ellipsis {
         background: transparent;
         border: 0;
-        color: rgba(0,0,0,0.55);
+        color: rgba(var(--ink, 0,0,0), 0.55);
         padding: 0;
         cursor: pointer;
         font-family: inherit;
         &:hover, &:focus-visible {
-            background: rgba(0,0,0,0.05);
-            color: #000;
+            background: rgba(var(--ink, 0,0,0), 0.05);
+            color: var(--fg, #000);
             outline: none;
         }
     }
@@ -412,8 +413,8 @@ img, img:hover {
     margin:14px auto 0;
     padding:10px 14px;
     max-width:360px;
-    background:#fff;
-    border:1px solid rgba(0,0,0,0.12);
+    background: var(--surface, #fff);
+    border:1px solid rgba(var(--ink, 0,0,0), 0.12);
     border-radius:6px;
     box-shadow:0 6px 18px rgba(0,0,0,0.08);
     font-size:14px;
@@ -425,13 +426,13 @@ img, img:hover {
         width:90px;
         height:36px;
         padding:0 10px;
-        border:1px solid rgba(0,0,0,0.25);
+        border:1px solid rgba(var(--ink, 0,0,0), 0.25);
         border-radius:4px;
         text-align:center;
         font-size:15px;
         &:focus {
             outline:none;
-            border-color: color.adjust($primary, $lightness: -20%);
+            border-color: var(--link, #{color.adjust($primary, $lightness: -20%)});
             box-shadow:0 0 0 3px rgba($primary, .35);
         }
     }
@@ -452,11 +453,11 @@ img, img:hover {
         border:0;
         border-radius:50%;
         background:transparent;
-        color: rgba(0,0,0,0.45);
+        color: rgba(var(--ink, 0,0,0), 0.45);
         font-size:20px;
         line-height:1;
         cursor:pointer;
-        &:hover { background: rgba(0,0,0,0.06); color:#000; }
+        &:hover { background: rgba(var(--ink, 0,0,0), 0.06); color:var(--fg, #000); }
     }
     .page-jump-error {
         flex-basis:100%;
@@ -470,7 +471,7 @@ img, img:hover {
     text-align:center;
     margin-top:12px;
     font-size:13px;
-    color: rgba(0,0,0,0.5);
+    color: rgba(var(--ink, 0,0,0), 0.5);
 }
 
 //newsletter
@@ -508,7 +509,7 @@ img, img:hover {
 }
 
 // blog
-.article-post, .entry-header, .comments, .rating, .authorbox {
+.article-post, .entry-header, .rating, .authorbox {
     max-width: 740px;
     padding-left: 20px;
     padding-right: 20px;
@@ -539,7 +540,7 @@ img, img:hover {
         width:50px;
         border-radius:50%;
         margin-right:10px;
-        border:2px solid color.adjust($primary, $lightness: -20%);
+        border:2px solid var(--link, #{color.adjust($primary, $lightness: -20%)});
         padding:2px;
     }
 }
@@ -552,7 +553,7 @@ img, img:hover {
     .author-thumb {
         width:70px;
         border-radius:50%;
-        border:2px solid color.adjust($primary, $lightness: -20%);
+        border:2px solid var(--link, #{color.adjust($primary, $lightness: -20%)});
         padding:2px;
     }
 }
@@ -580,11 +581,11 @@ img, img:hover {
 }
 
 // series navigation (_includes/series.html)
-$series-ink: color.adjust($primary, $lightness: -24%);
+$series-ink: var(--link, #{color.adjust($primary, $lightness: -24%)});
 .series-box {
     margin-top:28px;
-    background:#fff;
-    border:1px solid rgba(0,0,0,0.12);
+    background: var(--surface, #fff);
+    border:1px solid rgba(var(--ink, 0,0,0), 0.12);
     border-left:4px solid $primary;
     border-radius:6px;
     font-size:15px;
@@ -605,12 +606,12 @@ $series-ink: color.adjust($primary, $lightness: -24%);
             top:50%;
             width:8px;
             height:8px;
-            border-right:2px solid rgba(0,0,0,0.45);
-            border-bottom:2px solid rgba(0,0,0,0.45);
+            border-right:2px solid rgba(var(--ink, 0,0,0), 0.45);
+            border-bottom:2px solid rgba(var(--ink, 0,0,0), 0.45);
             transform:translateY(-70%) rotate(45deg);
             transition:transform .15s;
         }
-        &:hover { background: rgba(0,0,0,0.02); }
+        &:hover { background: rgba(var(--ink, 0,0,0), 0.02); }
         &:focus-visible { outline:2px solid $series-ink; outline-offset:2px; }
     }
     &[open] summary::after { transform:translateY(-30%) rotate(-135deg); }
@@ -619,20 +620,20 @@ $series-ink: color.adjust($primary, $lightness: -24%);
         font-weight:700;
         letter-spacing:.08em;
         text-transform:uppercase;
-        color: rgba(0,0,0,0.5);
+        color: rgba(var(--ink, 0,0,0), 0.5);
     }
     .series-box__name { font-weight:700; }
     .series-box__count {
         margin-left:auto;
-        color: rgba(0,0,0,0.55);
+        color: rgba(var(--ink, 0,0,0), 0.55);
         white-space:nowrap;
     }
     .series-box__list {
         margin:0;
         padding:4px 16px 14px 44px;
-        border-top:1px solid rgba(0,0,0,0.08);
+        border-top:1px solid rgba(var(--ink, 0,0,0), 0.08);
         li { padding:5px 0; line-height:1.4; }
-        a { color: rgba(0,0,0,0.75); }
+        a { color: rgba(var(--ink, 0,0,0), 0.75); }
         a:hover { color: $series-ink; }
         .is-current {
             font-weight:700;
@@ -651,7 +652,7 @@ $series-ink: color.adjust($primary, $lightness: -24%);
         font-weight:700;
         letter-spacing:.06em;
         text-transform:uppercase;
-        color: rgba(0,0,0,0.5);
+        color: rgba(var(--ink, 0,0,0), 0.5);
     }
     .series-nav__cards {
         display:grid;
@@ -663,10 +664,10 @@ $series-ink: color.adjust($primary, $lightness: -24%);
         flex-direction:column;
         gap:6px;
         padding:16px 18px;
-        background:#fff;
-        border:1px solid rgba(0,0,0,0.12);
+        background: var(--surface, #fff);
+        border:1px solid rgba(var(--ink, 0,0,0), 0.12);
         border-radius:6px;
-        color:#111;
+        color:var(--fg, #111);
         text-decoration:none;
         transition: border-color .15s, box-shadow .15s, transform .15s;
         &:hover, &:focus-visible {
@@ -674,7 +675,7 @@ $series-ink: color.adjust($primary, $lightness: -24%);
             box-shadow:0 6px 18px rgba(0,0,0,0.08);
             transform:translateY(-2px);
             text-decoration:none;
-            color:#111;
+            color:var(--fg, #111);
         }
         &:focus-visible { outline:2px solid $series-ink; outline-offset:2px; }
     }
@@ -688,7 +689,7 @@ $series-ink: color.adjust($primary, $lightness: -24%);
     }
     .series-nav__dir {
         font-size:13px;
-        color: rgba(0,0,0,0.55);
+        color: rgba(var(--ink, 0,0,0), 0.55);
     }
     .series-nav__title {
         font-size:17px;
@@ -736,17 +737,6 @@ $series-ink: color.adjust($primary, $lightness: -24%);
     }
 }
 
-.comments {
-    margin-top:30px;
-    margin-bottom:60px;
-    #comments {
-        display:none;
-        margin-top:60px;
-        &.comments--show {
-            display:block;
-        }
-    }
-}
 .related-posts {
     h2 {
     }
@@ -816,10 +806,10 @@ $series-ink: color.adjust($primary, $lightness: -24%);
 .tag-heading {
     font-size: 26px;
     font-weight: 700;
-    border-bottom: 1px solid #e9ecef;
+    border-bottom: 1px solid var(--border, #e9ecef);
     padding-bottom: 10px;
     a {
-        color: #333;
+        color: var(--fg, #333);
         text-decoration: none;
         &:hover { color: $primary; }
     }
@@ -837,7 +827,7 @@ $series-ink: color.adjust($primary, $lightness: -24%);
     justify-content: center;
     width: 100%;
     min-height: 240px;
-    border: 2px dashed #CDD6DC !important;
+    border: 2px dashed var(--border-strong, #CDD6DC) !important;
     border-radius: 8px;
     text-decoration: none;
     color: #8E9AA7;
@@ -870,7 +860,7 @@ $series-ink: color.adjust($primary, $lightness: -24%);
         li {
             margin:15px 0;
             a {
-                color:$dark;
+                color:var(--fg, #{$dark});
             }
         }
     }
@@ -880,7 +870,7 @@ $series-ink: color.adjust($primary, $lightness: -24%);
 .show-search {
     cursor:pointer;
     &:hover {
-        color: color.adjust($primary, $lightness: -20%);
+        color: var(--link, #{color.adjust($primary, $lightness: -20%)});
     }
 }
 .bd-search {
@@ -919,14 +909,14 @@ $series-ink: color.adjust($primary, $lightness: -24%);
 }
 .lunrsearchresult {
     .title {
-        color:#000;
+        color:var(--fg, #000);
         font-weight:700;
         line-height:1.2;
         display:block;
         font-size:20px;
         margin-bottom:5px;
         &:hover {
-            color: color.adjust($primary, $lightness: -20%);
+            color: var(--link, #{color.adjust($primary, $lightness: -20%)});
         }
     }
     span.body {
@@ -955,9 +945,9 @@ body.active-side {
 .footer {
     margin-top:120px;
     padding:30px;
-    border-top:1px solid bs.$gray-200;
+    border-top:1px solid var(--border, #{bs.$gray-200});
     font-size:15px;
-    background:#fff;
+    background: var(--surface, #fff);
 }
 
 //responsive tweaks
@@ -1048,8 +1038,12 @@ body.active-side {
         margin: 10px 15px !important;
     }
 
+    #menu {
+        max-width: 100%;
+    }
     #menu ul {
-        padding: 80px 30px 80px 30px;
+        // start below the close button (it sits at 65-115px on mobile)
+        padding: 130px 30px 80px 30px;
     }
     .related-posts {
         h2 {
@@ -1067,7 +1061,7 @@ body.active-side {
             width: 170px;
         }
     }
-    .article-post, .entry-header, .comments, .rating, .authorbox {
+    .article-post, .entry-header, .rating, .authorbox {
         padding-left:0;
         padding-right:0;
     }
@@ -1129,5 +1123,103 @@ body.active-side {
             transform: rotate(-90deg);
         }
 
+    }
+}
+
+// ==================================
+// Dark mode
+// A script in <head> (_layouts/default.html) sets <html data-theme="light|dark">
+// from the saved choice or the OS setting before the page paints.
+// Light mode uses the fallback in every var(--token, light-value) above;
+// dark mode only has to define the tokens. Without JavaScript, the OS
+// setting still applies through the media query.
+// ==================================
+@mixin dark-tokens {
+    --bg: #16181d;
+    --surface: #1f2229;
+    --fg: #e4e6ea;
+    --ink: 255,255,255;
+    --link: #{$primary};
+    --rule: #{rgba($primary, .35)};
+    --border: rgba(255,255,255,.1);
+    --border-strong: rgba(255,255,255,.22);
+    color-scheme: dark;
+}
+:root[data-theme="dark"] { @include dark-tokens; }
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) { @include dark-tokens; }
+}
+@mixin dark {
+    :root[data-theme="dark"] & { @content; }
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) & { @content; }
+    }
+}
+
+// Bootstrap pieces the templates use
+.card, .modal-content { @include dark { background-color: var(--surface); color: var(--fg); } }
+.card-footer, .modal-header, .modal-footer { @include dark { border-color: var(--border); } }
+.bg-white { @include dark { background-color: var(--surface) !important; } }
+.text-dark { @include dark { color: var(--fg) !important; } }
+a.text-dark:hover, a.text-dark:focus { @include dark { color: var(--link) !important; } }
+.text-muted { @include dark { color: #9aa3ad !important; } }
+.close { @include dark { color: var(--fg); text-shadow: none; } }
+hr { @include dark { border-top-color: var(--border); } }
+.form-control, .form-control:focus {
+    @include dark {
+        background-color: var(--bg);
+        color: var(--fg);
+        border-color: var(--border-strong);
+    }
+}
+.form-control::placeholder { @include dark { color: #8E9AA7; } }
+.btn-dark { @include dark { background-color: var(--fg); border-color: var(--fg); color: #16181d; } }
+
+// content
+mark { @include dark { background-color: rgba($primary, .28); color: inherit; } }
+.spoiler { @include dark { text-shadow: 0 0 10px rgba(255,255,255,.5); } }
+.article-post img, .featured-image, .img-thumb {
+    @include dark { filter: brightness(.9); }
+}
+// the sidebar logo is a grey icon on a white square: invert it and let the
+// (now black) square blend away into the dark sidebar
+.home-nav { @include dark { mix-blend-mode: screen; } }
+.home-nav img { @include dark { filter: invert(1); } }
+
+// theme toggle (sits above the search icon in the sidebar)
+.theme-toggle {
+    position: fixed;
+    left: 24px;
+    bottom: 64px;
+    z-index: 1026;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--fg, #212529);
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    &:hover { color: var(--link, #{color.adjust($primary, $lightness: -20%)}); }
+    &:focus-visible { outline: 2px solid var(--link, #{color.adjust($primary, $lightness: -24%)}); outline-offset: 2px; }
+    .icon-sun { display: none; }
+    @include dark {
+        .icon-sun { display: inline-block; }
+        .icon-moon { display: none; }
+    }
+}
+@media (max-width: 600px) {
+    .theme-toggle {
+        // same row as the hamburger, between it and the search box
+        position: absolute;
+        top: 75px;
+        left: 75px;
+        bottom: auto;
+        z-index: 1021; // under the open menu (1022)
     }
 }

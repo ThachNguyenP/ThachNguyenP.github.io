@@ -31,11 +31,6 @@ jQuery(document).ready(function($){
     });
 	
 	
-	// toggle comments
-    $('.show-comments').on('click', function() {  
-		$('#comments').toggleClass('comments--show');		
-	});
-
 	//toggle search
 	$('.show-search').on('click', function() {  
 		var $search = $('.bd-search').toggleClass('search--show');
@@ -185,3 +180,42 @@ $(document).ready(function(){
 
 
 });
+
+// Light / dark theme toggle. The <head> script already set data-theme on <html>.
+(function () {
+    var root = document.documentElement;
+    var button = document.querySelector('.theme-toggle');
+    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function saved() {
+        try { return localStorage.getItem('theme'); } catch (e) { return null; }
+    }
+    function apply(theme) {
+        root.setAttribute('data-theme', theme);
+        if (button) {
+            var label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+            button.setAttribute('aria-label', label);
+            button.setAttribute('title', label);
+        }
+    }
+
+    apply(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+    if (button) {
+        button.addEventListener('click', function () {
+            var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            apply(next);
+        });
+    }
+
+    // Follow the OS setting live, until the reader picks a theme themselves.
+    if (media) {
+        var onChange = function (e) {
+            var choice = saved();
+            if (choice !== 'light' && choice !== 'dark') apply(e.matches ? 'dark' : 'light');
+        };
+        if (media.addEventListener) media.addEventListener('change', onChange);
+        else if (media.addListener) media.addListener(onChange);
+    }
+})();

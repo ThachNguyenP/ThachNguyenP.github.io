@@ -6,6 +6,18 @@
 
 <link rel="icon" href="{{ site.baseurl }}/assets/images/icon.svg">
 
+<!-- Pick light/dark before anything paints: saved choice first, then the OS setting -->
+<script>
+(function () {
+    var theme;
+    try { theme = localStorage.getItem('theme'); } catch (e) {}
+    if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+
 <title>{{ page.title }} | {{site.name}}</title>
 
 {% seo %}
@@ -56,8 +68,8 @@ ga('send', 'pageview');
 <div id="blackover-nav" class="blackover"></div>
 <nav id="menu">
     <ul>
-        <h3>Navigation</h3>
-        <li><a href="/">Home</a></li>
+        <h3>Hi, searching for ...</h3>
+        <li><a href="/">Latest posts</a></li>
         <li><a href="/categories/coding/">Coding</a></li>
         <li><a href="/categories/english/">English</a></li>
         <li><a href="/categories/hobby/">Hobby</a></li>
@@ -77,6 +89,11 @@ ga('send', 'pageview');
 </nav>
 
 {% include search-lunr.html %}
+
+<button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+    {% include icon.html name="moon" class="icon-moon" %}
+    {% include icon.html name="sun" class="icon-sun" %}
+</button>
 
 
 <!-- End Sidebar Navigation

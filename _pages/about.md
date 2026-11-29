@@ -2,7 +2,6 @@
 layout: page
 title: Author information
 permalink: /about
-comments: false
 ---
 Okay, here you go, my profile page. My fullname is Nguyễn Phước Thạch, born in Da Nang, Vietnam, my hometown is a small, beautiful beachside city. People is slowly living, food is cheap, and travel services is good.
 

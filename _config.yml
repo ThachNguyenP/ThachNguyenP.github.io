@@ -6,7 +6,6 @@ logo: 'assets/images/home-logo.png'
 favicon: 'assets/images/icon.svg'
 baseurl: ''
 google_analytics: 'UA-xxxxxxxx-1'
-disqus: 'demowebsite'
 include: ["_pages"]
 permalink: /:title/
 email: dev.thach@gmail.com
