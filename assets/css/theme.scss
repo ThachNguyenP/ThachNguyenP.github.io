@@ -9,11 +9,15 @@ $primary: $teal;
 $dark:    $black;
 $enable-rounded: false;
 
-@import "bootstrap/functions";
-@import 'bootstrap/variables';
-@import "bootstrap/mixins";
-@import 'bootstrap/bootstrap';
-@import 'stars';
+@use "sass:color";
+@use "bootstrap/bootstrap" as bs with (
+    $teal: $teal,
+    $black: $black,
+    $primary: $primary,
+    $dark: $dark,
+    $enable-rounded: $enable-rounded
+);
+@use "stars";
 
 
 // general
@@ -26,7 +30,7 @@ body {
     background: #f4f4f4;
 }
 a {
-    color: darken($primary, 24%);
+    color: color.adjust($primary, $lightness: -24%);
 }
 img {
     max-width:100%;
@@ -51,7 +55,7 @@ h1,h2,h3,h4,h5,h6 {
     font-weight:700;
     line-height:1.3;
     font-size:35px;
-    @include media-breakpoint-up(sm) {
+    @include bs.media-breakpoint-up(sm) {
         font-size:50px;
         line-height:1.2;
     }
@@ -427,7 +431,7 @@ img, img:hover {
         font-size:15px;
         &:focus {
             outline:none;
-            border-color: darken($primary, 20%);
+            border-color: color.adjust($primary, $lightness: -20%);
             box-shadow:0 0 0 3px rgba($primary, .35);
         }
     }
@@ -440,7 +444,7 @@ img, img:hover {
         color:#000;
         font-weight:600;
         cursor:pointer;
-        &:hover { background: darken($primary, 8%); }
+        &:hover { background: color.adjust($primary, $lightness: -8%); }
     }
     .page-jump-close {
         width:32px;
@@ -535,7 +539,7 @@ img, img:hover {
         width:50px;
         border-radius:50%;
         margin-right:10px;
-        border:2px solid darken($primary,20%);
+        border:2px solid color.adjust($primary, $lightness: -20%);
         padding:2px;
     }
 }
@@ -548,7 +552,7 @@ img, img:hover {
     .author-thumb {
         width:70px;
         border-radius:50%;
-        border:2px solid darken($primary,20%);
+        border:2px solid color.adjust($primary, $lightness: -20%);
         padding:2px;
     }
 }
@@ -753,7 +757,7 @@ img, img:hover {
 .show-search {
     cursor:pointer;
     &:hover {
-        color: darken($primary,20%);
+        color: color.adjust($primary, $lightness: -20%);
     }
 }
 .bd-search {
@@ -799,11 +803,11 @@ img, img:hover {
         font-size:20px;
         margin-bottom:5px;
         &:hover {
-            color: darken($primary,20%);
+            color: color.adjust($primary, $lightness: -20%);
         }
     }
     span.body {
-        color: $gray-500;
+        color: bs.$gray-500;
         line-height:1.7;
         display:block;
         margin-bottom:10px;
@@ -828,7 +832,7 @@ body.active-side {
 .footer {
     margin-top:120px;
     padding:30px;
-    border-top:1px solid $gray-200;
+    border-top:1px solid bs.$gray-200;
     font-size:15px;
     background:#fff;
 }
