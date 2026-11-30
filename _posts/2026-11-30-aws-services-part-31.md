@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "259. AWS service cơ bản (Bài 31: Route 53 – DNS của AWS)."
-date:   2026-11-30 14:00:00 +0700
+title:  "254. AWS service cơ bản (Bài 31: Route 53 – DNS của AWS)."
+date:   2026-11-30 08:00:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, Route53]
-image: assets/images/post_259/aws-route53.png
+image: assets/images/post_254/aws-route53.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-30/) là ElastiCache Redis. Giờ ta ra phía trước hệ thống: làm sao người dùng gõ tên miền mà tới đúng chỗ. Đó là việc của **Route 53**.
 

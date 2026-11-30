@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "255. AWS service cơ bản (Bài 27: OpenSearch – tìm kiếm và phân tích log)."
-date:   2026-11-30 13:20:00 +0700
+title:  "250. AWS service cơ bản (Bài 27: OpenSearch – tìm kiếm và phân tích log)."
+date:   2026-11-30 07:20:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, OpenSearch]
-image: assets/images/post_255/aws-opensearch.png
+image: assets/images/post_250/aws-opensearch.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-26/) là code chạy theo sự kiện. Bài này nói về chỗ để tìm kiếm trong lượng dữ liệu lớn: <mark>OpenSearch</mark>.
 

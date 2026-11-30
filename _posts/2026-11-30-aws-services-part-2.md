@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "230. AWS service cơ bản (Bài 2: ALB – cân bằng tải tầng ứng dụng)."
-date:   2026-11-30 09:10:00 +0700
+title:  "225. AWS service cơ bản (Bài 2: ALB – cân bằng tải tầng ứng dụng)."
+date:   2026-11-30 03:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, ALB]
-image: assets/images/post_230/aws-alb.png
+image: assets/images/post_225/aws-alb.png
+series: aws-services
 ---
 [Bài trước](/aws-services/) nói về ACM để có HTTPS. Chứng chỉ đó thường gắn lên một **ALB**, cái cổng vào của hầu hết web app trên AWS.
 

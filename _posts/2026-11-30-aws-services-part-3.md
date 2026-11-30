@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "231. AWS service cơ bản (Bài 3: ALB Blue/Green – deploy không downtime)."
-date:   2026-11-30 09:20:00 +0700
+title:  "226. AWS service cơ bản (Bài 3: ALB Blue/Green – deploy không downtime)."
+date:   2026-11-30 03:20:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, ALB]
-image: assets/images/post_231/aws-alb-bg.png
+image: assets/images/post_226/aws-alb-bg.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-2/) giới thiệu ALB. Bài này là một cách dùng ALB rất đáng biết: **Blue/Green deployment**, deploy phiên bản mới mà người dùng không thấy gián đoạn.
 

@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "244. AWS service cơ bản (Bài 16: DynamoDB – NoSQL serverless, độ trễ thấp ở mọi quy mô)."
-date:   2026-11-30 11:30:00 +0700
+title:  "239. AWS service cơ bản (Bài 16: DynamoDB – NoSQL serverless, độ trễ thấp ở mọi quy mô)."
+date:   2026-11-30 05:30:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, DynamoDB]
-image: assets/images/post_244/aws-dynamodb.png
+image: assets/images/post_239/aws-dynamodb.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-15/) là <mark>DAX</mark>, cache của DynamoDB. Giờ nói về chính **DynamoDB**.
 

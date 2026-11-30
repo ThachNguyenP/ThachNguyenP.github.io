@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "254. AWS service cơ bản (Bài 26: Lambda – chạy code không cần server)."
-date:   2026-11-30 13:10:00 +0700
+title:  "249. AWS service cơ bản (Bài 26: Lambda – chạy code không cần server)."
+date:   2026-11-30 07:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, Lambda]
-image: assets/images/post_254/aws-lambda.png
+image: assets/images/post_249/aws-lambda.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-25/) là mã hóa. Giờ đến một cách chạy code hoàn toàn khác với container hay máy chủ: <mark>Lambda</mark>.
 

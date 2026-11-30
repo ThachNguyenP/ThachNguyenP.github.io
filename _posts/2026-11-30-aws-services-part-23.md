@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "251. AWS service cơ bản (Bài 23: IAM OIDC – GitHub Actions vào AWS không cần access key)."
-date:   2026-11-30 12:40:00 +0700
+title:  "246. AWS service cơ bản (Bài 23: IAM OIDC – GitHub Actions vào AWS không cần access key)."
+date:   2026-11-30 06:40:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, IAM]
-image: assets/images/post_251/aws-iam-oidc.png
+image: assets/images/post_246/aws-iam-oidc.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-22/) nói về co giãn. Bài này chuyển sang một chủ đề bảo mật rất thực tế: làm sao để pipeline CI/CD như GitHub Actions deploy lên AWS mà không phải cất access key lâu dài trong secret.
 

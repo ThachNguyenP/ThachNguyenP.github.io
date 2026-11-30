@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "242. AWS service cơ bản (Bài 14: CodePipeline – nối source, build, deploy thành một dây chuyền)."
-date:   2026-11-30 11:10:00 +0700
+title:  "237. AWS service cơ bản (Bài 14: CodePipeline – nối source, build, deploy thành một dây chuyền)."
+date:   2026-11-30 05:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CodePipeline]
-image: assets/images/post_242/aws-codepipeline.png
+image: assets/images/post_237/aws-codepipeline.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-13/) là <mark>CodeDeploy</mark>. Có source, có build, có deploy rồi, vậy ai nối chúng lại thành một quy trình tự chạy? Đó là **CodePipeline**.
 

@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "266. AWS service cơ bản (Bài 38: VPC – mạng riêng cho mọi thứ)."
-date:   2026-11-30 15:10:00 +0700
+title:  "261. AWS service cơ bản (Bài 38: VPC – mạng riêng cho mọi thứ)."
+date:   2026-11-30 09:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, VPC]
-image: assets/images/post_266/aws-vpc.png
+image: assets/images/post_261/aws-vpc.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-37/) là SSM Parameter Store. Bài cuối này quay về nền móng mà mọi bài trước đều đứng trên: **VPC**.
 

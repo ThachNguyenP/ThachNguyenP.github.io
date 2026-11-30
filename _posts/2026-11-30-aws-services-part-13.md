@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "241. AWS service cơ bản (Bài 13: CodeDeploy – tự động triển khai bản mới lên server, ECS, Lambda)."
-date:   2026-11-30 11:00:00 +0700
+title:  "236. AWS service cơ bản (Bài 13: CodeDeploy – tự động triển khai bản mới lên server, ECS, Lambda)."
+date:   2026-11-30 05:00:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CodeDeploy]
-image: assets/images/post_241/aws-codedeploy.png
+image: assets/images/post_236/aws-codedeploy.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-12/) là <mark>CodeCommit</mark>, nơi chứa source. Build xong rồi thì phải đưa bản mới lên chạy, và đó là việc của **CodeDeploy**.
 

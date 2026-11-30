@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "262. AWS service cơ bản (Bài 34: SES – gửi email hàng loạt giá rẻ)."
-date:   2026-11-30 14:30:00 +0700
+title:  "257. AWS service cơ bản (Bài 34: SES – gửi email hàng loạt giá rẻ)."
+date:   2026-11-30 08:30:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, SES]
-image: assets/images/post_262/aws-ses.png
+image: assets/images/post_257/aws-ses.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-33/) là Security Group. Bài này là chuyện gửi email từ ứng dụng với **SES**.
 

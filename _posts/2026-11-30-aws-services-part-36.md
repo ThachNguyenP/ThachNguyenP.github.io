@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "264. AWS service cơ bản (Bài 36: SQS – hàng đợi thông điệp không cần quản server)."
-date:   2026-11-30 14:50:00 +0700
+title:  "259. AWS service cơ bản (Bài 36: SQS – hàng đợi thông điệp không cần quản server)."
+date:   2026-11-30 08:50:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, SQS]
-image: assets/images/post_264/aws-sqs.png
+image: assets/images/post_259/aws-sqs.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-35/) là SNS phát thông điệp đi nhiều nơi. Bài này là bạn đồng hành của nó: **SQS**, nơi thông điệp xếp hàng chờ được xử lý.
 

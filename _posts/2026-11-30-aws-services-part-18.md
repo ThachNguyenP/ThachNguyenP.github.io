@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "246. AWS service cơ bản (Bài 18: Elastic IP – địa chỉ IP công khai cố định)."
-date:   2026-11-30 11:50:00 +0700
+title:  "241. AWS service cơ bản (Bài 18: Elastic IP – địa chỉ IP công khai cố định)."
+date:   2026-11-30 05:50:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, EC2]
-image: assets/images/post_246/aws-ec2-eip.png
+image: assets/images/post_241/aws-ec2-eip.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-17/) là <mark>EC2 Auto Scaling</mark>. Bài này ngắn: về **Elastic IP**, thứ mà người mới hay hiểu nhầm.
 

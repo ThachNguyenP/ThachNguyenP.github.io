@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "256. AWS service cơ bản (Bài 28: RDS – database quan hệ có người trông giúp)."
-date:   2026-11-30 13:30:00 +0700
+title:  "251. AWS service cơ bản (Bài 28: RDS – database quan hệ có người trông giúp)."
+date:   2026-11-30 07:30:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, RDS]
-image: assets/images/post_256/aws-rds.png
+image: assets/images/post_251/aws-rds.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-27/) nói về tìm kiếm. Quay lại nền tảng của hầu hết ứng dụng: database quan hệ, và <mark>RDS</mark> là cách AWS giúp bạn khỏi tự trông nó.
 

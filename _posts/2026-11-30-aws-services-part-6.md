@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "234. AWS service cơ bản (Bài 6: CloudTrail – nhật ký ai làm gì trên AWS)."
-date:   2026-11-30 09:50:00 +0700
+title:  "229. AWS service cơ bản (Bài 6: CloudTrail – nhật ký ai làm gì trên AWS)."
+date:   2026-11-30 03:50:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CloudTrail]
-image: assets/images/post_234/aws-cloudtrail.png
+image: assets/images/post_229/aws-cloudtrail.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-5/) nói về phân phối nội dung. Bài này đổi sang một chủ đề ít hào nhoáng nhưng cứu bạn khi có chuyện: **ai đã làm gì** trong tài khoản AWS.
 

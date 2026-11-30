@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "238. AWS service cơ bản (Bài 10: CloudWatch Log Group – nơi chứa log)."
-date:   2026-11-30 10:30:00 +0700
+title:  "233. AWS service cơ bản (Bài 10: CloudWatch Log Group – nơi chứa log)."
+date:   2026-11-30 04:30:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CloudWatch]
-image: assets/images/post_238/aws-cloudwatch-log-group.png
+image: assets/images/post_233/aws-cloudwatch-log-group.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-9/) nói cách dùng log để tạo metric và đẩy đi nơi khác. Bài này quay về gốc: log nằm ở đâu và quản lý ra sao, tức **CloudWatch Log Group**.
 

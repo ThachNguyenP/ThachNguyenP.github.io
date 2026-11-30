@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "258. AWS service cơ bản (Bài 30: ElastiCache Redis – bộ nhớ đệm trong RAM)."
-date:   2026-11-30 13:50:00 +0700
+title:  "253. AWS service cơ bản (Bài 30: ElastiCache Redis – bộ nhớ đệm trong RAM)."
+date:   2026-11-30 07:50:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, ElastiCache]
-image: assets/images/post_258/aws-redis.png
+image: assets/images/post_253/aws-redis.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-29/) tôi nói về Aurora, cơ sở dữ liệu quan hệ do AWS quản lý. Bài này là một thứ nhẹ hơn nhưng cực hay gặp đi kèm với database: **ElastiCache**, dịch vụ chạy Redis (hoặc Memcached) trên AWS.
 

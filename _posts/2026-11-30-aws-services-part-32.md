@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "260. AWS service cơ bản (Bài 32: S3 – kho lưu trữ đối tượng gần như vô hạn)."
-date:   2026-11-30 14:10:00 +0700
+title:  "255. AWS service cơ bản (Bài 32: S3 – kho lưu trữ đối tượng gần như vô hạn)."
+date:   2026-11-30 08:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, S3]
-image: assets/images/post_260/aws-s3.png
+image: assets/images/post_255/aws-s3.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-31/) nói về Route 53. Bài này đến với service lâu đời và phổ biến bậc nhất của AWS: **S3**.
 

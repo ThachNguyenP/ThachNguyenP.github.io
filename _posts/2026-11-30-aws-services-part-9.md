@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "237. AWS service cơ bản (Bài 9: CloudWatch Integration – từ log ra metric, alarm và đích khác)."
-date:   2026-11-30 10:20:00 +0700
+title:  "232. AWS service cơ bản (Bài 9: CloudWatch Integration – từ log ra metric, alarm và đích khác)."
+date:   2026-11-30 04:20:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CloudWatch]
-image: assets/images/post_237/aws-cloudwatch-integration.png
+image: assets/images/post_232/aws-cloudwatch-integration.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-8/) nói về EventBridge. Bài này gom các mảnh của CloudWatch lại: log của ứng dụng không chỉ để đọc, mà còn **biến thành số liệu, cảnh báo, và chuyển đi nơi khác** để xử lý.
 

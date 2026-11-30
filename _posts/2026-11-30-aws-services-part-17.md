@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "245. AWS service cơ bản (Bài 17: EC2 Auto Scaling – tự thêm bớt server theo tải)."
-date:   2026-11-30 11:40:00 +0700
+title:  "240. AWS service cơ bản (Bài 17: EC2 Auto Scaling – tự thêm bớt server theo tải)."
+date:   2026-11-30 05:40:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, EC2]
-image: assets/images/post_245/aws-ec2-autoscaling.png
+image: assets/images/post_240/aws-ec2-autoscaling.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-16/) là <mark>DynamoDB</mark>. Giờ về lại tính toán với nhóm EC2, bắt đầu từ **EC2 Auto Scaling**.
 

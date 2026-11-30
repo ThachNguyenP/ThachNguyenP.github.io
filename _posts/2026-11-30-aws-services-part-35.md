@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "263. AWS service cơ bản (Bài 35: SNS – phát thông báo tới nhiều nơi)."
-date:   2026-11-30 14:40:00 +0700
+title:  "258. AWS service cơ bản (Bài 35: SNS – phát thông báo tới nhiều nơi)."
+date:   2026-11-30 08:40:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, SNS]
-image: assets/images/post_263/aws-sns.png
+image: assets/images/post_258/aws-sns.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-34/) là SES gửi email. Bài này là **SNS**, dịch vụ phát thông điệp mà SES, CloudWatch và nhiều service khác dùng để báo tin.
 

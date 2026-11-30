@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "249. AWS service cơ bản (Bài 21: ECS – chạy container không cần tự dựng cluster)."
-date:   2026-11-30 12:20:00 +0700
+title:  "244. AWS service cơ bản (Bài 21: ECS – chạy container không cần tự dựng cluster)."
+date:   2026-11-30 06:20:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, ECS]
-image: assets/images/post_249/aws-ecs.png
+image: assets/images/post_244/aws-ecs.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-20/) mình đã có image nằm trong ECR. Có image rồi thì phải có chỗ chạy nó, và đó là việc của <mark>ECS</mark> (Elastic Container Service).
 

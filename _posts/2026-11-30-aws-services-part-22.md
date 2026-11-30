@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "250. AWS service cơ bản (Bài 22: ECS Auto Scaling – tự tăng giảm số task theo tải)."
-date:   2026-11-30 12:30:00 +0700
+title:  "245. AWS service cơ bản (Bài 22: ECS Auto Scaling – tự tăng giảm số task theo tải)."
+date:   2026-11-30 06:30:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, ECS]
-image: assets/images/post_250/aws-ecs-appautoscaling.png
+image: assets/images/post_245/aws-ecs-appautoscaling.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-21/) service ECS giữ cố định N task. Nhưng traffic không cố định: ban ngày đông, ban đêm vắng. Giữ số task cao cả ngày thì tốn tiền, giữ thấp thì giờ cao điểm sập. Đó là chỗ cần tự co giãn.
 

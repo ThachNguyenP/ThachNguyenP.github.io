@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "261. AWS service cơ bản (Bài 33: Security Group – tường lửa cho từng tài nguyên)."
-date:   2026-11-30 14:20:00 +0700
+title:  "256. AWS service cơ bản (Bài 33: Security Group – tường lửa cho từng tài nguyên)."
+date:   2026-11-30 08:20:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, VPC]
-image: assets/images/post_261/aws-security-group.png
+image: assets/images/post_256/aws-security-group.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-32/) là S3. Bài này nói về lớp bảo vệ bạn sẽ đụng tới ở hầu như mọi service chạy trong VPC: **Security Group**.
 

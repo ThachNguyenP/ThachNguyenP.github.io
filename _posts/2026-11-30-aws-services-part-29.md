@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "257. AWS service cơ bản (Bài 29: Aurora – database quan hệ kiểu cloud, tương thích MySQL/PostgreSQL)."
-date:   2026-11-30 13:40:00 +0700
+title:  "252. AWS service cơ bản (Bài 29: Aurora – database quan hệ kiểu cloud, tương thích MySQL/PostgreSQL)."
+date:   2026-11-30 07:40:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, RDS]
-image: assets/images/post_257/aws-rds-aurora.png
+image: assets/images/post_252/aws-rds-aurora.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-28/) mình đã có RDS với các engine quen thuộc. <mark>Aurora</mark> nằm trong cùng họ RDS nhưng là engine do AWS thiết kế lại cho môi trường cloud, tương thích với MySQL và PostgreSQL.
 

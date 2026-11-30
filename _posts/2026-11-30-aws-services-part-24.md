@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "252. AWS service cơ bản (Bài 24: IAM Role – cấp quyền cho dịch vụ mà không cần mật khẩu)."
-date:   2026-11-30 12:50:00 +0700
+title:  "247. AWS service cơ bản (Bài 24: IAM Role – cấp quyền cho dịch vụ mà không cần mật khẩu)."
+date:   2026-11-30 06:50:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, IAM]
-image: assets/images/post_252/aws-iam-role.png
+image: assets/images/post_247/aws-iam-role.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-23/) mình đã gặp <mark>IAM role</mark> như thứ mà GitHub Actions assume. Giờ nhìn kỹ hơn về chính nó, vì gần như mọi thứ trên AWS đều xoay quanh role.
 

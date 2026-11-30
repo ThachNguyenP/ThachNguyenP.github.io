@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "236. AWS service cơ bản (Bài 8: CloudWatch Event – EventBridge, phản ứng theo sự kiện và lịch)."
-date:   2026-11-30 10:10:00 +0700
+title:  "231. AWS service cơ bản (Bài 8: CloudWatch Event – EventBridge, phản ứng theo sự kiện và lịch)."
+date:   2026-11-30 04:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, EventBridge]
-image: assets/images/post_236/aws-cloudwatch-event.png
+image: assets/images/post_231/aws-cloudwatch-event.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-7/) là alarm, phản ứng khi một con số vượt ngưỡng. Còn khi có một **sự kiện** xảy ra, ví dụ "EC2 vừa bị tắt" hay "task ECS vừa chết", hoặc khi tới **giờ hẹn**, ta dùng **CloudWatch Events**, tên mới là **Amazon EventBridge**.
 

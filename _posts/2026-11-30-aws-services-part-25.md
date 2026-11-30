@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "253. AWS service cơ bản (Bài 25: KMS – quản lý khóa mã hóa cho dữ liệu)."
-date:   2026-11-30 13:00:00 +0700
+title:  "248. AWS service cơ bản (Bài 25: KMS – quản lý khóa mã hóa cho dữ liệu)."
+date:   2026-11-30 07:00:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, KMS]
-image: assets/images/post_253/aws-kms.png
+image: assets/images/post_248/aws-kms.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-24/) nói về quyền truy cập. Quyền là lớp bảo vệ thứ nhất; mã hóa là lớp thứ hai: dù ai đó lấy được dữ liệu thô, không có khóa thì cũng không đọc được.
 

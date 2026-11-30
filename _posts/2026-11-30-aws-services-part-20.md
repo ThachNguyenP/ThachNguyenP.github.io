@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "248. AWS service cơ bản (Bài 20: ECR – kho lưu Docker image riêng trên AWS)."
-date:   2026-11-30 12:10:00 +0700
+title:  "243. AWS service cơ bản (Bài 20: ECR – kho lưu Docker image riêng trên AWS)."
+date:   2026-11-30 06:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, ECR]
-image: assets/images/post_248/aws-ecr.png
+image: assets/images/post_243/aws-ecr.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-19/) là <mark>EC2 Instance</mark>. Bài này về chỗ chứa Docker image: **ECR**.
 

@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "233. AWS service cơ bản (Bài 5: CloudFront – CDN phân phối nội dung)."
-date:   2026-11-30 09:40:00 +0700
+title:  "228. AWS service cơ bản (Bài 5: CloudFront – CDN phân phối nội dung)."
+date:   2026-11-30 03:40:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CloudFront]
-image: assets/images/post_233/aws-cloudfront.png
+image: assets/images/post_228/aws-cloudfront.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-4/) là chuyện chạy job. Quay lại phía người dùng cuối: làm sao để trang web và file tĩnh tải nhanh dù người xem ở bên kia địa cầu. Đó là việc của **CloudFront**.
 

@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "243. AWS service cơ bản (Bài 15: DAX – cache trong bộ nhớ dành riêng cho DynamoDB)."
-date:   2026-11-30 11:20:00 +0700
+title:  "238. AWS service cơ bản (Bài 15: DAX – cache trong bộ nhớ dành riêng cho DynamoDB)."
+date:   2026-11-30 05:20:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, DAX]
-image: assets/images/post_243/aws-dax.png
+image: assets/images/post_238/aws-dax.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-14/) là <mark>CodePipeline</mark>. Chuyển sang nhóm dữ liệu với một dịch vụ khá chuyên biệt: **DAX**, đi kèm <mark>DynamoDB</mark> ở bài sau.
 

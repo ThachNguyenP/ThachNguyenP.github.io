@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "247. AWS service cơ bản (Bài 19: EC2 Instance – máy chủ ảo, nền tảng của AWS)."
-date:   2026-11-30 12:00:00 +0700
+title:  "242. AWS service cơ bản (Bài 19: EC2 Instance – máy chủ ảo, nền tảng của AWS)."
+date:   2026-11-30 06:00:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, EC2]
-image: assets/images/post_247/aws-ec2-instance.png
+image: assets/images/post_242/aws-ec2-instance.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-18/) là <mark>Elastic IP</mark>. Giờ đến thứ mà hai bài trước xoay quanh: **EC2 Instance**.
 

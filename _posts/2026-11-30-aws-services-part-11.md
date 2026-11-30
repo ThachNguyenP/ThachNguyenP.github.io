@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "239. AWS service cơ bản (Bài 11: CodeBuild – máy build theo yêu cầu, không cần tự dựng CI server)."
-date:   2026-11-30 10:40:00 +0700
+title:  "234. AWS service cơ bản (Bài 11: CodeBuild – máy build theo yêu cầu, không cần tự dựng CI server)."
+date:   2026-11-30 04:40:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CodeBuild]
-image: assets/images/post_239/aws-codebuild.png
+image: assets/images/post_234/aws-codebuild.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-10/) mình nói về <mark>CloudWatch Log Group</mark>, nơi log của hầu hết dịch vụ AWS đổ về. Bài này sang nhóm công cụ CI/CD, bắt đầu với **CodeBuild**: dịch vụ chạy bước build và test cho bạn.
 

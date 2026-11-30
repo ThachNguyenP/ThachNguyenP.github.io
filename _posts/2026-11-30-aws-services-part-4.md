@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "232. AWS service cơ bản (Bài 4: AWS Batch – chạy job nặng theo lô)."
-date:   2026-11-30 09:30:00 +0700
+title:  "227. AWS service cơ bản (Bài 4: AWS Batch – chạy job nặng theo lô)."
+date:   2026-11-30 03:30:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, Batch]
-image: assets/images/post_232/aws-batch.png
+image: assets/images/post_227/aws-batch.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-3/) nói chuyện deploy cho dịch vụ chạy liên tục. Bài này là loại tải ngược lại: những **job chạy một lúc rồi kết thúc**, như xử lý video, tính báo cáo, huấn luyện mô hình.
 

@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "235. AWS service cơ bản (Bài 7: CloudWatch Alarm – cảnh báo khi hệ thống bất thường)."
-date:   2026-11-30 10:00:00 +0700
+title:  "230. AWS service cơ bản (Bài 7: CloudWatch Alarm – cảnh báo khi hệ thống bất thường)."
+date:   2026-11-30 04:00:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CloudWatch]
-image: assets/images/post_235/aws-cloudwatch-alarm.png
+image: assets/images/post_230/aws-cloudwatch-alarm.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-6/) là CloudTrail, nhật ký hành động. Giờ sang phía vận hành: làm sao biết hệ thống đang có vấn đề **trước khi** khách hàng gọi điện. Đó là việc của **CloudWatch Alarm**.
 

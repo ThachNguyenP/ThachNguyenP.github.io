@@ -1,13 +1,14 @@
 ---
 layout: post
-title:  "229. AWS service cơ bản (Bài 1: ACM – chứng chỉ HTTPS miễn phí)."
-date:   2026-11-30 09:00:00 +0700
+title:  "224. AWS service cơ bản (Bài 1: ACM – chứng chỉ HTTPS miễn phí)."
+date:   2026-11-30 03:00:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, ACM]
-image: assets/images/post_229/aws-acm.png
+image: assets/images/post_224/aws-acm.png
+series: aws-services
 ---
-Đây là series mới: **AWS service cơ bản**. Khác với series thực hành [AWS cho người mới](/aws/) đi theo một dự án từ đầu đến cuối, series này giới thiệu từng service hay gặp khi dựng hạ tầng thật, **mỗi bài một service**. Không code, không lệnh, đọc xong bạn biết service đó là gì, giải quyết vấn đề gì và dùng vào lúc nào. Bắt đầu với thứ ai làm web cũng đụng tới: chứng chỉ HTTPS.
+Đây là series mới: **AWS service cơ bản**. Series này giới thiệu từng service hay gặp khi dựng hạ tầng thật, **mỗi bài một service**. Không code, không lệnh, đọc xong bạn biết service đó là gì, giải quyết vấn đề gì và dùng vào lúc nào. Bắt đầu với thứ ai làm web cũng đụng tới: chứng chỉ HTTPS.
 
 #### Là gì và giải quyết vấn đề gì
 Ngày xưa trên VPS, tôi xin chứng chỉ Let's Encrypt, cài certbot, đặt cron gia hạn, rồi một đêm cron hỏng và web báo "không an toàn". **ACM** (AWS Certificate Manager) là dịch vụ cấp và quản lý chứng chỉ TLS/SSL cho bạn. Chứng chỉ **public** do ACM cấp là **miễn phí**, và **tự gia hạn** nếu bạn xác thực bằng DNS. Bạn không phải giữ file chứng chỉ hay khoá riêng ở đâu cả.

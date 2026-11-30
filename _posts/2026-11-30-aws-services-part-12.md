@@ -1,11 +1,12 @@
 ---
 layout: post
-title:  "240. AWS service cơ bản (Bài 12: CodeCommit – Git repository do AWS quản lý)."
-date:   2026-11-30 10:50:00 +0700
+title:  "235. AWS service cơ bản (Bài 12: CodeCommit – Git repository do AWS quản lý)."
+date:   2026-11-30 04:50:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CodeCommit]
-image: assets/images/post_240/aws-codecommit.png
+image: assets/images/post_235/aws-codecommit.png
+series: aws-services
 ---
 [Bài trước](/aws-services-part-11/) là <mark>CodeBuild</mark>. Bài này nói về chỗ chứa code mà các dịch vụ CI/CD của AWS có thể lấy source: **CodeCommit**.
 
