@@ -1209,6 +1209,9 @@ hr { @include dark { border-top-color: var(--border); } }
 .btn-dark { @include dark { background-color: var(--fg); border-color: var(--fg); color: #16181d; } }
 
 // content
+// code blocks without a language (```) get Bootstrap's fixed dark `pre` colour,
+// which disappears on the dark background; Prism styles only language-* blocks
+pre:not([class*="language-"]) { @include dark { color: var(--fg); } }
 mark { @include dark { background-color: rgba($primary, .28); color: inherit; } }
 .spoiler { @include dark { text-shadow: 0 0 10px rgba(255,255,255,.5); } }
 .article-post img, .featured-image, .img-thumb {
