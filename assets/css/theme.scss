@@ -612,6 +612,16 @@ img, img:hover {
     }
     &.movie-poster--wide img { width: 300px; } // landscape title cards
 }
+// portraits of the people quoted in the quotes post
+.article-post .quote-portrait {
+    text-align: center;
+    img {
+        width: 200px;
+        border-radius: 6px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+    &.quote-portrait--panel img { width: 380px; } // manga panels
+}
 
 // series navigation (_includes/series.html)
 $series-ink: var(--link, #{color.adjust($primary, $lightness: -24%)});
