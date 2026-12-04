@@ -153,4 +153,4 @@ Tóm lại có 2 loại lỗi:
 - **Lỗi nghiệp vụ** (validate, sai input): trả về trong field <mark>errors</mark> của mutation để FE hiển thị.
 - **Lỗi hệ thống** (not found, không có quyền...): raise <mark>GraphQL::ExecutionError</mark>, lỗi sẽ nằm trong <mark>errors</mark> ở ngoài cùng của response.
 
-Bài cuối của series sẽ về phân trang và vấn đề N+1 query trong GraphQL.
+Bài tiếp theo sẽ về phân trang và vấn đề N+1 query trong GraphQL.

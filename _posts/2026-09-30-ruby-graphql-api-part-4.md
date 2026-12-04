@@ -7,7 +7,7 @@ tags: [Ruby, Rails]
 image: assets/images/post_064/graphql-pagination.png
 series: ruby-graphql-api
 ---
-Phần cuối trong series GraphQL, 2 vấn đề gần như dự án nào cũng gặp: phân trang và N+1 query.
+Bài này nói về 2 vấn đề gần như dự án nào cũng gặp: phân trang và N+1 query.
 
 #### Phân trang
 Với Grape chúng ta dùng <mark>kaminari</mark>, còn GraphQL Ruby đã có sẵn phân trang theo kiểu **cursor** (chuẩn Relay Connection), không cần thêm gem.
@@ -134,4 +134,4 @@ Qua 4 bài, chúng ta đã đi qua những gì cơ bản nhất để làm API v
 3. <mark>Mutation</mark> và xử lý lỗi.
 4. Phân trang với <mark>connection_type</mark> và chống N+1 với <mark>Dataloader</mark>.
 
-Phần authentication thì các bro có thể truyền <mark>current_user</mark> vào <mark>context</mark> trong <mark>GraphqlController</mark>, rồi lấy ra bằng <mark>context[:current_user]</mark> ở bất kỳ resolver nào.
+Những bài tiếp theo sẽ đi vào các phần cần có khi đưa lên production: subscription (realtime), authentication và phân quyền, bảo vệ API, viết test, các loại type nâng cao và cách thay đổi schema an toàn.

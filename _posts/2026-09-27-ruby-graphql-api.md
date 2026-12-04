@@ -17,9 +17,10 @@ Với GraphQL thì ngược lại:
 - **Client tự chọn field** cần lấy, không thừa không thiếu.
 - Mọi thứ được định nghĩa bằng **Schema** có type rõ ràng.
 
-Có 2 loại operation chính:
+Có 3 loại operation:
 - <mark>Query</mark>: đọc dữ liệu (giống GET).
 - <mark>Mutation</mark>: thay đổi dữ liệu (giống POST/PUT/DELETE).
+- <mark>Subscription</mark>: nhận dữ liệu realtime qua websocket, sẽ nói ở bài 5.
 
 #### Version sử dụng
 - Ruby 3.4
