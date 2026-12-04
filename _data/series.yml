@@ -13,6 +13,9 @@ nestjs:
   title: "NestJS"
 ruby-graphql-api:
   title: "Making api with GraphQL"
+build-exchange:
+  title: "Xây dựng sàn giao dịch"
+  description: "Code một sàn giao dịch bằng Rails: ví và sổ cái, matching engine, thanh toán, dữ liệu thị trường, realtime, kiểm thử, lệnh stop, margin, futures vĩnh cửu và cách sàn kiếm tiền."
 ruby-grpc:
   title: "Making api with gRPC"
 bot-abuse:
