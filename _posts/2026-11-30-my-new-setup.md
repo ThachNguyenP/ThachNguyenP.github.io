@@ -380,14 +380,14 @@ Script `install` hỏi vài câu, cứ chọn có cho key bindings và auto-comp
 |---|---|
 | `Ctrl + T` | Tìm file, chọn xong thì đường dẫn được chèn vào lệnh đang gõ |
 | `Ctrl + R` | Tìm trong history các lệnh đã gõ |
-| `Alt + C` | Tìm thư mục và `cd` vào đó |
+| `Alt + C` (hoặc `Esc` rồi `C`) | Tìm thư mục và `cd` vào đó |
 | `**` rồi `Tab` | Ví dụ `zed **<Tab>`, `cd **<Tab>`: chọn file hoặc thư mục cho lệnh |
 | `Tab` (trong fzf) | Chọn nhiều file cùng lúc (nhờ `--multi`) |
 | `Ctrl + /` (trong fzf) | Đổi vị trí preview: dưới, ẩn, phải |
 | `Ctrl + Y` (trong fzf) | Copy đường dẫn file đang chọn |
 | `Shift + ↑ / ↓` (trong fzf) | Cuộn preview từng dòng |
 
-Trên macOS, phím `Alt` là `Option (⌥)`. Nếu `Option + C` ra ký tự `ç` thay vì chạy fzf, thêm dòng `macos-option-as-alt = true` vào config của Ghostty.
+Trên macOS, phím `Alt` là `Option (⌥)`. Nếu `Option + C` ra ký tự `ç` thay vì chạy fzf, thêm dòng `macos-option-as-alt = true` vào config của Ghostty. Hoặc không cần sửa gì: bấm `Esc`, thả ra, rồi bấm `C`. Trong terminal, `Esc` đứng trước một phím có tác dụng giống như giữ `Alt`.
 
 **Không tìm file hệ thống và file cài đặt**
 
