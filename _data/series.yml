@@ -1,5 +1,8 @@
 # Series shown on post pages. Tag a post with `series: <key>`;
 # parts are ordered by post date. Optional per-post `series_label:` overrides the short label.
+# Optional per-series fields, shown on the /series page:
+#   description: one or two sentences about the series
+#   status: ongoing   (adds an "Ongoing" badge)
 ruby-grape-api:
   title: "Making api with grape"
 rails-rspec:

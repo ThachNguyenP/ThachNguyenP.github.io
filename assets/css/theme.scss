@@ -745,6 +745,95 @@ $series-ink: var(--link, #{color.adjust($primary, $lightness: -24%)});
         .series-nav__card--top { order:2; }
     }
 }
+.series-box__all {
+    display:block;
+    padding:0 16px 14px 44px;
+    font-size:14px;
+    color: $series-ink;
+}
+
+// series index page (_layouts/series.html, _includes/series-card.html)
+.series-grid {
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:24px;
+    margin-top:24px;
+    align-items:start; // opening one card's part list must not stretch its neighbour
+    @media (max-width: 767px) { grid-template-columns:1fr; }
+}
+.series-card {
+    display:flex;
+    flex-direction:column;
+    background: var(--surface, #fff);
+    border:1px solid rgba(var(--ink, 0,0,0), 0.12);
+    border-radius:8px;
+    overflow:hidden;
+    transition: border-color .15s, box-shadow .15s;
+    &:hover { border-color: $series-ink; box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+    .series-card__cover {
+        display:block;
+        aspect-ratio:16 / 9;
+        background: rgba(var(--ink, 0,0,0), 0.05);
+        img { width:100%; height:100%; object-fit:cover; display:block; }
+    }
+    .series-card__body {
+        display:flex;
+        flex-direction:column;
+        gap:8px;
+        padding:16px 18px 18px;
+        flex:1;
+    }
+    .series-card__title {
+        margin:0;
+        font-size:20px;
+        font-weight:700;
+        line-height:1.3;
+        a { color:var(--fg, #111); text-decoration:none; }
+        a:hover { color: $series-ink; }
+    }
+    .series-card__status {
+        display:inline-block;
+        margin-left:6px;
+        padding:2px 8px;
+        border-radius:10px;
+        font-size:12px;
+        font-weight:700;
+        vertical-align:middle;
+        background: rgba($primary, .15);
+        color: $series-ink;
+    }
+    .series-card__meta {
+        margin:0;
+        font-size:14px;
+        color: rgba(var(--ink, 0,0,0), 0.55);
+    }
+    .series-card__desc {
+        margin:0;
+        font-size:15px;
+        color: rgba(var(--ink, 0,0,0), 0.75);
+    }
+    .series-card__start {
+        margin-top:auto;
+        padding-top:4px;
+        font-weight:700;
+        color: $series-ink;
+    }
+    .series-card__parts {
+        font-size:14px;
+        border-top:1px solid rgba(var(--ink, 0,0,0), 0.08);
+        padding-top:10px;
+        summary {
+            cursor:pointer;
+            color: rgba(var(--ink, 0,0,0), 0.6);
+            &:hover { color: $series-ink; }
+            &:focus-visible { outline:2px solid $series-ink; outline-offset:2px; }
+        }
+        ol { margin:8px 0 0; padding-left:24px; }
+        li { padding:3px 0; line-height:1.4; }
+        a { color: rgba(var(--ink, 0,0,0), 0.75); }
+        a:hover { color: $series-ink; }
+    }
+}
 
 .c-rating button {
     cursor:none;

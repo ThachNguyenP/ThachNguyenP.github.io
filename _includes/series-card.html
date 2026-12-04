@@ -1,0 +1,48 @@
+{%- comment -%}
+One card on the /series page. include.group is a group_by result:
+name = series key, items = its posts, newest first.
+Optional per-series fields in _data/series.yml: description, status: ongoing.
+{%- endcomment -%}
+{%- assign g = include.group -%}
+{%- assign info = site.data.series[g.name] -%}
+{%- assign name = info.title | default: g.name -%}
+{%- assign parts = g.items | reverse -%}
+{%- assign first = parts.first -%}
+{%- assign latest = g.items.first -%}
+{%- assign from = first.date | date: "%m/%Y" -%}
+{%- assign to = latest.date | date: "%m/%Y" -%}
+<article class="series-card">
+    <a class="series-card__cover" href="{{ site.baseurl }}{{ first.url }}" tabindex="-1" aria-hidden="true">
+        {%- if first.image %}
+        {%- if first.image contains "://" %}
+        <img loading="lazy" decoding="async" src="{{ first.image }}" alt="">
+        {%- else %}
+        {%- assign full = site.baseurl | append: "/" | append: first.image %}
+        {%- assign thumb = first.image | replace_first: "assets/images/", "assets/thumbs/" | split: "." | pop | join: "." | append: ".webp" %}
+        <img loading="lazy" decoding="async" src="{{ site.baseurl }}/{{ thumb }}" onerror="this.onerror=null;this.src='{{ full }}'" alt="">
+        {%- endif %}
+        {%- endif %}
+    </a>
+    <div class="series-card__body">
+        <h3 class="series-card__title">
+            <a href="{{ site.baseurl }}{{ first.url }}">{{ name }}</a>
+            {%- if info.status == "ongoing" %} <span class="series-card__status">Ongoing</span>{% endif %}
+        </h3>
+        <p class="series-card__meta">
+            {{ g.size }} parts · {% if from == to %}{{ from }}{% else %}{{ from }} – {{ to }}{% endif %}
+        </p>
+        {%- if info.description %}
+        <p class="series-card__desc">{{ info.description }}</p>
+        {%- endif %}
+        <a class="series-card__start" href="{{ site.baseurl }}{{ first.url }}">Start reading →</a>
+        <details class="series-card__parts">
+            <summary>Show all {{ g.size }} parts</summary>
+            <ol>
+                {%- for p in parts %}
+                {%- include series-label.html post=p %}
+                <li><a href="{{ site.baseurl }}{{ p.url }}">{{ series_label }}</a></li>
+                {%- endfor %}
+            </ol>
+        </details>
+    </div>
+</article>

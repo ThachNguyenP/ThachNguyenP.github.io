@@ -1,0 +1,67 @@
+---
+layout: default
+---
+{%- comment -%}
+Lists every series (posts with `series: <key>`, names in _data/series.yml).
+Series are grouped by the category of their first part and, inside a group,
+the most recently updated series comes first. site.posts is newest-first,
+so in each group g.items.first is the latest part and g.items.last is Part 1.
+{%- endcomment -%}
+{%- assign series_groups = site.posts | where_exp: "p", "p.series" | group_by: "series" | where_exp: "g", "g.size > 1" -%}
+
+{%- capture keys -%}
+{%- for g in series_groups -%}
+{{ g.items.first.date | date: "%Y%m%d%H%M%S" }}|{{ g.name }}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign sorted_keys = keys | split: "," | sort | reverse -%}
+
+{%- assign total_parts = 0 -%}
+{%- capture found_sections -%}
+{%- for g in series_groups -%}
+{%- assign total_parts = total_parts | plus: g.size -%}
+{{ g.items.last.categories | last }}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign found_sections = found_sections | split: "," | uniq -%}
+
+{%- comment -%} Known categories first, in menu order; anything else after them. {%- endcomment -%}
+{%- assign sections = "Coding,DevOps,English,Finance,Hobby" | split: "," -%}
+{%- for s in found_sections -%}
+{%- unless sections contains s -%}{%- assign sections = sections | push: s -%}{%- endunless -%}
+{%- endfor -%}
+
+<div class="archive-header">
+    <h1 class="archive-title">{{ page.title }}</h1>
+    <p class="archive-meta">{{ series_groups | size }} series · {{ total_parts }} posts</p>
+</div>
+
+<div class="tag-jump">
+    {%- for section in sections %}
+    {%- if found_sections contains section %}
+    {%- assign n = 0 %}
+    {%- for g in series_groups %}{% assign c = g.items.last.categories | last %}{% if c == section %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}
+    <a class="badge badge-primary" href="#{{ section | slugify }}">{{ section }} <span>{{ n }}</span></a>
+    {%- endif %}
+    {%- endfor %}
+</div>
+
+{%- for section in sections %}
+{%- if found_sections contains section %}
+<section class="hub-section" id="{{ section | slugify }}">
+    <h2 class="tag-heading">
+        <a href="{{ site.baseurl }}/categories/{{ section | slugify }}/">{{ section }}</a>
+    </h2>
+    <div class="series-grid">
+        {%- for k in sorted_keys %}
+        {%- assign key = k | split: "|" | last %}
+        {%- assign g = series_groups | where: "name", key | first %}
+        {%- assign c = g.items.last.categories | last %}
+        {%- if c == section %}
+        {%- include series-card.html group=g %}
+        {%- endif %}
+        {%- endfor %}
+    </div>
+</section>
+{%- endif %}
+{%- endfor %}
