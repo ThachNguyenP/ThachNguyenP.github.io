@@ -5,7 +5,7 @@ date:   2026-10-05 09:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby]
-image: assets/images/post_164/monolith-vs-microservices.png
+image: assets/images/post_164/microservices.jpg
 series: microservices
 ---
 Microservices là từ bị lạm dụng nhiều nhất trong ngành này. Người ta tách monolith ra 20 service vì "Netflix làm vậy", rồi một năm sau có 20 chỗ để deploy, 20 chỗ để debug, và một đơn hàng đi qua 6 service mà không ai biết nó chết ở đâu. Ngược lại, cũng có đội kẹt với một app Rails 500 nghìn dòng mà mỗi lần deploy phải đi họp. Series này trả lời hai câu hỏi: **microservices hơn và kém monolith ở chỗ nào**, và **phải làm gì thì mới thật sự nhận được cái "hơn" đó**. Mỗi lợi ích đều có điều kiện kèm theo; bỏ điều kiện thì chỉ còn lại chi phí.

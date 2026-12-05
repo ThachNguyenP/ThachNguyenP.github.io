@@ -5,7 +5,7 @@ date:   2026-10-05 09:10:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby]
-image: assets/images/post_165/split-services.png
+image: assets/images/post_164/microservices.jpg
 series: microservices
 ---
 Bài trước có một monolith chạy ngon với một transaction bao trùm mọi thứ. Bài này tách nó thành ba service: **catalog**, **order**, **payment**, mỗi cái một process, một cổng, một database. Mục tiêu không phải "tách cho xong" mà là **nhìn thấy đúng cái giá phải trả**: transaction biến mất, và bạn sẽ thấy tồn kho bị mất thật trên terminal trước khi học cách bù lại bằng saga. Những gì bài này làm bằng tay chính là những gì các framework "microservices" lớn làm hộ bạn, và hiểu phần làm bằng tay là cách duy nhất để dùng framework đúng.

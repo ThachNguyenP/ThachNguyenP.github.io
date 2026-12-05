@@ -5,7 +5,7 @@ date:   2026-12-04 15:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_270/exchange-overview.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 Series này sẽ cùng các bro code một **sàn giao dịch** cơ bản từ đầu: người dùng nạp tiền, đặt lệnh mua bán, hệ thống tự khớp lệnh, trả phí, và đẩy giá realtime về client. Bài đầu tiên chưa code nhiều, chủ yếu phân tích một sàn cần những gì, rồi chốt kiến trúc và dựng project.

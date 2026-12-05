@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "088. Bot & Abuse protection (Account takeover)."
+title:  "088. Chống bot và spam (Account takeover)."
 date:   2026-10-03 01:19:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_088/bot-abuse-account.png
+image: assets/images/post_085/bot-abuse.jpg
 series: bot-abuse
 ---
 Tài khoản bị chiếm là thứ user sợ nhất, và cũng ảnh hưởng tới uy tín của app nhiều nhất. Bài này nói về **credential stuffing**, **account takeover** và **user enumeration**.

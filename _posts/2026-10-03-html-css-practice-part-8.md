@@ -5,7 +5,7 @@ date:   2026-10-03 02:50:00 +0700
 author: thach
 categories: [Coding]
 tags: [Css, Front End]
-image: assets/images/post_136/html-css-dashboard.png
+image: assets/images/post_129/html-css.jpg
 series: html-css-practice
 ---
 Bài 7 là trang quản trị: sidebar tối bên trái, thanh trên, 4 ô số liệu, biểu đồ cột, bảng xếp hạng và bảng đơn hàng. Kỹ năng mới: <mark>grid-template-areas</mark> để xếp khung trang bằng "bản đồ chữ", biểu đồ **chỉ bằng CSS**, bảng dữ liệu cuộn được trên điện thoại, và cách một layout 3 vùng biến thành sidebar thu gọn rồi thanh điều hướng dưới đáy.

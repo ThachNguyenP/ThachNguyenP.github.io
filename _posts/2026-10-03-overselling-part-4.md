@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "084. Overselling (Flash sale with Redis)."
+title:  "084. Bài toán bán quá mức (Flash sale with Redis)."
 date:   2026-10-03 01:14:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_084/overselling-flash-sale.png
+image: assets/images/post_081/overselling.jpg
 series: overselling
 ---
 Phần cuối trong series overselling. Flash sale 12h trưa: 100 chiếc iPhone giá 1 triệu, 50.000 người cùng bấm mua trong vài giây.

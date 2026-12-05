@@ -5,7 +5,7 @@ date:   2026-10-05 10:40:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby]
-image: assets/images/post_173/resilience-test.png
+image: assets/images/post_169/system-testing.jpg
 series: system-testing
 ---
 Bốn bài trước test hệ thống khi mọi thứ xung quanh nó bình thường. Bài cuối test **khi xung quanh hỏng**: cổng thanh toán trả lỗi, cổng thanh toán treo, process bị giết, file DB không ghi được, và chuyện hỏng nặng nhất là mất dữ liệu phải lấy từ backup. Những tình huống này đều tái hiện được trên máy mình, đều viết thành test được, và đều rẻ hơn nhiều so với lần đầu gặp chúng trên production lúc 2 giờ sáng.

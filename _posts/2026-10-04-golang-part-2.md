@@ -5,7 +5,7 @@ date:   2026-10-04 13:10:00 +0700
 author: thach
 categories: [Coding]
 tags: [Golang]
-image: assets/images/post_151/go-types.png
+image: assets/images/post_150/golang.jpg
 series: golang
 ---
 Bài trước Pulse kiểm tra được một URL. Hôm nay nó đọc **cả danh sách** từ file <mark>sites.txt</mark>, kiểm tra từng URL, in bảng kết quả, đếm bao nhiêu site sống chết, và xuất ra JSON hoặc CSV khi cần. Qua tính năng này học gần hết kiểu dữ liệu cơ bản của Go: struct, slice, map, hằng số có kiểu, con trỏ, và cách Go xử lý lỗi bằng giá trị thay vì exception.

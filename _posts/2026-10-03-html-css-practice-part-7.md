@@ -5,7 +5,7 @@ date:   2026-10-03 02:48:00 +0700
 author: thach
 categories: [Coding]
 tags: [Css, Front End]
-image: assets/images/post_135/html-css-auth.png
+image: assets/images/post_129/html-css.jpg
 series: html-css-practice
 ---
 Bài 6 là trang đăng nhập chia đôi: bên trái là thương hiệu với một câu trích dẫn khách hàng, bên phải là form. Form là nơi người mới hay làm xấu nhất: ô nhập mỗi trình duyệt một kiểu, focus không thấy, lỗi hiện bằng popup mặc định. Bài này làm form đẹp và đúng **chỉ bằng CSS**: nhãn nổi (floating label), vòng focus, trạng thái lỗi hiện sau khi người dùng gõ.

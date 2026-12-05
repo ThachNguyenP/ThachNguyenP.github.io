@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "072. Observability (Error tracking with Sentry)."
+title:  "072. Giám sát hệ thống (Error tracking with Sentry)."
 date:   2026-10-03 00:35:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_072/observability-sentry.png
+image: assets/images/post_071/observability.jpg
 series: rails-observability
 ---
 Bài trước chúng ta đã có log. Nhưng đọc log để tìm lỗi thì quá mệt. Cái chúng ta cần là: **có lỗi thì được báo ngay**, kèm đầy đủ thông tin để fix. Đó là việc của **Sentry**.

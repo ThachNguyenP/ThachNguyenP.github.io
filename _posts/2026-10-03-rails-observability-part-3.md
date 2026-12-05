@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "073. Observability (Metrics with Prometheus & Grafana)."
+title:  "073. Giám sát hệ thống (Metrics with Prometheus & Grafana)."
 date:   2026-10-03 00:40:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_073/observability-metrics.png
+image: assets/images/post_071/observability.jpg
 series: rails-observability
 ---
 Log cho biết từng chuyện đã xảy ra, còn **metrics** là các con số theo thời gian, cho biết tổng thể hệ thống đang thế nào: mỗi giây có bao nhiêu request, tỉ lệ lỗi bao nhiêu phần trăm, API phản hồi mất bao lâu...

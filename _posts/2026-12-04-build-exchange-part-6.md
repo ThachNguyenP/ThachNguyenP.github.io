@@ -5,7 +5,7 @@ date:   2026-12-04 15:05:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails, Postgres]
-image: assets/images/post_275/exchange-market-data.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 Người dùng cần nhìn thấy thị trường trước khi đặt lệnh: giá đang là bao nhiêu, bên mua bên bán đang xếp hàng ra sao, vừa khớp những gì, nến biểu đồ thế nào. Bài này làm 5 API công khai, không cần đăng nhập:

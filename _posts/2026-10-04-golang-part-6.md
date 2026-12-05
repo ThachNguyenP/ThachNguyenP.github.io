@@ -5,7 +5,7 @@ date:   2026-10-04 13:50:00 +0700
 author: thach
 categories: [Coding]
 tags: [Golang]
-image: assets/images/post_155/go-postgres.png
+image: assets/images/post_150/golang.jpg
 series: golang
 ---
 Bài trước kết thúc với một server mất sạch dữ liệu mỗi lần khởi động lại. Bài này đưa monitor vào **PostgreSQL**: chạy database bằng Docker, kết nối từ Go bằng <mark>pgx</mark>, tạo bảng bằng **migration** được nhúng thẳng vào binary, và đọc cấu hình từ biến môi trường. Và nhờ interface <mark>monitor.Store</mark> ở bài 5, toàn bộ package <mark>api</mark> **không sửa một dòng nào**.

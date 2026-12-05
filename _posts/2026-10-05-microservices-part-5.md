@@ -5,7 +5,7 @@ date:   2026-10-05 09:40:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby]
-image: assets/images/post_168/scale-deploy.png
+image: assets/images/post_164/microservices.jpg
 series: microservices
 ---
 Còn hai lợi ích trong bảng bài 1 chưa được chứng minh bằng terminal: **scale riêng** service đang nóng, và **deploy service này không ảnh hưởng service kia**. Bài này làm cả hai, đo bằng số: chạy ba instance catalog, bắn request liên tục, giết và bật lại từng instance một và đếm xem bao nhiêu request lỗi. Sau đó đổi API của catalog để thấy đâu là thay đổi an toàn, đâu là thay đổi phá hỏng service khác mà **không hề có cảnh báo lúc deploy**. Cuối cùng gói mọi thứ vào Docker Compose, và nói thật về chi phí.

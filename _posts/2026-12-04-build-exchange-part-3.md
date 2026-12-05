@@ -5,7 +5,7 @@ date:   2026-12-04 15:02:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_272/exchange-orders.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 Đã có ví, giờ tới phần người dùng đặt lệnh. Bài này làm 3 việc: định nghĩa market, kiểm tra một lệnh có hợp lệ không, và **lock tiền** rồi xếp lệnh vào hàng đợi. Việc khớp lệnh để dành cho 2 bài sau.

@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "074. Observability (Tracing with OpenTelemetry)."
+title:  "074. Giám sát hệ thống (Tracing with OpenTelemetry)."
 date:   2026-10-03 00:45:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_074/observability-tracing.png
+image: assets/images/post_071/observability.jpg
 series: rails-observability
 ---
 Phần cuối trong series Observability. Metrics báo API <mark>GET /orders</mark> chậm, nhưng chậm vì query DB, vì gọi Redis, hay vì gọi sang một service khác? **Tracing** sẽ trả lời câu hỏi này.

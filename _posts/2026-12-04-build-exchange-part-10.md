@@ -5,7 +5,7 @@ date:   2026-12-04 15:09:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails, Investing]
-image: assets/images/post_279/exchange-margin.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 Có 1 000 USDT nhưng muốn mua lượng BTC trị giá 3 000 USDT? Sàn cho các bro **vay** thêm 2 000 USDT, với điều kiện số tài sản trong tài khoản làm **tài sản đảm bảo**. Đó là giao dịch <mark>margin</mark> (ký quỹ). Bài này làm margin theo kiểu phổ biến nhất trên các sàn crypto: **cross margin, đòn bẩy tối đa 3x**.

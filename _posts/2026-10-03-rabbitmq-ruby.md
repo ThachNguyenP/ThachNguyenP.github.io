@@ -5,7 +5,7 @@ date:   2026-10-03 01:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_077/rabbitmq-queue.png
+image: assets/images/post_077/rabbitmq.jpg
 series: rabbitmq-ruby
 ---
 Bài này chúng ta làm ví dụ đơn giản nhất với RabbitMQ: app Rails gửi message vào một queue, một consumer lấy ra và gửi email.

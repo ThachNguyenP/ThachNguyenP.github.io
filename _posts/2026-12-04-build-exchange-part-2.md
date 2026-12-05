@@ -5,7 +5,7 @@ date:   2026-12-04 15:01:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_271/exchange-ledger.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 Một sàn có thể khớp lệnh chậm một chút, nhưng **không được phép sai tiền**. Vì vậy trước khi nói tới lệnh hay khớp lệnh, chúng ta làm phần ví: lưu số dư thế nào, thay đổi số dư thế nào để không bao giờ âm, không bao giờ mất dấu.

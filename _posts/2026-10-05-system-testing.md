@@ -5,7 +5,7 @@ date:   2026-10-05 10:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby]
-image: assets/images/post_169/testing-map.png
+image: assets/images/post_169/system-testing.jpg
 series: system-testing
 ---
 Hầu hết đội web có unit test, một số có integration test, và dừng ở đó. Rồi production dạy cho phần còn lại: trang danh sách đơn hàng chết khi khách có 20 nghìn đơn, cổng thanh toán treo kéo cả app treo theo, một bản backup chưa bao giờ được restore thử, và một lỗ bảo mật mà bất kỳ test nào gọi đúng URL cũng bắt được. Series này nói về **những test ở cấp hệ thống mà một web app nào cũng cần**: smoke, functional qua HTTP, load/stress/soak, bảo mật, chịu lỗi, backup/restore. Không có loại nào trong đó là "xa xỉ", và không loại nào cần công cụ đắt tiền.

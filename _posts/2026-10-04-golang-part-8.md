@@ -5,7 +5,7 @@ date:   2026-10-04 14:10:00 +0700
 author: thach
 categories: [Coding]
 tags: [Golang]
-image: assets/images/post_157/go-auth.png
+image: assets/images/post_150/golang.jpg
 series: golang
 ---
 Pulse tới giờ là "của chung": ai cũng tạo, xem và xóa được mọi monitor. Bài này thêm tài khoản: đăng ký, đăng nhập, và mỗi người chỉ thấy monitor của mình. Công cụ là **bcrypt** để lưu mật khẩu và **JWT** để chứng minh "tôi đã đăng nhập" ở mỗi request. Qua đó học cách băm mật khẩu đúng, ký và kiểm tra token, viết middleware xác thực, truyền dữ liệu theo request bằng <mark>context</mark>, và quan trọng nhất: **ràng buộc quyền sở hữu ngay trong câu SQL** để không ai đọc được dữ liệu của người khác.

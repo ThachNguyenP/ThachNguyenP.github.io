@@ -5,7 +5,7 @@ date:   2026-12-04 15:04:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_274/exchange-settlement.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 Đã có hàng đợi lệnh (bài 3) và engine khớp lệnh trong RAM (bài 4). Bài này nối 2 phần lại:

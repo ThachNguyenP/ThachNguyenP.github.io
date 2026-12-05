@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "071. Observability (Logging)."
+title:  "071. Giám sát hệ thống (Logging)."
 date:   2026-10-03 00:30:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_071/observability-logging.png
+image: assets/images/post_071/observability.jpg
 series: rails-observability
 ---
 Code chạy ngon ở local, deploy lên production thì user báo lỗi, API chậm, mà mình không biết chuyện gì đang xảy ra. Series này nói về **Observability**: làm sao để "nhìn thấy" bên trong ứng dụng khi nó đang chạy trên production.

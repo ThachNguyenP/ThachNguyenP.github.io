@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "090. Bot & Abuse protection (Coupon, Referral, Card testing & SMS pumping)."
+title:  "090. Chống bot và spam (Coupon, Referral, Card testing & SMS pumping)."
 date:   2026-10-03 01:21:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_090/bot-abuse-money.png
+image: assets/images/post_085/bot-abuse.jpg
 series: bot-abuse
 ---
 Bài này về những kiểu lạm dụng làm **mất tiền trực tiếp**: lạm dụng coupon, referral, card testing và SMS pumping.

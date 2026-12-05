@@ -5,7 +5,7 @@ date:   2026-10-05 10:10:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby]
-image: assets/images/post_170/system-test.png
+image: assets/images/post_169/system-testing.jpg
 series: system-testing
 ---
 Bài này viết functional test cho shop ở bài 1, nhưng chia làm hai tầng rất rõ: **unit test** nạp code Ruby và gọi thẳng hàm, còn **system test** chỉ biết một <mark>BASE_URL</mark>. Rồi để chứng minh tầng thứ hai thật sự không quan tâm app viết bằng gì, tôi viết lại shop bằng Go (253 dòng, chỉ thư viện chuẩn, lưu trong bộ nhớ) và chạy **nguyên bộ test đó** lên bản Go. Cuối bài là file GitHub Actions chạy tất cả.

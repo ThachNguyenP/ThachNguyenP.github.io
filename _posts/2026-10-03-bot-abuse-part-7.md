@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "091. Bot & Abuse protection (Click fraud & Ad fraud)."
+title:  "091. Chống bot và spam (Click fraud & Ad fraud)."
 date:   2026-10-03 01:22:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_091/bot-abuse-click-fraud.png
+image: assets/images/post_085/bot-abuse.jpg
 series: bot-abuse
 ---
 Nếu app của các bro có tính năng quảng cáo, affiliate, hay trả tiền theo lượt click, chắc chắn sẽ gặp **click fraud**: click ảo để ăn tiền, hoặc để đốt tiền quảng cáo của đối thủ.

@@ -5,7 +5,7 @@ date:   2026-12-04 15:07:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails, Testing]
-image: assets/images/post_277/exchange-operations.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 Sàn đã chạy được: nạp tiền, đặt lệnh, khớp lệnh, thu phí, đẩy realtime. Câu hỏi cuối cùng: **làm sao biết nó đúng?** Test từng case như bài 4 và bài 5 là cần, nhưng không đủ. Bug về tiền thường nằm ở những tổ hợp mà không ai nghĩ ra để viết test. Bài này dùng 3 công cụ: test bất biến với dữ liệu ngẫu nhiên, task đối soát chạy trên dữ liệu thật, và rate limit. Sau đó đo hiệu năng, và liệt kê những gì còn thiếu để thành một sàn thật.

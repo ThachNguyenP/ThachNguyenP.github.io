@@ -5,7 +5,7 @@ date:   2026-10-04 14:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Golang]
-image: assets/images/post_156/go-scheduler.png
+image: assets/images/post_150/golang.jpg
 series: golang
 ---
 Tới [bài 155](/golang-part-6/), pulsed đã lưu được monitor vào PostgreSQL, nhưng nó chỉ kiểm tra khi có người gọi <mark>POST /monitors/{id}/check</mark>. Một hệ thống giám sát mà phải có người ngồi bấm thì vô nghĩa. Bài này làm phần quan trọng nhất của Pulse: một **scheduler chạy nền**, cứ tới giờ là tự kiểm tra từng monitor, lưu kết quả vào bảng <mark>checks</mark>, rồi tính uptime và độ trễ trung bình. Qua đó học <mark>time.Ticker</mark>, giới hạn số goroutine bằng semaphore, <mark>errgroup</mark> để quản lý nhiều việc chạy song song, transaction trong pgx, và mẫu "claim" với <mark>FOR UPDATE SKIP LOCKED</mark> để chạy nhiều bản pulsed mà không kiểm tra trùng.

@@ -5,7 +5,7 @@ date:   2026-10-05 09:30:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby]
-image: assets/images/post_167/gateway-breaker.png
+image: assets/images/post_164/microservices.jpg
 series: microservices
 ---
 Bảng bài 1 hứa rằng microservices **khoanh vùng được lỗi**: payment hỏng thì chỉ thanh toán hỏng, trang sản phẩm vẫn chạy. Hiện tại shop chưa có được điều đó. Payment chậm 5 giây thì mỗi request đặt hàng treo 5 giây, Puma của order service hết thread, và người xem sản phẩm cũng chờ theo vì gọi vào cùng một chỗ. Bài này thêm bốn lưới an toàn (timeout, retry, circuit breaker, request id) và một cửa duy nhất ra ngoài (API gateway). Mỗi thứ chỉ vài chục dòng, và sau bài này bạn **tắt payment, làm payment chậm, tắt catalog**, hệ thống vẫn trả lời khách trong vài mili giây với một câu lỗi rõ ràng.

@@ -5,7 +5,7 @@ date:   2026-12-04 15:08:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_278/exchange-stop-orders.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 8 bài trước đã làm xong phần spot: đặt lệnh, khớp lệnh, thanh toán, dữ liệu thị trường, realtime. Từ bài này series đi tiếp sang những tính năng mà người chơi crypto dùng hằng ngày nhưng ít ai biết bên trong chạy thế nào: **lệnh stop**, **margin** và **futures**. Bài cuối sẽ trả lời câu hỏi mà nhiều bro thắc mắc: **sàn kiếm tiền bằng cách nào**.

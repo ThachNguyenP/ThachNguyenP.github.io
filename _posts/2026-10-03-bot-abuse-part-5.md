@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "089. Bot & Abuse protection (Scalping bot)."
+title:  "089. Chống bot và spam (Scalping bot)."
 date:   2026-10-03 01:20:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_089/bot-abuse-scalping.png
+image: assets/images/post_085/bot-abuse.jpg
 series: bot-abuse
 ---
 Ở series Overselling (081-084), chúng ta đã đảm bảo không bán vượt số hàng đang có. Nhưng còn một câu hỏi: **ai** mua được số hàng đó? Nếu 100 đôi giày phiên bản giới hạn bị bot mua sạch trong 2 giây, rồi được bán lại với giá gấp 3, thì hệ thống chạy đúng nhưng khách hàng thật vẫn mất lòng tin. Đó là **scalping bot**.

@@ -5,7 +5,7 @@ date:   2026-10-03 02:42:00 +0700
 author: thach
 categories: [Coding]
 tags: [Css, Front End]
-image: assets/images/post_132/html-css-landing.png
+image: assets/images/post_129/html-css.jpg
 series: html-css-practice
 ---
 Bài 3 là trang đầu tiên có **nhiều section**: header dính trên cùng, hero 2 cột, dải logo khách hàng, 3 tính năng, khối kêu gọi hành động, footer. Kỹ năng mới: container dùng chung, header sticky, vẽ "ảnh minh họa" bằng CSS, animation khi tải trang, và menu di động **không cần JavaScript**.

@@ -5,7 +5,7 @@ date:   2026-12-04 15:10:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails, Investing]
-image: assets/images/post_280/exchange-futures.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 Trên các sàn crypto lớn, khối lượng giao dịch futures thường gấp nhiều lần spot. Lý do rất đơn giản: với 100 USDT, futures cho phép mở vị thế trị giá 1 000, 10 000 USDT, long hay short đều được, không cần đi vay ai. Bài này làm loại phổ biến nhất: **hợp đồng vĩnh cửu** (<mark>perpetual futures</mark>) BTCUSDT_PERP, ký quỹ bằng USDT, cross margin.

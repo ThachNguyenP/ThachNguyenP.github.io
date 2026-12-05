@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "081. Overselling (Race condition & Atomic update)."
+title:  "081. Bài toán bán quá mức (Race condition & Atomic update)."
 date:   2026-10-03 01:08:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_081/overselling-atomic.png
+image: assets/images/post_081/overselling.jpg
 series: overselling
 ---
 Shop còn đúng 1 chiếc iPhone, 5 người cùng bấm "Mua" trong cùng một giây. Kết quả: cả 5 người đều đặt hàng thành công, tồn kho thì về 0. Đây là bài toán **overselling** (bán vượt tồn kho), gần như shop nào cũng gặp. Series này sẽ đi từ cách đơn giản nhất tới các trường hợp flash sale.

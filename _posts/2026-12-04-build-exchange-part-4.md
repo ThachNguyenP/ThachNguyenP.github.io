@@ -5,7 +5,7 @@ date:   2026-12-04 15:03:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_273/exchange-matching.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 Matching engine là phần quyết định lệnh nào khớp với lệnh nào, ở giá nào. Bài này viết engine bằng **Ruby thuần**: không ActiveRecord, không database, chỉ dữ liệu trong RAM. Có 3 lý do:

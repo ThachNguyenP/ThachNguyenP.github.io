@@ -5,7 +5,7 @@ date:   2026-10-04 13:30:00 +0700
 author: thach
 categories: [Coding]
 tags: [Golang]
-image: assets/images/post_153/go-packages.png
+image: assets/images/post_150/golang.jpg
 series: golang
 ---
 Sau 3 bài, <mark>pulse</mark> đã chạy được việc: đọc danh sách URL, kiểm tra song song, in bảng, xuất JSON và CSV. Nhưng toàn bộ code nằm trong 4 file cùng một thư mục, cùng <mark>package main</mark>. Bài sau ta viết thêm một chương trình thứ hai (server <mark>pulsed</mark>) cần dùng lại đúng hàm <mark>check</mark> đó, mà hàm trong <mark>package main</mark> thì không ai import được. Bài này **không thêm tính năng**, mà sắp xếp lại dự án theo cách mọi dự án Go thật đang làm: chia thành **package**, định nghĩa **interface** ở chỗ cần, và viết **test** cho từng phần. Đây là bài "xương sống": mọi bài sau đều xây trên cấu trúc này.

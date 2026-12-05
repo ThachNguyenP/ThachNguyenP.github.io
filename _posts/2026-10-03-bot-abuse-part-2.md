@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "086. Bot & Abuse protection (Spam)."
+title:  "086. Chống bot và spam (Spam)."
 date:   2026-10-03 01:17:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_086/bot-abuse-spam.png
+image: assets/images/post_085/bot-abuse.jpg
 series: bot-abuse
 ---
 Spam là thứ đầu tiên mà gần như app nào cũng gặp: form đăng ký, comment, review, form liên hệ... Bài này dùng 3 lớp đơn giản: **honeypot**, **Cloudflare Turnstile** và **chặn email tạm thời**.

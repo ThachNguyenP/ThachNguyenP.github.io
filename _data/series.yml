@@ -22,7 +22,7 @@ rust:
 ruby-grpc:
   title: "Making api with gRPC"
 bot-abuse:
-  title: "Bot & Abuse protection"
+  title: "Chống bot và spam"
 ddd:
   title: "Domain-Driven Design"
 elasticsearch:
@@ -36,7 +36,7 @@ jquery-to-es6:
 kafka-ruby:
   title: "Kafka with Ruby"
 overselling:
-  title: "Overselling"
+  title: "Bài toán bán quá mức"
 postgres-index:
   title: "PostgreSQL Index"
 process-thread:
@@ -46,7 +46,7 @@ rabbitmq-ruby:
 rails-mongoid:
   title: "MongoDB with Rails"
 rails-observability:
-  title: "Observability"
+  title: "Giám sát hệ thống"
 video-upload:
   title: "Video"
 golang:

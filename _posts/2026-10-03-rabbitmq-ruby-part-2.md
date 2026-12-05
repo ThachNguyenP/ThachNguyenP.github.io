@@ -5,7 +5,7 @@ date:   2026-10-03 01:02:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_078/rabbitmq-exchange.png
+image: assets/images/post_077/rabbitmq.jpg
 series: rabbitmq-ruby
 ---
 Bài trước chúng ta gửi message thẳng vào queue. Thực ra RabbitMQ luôn gửi message qua **exchange**, chỉ là chúng ta đang dùng exchange mặc định. Bài này nói về các loại exchange, và cách xử lý message lỗi.

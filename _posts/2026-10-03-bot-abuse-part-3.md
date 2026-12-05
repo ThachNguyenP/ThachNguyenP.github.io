@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "087. Bot & Abuse protection (Rack::Attack)."
+title:  "087. Chống bot và spam (Rack::Attack)."
 date:   2026-10-03 01:18:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_087/bot-abuse-rack-attack.png
+image: assets/images/post_085/bot-abuse.jpg
 series: bot-abuse
 ---
 Rate limit là lớp phòng thủ quan trọng nhất, chặn được brute force, API abuse, email bombing, SMS pumping và một phần DDoS. Ở bài Rate limit trước đây và [bài 075](/rails-api-2fa/), chúng ta đã dùng <mark>rate_limit</mark> của Rails trong controller. Bài này dùng <mark>Rack::Attack</mark> để làm việc đó ở mức toàn app.

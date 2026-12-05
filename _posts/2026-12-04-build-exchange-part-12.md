@@ -5,7 +5,7 @@ date:   2026-12-04 15:11:00 +0700
 author: thach
 categories: [Coding]
 tags: [Economics, Investing]
-image: assets/images/post_281/exchange-revenue.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 Sau 11 bài, chúng ta đã có một sàn với spot, lệnh stop, margin và futures. Bài cuối nhìn lại toàn bộ hệ thống từ góc độ kinh doanh: **tiền của sàn đến từ đâu**. Một phần câu trả lời đã nằm sẵn trong code (các tài khoản hệ thống), phần còn lại là những nguồn thu mà sàn thật có nhưng series không làm.

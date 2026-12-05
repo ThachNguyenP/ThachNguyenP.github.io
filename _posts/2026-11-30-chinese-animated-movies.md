@@ -5,7 +5,7 @@ date:   2026-11-30 00:33:00 +0700
 author: thach
 categories: [Hobby]
 tags: [Movies]
-image: assets/images/post_222/chinese-animation.png
+image: assets/images/post_222/chinese-animation.jpg
 ---
 Vài năm gần đây, hoạt hình Trung Quốc tiến bộ rất nhanh: hình ảnh đẹp, kỹ xảo hoành tráng, và quan trọng nhất là kể những câu chuyện mang đậm màu sắc văn hóa phương Đông theo cách mới mẻ. Bài này giới thiệu 5 bộ phim hoạt hình Trung Quốc mà mình đã xem và rất thích.
 

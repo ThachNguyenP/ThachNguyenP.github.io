@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "093. Bot & Abuse protection (Webhook, Replay attack & SSRF)."
+title:  "093. Chống bot và spam (Webhook, Replay attack & SSRF)."
 date:   2026-10-03 01:24:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_093/bot-abuse-webhook.png
+image: assets/images/post_085/bot-abuse.jpg
 series: bot-abuse
 ---
 Phần cuối của series Bot & Abuse. Bài này về 3 lỗ hổng hay gặp khi app làm việc với hệ thống bên ngoài: **webhook giả mạo**, **replay attack** và **SSRF**.

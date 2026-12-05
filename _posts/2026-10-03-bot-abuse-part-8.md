@@ -1,11 +1,11 @@
 ---
 layout: post
-title:  "092. Bot & Abuse protection (Web scraping & IDOR)."
+title:  "092. Chống bot và spam (Web scraping & IDOR)."
 date:   2026-10-03 01:23:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_092/bot-abuse-scraping.png
+image: assets/images/post_085/bot-abuse.jpg
 series: bot-abuse
 ---
 Bài này về 2 vấn đề liên quan tới việc dữ liệu bị lấy ra ngoài: **web scraping** (lấy dữ liệu công khai với số lượng lớn) và **IDOR** (lấy được dữ liệu không phải của mình).

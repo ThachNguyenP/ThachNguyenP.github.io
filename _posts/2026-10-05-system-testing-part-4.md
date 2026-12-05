@@ -5,7 +5,7 @@ date:   2026-10-05 10:30:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby]
-image: assets/images/post_172/security-test.png
+image: assets/images/post_169/system-testing.jpg
 series: system-testing
 ---
 "Pentest" thường được hiểu là thuê một công ty bên ngoài làm một lần mỗi năm. Việc đó có giá trị, nhưng phần lớn lỗ hổng trong web app thuộc một danh sách ngắn, lặp đi lặp lại, và **tự kiểm tra được bằng test như mọi test khác**: header phòng thủ, cờ của cookie, escape dữ liệu người dùng, phân quyền trên dữ liệu, CSRF, chống đoán mật khẩu, thư viện có lỗ hổng đã công bố. Bài này viết chúng thành spec hộp đen (chạy cho Ruby, Go, NestJS như bài 2), chạy lên shop, **đỏ 8 trên 11**, sửa từng cái, rồi chạy lên bản Go để thấy danh sách việc cần làm cho một bản cài đặt mới. Cuối bài là audit thư viện, và nó tìm ra hai CVE thật trong Puma tôi đang dùng.

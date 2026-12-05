@@ -5,7 +5,7 @@ date:   2026-12-04 15:06:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_276/exchange-realtime.png
+image: assets/images/post_270/build-exchange.jpg
 series: build-exchange
 ---
 Giá trên sàn thay đổi liên tục, không ai muốn bấm F5 để xem lệnh của mình đã khớp chưa. Bài này dùng **Action Cable** (WebSocket có sẵn trong Rails) để đẩy 3 loại dữ liệu về client:
