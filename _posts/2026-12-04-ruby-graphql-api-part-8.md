@@ -91,7 +91,7 @@ end
 Nên dùng **variables** trong test giống như FE, thay vì nối chuỗi vào câu query.
 
 #### Test N+1
-Bài 4 chúng ta đã chống N+1 bằng Dataloader. Nhưng chỉ cần ai đó sửa <mark>dataload_association(:posts)</mark> thành <mark>object.posts</mark> là N+1 quay lại mà không ai biết. Viết test đếm số câu SQL:
+Bài 5 chúng ta đã chống N+1 bằng Dataloader. Nhưng chỉ cần ai đó sửa <mark>dataload_association(:posts)</mark> thành <mark>object.posts</mark> là N+1 quay lại mà không ai biết. Viết test đếm số câu SQL:
 ```ruby
 # spec/graphql/queries/users_spec.rb
 
@@ -115,7 +115,7 @@ expected: 2
 2 user là 3 câu, 100 user sẽ là 101 câu.
 
 #### Test mutation
-Mutation tạo post (bài 5, 6): test trường hợp thành công, chưa đăng nhập, lỗi validate (model <mark>Post</mark> có <mark>validates :title, presence: true</mark>), và có trigger subscription hay không.
+Mutation tạo post (bài 6, 7): test trường hợp thành công, chưa đăng nhập, lỗi validate (model <mark>Post</mark> có <mark>validates :title, presence: true</mark>), và có trigger subscription hay không.
 ```ruby
 # spec/graphql/mutations/create_post_spec.rb
 
@@ -168,7 +168,7 @@ end
 ```
 Test subscription đầy đủ qua websocket thì khá phức tạp. Ở đây tôi chỉ kiểm tra mutation có gọi <mark>trigger</mark> với đúng argument hay không, phần gửi dữ liệu là việc của gem và ActionCable.
 
-Mutation sửa post (bài 6): chủ post sửa được, người khác thì không.
+Mutation sửa post (bài 7): chủ post sửa được, người khác thì không.
 ```ruby
 # spec/graphql/mutations/update_post_spec.rb
 
@@ -237,7 +237,7 @@ end
 <mark>"User.email"</mark> là tên type và tên field phía GraphQL (camelCase), không phải tên class Ruby.
 
 #### Test giới hạn của schema
-Bài 7 đã đặt <mark>max_depth</mark> và <mark>max_complexity</mark>. Test để không ai vô tình xóa mất:
+Bài 8 đã đặt <mark>max_depth</mark> và <mark>max_complexity</mark>. Test để không ai vô tình xóa mất:
 ```ruby
 # spec/graphql/schema_limits_spec.rb
 

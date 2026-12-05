@@ -20,7 +20,7 @@ Với GraphQL thì ngược lại:
 Có 3 loại operation:
 - <mark>Query</mark>: đọc dữ liệu (giống GET).
 - <mark>Mutation</mark>: thay đổi dữ liệu (giống POST/PUT/DELETE).
-- <mark>Subscription</mark>: nhận dữ liệu realtime qua websocket, sẽ nói ở bài 5.
+- <mark>Subscription</mark>: nhận dữ liệu realtime qua websocket, sẽ nói ở bài 6.
 
 #### Version sử dụng
 - Ruby 3.4

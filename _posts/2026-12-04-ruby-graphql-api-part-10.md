@@ -96,7 +96,7 @@ Không gửi <mark>operationName</mark> thì lỗi:
 <mark>GraphqlController</mark> do generator tạo ra đã đọc sẵn <mark>params[:operationName]</mark>, chúng ta không cần làm gì thêm.
 
 #### Đưa schema cho FE
-FE cần schema để có gợi ý khi viết query, để kiểm tra query có đúng không trước khi chạy, và để sinh type TypeScript (ví dụ bằng GraphQL Code Generator). Ở bài 7 chúng ta đã tắt introspection ở production, nên cách tốt nhất là dump schema ra file và commit cùng code.
+FE cần schema để có gợi ý khi viết query, để kiểm tra query có đúng không trước khi chạy, và để sinh type TypeScript (ví dụ bằng GraphQL Code Generator). Ở bài 8 chúng ta đã tắt introspection ở production, nên cách tốt nhất là dump schema ra file và commit cùng code.
 
 Thêm rake task có sẵn của gem vào <mark>Rakefile</mark>:
 ```ruby
@@ -121,7 +121,7 @@ Lần đầu chạy, <mark>schema.json</mark> của tôi chỉ có một dòng l
   ]
 }
 ```
-Câu introspection mà rake task (và cả Postman) dùng để đọc schema lồng tới 13 tầng, bị chính <mark>max_depth(10)</mark> ở bài 7 chặn. Sửa lại để không tính các field introspection vào độ sâu:
+Câu introspection mà rake task (và cả Postman) dùng để đọc schema lồng tới 13 tầng, bị chính <mark>max_depth(10)</mark> ở bài 8 chặn. Sửa lại để không tính các field introspection vào độ sâu:
 ```ruby
 # app/graphql/graphql_sample_schema.rb
 
@@ -192,14 +192,15 @@ Schema đã thay đổi. Kiểm tra lại có làm hỏng client không, rồi c
 Mỗi thay đổi schema giờ bắt buộc phải đi kèm thay đổi <mark>schema.graphql</mark>. Khi review pull request, chỉ cần nhìn diff của file này là biết API thay đổi gì, có xóa hay đổi tên field nào không.
 
 #### Tổng kết series
-Qua 10 bài, chúng ta đã đi qua gần như mọi thứ cần để làm API với GraphQL trên Rails:
+Qua 11 bài, chúng ta đã đi qua gần như mọi thứ cần để làm API với GraphQL trên Rails:
 1. Cài đặt và query <mark>hello</mark>.
 2. <mark>Type</mark> và <mark>Query</mark> với argument, variables.
 3. <mark>Mutation</mark> và xử lý lỗi.
-4. Phân trang với <mark>connection_type</mark> và chống N+1 với <mark>Dataloader</mark>.
-5. <mark>Subscription</mark> realtime qua ActionCable và Redis.
-6. Authentication với token, phân quyền với <mark>ready?</mark> và <mark>authorized?</mark>.
-7. Bảo vệ API: <mark>max_depth</mark>, <mark>max_complexity</mark>, timeout, tắt introspection, rate limit.
-8. Viết test bằng RSpec.
-9. Enum, Interface, Union, Input Object, Scalar và mutation xóa.
-10. Fragment, alias, directive, dump schema và thay đổi schema an toàn.
+4. Validate: format lỗi <mark>field</mark>/<mark>code</mark>/<mark>message</mark> cho FE, kiểm tra params trước khi tới model, custom validate.
+5. Phân trang với <mark>connection_type</mark> và chống N+1 với <mark>Dataloader</mark>.
+6. <mark>Subscription</mark> realtime qua ActionCable và Redis.
+7. Authentication với token, phân quyền với <mark>ready?</mark> và <mark>authorized?</mark>.
+8. Bảo vệ API: <mark>max_depth</mark>, <mark>max_complexity</mark>, timeout, tắt introspection, rate limit.
+9. Viết test bằng RSpec.
+10. Enum, Interface, Union, Input Object, Scalar và mutation xóa.
+11. Fragment, alias, directive, dump schema và thay đổi schema an toàn.

@@ -76,7 +76,15 @@ mutation {
   }
 }
 ```
-Thử bỏ trống email (giả sử model có <mark>validates :email, presence: true</mark>)
+Thử để trống email (giả sử model có <mark>validates :email, presence: true</mark>)
+```graphql
+mutation {
+  createUser(input: { name: "Ronaldo", email: "" }) {
+    user { id name }
+    errors
+  }
+}
+```
 ```json
 {
   "data": {
@@ -153,4 +161,4 @@ Tóm lại có 2 loại lỗi:
 - **Lỗi nghiệp vụ** (validate, sai input): trả về trong field <mark>errors</mark> của mutation để FE hiển thị.
 - **Lỗi hệ thống** (not found, không có quyền...): raise <mark>GraphQL::ExecutionError</mark>, lỗi sẽ nằm trong <mark>errors</mark> ở ngoài cùng của response.
 
-Bài tiếp theo sẽ về phân trang và vấn đề N+1 query trong GraphQL.
+Bài tiếp theo sẽ đi sâu hơn vào validate: trả lỗi sao cho FE dễ dùng, và kiểm tra params trước khi đụng tới model.

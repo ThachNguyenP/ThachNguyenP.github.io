@@ -316,7 +316,7 @@ Phía client vẫn gửi một chuỗi như cũ. Sai định dạng thì lỗi n
 Gem có sẵn một số scalar hay dùng: <mark>GraphQL::Types::ISO8601DateTime</mark>, <mark>ISO8601Date</mark>, <mark>JSON</mark>, <mark>BigInt</mark>. Lưu ý: kiểm tra ở scalar không thay cho validate ở model, vì dữ liệu còn có thể được tạo từ chỗ khác ngoài GraphQL.
 
 #### Mutation xóa
-Bài 3 mới có tạo và sửa. Mutation xóa post, cũng chỉ chủ post mới được xóa (giống <mark>UpdatePost</mark> ở bài 6):
+Bài 3 mới có tạo và sửa. Mutation xóa post, cũng chỉ chủ post mới được xóa (giống <mark>UpdatePost</mark> ở bài 7):
 ```ruby
 # app/graphql/mutations/delete_post.rb
 

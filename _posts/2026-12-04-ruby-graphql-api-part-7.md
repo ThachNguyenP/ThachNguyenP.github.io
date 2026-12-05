@@ -69,7 +69,7 @@ Giới hạn độ sâu chưa đủ. Với **alias**, client có thể gọi cù
 ```
 Câu này chỉ sâu 4 tầng, nhưng chạy 100 lần query <mark>users</mark>.
 
-Để chặn trường hợp này thì dùng **complexity**: gem sẽ tính "chi phí" của câu query trước khi chạy. Mặc định mỗi field tính 1 điểm. Với connection (bài 4), chi phí các field bên trong được nhân với số record mỗi trang (<mark>first</mark>, hoặc <mark>default_max_page_size</mark> nếu client không truyền). Ví dụ:
+Để chặn trường hợp này thì dùng **complexity**: gem sẽ tính "chi phí" của câu query trước khi chạy. Mặc định mỗi field tính 1 điểm. Với connection (bài 5), chi phí các field bên trong được nhân với số record mỗi trang (<mark>first</mark>, hoặc <mark>default_max_page_size</mark> nếu client không truyền). Ví dụ:
 - <mark>users(first: 10) { nodes { name posts { title } } }</mark>: 32 điểm.
 - <mark>users(first: 50) { nodes { posts { title } } }</mark>: 102 điểm.
 
@@ -139,7 +139,7 @@ disable_introspection_entry_points if Rails.env.production?
   ]
 }
 ```
-FE vẫn cần schema để sinh code hoặc kiểm tra type, thì dump schema ra file rồi gửi cho họ (bài 10 sẽ nói).
+FE vẫn cần schema để sinh code hoặc kiểm tra type, thì dump schema ra file rồi gửi cho họ (bài 11 sẽ nói).
 
 Tắt introspection không làm API an toàn hơn về bản chất, nó chỉ làm kẻ xấu khó dò hơn. Kiểm tra quyền ở bài trước mới là thứ bảo vệ dữ liệu.
 
