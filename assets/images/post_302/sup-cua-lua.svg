@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="900" height="470" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="900" height="470" rx="14" fill="#fffaf3"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#3b2a1a">Súp cua: thời gian và mức lửa</text>
+<text x="876" y="40" font-size="16" text-anchor="end" fill="#7a5c3e">Tổng: 1 giờ 20 phút</text>
+<line x1="350.0" y1="82" x2="350.0" y2="400" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="350.0" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">0'</text>
+<line x1="403.8" y1="82" x2="403.8" y2="400" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="403.8" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">10'</text>
+<line x1="457.5" y1="82" x2="457.5" y2="400" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="457.5" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">20'</text>
+<line x1="511.2" y1="82" x2="511.2" y2="400" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="511.2" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">30'</text>
+<line x1="565.0" y1="82" x2="565.0" y2="400" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="565.0" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">40'</text>
+<line x1="618.8" y1="82" x2="618.8" y2="400" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="618.8" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">50'</text>
+<line x1="672.5" y1="82" x2="672.5" y2="400" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="672.5" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">60'</text>
+<line x1="726.2" y1="82" x2="726.2" y2="400" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="726.2" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">70'</text>
+<line x1="780.0" y1="82" x2="780.0" y2="400" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="780.0" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">80'</text>
+<rect x="14" y="96" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="120" font-size="15" fill="#3b2a1a">1. Ninh xương gà lấy nước dùng</text>
+<rect x="350.0" y="104" width="322.5" height="22" rx="5" fill="#4f86e8"/>
+<text x="876" y="120" font-size="14" text-anchor="end" fill="#7a5c3e">1 giờ</text>
+<text x="24" y="158" font-size="15" fill="#3b2a1a">2. Hấp cua, gỡ thịt (hoặc mua thịt cua)</text>
+<rect x="350.0" y="142" width="134.4" height="22" rx="5" fill="#d62828"/>
+<text x="876" y="158" font-size="14" text-anchor="end" fill="#7a5c3e">25 phút</text>
+<rect x="14" y="172" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="196" font-size="15" fill="#3b2a1a">3. Luộc ức gà, xé sợi</text>
+<rect x="350.0" y="180" width="134.4" height="22" rx="5" fill="#ef7d22"/>
+<text x="876" y="196" font-size="14" text-anchor="end" fill="#7a5c3e">25 phút</text>
+<text x="24" y="234" font-size="15" fill="#3b2a1a">4. Ngâm nấm mèo, cắt sợi</text>
+<rect x="484.4" y="218" width="80.6" height="22" rx="5" fill="#a3acb9"/>
+<text x="876" y="234" font-size="14" text-anchor="end" fill="#7a5c3e">15 phút</text>
+<rect x="14" y="248" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="272" font-size="15" fill="#3b2a1a">5. Phi hành tỏi, xào thịt cua</text>
+<rect x="672.5" y="256" width="26.9" height="22" rx="5" fill="#ef7d22"/>
+<text x="876" y="272" font-size="14" text-anchor="end" fill="#7a5c3e">5 phút</text>
+<text x="24" y="310" font-size="15" fill="#3b2a1a">6. Cho nước dùng, gà, nấm, bắp</text>
+<rect x="699.4" y="294" width="53.8" height="22" rx="5" fill="#ef7d22"/>
+<text x="876" y="310" font-size="14" text-anchor="end" fill="#7a5c3e">10 phút</text>
+<rect x="14" y="324" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="348" font-size="15" fill="#3b2a1a">7. Tạo sệt bằng bột năng (khuấy đều)</text>
+<rect x="753.1" y="332" width="16.1" height="22" rx="5" fill="#e9b62f"/>
+<text x="876" y="348" font-size="14" text-anchor="end" fill="#7a5c3e">3 phút</text>
+<text x="24" y="386" font-size="15" fill="#3b2a1a">8. Rưới trứng, khuấy thành vân</text>
+<rect x="769.2" y="370" width="10.8" height="22" rx="5" fill="#e9b62f"/>
+<text x="876" y="386" font-size="14" text-anchor="end" fill="#7a5c3e">2 phút</text>
+<rect x="24" y="421" width="18" height="14" rx="3" fill="#d62828"/>
+<text x="49" y="433" font-size="14" fill="#3b2a1a">Lửa lớn</text>
+<rect x="120" y="421" width="18" height="14" rx="3" fill="#ef7d22"/>
+<text x="145" y="433" font-size="14" fill="#3b2a1a">Lửa vừa</text>
+<rect x="216" y="421" width="18" height="14" rx="3" fill="#e9b62f"/>
+<text x="241" y="433" font-size="14" fill="#3b2a1a">Lửa nhỏ</text>
+<rect x="312" y="421" width="18" height="14" rx="3" fill="#4f86e8"/>
+<text x="337" y="433" font-size="14" fill="#3b2a1a">Liu riu</text>
+<rect x="408" y="421" width="18" height="14" rx="3" fill="#a3acb9"/>
+<text x="433" y="433" font-size="14" fill="#3b2a1a">Không dùng lửa</text>
+</svg>

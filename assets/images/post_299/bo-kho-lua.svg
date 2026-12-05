@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 356" width="900" height="356" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="900" height="356" rx="14" fill="#fffaf3"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#3b2a1a">Bò kho: thời gian và mức lửa</text>
+<text x="876" y="40" font-size="16" text-anchor="end" fill="#7a5c3e">Tổng: 2 giờ 50 phút</text>
+<line x1="350.0" y1="82" x2="350.0" y2="286" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="350.0" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">0'</text>
+<line x1="425.9" y1="82" x2="425.9" y2="286" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="425.9" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">30'</text>
+<line x1="501.8" y1="82" x2="501.8" y2="286" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="501.8" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">1h</text>
+<line x1="577.6" y1="82" x2="577.6" y2="286" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="577.6" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">1h30</text>
+<line x1="653.5" y1="82" x2="653.5" y2="286" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="653.5" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">2h</text>
+<line x1="729.4" y1="82" x2="729.4" y2="286" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="729.4" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">2h30</text>
+<rect x="14" y="96" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="120" font-size="15" fill="#3b2a1a">1. Ướp bò với gia vị bò kho, sả, tỏi</text>
+<rect x="350.0" y="104" width="151.8" height="22" rx="5" fill="#a3acb9"/>
+<text x="876" y="120" font-size="14" text-anchor="end" fill="#7a5c3e">1 giờ</text>
+<text x="24" y="158" font-size="15" fill="#3b2a1a">2. Phi sả tỏi, xào săn bò</text>
+<rect x="501.8" y="142" width="37.9" height="22" rx="5" fill="#d62828"/>
+<text x="876" y="158" font-size="14" text-anchor="end" fill="#7a5c3e">15 phút</text>
+<rect x="14" y="172" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="196" font-size="15" fill="#3b2a1a">3. Đổ nước dừa, hầm (hớt bọt)</text>
+<rect x="539.7" y="180" width="227.6" height="22" rx="5" fill="#4f86e8"/>
+<text x="876" y="196" font-size="14" text-anchor="end" fill="#7a5c3e">1 giờ 30 phút</text>
+<text x="24" y="234" font-size="15" fill="#3b2a1a">4. Cho cà rốt</text>
+<rect x="716.8" y="218" width="50.6" height="22" rx="5" fill="#4f86e8"/>
+<text x="876" y="234" font-size="14" text-anchor="end" fill="#7a5c3e">20 phút</text>
+<rect x="14" y="248" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="272" font-size="15" fill="#3b2a1a">5. Nêm lại, cho dầu điều, rau quế</text>
+<rect x="767.4" y="256" width="12.6" height="22" rx="5" fill="#e9b62f"/>
+<text x="876" y="272" font-size="14" text-anchor="end" fill="#7a5c3e">5 phút</text>
+<rect x="24" y="307" width="18" height="14" rx="3" fill="#d62828"/>
+<text x="49" y="319" font-size="14" fill="#3b2a1a">Lửa lớn</text>
+<rect x="120" y="307" width="18" height="14" rx="3" fill="#ef7d22"/>
+<text x="145" y="319" font-size="14" fill="#3b2a1a">Lửa vừa</text>
+<rect x="216" y="307" width="18" height="14" rx="3" fill="#e9b62f"/>
+<text x="241" y="319" font-size="14" fill="#3b2a1a">Lửa nhỏ</text>
+<rect x="312" y="307" width="18" height="14" rx="3" fill="#4f86e8"/>
+<text x="337" y="319" font-size="14" fill="#3b2a1a">Liu riu</text>
+<rect x="408" y="307" width="18" height="14" rx="3" fill="#a3acb9"/>
+<text x="433" y="319" font-size="14" fill="#3b2a1a">Không dùng lửa</text>
+</svg>

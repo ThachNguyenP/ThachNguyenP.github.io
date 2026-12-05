@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 532" width="900" height="532" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="900" height="532" rx="14" fill="#fffaf3"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#3b2a1a">Phở bò: thời gian và mức lửa</text>
+<text x="876" y="40" font-size="16" text-anchor="end" fill="#7a5c3e">Tổng: 5 giờ 55 phút</text>
+<line x1="350.0" y1="82" x2="350.0" y2="438" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="350.0" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">0'</text>
+<line x1="422.7" y1="82" x2="422.7" y2="438" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="422.7" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">1h</text>
+<line x1="495.4" y1="82" x2="495.4" y2="438" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="495.4" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">2h</text>
+<line x1="568.0" y1="82" x2="568.0" y2="438" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="568.0" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">3h</text>
+<line x1="640.7" y1="82" x2="640.7" y2="438" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="640.7" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">4h</text>
+<line x1="713.4" y1="82" x2="713.4" y2="438" stroke="#ead9c4" stroke-dasharray="3 4"/>
+<text x="713.4" y="76" font-size="12" text-anchor="middle" fill="#9a7b5c">5h</text>
+<rect x="14" y="96" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="120" font-size="15" fill="#3b2a1a">1. Chần xương, rửa sạch</text>
+<rect x="350.0" y="104" width="18.2" height="22" rx="5" fill="#d62828"/>
+<text x="876" y="120" font-size="14" text-anchor="end" fill="#7a5c3e">15 phút</text>
+<text x="24" y="158" font-size="15" fill="#3b2a1a">2. Nướng gừng, hành tây, hành tím</text>
+<rect x="350.0" y="142" width="14.5" height="22" rx="5" fill="#ef7d22"/>
+<text x="876" y="158" font-size="14" text-anchor="end" fill="#7a5c3e">12 phút</text>
+<rect x="14" y="172" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="196" font-size="15" fill="#3b2a1a">3. Rang hồi, quế, thảo quả, đinh hương</text>
+<rect x="364.5" y="180" width="6.1" height="22" rx="5" fill="#e9b62f"/>
+<text x="876" y="196" font-size="14" text-anchor="end" fill="#7a5c3e">5 phút</text>
+<text x="24" y="234" font-size="15" fill="#3b2a1a">4. Đổ nước mới, đun sôi lại</text>
+<rect x="368.2" y="218" width="24.2" height="22" rx="5" fill="#d62828"/>
+<text x="876" y="234" font-size="14" text-anchor="end" fill="#7a5c3e">20 phút</text>
+<rect x="14" y="248" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="272" font-size="15" fill="#3b2a1a">5. Hầm xương (hớt bọt 30 phút đầu)</text>
+<rect x="392.4" y="256" width="363.4" height="22" rx="5" fill="#4f86e8"/>
+<text x="876" y="272" font-size="14" text-anchor="end" fill="#7a5c3e">5 giờ</text>
+<text x="24" y="310" font-size="15" fill="#3b2a1a">6. Hầm bắp bò, vớt ra ngâm nước lạnh</text>
+<rect x="392.4" y="294" width="109.0" height="22" rx="5" fill="#4f86e8"/>
+<text x="876" y="310" font-size="14" text-anchor="end" fill="#7a5c3e">1 giờ 30 phút</text>
+<rect x="14" y="324" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="348" font-size="15" fill="#3b2a1a">7. Thả túi gia vị</text>
+<rect x="683.1" y="332" width="72.7" height="22" rx="5" fill="#4f86e8"/>
+<text x="876" y="348" font-size="14" text-anchor="end" fill="#7a5c3e">1 giờ</text>
+<text x="24" y="386" font-size="15" fill="#3b2a1a">8. Nêm nước mắm, đường phèn, muối</text>
+<rect x="755.8" y="370" width="12.1" height="22" rx="5" fill="#e9b62f"/>
+<text x="876" y="386" font-size="14" text-anchor="end" fill="#7a5c3e">10 phút</text>
+<rect x="14" y="400" width="872" height="38" fill="#f7ecdd" opacity=".55"/>
+<text x="24" y="424" font-size="15" fill="#3b2a1a">9. Trụng bánh phở, chần thịt tái</text>
+<rect x="767.9" y="408" width="12.1" height="22" rx="5" fill="#d62828"/>
+<text x="876" y="424" font-size="14" text-anchor="end" fill="#7a5c3e">10 phút</text>
+<rect x="24" y="459" width="18" height="14" rx="3" fill="#d62828"/>
+<text x="49" y="471" font-size="14" fill="#3b2a1a">Lửa lớn</text>
+<rect x="120" y="459" width="18" height="14" rx="3" fill="#ef7d22"/>
+<text x="145" y="471" font-size="14" fill="#3b2a1a">Lửa vừa</text>
+<rect x="216" y="459" width="18" height="14" rx="3" fill="#e9b62f"/>
+<text x="241" y="471" font-size="14" fill="#3b2a1a">Lửa nhỏ</text>
+<rect x="312" y="459" width="18" height="14" rx="3" fill="#4f86e8"/>
+<text x="337" y="471" font-size="14" fill="#3b2a1a">Liu riu</text>
+<rect x="408" y="459" width="18" height="14" rx="3" fill="#a3acb9"/>
+<text x="433" y="471" font-size="14" fill="#3b2a1a">Không dùng lửa</text>
+<text x="24" y="500" font-size="13" fill="#7a5c3e">Các thanh chồng lên nhau là việc làm song song.</text>
+</svg>
