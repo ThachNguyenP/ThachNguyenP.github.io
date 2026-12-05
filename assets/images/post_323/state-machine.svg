@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="960" height="380" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Vòng đời đơn hàng</text>
+<path d="M230,139.0 L310,139.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M480,139.0 L560,139.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M710,139.0 L790,139.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M145.0,158 L145.0,299.0 L310,299.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M395.0,158 L395.0,280" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="63" y="124" width="170" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="60" y="120" width="170" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M60.8,158 V128 a7.2,7.2 0 0 1 7.2,-7.2 H222 a7.2,7.2 0 0 1 7.2,7.2 V158 Z" fill="#fde3c4"/>
+<text x="145.0" y="145" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Chờ thanh toán</text>
+<rect x="313" y="124" width="170" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="310" y="120" width="170" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M310.8,158 V128 a7.2,7.2 0 0 1 7.2,-7.2 H472 a7.2,7.2 0 0 1 7.2,7.2 V158 Z" fill="#fde3c4"/>
+<text x="395.0" y="145" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Đã thanh toán</text>
+<rect x="563" y="124" width="150" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="560" y="120" width="150" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M560.8,158 V128 a7.2,7.2 0 0 1 7.2,-7.2 H702 a7.2,7.2 0 0 1 7.2,7.2 V158 Z" fill="#fde3c4"/>
+<text x="635.0" y="145" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Đang giao</text>
+<rect x="793" y="124" width="140" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="790" y="120" width="140" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M790.8,158 V128 a7.2,7.2 0 0 1 7.2,-7.2 H922 a7.2,7.2 0 0 1 7.2,7.2 V158 Z" fill="#e5f4e3"/>
+<text x="860.0" y="145" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Đã giao</text>
+<rect x="313" y="284" width="170" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="310" y="280" width="170" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M310.8,318 V288 a7.2,7.2 0 0 1 7.2,-7.2 H472 a7.2,7.2 0 0 1 7.2,7.2 V318 Z" fill="#f3e6f7"/>
+<text x="395.0" y="305" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Đã hủy</text>
+<circle cx="26" cy="139" r="9" fill="#22304a"/>
+<path d="M35,139 H58" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="560" y="300" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#22304a" text-anchor="start" font-weight="700">Mọi hành động khác:</text>
+<text x="560" y="322" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start" font-style="italic">raise InvalidTransition</text>
+<text x="252" y="131" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">pay</text>
+<text x="502" y="131" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">ship</text>
+<text x="722" y="131" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">deliver</text>
+<text x="156" y="250" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">cancel</text>
+<text x="403" y="225" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">cancel (hoàn tiền)</text>
+</svg>

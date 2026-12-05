@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 460" width="1000" height="460">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1000" height="460" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Strategy</text>
+<path d="M246,124.2 L333.0,124.2 L333.0,124.0 L420,124.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-start="url(#odia)"/>
+<path d="M135.0,300 L135.0,234.0 L527.0,234.0 L527.0,168" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M365.0,300 L365.0,234.0 L527.0,234.0 L527.0,168" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M595.0,300 L595.0,234.0 L527.0,234.0 L527.0,168" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M835.0,300 L835.0,234.0 L527.0,234.0 L527.0,168" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<rect x="43" y="84" width="206" height="138" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="80" width="206" height="138" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,118 V88 a7.2,7.2 0 0 1 7.2,-7.2 H238 a7.2,7.2 0 0 1 7.2,7.2 V118 Z" fill="#e3ecfa"/>
+<text x="143.0" y="105" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Checkout</text>
+<line x1="40" y1="118" x2="246" y2="118" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="140" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @shipping</text>
+<line x1="48" y1="148" x2="238" y2="148" stroke="#c3c8d2" stroke-width="1"/>
+<text x="54" y="168" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ shipping=(strategy)</text>
+<text x="54" y="188" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ shipping_fee()</text>
+<text x="54" y="208" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ total()</text>
+<rect x="423" y="84" width="214" height="88" rx="8" fill="#000" opacity=".06"/>
+<rect x="420" y="80" width="214" height="88" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M420.8,136 V88 a7.2,7.2 0 0 1 7.2,-7.2 H626 a7.2,7.2 0 0 1 7.2,7.2 V136 Z" fill="#e5f4e3"/>
+<text x="527.0" y="99" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«interface»</text>
+<text x="527.0" y="123" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ShippingStrategy</text>
+<line x1="420" y1="136" x2="634" y2="136" stroke="#22304a" stroke-width="1.2"/>
+<text x="434" y="158" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ call(order): Integer</text>
+<rect x="43" y="304" width="190" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="300" width="190" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,338 V308 a7.2,7.2 0 0 1 7.2,-7.2 H222 a7.2,7.2 0 0 1 7.2,7.2 V338 Z" fill="#fde3c4"/>
+<text x="135.0" y="325" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">StandardShipping</text>
+<line x1="40" y1="338" x2="230" y2="338" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="360" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ call(order)</text>
+<rect x="273" y="304" width="190" height="98" rx="8" fill="#000" opacity=".06"/>
+<rect x="270" y="300" width="190" height="98" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M270.8,338 V308 a7.2,7.2 0 0 1 7.2,-7.2 H452 a7.2,7.2 0 0 1 7.2,7.2 V338 Z" fill="#fde3c4"/>
+<text x="365.0" y="325" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ExpressShipping</text>
+<line x1="270" y1="338" x2="460" y2="338" stroke="#22304a" stroke-width="1.2"/>
+<text x="284" y="360" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @base</text>
+<line x1="278" y1="368" x2="452" y2="368" stroke="#c3c8d2" stroke-width="1"/>
+<text x="284" y="388" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ call(order)</text>
+<rect x="503" y="304" width="190" height="118" rx="8" fill="#000" opacity=".06"/>
+<rect x="500" y="300" width="190" height="118" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M500.8,338 V308 a7.2,7.2 0 0 1 7.2,-7.2 H682 a7.2,7.2 0 0 1 7.2,7.2 V338 Z" fill="#fde3c4"/>
+<text x="595.0" y="325" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">FreeShippingOver</text>
+<line x1="500" y1="338" x2="690" y2="338" stroke="#22304a" stroke-width="1.2"/>
+<text x="514" y="360" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @threshold</text>
+<text x="514" y="380" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @otherwise</text>
+<line x1="508" y1="388" x2="682" y2="388" stroke="#c3c8d2" stroke-width="1"/>
+<text x="514" y="408" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ call(order)</text>
+<rect x="743" y="304" width="190" height="88" rx="8" fill="#000" opacity=".06"/>
+<rect x="740" y="300" width="190" height="88" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M740.8,356 V308 a7.2,7.2 0 0 1 7.2,-7.2 H922 a7.2,7.2 0 0 1 7.2,7.2 V356 Z" fill="#eef0f3"/>
+<text x="835.0" y="319" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«có sẵn trong Ruby»</text>
+<text x="835.0" y="343" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Proc / lambda</text>
+<line x1="740" y1="356" x2="930" y2="356" stroke="#22304a" stroke-width="1.2"/>
+<text x="754" y="378" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ call(*args)</text>
+<path d="M680,90 h194 l14,14 v61 h-208 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M874,90 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="692" y="114" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >checkout.shipping =</text>
+<text x="692" y="133" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  ExpressShipping.new</text>
+<text x="692" y="152" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >checkout.total</text>
+<text x="290" y="116" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">@shipping</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 470" width="1100" height="470">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1100" height="470" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">State</text>
+<path d="M115.0,330 L115.0,279.0 L631.5,279.0 L631.5,228" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M330.0,330 L330.0,279.0 L631.5,279.0 L631.5,228" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M545.0,330 L545.0,279.0 L631.5,279.0 L631.5,228" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M760.0,330 L760.0,279.0 L631.5,279.0 L631.5,228" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M975.0,330 L975.0,279.0 L631.5,279.0 L631.5,228" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M330,139.0 L425.0,139.0 L425.0,139.0 L520,139.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-start="url(#odia)"/>
+<rect x="43" y="84" width="290" height="118" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="80" width="290" height="118" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,118 V88 a7.2,7.2 0 0 1 7.2,-7.2 H322 a7.2,7.2 0 0 1 7.2,7.2 V118 Z" fill="#e3ecfa"/>
+<text x="185.0" y="105" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Order</text>
+<line x1="40" y1="118" x2="330" y2="118" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="140" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @state: OrderState</text>
+<line x1="48" y1="148" x2="322" y2="148" stroke="#c3c8d2" stroke-width="1"/>
+<text x="54" y="168" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ pay / ship / deliver / cancel</text>
+<text x="54" y="188" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ transition_to(state)</text>
+<rect x="523" y="74" width="223" height="158" rx="8" fill="#000" opacity=".06"/>
+<rect x="520" y="70" width="223" height="158" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M520.8,108 V78 a7.2,7.2 0 0 1 7.2,-7.2 H735 a7.2,7.2 0 0 1 7.2,7.2 V108 Z" fill="#fde3c4"/>
+<text x="631.5" y="95" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle" font-style="italic">OrderState</text>
+<line x1="520" y1="108" x2="743" y2="108" stroke="#22304a" stroke-width="1.2"/>
+<text x="534" y="130" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ pay(order)</text>
+<text x="534" y="150" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ ship(order)</text>
+<text x="534" y="170" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ deliver(order)</text>
+<text x="534" y="190" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ cancel(order)</text>
+<line x1="528" y1="198" x2="735" y2="198" stroke="#c3c8d2" stroke-width="1"/>
+<text x="534" y="218" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- reject(order, action)</text>
+<rect x="23" y="334" width="190" height="90" rx="8" fill="#000" opacity=".06"/>
+<rect x="20" y="330" width="190" height="90" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M20.8,368 V338 a7.2,7.2 0 0 1 7.2,-7.2 H202 a7.2,7.2 0 0 1 7.2,7.2 V368 Z" fill="#fde3c4"/>
+<text x="115.0" y="355" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">PendingState</text>
+<line x1="20" y1="368" x2="210" y2="368" stroke="#22304a" stroke-width="1.2"/>
+<text x="34" y="390" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ pay</text>
+<text x="34" y="410" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ cancel</text>
+<rect x="238" y="334" width="190" height="90" rx="8" fill="#000" opacity=".06"/>
+<rect x="235" y="330" width="190" height="90" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M235.8,368 V338 a7.2,7.2 0 0 1 7.2,-7.2 H417 a7.2,7.2 0 0 1 7.2,7.2 V368 Z" fill="#fde3c4"/>
+<text x="330.0" y="355" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">PaidState</text>
+<line x1="235" y1="368" x2="425" y2="368" stroke="#22304a" stroke-width="1.2"/>
+<text x="249" y="390" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ ship</text>
+<text x="249" y="410" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ cancel</text>
+<rect x="453" y="334" width="190" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="450" y="330" width="190" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M450.8,368 V338 a7.2,7.2 0 0 1 7.2,-7.2 H632 a7.2,7.2 0 0 1 7.2,7.2 V368 Z" fill="#fde3c4"/>
+<text x="545.0" y="355" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ShippedState</text>
+<line x1="450" y1="368" x2="640" y2="368" stroke="#22304a" stroke-width="1.2"/>
+<text x="464" y="390" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ deliver</text>
+<rect x="668" y="334" width="190" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="665" y="330" width="190" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M665.8,368 V338 a7.2,7.2 0 0 1 7.2,-7.2 H847 a7.2,7.2 0 0 1 7.2,7.2 V368 Z" fill="#fde3c4"/>
+<text x="760.0" y="355" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">DeliveredState</text>
+<rect x="883" y="334" width="190" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="880" y="330" width="190" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M880.8,368 V338 a7.2,7.2 0 0 1 7.2,-7.2 H1062 a7.2,7.2 0 0 1 7.2,7.2 V368 Z" fill="#fde3c4"/>
+<text x="975.0" y="355" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">CancelledState</text>
+<path d="M790,90 h211 l14,14 v42 h-225 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M1001,90 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="802" y="114" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >mặc định mọi hành động:</text>
+<text x="802" y="133" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >raise InvalidTransition</text>
+<line x1="790" y1="118" x2="743" y2="118" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="400" y="133" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">@state</text>
+</svg>

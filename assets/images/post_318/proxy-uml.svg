@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="960" height="460" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Proxy</text>
+<path d="M210,115.0 L380,115.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M260.0,290 L260.0,234.0 L440.0,234.0 L440.0,178" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M660.0,280 L660.0,229.0 L520.0,229.0 L520.0,178" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M560,349.0 L460.0,349.0 L460.0,349.0 L360,349.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="43" y="84" width="170" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="80" width="170" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,118 V88 a7.2,7.2 0 0 1 7.2,-7.2 H202 a7.2,7.2 0 0 1 7.2,7.2 V118 Z" fill="#e3ecfa"/>
+<text x="125.0" y="105" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ReportsPage</text>
+<line x1="40" y1="118" x2="210" y2="118" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="140" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ render</text>
+<rect x="383" y="74" width="200" height="108" rx="8" fill="#000" opacity=".06"/>
+<rect x="380" y="70" width="200" height="108" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M380.8,126 V78 a7.2,7.2 0 0 1 7.2,-7.2 H572 a7.2,7.2 0 0 1 7.2,7.2 V126 Z" fill="#e5f4e3"/>
+<text x="480.0" y="89" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«interface»</text>
+<text x="480.0" y="113" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Report</text>
+<line x1="380" y1="126" x2="580" y2="126" stroke="#22304a" stroke-width="1.2"/>
+<text x="394" y="148" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ month</text>
+<text x="394" y="168" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ total</text>
+<rect x="163" y="294" width="200" height="110" rx="8" fill="#000" opacity=".06"/>
+<rect x="160" y="290" width="200" height="110" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M160.8,328 V298 a7.2,7.2 0 0 1 7.2,-7.2 H352 a7.2,7.2 0 0 1 7.2,7.2 V328 Z" fill="#eef0f3"/>
+<text x="260.0" y="315" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">SalesReport</text>
+<line x1="160" y1="328" x2="360" y2="328" stroke="#22304a" stroke-width="1.2"/>
+<text x="174" y="350" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ month</text>
+<text x="174" y="370" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ total</text>
+<text x="174" y="390" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >(tạo rất chậm)</text>
+<rect x="563" y="284" width="200" height="138" rx="8" fill="#000" opacity=".06"/>
+<rect x="560" y="280" width="200" height="138" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M560.8,318 V288 a7.2,7.2 0 0 1 7.2,-7.2 H752 a7.2,7.2 0 0 1 7.2,7.2 V318 Z" fill="#fde3c4"/>
+<text x="660.0" y="305" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">LazySalesReport</text>
+<line x1="560" y1="318" x2="760" y2="318" stroke="#22304a" stroke-width="1.2"/>
+<text x="574" y="340" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @month</text>
+<text x="574" y="360" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @real</text>
+<line x1="568" y1="368" x2="752" y2="368" stroke="#c3c8d2" stroke-width="1"/>
+<text x="574" y="388" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ month</text>
+<text x="574" y="408" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ total</text>
+<path d="M610,72 h312 l14,14 v80 h-326 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M922,72 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="622" y="96" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >def total</text>
+<text x="622" y="115" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  @real ||= SalesReport.new(@month)</text>
+<text x="622" y="134" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  @real.total</text>
+<text x="622" y="153" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >end</text>
+<line x1="773" y1="166" x2="760" y2="280" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="410" y="340" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">tạo khi cần</text>
+</svg>

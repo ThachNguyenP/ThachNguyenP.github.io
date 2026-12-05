@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="960" height="480" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Template Method</text>
+<path d="M240,140.0 L340,140.0" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M300.0,320 L300.0,264.0 L455.5,264.0 L455.5,208" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M580.0,320 L580.0,264.0 L455.5,264.0 L455.5,208" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<rect x="33" y="109" width="210" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="30" y="105" width="210" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M30.8,143 V113 a7.2,7.2 0 0 1 7.2,-7.2 H232 a7.2,7.2 0 0 1 7.2,7.2 V143 Z" fill="#e3ecfa"/>
+<text x="135.0" y="130" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ReportsController</text>
+<line x1="30" y1="143" x2="240" y2="143" stroke="#22304a" stroke-width="1.2"/>
+<text x="44" y="165" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ export</text>
+<rect x="343" y="74" width="231" height="138" rx="8" fill="#000" opacity=".06"/>
+<rect x="340" y="70" width="231" height="138" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M340.8,108 V78 a7.2,7.2 0 0 1 7.2,-7.2 H563 a7.2,7.2 0 0 1 7.2,7.2 V108 Z" fill="#fde3c4"/>
+<text x="455.5" y="95" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle" font-style="italic">ReportExporter</text>
+<line x1="340" y1="108" x2="571" y2="108" stroke="#22304a" stroke-width="1.2"/>
+<text x="354" y="130" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ export(title, rows)</text>
+<line x1="348" y1="138" x2="563" y2="138" stroke="#c3c8d2" stroke-width="1"/>
+<text x="354" y="158" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- header(title, columns)</text>
+<text x="354" y="178" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- format_row(values)</text>
+<text x="354" y="198" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- footer(rows)  # hook</text>
+<rect x="203" y="324" width="200" height="90" rx="8" fill="#000" opacity=".06"/>
+<rect x="200" y="320" width="200" height="90" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M200.8,358 V328 a7.2,7.2 0 0 1 7.2,-7.2 H392 a7.2,7.2 0 0 1 7.2,7.2 V358 Z" fill="#fde3c4"/>
+<text x="300.0" y="345" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">CsvExporter</text>
+<line x1="200" y1="358" x2="400" y2="358" stroke="#22304a" stroke-width="1.2"/>
+<text x="214" y="380" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- header(...)</text>
+<text x="214" y="400" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- format_row(...)</text>
+<rect x="483" y="324" width="200" height="110" rx="8" fill="#000" opacity=".06"/>
+<rect x="480" y="320" width="200" height="110" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M480.8,358 V328 a7.2,7.2 0 0 1 7.2,-7.2 H672 a7.2,7.2 0 0 1 7.2,7.2 V358 Z" fill="#fde3c4"/>
+<text x="580.0" y="345" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">MarkdownExporter</text>
+<line x1="480" y1="358" x2="680" y2="358" stroke="#22304a" stroke-width="1.2"/>
+<text x="494" y="380" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- header(...)</text>
+<text x="494" y="400" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- format_row(...)</text>
+<text x="494" y="420" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- footer(...)</text>
+<path d="M650,60 h253 l14,14 v118 h-267 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M903,60 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="662" y="84" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >def export(title, rows)</text>
+<text x="662" y="103" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  lines = [header(...)]</text>
+<text x="662" y="122" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  rows.each { |r|</text>
+<text x="662" y="141" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >    lines &lt;&lt; format_row(r) }</text>
+<text x="662" y="160" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  lines &lt;&lt; footer(rows)</text>
+<text x="662" y="179" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >end</text>
+<line x1="650" y1="126" x2="571" y2="126" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="30" y="465" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start" font-style="italic">header, format_row: bước trừu tượng, class con bắt buộc viết.  footer: hook, có sẵn mặc định.</text>
+<text x="262" y="132" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">export</text>
+</svg>

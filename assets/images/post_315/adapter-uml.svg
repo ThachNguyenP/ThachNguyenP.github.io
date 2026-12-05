@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1000" height="560" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Adapter</text>
+<path d="M210,115.0 L295.0,115.0 L295.0,114.9 L380,114.9" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M284.0,260 L284.0,209.0 L454.4,209.0 L454.4,158" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M684.0,260 L684.0,209.0 L553.6,209.0 L553.6,158" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M284.0,358 L284.0,420" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M684.0,358 L684.0,420" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="43" y="84" width="170" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="80" width="170" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,118 V88 a7.2,7.2 0 0 1 7.2,-7.2 H202 a7.2,7.2 0 0 1 7.2,7.2 V118 Z" fill="#e3ecfa"/>
+<text x="125.0" y="105" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Checkout</text>
+<line x1="40" y1="118" x2="210" y2="118" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="140" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ pay(order)</text>
+<rect x="383" y="74" width="248" height="88" rx="8" fill="#000" opacity=".06"/>
+<rect x="380" y="70" width="248" height="88" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M380.8,126 V78 a7.2,7.2 0 0 1 7.2,-7.2 H620 a7.2,7.2 0 0 1 7.2,7.2 V126 Z" fill="#e5f4e3"/>
+<text x="504.0" y="89" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«interface»</text>
+<text x="504.0" y="113" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">PaymentGateway</text>
+<line x1="380" y1="126" x2="628" y2="126" stroke="#22304a" stroke-width="1.2"/>
+<text x="394" y="148" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ charge(amount, order_id)</text>
+<rect x="163" y="264" width="248" height="98" rx="8" fill="#000" opacity=".06"/>
+<rect x="160" y="260" width="248" height="98" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M160.8,298 V268 a7.2,7.2 0 0 1 7.2,-7.2 H400 a7.2,7.2 0 0 1 7.2,7.2 V298 Z" fill="#fde3c4"/>
+<text x="284.0" y="285" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ZenPayAdapter</text>
+<line x1="160" y1="298" x2="408" y2="298" stroke="#22304a" stroke-width="1.2"/>
+<text x="174" y="320" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @client</text>
+<line x1="168" y1="328" x2="400" y2="328" stroke="#c3c8d2" stroke-width="1"/>
+<text x="174" y="348" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ charge(amount, order_id)</text>
+<rect x="563" y="264" width="248" height="98" rx="8" fill="#000" opacity=".06"/>
+<rect x="560" y="260" width="248" height="98" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M560.8,298 V268 a7.2,7.2 0 0 1 7.2,-7.2 H800 a7.2,7.2 0 0 1 7.2,7.2 V298 Z" fill="#fde3c4"/>
+<text x="684.0" y="285" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">OldBankAdapter</text>
+<line x1="560" y1="298" x2="808" y2="298" stroke="#22304a" stroke-width="1.2"/>
+<text x="574" y="320" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @gateway</text>
+<line x1="568" y1="328" x2="800" y2="328" stroke="#c3c8d2" stroke-width="1"/>
+<text x="574" y="348" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ charge(amount, order_id)</text>
+<rect x="143" y="424" width="290" height="108" rx="8" fill="#000" opacity=".06"/>
+<rect x="140" y="420" width="290" height="108" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M140.8,476 V428 a7.2,7.2 0 0 1 7.2,-7.2 H422 a7.2,7.2 0 0 1 7.2,7.2 V476 Z" fill="#eef0f3"/>
+<text x="285.0" y="439" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«SDK bên thứ ba»</text>
+<text x="285.0" y="463" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ZenPayClient</text>
+<line x1="140" y1="476" x2="430" y2="476" stroke="#22304a" stroke-width="1.2"/>
+<text x="154" y="498" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ create_payment(partner_code:,</text>
+<text x="154" y="518" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >    amount:, order_info:)</text>
+<rect x="548" y="424" width="274" height="88" rx="8" fill="#000" opacity=".06"/>
+<rect x="545" y="420" width="274" height="88" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M545.8,476 V428 a7.2,7.2 0 0 1 7.2,-7.2 H811 a7.2,7.2 0 0 1 7.2,7.2 V476 Z" fill="#eef0f3"/>
+<text x="682.0" y="439" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«SDK bên thứ ba»</text>
+<text x="682.0" y="463" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">OldBankGateway</text>
+<line x1="545" y1="476" x2="819" y2="476" stroke="#22304a" stroke-width="1.2"/>
+<text x="559" y="498" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ pay(amount_x100, reference)</text>
+<path d="M690,80 h219 l14,14 v80 h-233 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M909,80 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="702" y="104" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >code, ref = @gateway</text>
+<text x="702" y="123" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  .pay(amount * 100, id)</text>
+<text x="702" y="142" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  .split(&quot;|&quot;)</text>
+<text x="702" y="161" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >PaymentResult.new(...)</text>
+<line x1="806" y1="174" x2="806" y2="260" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="250" y="108" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">charge(...)</text>
+<text x="294" y="395" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">chuyển lời gọi</text>
+<text x="694" y="395" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">chuyển lời gọi</text>
+</svg>

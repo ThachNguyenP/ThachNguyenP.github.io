@@ -72,3 +72,6 @@ aws-services:
 mon-viet:
   title: "Nấu món Việt tại nhà"
   description: "14 món Việt nấu tại nhà: phở, mì Quảng, bún bò Huế, bò kho, bánh canh cá bã trầu, bánh mì, súp cua, canh chua mực, canh bí đao nấu tôm, cá kho tộ, thịt kho tàu, gà chiên nước mắm, bánh xèo, cháo lòng. Kèm nơi mua nguyên liệu, cách thay thế, thời gian, mức lửa và cách nêm gia vị."
+design-patterns:
+  title: "Design Pattern với Ruby"
+  description: "13 design pattern hay dùng nhất trong code Ruby và Rails: Singleton, Factory Method, Builder, Adapter, Decorator, Facade, Proxy, Composite, Strategy, Observer, Command, State, Template Method. Mỗi bài bắt đầu từ một đoạn code có vấn đề, có sơ đồ class, code Ruby chạy được và chỉ ra pattern đó nằm ở đâu trong Ruby và Rails."

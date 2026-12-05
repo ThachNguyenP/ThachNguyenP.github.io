@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 330" width="980" height="330">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="980" height="330" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Singleton</text>
+<path d="M230,115.0 L295.0,115.0 L295.0,115.3 L360,115.3" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M230,245.0 L295.0,245.0 L295.0,219.6 L360,219.6" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M625,118.4 L665,118.4 L665,156.4 L625,156.4" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="43" y="84" width="190" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="80" width="190" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,118 V88 a7.2,7.2 0 0 1 7.2,-7.2 H222 a7.2,7.2 0 0 1 7.2,7.2 V118 Z" fill="#e3ecfa"/>
+<text x="135.0" y="105" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">OrdersController</text>
+<line x1="40" y1="118" x2="230" y2="118" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="140" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ show</text>
+<rect x="43" y="214" width="190" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="210" width="190" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,248 V218 a7.2,7.2 0 0 1 7.2,-7.2 H222 a7.2,7.2 0 0 1 7.2,7.2 V248 Z" fill="#e3ecfa"/>
+<text x="135.0" y="235" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ReceiptMailer</text>
+<line x1="40" y1="248" x2="230" y2="248" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="270" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ deliver</text>
+<rect x="363" y="94" width="265" height="158" rx="8" fill="#000" opacity=".06"/>
+<rect x="360" y="90" width="265" height="158" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M360.8,128 V98 a7.2,7.2 0 0 1 7.2,-7.2 H617 a7.2,7.2 0 0 1 7.2,7.2 V128 Z" fill="#fde3c4"/>
+<text x="492.5" y="115" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">AppConfig</text>
+<line x1="360" y1="128" x2="625" y2="128" stroke="#22304a" stroke-width="1.2"/>
+<text x="374" y="150" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @instance: AppConfig</text>
+<line x1="368" y1="158" x2="617" y2="158" stroke="#c3c8d2" stroke-width="1"/>
+<text x="374" y="178" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ self.instance(): AppConfig</text>
+<text x="374" y="198" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- self.new()</text>
+<text x="374" y="218" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ [](key)</text>
+<text x="374" y="238" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ []=(key, value)</text>
+<text x="675" y="142" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">giữ chính nó</text>
+<path d="M720,190 h202 l14,14 v99 h-216 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M922,190 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="732" y="214" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >def self.instance</text>
+<text x="732" y="233" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  @lock.synchronize do</text>
+<text x="732" y="252" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >    @instance ||= new</text>
+<text x="732" y="271" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  end</text>
+<text x="732" y="290" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >end</text>
+<line x1="720" y1="246" x2="625" y2="246" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="236" y="104" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">AppConfig.instance</text>
+</svg>

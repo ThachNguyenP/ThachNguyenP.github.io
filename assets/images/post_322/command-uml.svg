@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 550" width="1040" height="550">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1040" height="550" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Command</text>
+<path d="M145.0,140 L145.0,230" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M250,105.0 L480.0,105.0 L480.0,230" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M250,276.8 L335.0,276.8 L335.0,276.8 L420,276.8" fill="none" stroke="#22304a" stroke-width="1.6" marker-start="url(#odia)"/>
+<path d="M335.0,410 L335.0,374.0 L520.0,374.0 L520.0,338" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M565.0,410 L565.0,374.0 L520.0,374.0 L520.0,338" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M795.0,410 L795.0,374.0 L520.0,374.0 L520.0,338" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M890,469.0 L930.0,469.0 L930.0,198" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="43" y="74" width="210" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="70" width="210" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,108 V78 a7.2,7.2 0 0 1 7.2,-7.2 H242 a7.2,7.2 0 0 1 7.2,7.2 V108 Z" fill="#e3ecfa"/>
+<text x="145.0" y="95" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">CartController</text>
+<line x1="40" y1="108" x2="250" y2="108" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="130" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ add_item</text>
+<rect x="43" y="234" width="210" height="156" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="230" width="210" height="156" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,286 V238 a7.2,7.2 0 0 1 7.2,-7.2 H242 a7.2,7.2 0 0 1 7.2,7.2 V286 Z" fill="#fde3c4"/>
+<text x="145.0" y="249" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«invoker»</text>
+<text x="145.0" y="273" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">History</text>
+<line x1="40" y1="286" x2="250" y2="286" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="308" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @done, @undone</text>
+<line x1="48" y1="316" x2="242" y2="316" stroke="#c3c8d2" stroke-width="1"/>
+<text x="54" y="336" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ run(command)</text>
+<text x="54" y="356" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ undo()</text>
+<text x="54" y="376" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ redo()</text>
+<rect x="423" y="234" width="200" height="108" rx="8" fill="#000" opacity=".06"/>
+<rect x="420" y="230" width="200" height="108" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M420.8,286 V238 a7.2,7.2 0 0 1 7.2,-7.2 H612 a7.2,7.2 0 0 1 7.2,7.2 V286 Z" fill="#e5f4e3"/>
+<text x="520.0" y="249" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«interface»</text>
+<text x="520.0" y="273" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Command</text>
+<line x1="420" y1="286" x2="620" y2="286" stroke="#22304a" stroke-width="1.2"/>
+<text x="434" y="308" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ execute()</text>
+<text x="434" y="328" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ undo()</text>
+<rect x="243" y="414" width="190" height="90" rx="8" fill="#000" opacity=".06"/>
+<rect x="240" y="410" width="190" height="90" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M240.8,448 V418 a7.2,7.2 0 0 1 7.2,-7.2 H422 a7.2,7.2 0 0 1 7.2,7.2 V448 Z" fill="#fde3c4"/>
+<text x="335.0" y="435" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">AddItem</text>
+<line x1="240" y1="448" x2="430" y2="448" stroke="#22304a" stroke-width="1.2"/>
+<text x="254" y="470" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ execute()</text>
+<text x="254" y="490" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ undo()</text>
+<rect x="473" y="414" width="190" height="118" rx="8" fill="#000" opacity=".06"/>
+<rect x="470" y="410" width="190" height="118" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M470.8,448 V418 a7.2,7.2 0 0 1 7.2,-7.2 H652 a7.2,7.2 0 0 1 7.2,7.2 V448 Z" fill="#fde3c4"/>
+<text x="565.0" y="435" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">RemoveItem</text>
+<line x1="470" y1="448" x2="660" y2="448" stroke="#22304a" stroke-width="1.2"/>
+<text x="484" y="470" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @removed</text>
+<line x1="478" y1="478" x2="652" y2="478" stroke="#c3c8d2" stroke-width="1"/>
+<text x="484" y="498" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ execute()</text>
+<text x="484" y="518" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ undo()</text>
+<rect x="703" y="414" width="190" height="118" rx="8" fill="#000" opacity=".06"/>
+<rect x="700" y="410" width="190" height="118" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M700.8,448 V418 a7.2,7.2 0 0 1 7.2,-7.2 H882 a7.2,7.2 0 0 1 7.2,7.2 V448 Z" fill="#fde3c4"/>
+<text x="795.0" y="435" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ApplyCoupon</text>
+<line x1="700" y1="448" x2="890" y2="448" stroke="#22304a" stroke-width="1.2"/>
+<text x="714" y="470" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @previous</text>
+<line x1="708" y1="478" x2="882" y2="478" stroke="#c3c8d2" stroke-width="1"/>
+<text x="714" y="498" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ execute()</text>
+<text x="714" y="518" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ undo()</text>
+<rect x="803" y="74" width="210" height="128" rx="8" fill="#000" opacity=".06"/>
+<rect x="800" y="70" width="210" height="128" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M800.8,126 V78 a7.2,7.2 0 0 1 7.2,-7.2 H1002 a7.2,7.2 0 0 1 7.2,7.2 V126 Z" fill="#eef0f3"/>
+<text x="905.0" y="89" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«receiver»</text>
+<text x="905.0" y="113" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Cart</text>
+<line x1="800" y1="126" x2="1010" y2="126" stroke="#22304a" stroke-width="1.2"/>
+<text x="814" y="148" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ add(sku, qty)</text>
+<text x="814" y="168" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ remove(sku, qty)</text>
+<text x="814" y="188" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ coupon=(code)</text>
+<path d="M660,215 h236 l14,14 v61 h-250 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M896,215 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="672" y="239" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >def undo</text>
+<text x="672" y="258" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  @cart.coupon = @previous</text>
+<text x="672" y="277" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >end</text>
+<line x1="785" y1="290" x2="785" y2="410" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="153" y="205" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">run(...)</text>
+<text x="300" y="98" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">tạo command</text>
+<text x="282" y="268" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">lịch sử (*)</text>
+<text x="940" y="300" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">@cart</text>
+</svg>

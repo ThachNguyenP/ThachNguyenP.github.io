@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="960" height="440" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Builder</text>
+<path d="M204,124.0 L360,124.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M240,255.0 L300.0,255.0 L300.0,254.9 L360,254.9" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M574,164.0 L647.0,164.0 L647.0,164.0 L720,164.0" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="43" y="84" width="164" height="88" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="80" width="164" height="88" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,136 V88 a7.2,7.2 0 0 1 7.2,-7.2 H196 a7.2,7.2 0 0 1 7.2,7.2 V136 Z" fill="#e3ecfa"/>
+<text x="122.0" y="99" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«director»</text>
+<text x="122.0" y="123" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">OrderReports</text>
+<line x1="40" y1="136" x2="204" y2="136" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="158" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ recent_paid(n)</text>
+<rect x="43" y="224" width="200" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="220" width="200" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,258 V228 a7.2,7.2 0 0 1 7.2,-7.2 H232 a7.2,7.2 0 0 1 7.2,7.2 V258 Z" fill="#e3ecfa"/>
+<text x="140.0" y="245" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ReportsController</text>
+<line x1="40" y1="258" x2="240" y2="258" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="280" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ index</text>
+<rect x="363" y="74" width="214" height="216" rx="8" fill="#000" opacity=".06"/>
+<rect x="360" y="70" width="214" height="216" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M360.8,126 V78 a7.2,7.2 0 0 1 7.2,-7.2 H566 a7.2,7.2 0 0 1 7.2,7.2 V126 Z" fill="#fde3c4"/>
+<text x="467.0" y="89" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«builder»</text>
+<text x="467.0" y="113" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">QueryBuilder</text>
+<line x1="360" y1="126" x2="574" y2="126" stroke="#22304a" stroke-width="1.2"/>
+<text x="374" y="148" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @table, @columns</text>
+<text x="374" y="168" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @conditions, @order</text>
+<line x1="368" y1="176" x2="566" y2="176" stroke="#c3c8d2" stroke-width="1"/>
+<text x="374" y="196" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ select(*cols): self</text>
+<text x="374" y="216" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ where(**conds): self</text>
+<text x="374" y="236" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ order(**by): self</text>
+<text x="374" y="256" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ limit(n): self</text>
+<text x="374" y="276" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ build(): SqlQuery</text>
+<rect x="723" y="114" width="214" height="108" rx="8" fill="#000" opacity=".06"/>
+<rect x="720" y="110" width="214" height="108" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M720.8,166 V118 a7.2,7.2 0 0 1 7.2,-7.2 H926 a7.2,7.2 0 0 1 7.2,7.2 V166 Z" fill="#f3e6f7"/>
+<text x="827.0" y="129" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«product»</text>
+<text x="827.0" y="153" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">SqlQuery</text>
+<line x1="720" y1="166" x2="934" y2="166" stroke="#22304a" stroke-width="1.2"/>
+<text x="734" y="188" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ sql: String (frozen)</text>
+<text x="734" y="208" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ to_s()</text>
+<path d="M600,300 h236 l14,14 v80 h-250 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M836,300 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="612" y="324" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >QueryBuilder.new(&quot;orders&quot;)</text>
+<text x="612" y="343" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  .where(status: &quot;paid&quot;)</text>
+<text x="612" y="362" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  .limit(20)</text>
+<text x="612" y="381" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  .build</text>
+<line x1="600" y1="347" x2="574" y2="286" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="248" y="116" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">gọi các bước</text>
+<text x="252" y="248" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">dùng trực tiếp</text>
+<text x="596" y="156" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">build() tạo</text>
+</svg>

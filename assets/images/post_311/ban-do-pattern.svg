@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="960" height="520" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">23 pattern của GoF, chia ba nhóm</text>
+<rect x="24" y="60" width="288" height="226" rx="12" fill="#fff" stroke="#22304a" stroke-width="1.4"/>
+<path d="M24.7,120 V72 a11.3,11.3 0 0 1 11.3,-11.3 H300 a11.3,11.3 0 0 1 11.3,11.3 V120 Z" fill="#fde3c4"/>
+<text x="40" y="88" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" fill="#22304a" text-anchor="start" font-weight="700">Creational</text>
+<text x="40" y="110" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start" font-style="italic">Tạo object</text>
+<rect x="34" y="128" width="268" height="25" rx="6" fill="#fde3c4" opacity=".55"/>
+<text x="42" y="146" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Singleton</text>
+<text x="294" y="146" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 2</text>
+<rect x="34" y="156" width="268" height="25" rx="6" fill="#fde3c4" opacity=".55"/>
+<text x="42" y="174" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Factory Method</text>
+<text x="294" y="174" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 3</text>
+<rect x="34" y="184" width="268" height="25" rx="6" fill="#fde3c4" opacity=".55"/>
+<text x="42" y="202" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Builder</text>
+<text x="294" y="202" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 4</text>
+<text x="42" y="230" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#9aa1ad" text-anchor="start">Abstract Factory</text>
+<text x="42" y="258" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#9aa1ad" text-anchor="start">Prototype</text>
+<rect x="336" y="60" width="288" height="282" rx="12" fill="#fff" stroke="#22304a" stroke-width="1.4"/>
+<path d="M336.7,120 V72 a11.3,11.3 0 0 1 11.3,-11.3 H612 a11.3,11.3 0 0 1 11.3,11.3 V120 Z" fill="#e3ecfa"/>
+<text x="352" y="88" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" fill="#22304a" text-anchor="start" font-weight="700">Structural</text>
+<text x="352" y="110" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start" font-style="italic">Ghép object</text>
+<rect x="346" y="128" width="268" height="25" rx="6" fill="#e3ecfa" opacity=".55"/>
+<text x="354" y="146" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Adapter</text>
+<text x="606" y="146" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 5</text>
+<rect x="346" y="156" width="268" height="25" rx="6" fill="#e3ecfa" opacity=".55"/>
+<text x="354" y="174" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Decorator</text>
+<text x="606" y="174" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 6</text>
+<rect x="346" y="184" width="268" height="25" rx="6" fill="#e3ecfa" opacity=".55"/>
+<text x="354" y="202" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Facade</text>
+<text x="606" y="202" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 7</text>
+<rect x="346" y="212" width="268" height="25" rx="6" fill="#e3ecfa" opacity=".55"/>
+<text x="354" y="230" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Proxy</text>
+<text x="606" y="230" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 8</text>
+<rect x="346" y="240" width="268" height="25" rx="6" fill="#e3ecfa" opacity=".55"/>
+<text x="354" y="258" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Composite</text>
+<text x="606" y="258" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 9</text>
+<text x="354" y="286" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#9aa1ad" text-anchor="start">Bridge</text>
+<text x="354" y="314" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#9aa1ad" text-anchor="start">Flyweight</text>
+<rect x="648" y="60" width="288" height="394" rx="12" fill="#fff" stroke="#22304a" stroke-width="1.4"/>
+<path d="M648.7,120 V72 a11.3,11.3 0 0 1 11.3,-11.3 H924 a11.3,11.3 0 0 1 11.3,11.3 V120 Z" fill="#e5f4e3"/>
+<text x="664" y="88" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" fill="#22304a" text-anchor="start" font-weight="700">Behavioral</text>
+<text x="664" y="110" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start" font-style="italic">Phân chia trách nhiệm</text>
+<rect x="658" y="128" width="268" height="25" rx="6" fill="#e5f4e3" opacity=".55"/>
+<text x="666" y="146" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Strategy</text>
+<text x="918" y="146" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 10</text>
+<rect x="658" y="156" width="268" height="25" rx="6" fill="#e5f4e3" opacity=".55"/>
+<text x="666" y="174" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Observer</text>
+<text x="918" y="174" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 11</text>
+<rect x="658" y="184" width="268" height="25" rx="6" fill="#e5f4e3" opacity=".55"/>
+<text x="666" y="202" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Command</text>
+<text x="918" y="202" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 12</text>
+<rect x="658" y="212" width="268" height="25" rx="6" fill="#e5f4e3" opacity=".55"/>
+<text x="666" y="230" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">State</text>
+<text x="918" y="230" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 13</text>
+<rect x="658" y="240" width="268" height="25" rx="6" fill="#e5f4e3" opacity=".55"/>
+<text x="666" y="258" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start" font-weight="700">Template Method</text>
+<text x="918" y="258" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="end">bài 14</text>
+<text x="666" y="286" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#9aa1ad" text-anchor="start">Iterator</text>
+<text x="666" y="314" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#9aa1ad" text-anchor="start">Chain of Responsibility</text>
+<text x="666" y="342" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#9aa1ad" text-anchor="start">Mediator</text>
+<text x="666" y="370" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#9aa1ad" text-anchor="start">Memento</text>
+<text x="666" y="398" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#9aa1ad" text-anchor="start">Visitor</text>
+<text x="666" y="426" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#9aa1ad" text-anchor="start">Interpreter</text>
+<text x="24" y="500" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start" font-style="italic">Đậm: có bài riêng trong series. Nhạt: ít gặp hơn, nhắc tới ở bài cuối.</text>
+</svg>

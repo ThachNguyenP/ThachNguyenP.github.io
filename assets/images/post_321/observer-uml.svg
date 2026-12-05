@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 460" width="1040" height="460">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1040" height="460" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Observer</text>
+<path d="M288,134.0 L384.0,134.0 L384.0,134.0 L480,134.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-start="url(#odia)"/>
+<path d="M410.0,310 L410.0,244.0 L591.5,244.0 L591.5,178" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M650.0,310 L650.0,244.0 L591.5,244.0 L591.5,178" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M890.0,310 L890.0,244.0 L591.5,244.0 L591.5,178" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<rect x="43" y="84" width="248" height="156" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="80" width="248" height="156" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,136 V88 a7.2,7.2 0 0 1 7.2,-7.2 H280 a7.2,7.2 0 0 1 7.2,7.2 V136 Z" fill="#fde3c4"/>
+<text x="164.0" y="99" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«subject»</text>
+<text x="164.0" y="123" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Order</text>
+<line x1="40" y1="136" x2="288" y2="136" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="158" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @subscribers</text>
+<line x1="48" y1="166" x2="280" y2="166" stroke="#c3c8d2" stroke-width="1"/>
+<text x="54" y="186" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ subscribe(callable)</text>
+<text x="54" y="206" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ unsubscribe(callable)</text>
+<text x="54" y="226" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- publish(event, *payload)</text>
+<rect x="483" y="94" width="223" height="88" rx="8" fill="#000" opacity=".06"/>
+<rect x="480" y="90" width="223" height="88" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M480.8,146 V98 a7.2,7.2 0 0 1 7.2,-7.2 H695 a7.2,7.2 0 0 1 7.2,7.2 V146 Z" fill="#e5f4e3"/>
+<text x="591.5" y="109" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«interface»</text>
+<text x="591.5" y="133" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Subscriber</text>
+<line x1="480" y1="146" x2="703" y2="146" stroke="#22304a" stroke-width="1.2"/>
+<text x="494" y="168" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ call(event, *payload)</text>
+<rect x="303" y="314" width="220" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="300" y="310" width="220" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M300.8,348 V318 a7.2,7.2 0 0 1 7.2,-7.2 H512 a7.2,7.2 0 0 1 7.2,7.2 V348 Z" fill="#eef0f3"/>
+<text x="410.0" y="335" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ReceiptMailer</text>
+<line x1="300" y1="348" x2="520" y2="348" stroke="#22304a" stroke-width="1.2"/>
+<text x="314" y="370" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ call(event, order)</text>
+<rect x="543" y="314" width="220" height="98" rx="8" fill="#000" opacity=".06"/>
+<rect x="540" y="310" width="220" height="98" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M540.8,348 V318 a7.2,7.2 0 0 1 7.2,-7.2 H752 a7.2,7.2 0 0 1 7.2,7.2 V348 Z" fill="#eef0f3"/>
+<text x="650.0" y="335" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">LoyaltyPoints</text>
+<line x1="540" y1="348" x2="760" y2="348" stroke="#22304a" stroke-width="1.2"/>
+<text x="554" y="370" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @points</text>
+<line x1="548" y1="378" x2="752" y2="378" stroke="#c3c8d2" stroke-width="1"/>
+<text x="554" y="398" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ call(event, order)</text>
+<rect x="783" y="314" width="220" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="780" y="310" width="220" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M780.8,348 V318 a7.2,7.2 0 0 1 7.2,-7.2 H992 a7.2,7.2 0 0 1 7.2,7.2 V348 Z" fill="#eef0f3"/>
+<text x="890.0" y="335" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">block / lambda</text>
+<line x1="780" y1="348" x2="1000" y2="348" stroke="#22304a" stroke-width="1.2"/>
+<text x="794" y="370" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ call(event, order)</text>
+<path d="M40,300 h228 l14,14 v61 h-242 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M268,300 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="52" y="324" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >subscribers.each do |s|</text>
+<text x="52" y="343" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  s.call(event, *payload)</text>
+<text x="52" y="362" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >end</text>
+<line x1="161" y1="300" x2="161" y2="236" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="320" y="126" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">subscribers (*)</text>
+</svg>

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="900" height="520" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Ký hiệu dùng trong series</text>
+<path d="M104,83.0 L280,83.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M104,139.0 L280,139.0" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M104,195.0 L280,195.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M104,251.0 L280,251.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-start="url(#dia)"/>
+<path d="M104,307.0 L280,307.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-start="url(#odia)"/>
+<path d="M104,363.0 L280,363.0" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="43" y="68" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="64" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,102 V72 a7.2,7.2 0 0 1 7.2,-7.2 H96 a7.2,7.2 0 0 1 7.2,7.2 V102 Z" fill="#eef0f3"/>
+<text x="72.0" y="89" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">B</text>
+<rect x="283" y="68" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="280" y="64" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M280.8,102 V72 a7.2,7.2 0 0 1 7.2,-7.2 H336 a7.2,7.2 0 0 1 7.2,7.2 V102 Z" fill="#eef0f3"/>
+<text x="312.0" y="89" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">A</text>
+<rect x="43" y="124" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="120" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,158 V128 a7.2,7.2 0 0 1 7.2,-7.2 H96 a7.2,7.2 0 0 1 7.2,7.2 V158 Z" fill="#eef0f3"/>
+<text x="72.0" y="145" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">B</text>
+<rect x="283" y="124" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="280" y="120" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M280.8,158 V128 a7.2,7.2 0 0 1 7.2,-7.2 H336 a7.2,7.2 0 0 1 7.2,7.2 V158 Z" fill="#eef0f3"/>
+<text x="312.0" y="145" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">A</text>
+<rect x="43" y="180" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="176" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,214 V184 a7.2,7.2 0 0 1 7.2,-7.2 H96 a7.2,7.2 0 0 1 7.2,7.2 V214 Z" fill="#eef0f3"/>
+<text x="72.0" y="201" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">A</text>
+<rect x="283" y="180" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="280" y="176" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M280.8,214 V184 a7.2,7.2 0 0 1 7.2,-7.2 H336 a7.2,7.2 0 0 1 7.2,7.2 V214 Z" fill="#eef0f3"/>
+<text x="312.0" y="201" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">B</text>
+<rect x="43" y="236" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="232" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,270 V240 a7.2,7.2 0 0 1 7.2,-7.2 H96 a7.2,7.2 0 0 1 7.2,7.2 V270 Z" fill="#eef0f3"/>
+<text x="72.0" y="257" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">A</text>
+<rect x="283" y="236" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="280" y="232" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M280.8,270 V240 a7.2,7.2 0 0 1 7.2,-7.2 H336 a7.2,7.2 0 0 1 7.2,7.2 V270 Z" fill="#eef0f3"/>
+<text x="312.0" y="257" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">B</text>
+<rect x="43" y="292" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="288" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,326 V296 a7.2,7.2 0 0 1 7.2,-7.2 H96 a7.2,7.2 0 0 1 7.2,7.2 V326 Z" fill="#eef0f3"/>
+<text x="72.0" y="313" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">A</text>
+<rect x="283" y="292" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="280" y="288" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M280.8,326 V296 a7.2,7.2 0 0 1 7.2,-7.2 H336 a7.2,7.2 0 0 1 7.2,7.2 V326 Z" fill="#eef0f3"/>
+<text x="312.0" y="313" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">B</text>
+<rect x="43" y="348" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="344" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,382 V352 a7.2,7.2 0 0 1 7.2,-7.2 H96 a7.2,7.2 0 0 1 7.2,7.2 V382 Z" fill="#eef0f3"/>
+<text x="72.0" y="369" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">A</text>
+<rect x="283" y="348" width="64" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="280" y="344" width="64" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M280.8,382 V352 a7.2,7.2 0 0 1 7.2,-7.2 H336 a7.2,7.2 0 0 1 7.2,7.2 V382 Z" fill="#eef0f3"/>
+<text x="312.0" y="369" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">B</text>
+<text x="380" y="89" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start">Kế thừa: class B &lt; A</text>
+<text x="380" y="145" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start">B hiện thực interface A (duck typing, include)</text>
+<text x="380" y="201" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start">A giữ tham chiếu tới B (biến @b)</text>
+<text x="380" y="257" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start">A chứa B, B sống chết theo A</text>
+<text x="380" y="313" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start">A giữ danh sách B, B sống độc lập</text>
+<text x="380" y="369" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.5" fill="#22304a" text-anchor="start">A dùng tạm B (gọi tới, tạo ra), không giữ lại</text>
+<rect x="40" y="412" width="26" height="20" rx="4" fill="#e3ecfa" stroke="#22304a" stroke-width="1.2"/>
+<text x="74" y="427" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#22304a" text-anchor="start">Code dùng pattern</text>
+<rect x="210" y="412" width="26" height="20" rx="4" fill="#fde3c4" stroke="#22304a" stroke-width="1.2"/>
+<text x="244" y="427" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#22304a" text-anchor="start">Vai trò chính</text>
+<rect x="380" y="412" width="26" height="20" rx="4" fill="#e5f4e3" stroke="#22304a" stroke-width="1.2"/>
+<text x="414" y="427" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#22304a" text-anchor="start">Interface</text>
+<rect x="550" y="412" width="26" height="20" rx="4" fill="#f3e6f7" stroke="#22304a" stroke-width="1.2"/>
+<text x="584" y="427" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#22304a" text-anchor="start">Sản phẩm, kết quả</text>
+<rect x="720" y="412" width="26" height="20" rx="4" fill="#eef0f3" stroke="#22304a" stroke-width="1.2"/>
+<text x="754" y="427" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#22304a" text-anchor="start">Class khác</text>
+<path d="M40,452 h160 l14,14 v23 h-174 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M200,452 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="52" y="476" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >@instance ||= new</text>
+<text x="240" y="478" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start" font-style="italic">Ghi chú: đoạn code ngắn giải thích method</text>
+<text x="640" y="478" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start" font-style="italic">Tên in nghiêng: class trừu tượng</text>
+</svg>

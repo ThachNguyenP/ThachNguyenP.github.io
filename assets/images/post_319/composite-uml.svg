@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 530" width="1040" height="530">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1040" height="530" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Composite</text>
+<path d="M190,115.0 L380,115.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M250.0,300 L250.0,259.0 L446.0,259.0 L446.0,218" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M625.0,300 L625.0,259.0 L534.0,259.0 L534.0,218" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M730,329.4 L770,329.4 L770,144 L600,144.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-start="url(#dia)"/>
+<rect x="43" y="84" width="150" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="80" width="150" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,118 V88 a7.2,7.2 0 0 1 7.2,-7.2 H182 a7.2,7.2 0 0 1 7.2,7.2 V118 Z" fill="#e3ecfa"/>
+<text x="115.0" y="105" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Cart</text>
+<line x1="40" y1="118" x2="190" y2="118" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="140" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ total</text>
+<rect x="383" y="74" width="220" height="148" rx="8" fill="#000" opacity=".06"/>
+<rect x="380" y="70" width="220" height="148" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M380.8,126 V78 a7.2,7.2 0 0 1 7.2,-7.2 H592 a7.2,7.2 0 0 1 7.2,7.2 V126 Z" fill="#e5f4e3"/>
+<text x="490.0" y="89" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«interface»</text>
+<text x="490.0" y="113" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">MenuItem</text>
+<line x1="380" y1="126" x2="600" y2="126" stroke="#22304a" stroke-width="1.2"/>
+<text x="394" y="148" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ total</text>
+<text x="394" y="168" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ count</text>
+<text x="394" y="188" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ lines(depth)</text>
+<text x="394" y="208" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ each { |dish| }</text>
+<rect x="153" y="304" width="200" height="156" rx="8" fill="#000" opacity=".06"/>
+<rect x="150" y="300" width="200" height="156" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M150.8,356 V308 a7.2,7.2 0 0 1 7.2,-7.2 H342 a7.2,7.2 0 0 1 7.2,7.2 V356 Z" fill="#eef0f3"/>
+<text x="250.0" y="319" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«leaf»</text>
+<text x="250.0" y="343" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Dish</text>
+<line x1="150" y1="356" x2="350" y2="356" stroke="#22304a" stroke-width="1.2"/>
+<text x="164" y="378" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @price</text>
+<line x1="158" y1="386" x2="342" y2="386" stroke="#c3c8d2" stroke-width="1"/>
+<text x="164" y="406" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ total</text>
+<text x="164" y="426" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ count</text>
+<text x="164" y="446" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ each</text>
+<rect x="523" y="304" width="210" height="196" rx="8" fill="#000" opacity=".06"/>
+<rect x="520" y="300" width="210" height="196" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M520.8,356 V308 a7.2,7.2 0 0 1 7.2,-7.2 H722 a7.2,7.2 0 0 1 7.2,7.2 V356 Z" fill="#fde3c4"/>
+<text x="625.0" y="319" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«composite»</text>
+<text x="625.0" y="343" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Combo</text>
+<line x1="520" y1="356" x2="730" y2="356" stroke="#22304a" stroke-width="1.2"/>
+<text x="534" y="378" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @children</text>
+<text x="534" y="398" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @discount</text>
+<line x1="528" y1="406" x2="722" y2="406" stroke="#c3c8d2" stroke-width="1"/>
+<text x="534" y="426" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ add(*parts)</text>
+<text x="534" y="446" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ total</text>
+<text x="534" y="466" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ count</text>
+<text x="534" y="486" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ each</text>
+<text x="780" y="240" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">@children (*)</text>
+<path d="M800,330 h219 l14,14 v61 h-233 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M1019,330 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="812" y="354" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >def total</text>
+<text x="812" y="373" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  @children.sum(&amp;:total)</text>
+<text x="812" y="392" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >end</text>
+<line x1="800" y1="367" x2="730" y2="367" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+</svg>

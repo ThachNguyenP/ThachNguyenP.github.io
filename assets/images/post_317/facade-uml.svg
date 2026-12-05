@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1000" height="480" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Facade</text>
+<path d="M690,163.6 L735.0,163.6 L735.0,97.0 L780,97.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M690,190.8 L735.0,190.8 L735.0,175.0 L780,175.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M690,218.0 L735.0,218.0 L735.0,253.0 L780,253.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M690,245.2 L735.0,245.2 L735.0,331.0 L780,331.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M690,272.4 L735.0,272.4 L735.0,409.0 L780,409.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M287,159.0 L400,159.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M278,214.0 L400,214.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M287,269.0 L400,269.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="43" y="144" width="247" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="140" width="247" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,178 V148 a7.2,7.2 0 0 1 7.2,-7.2 H279 a7.2,7.2 0 0 1 7.2,7.2 V178 Z" fill="#e3ecfa"/>
+<text x="163.5" y="165" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">OrdersController</text>
+<rect x="43" y="199" width="238" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="195" width="238" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,233 V203 a7.2,7.2 0 0 1 7.2,-7.2 H270 a7.2,7.2 0 0 1 7.2,7.2 V233 Z" fill="#e3ecfa"/>
+<text x="159.0" y="220" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Api::OrdersController</text>
+<rect x="43" y="254" width="247" height="38" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="250" width="247" height="38" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,288 V258 a7.2,7.2 0 0 1 7.2,-7.2 H279 a7.2,7.2 0 0 1 7.2,7.2 V288 Z" fill="#e3ecfa"/>
+<text x="163.5" y="275" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">ReorderJob</text>
+<rect x="403" y="154" width="290" height="136" rx="8" fill="#000" opacity=".06"/>
+<rect x="400" y="150" width="290" height="136" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M400.8,206 V158 a7.2,7.2 0 0 1 7.2,-7.2 H682 a7.2,7.2 0 0 1 7.2,7.2 V206 Z" fill="#fde3c4"/>
+<text x="545.0" y="169" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«facade»</text>
+<text x="545.0" y="193" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">PlaceOrder</text>
+<line x1="400" y1="206" x2="690" y2="206" stroke="#22304a" stroke-width="1.2"/>
+<text x="414" y="228" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ call(order_id:, items:,</text>
+<text x="414" y="248" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >       card:, address:, email:)</text>
+<line x1="408" y1="256" x2="682" y2="256" stroke="#c3c8d2" stroke-width="1"/>
+<text x="414" y="276" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- total(items)</text>
+<rect x="783" y="66" width="190" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="780" y="62" width="190" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M780.8,100 V70 a7.2,7.2 0 0 1 7.2,-7.2 H962 a7.2,7.2 0 0 1 7.2,7.2 V100 Z" fill="#eef0f3"/>
+<text x="875.0" y="87" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Inventory</text>
+<line x1="780" y1="100" x2="970" y2="100" stroke="#22304a" stroke-width="1.2"/>
+<text x="794" y="122" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ reserve / release</text>
+<rect x="783" y="144" width="190" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="780" y="140" width="190" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M780.8,178 V148 a7.2,7.2 0 0 1 7.2,-7.2 H962 a7.2,7.2 0 0 1 7.2,7.2 V178 Z" fill="#eef0f3"/>
+<text x="875.0" y="165" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Payments</text>
+<line x1="780" y1="178" x2="970" y2="178" stroke="#22304a" stroke-width="1.2"/>
+<text x="794" y="200" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ charge / refund</text>
+<rect x="783" y="222" width="190" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="780" y="218" width="190" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M780.8,256 V226 a7.2,7.2 0 0 1 7.2,-7.2 H962 a7.2,7.2 0 0 1 7.2,7.2 V256 Z" fill="#eef0f3"/>
+<text x="875.0" y="243" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Invoices</text>
+<line x1="780" y1="256" x2="970" y2="256" stroke="#22304a" stroke-width="1.2"/>
+<text x="794" y="278" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ create</text>
+<rect x="783" y="300" width="190" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="780" y="296" width="190" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M780.8,334 V304 a7.2,7.2 0 0 1 7.2,-7.2 H962 a7.2,7.2 0 0 1 7.2,7.2 V334 Z" fill="#eef0f3"/>
+<text x="875.0" y="321" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Shipping</text>
+<line x1="780" y1="334" x2="970" y2="334" stroke="#22304a" stroke-width="1.2"/>
+<text x="794" y="356" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ book</text>
+<rect x="783" y="378" width="190" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="780" y="374" width="190" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M780.8,412 V382 a7.2,7.2 0 0 1 7.2,-7.2 H962 a7.2,7.2 0 0 1 7.2,7.2 V412 Z" fill="#eef0f3"/>
+<text x="875.0" y="399" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Mailer</text>
+<line x1="780" y1="412" x2="970" y2="412" stroke="#22304a" stroke-width="1.2"/>
+<text x="794" y="434" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ confirmation</text>
+<rect x="765" y="50" width="220" height="415" rx="14" fill="none" stroke="#9aa1ad" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="875" y="458" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle" font-style="italic">hệ thống con</text>
+<path d="M400,330 h253 l14,14 v61 h-267 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M653,330 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="412" y="354" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >reserve -&gt; charge -&gt; invoice</text>
+<text x="412" y="373" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  -&gt; book -&gt; confirmation</text>
+<text x="412" y="392" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >lỗi thanh toán: release</text>
+<line x1="533" y1="330" x2="533" y2="286" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+</svg>

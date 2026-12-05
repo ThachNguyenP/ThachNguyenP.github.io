@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" width="1000" height="530">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1000" height="530" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Decorator</text>
+<path d="M210,115.0 L295.0,115.0 L295.0,114.9 L380,114.9" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M220.0,260 L220.0,209.0 L440.0,209.0 L440.0,158" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M663.0,250 L663.0,204.0 L520.0,204.0 L520.0,158" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M766,269.6 L830,269.6 L830,114 L580,114.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-start="url(#odia)"/>
+<path d="M450.0,420 L450.0,384.0 L663.0,384.0 L663.0,348" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M670.0,420 L670.0,384.0 L663.0,384.0 L663.0,348" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M890.0,420 L890.0,384.0 L663.0,384.0 L663.0,348" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<rect x="43" y="84" width="170" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="40" y="80" width="170" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M40.8,118 V88 a7.2,7.2 0 0 1 7.2,-7.2 H202 a7.2,7.2 0 0 1 7.2,7.2 V118 Z" fill="#e3ecfa"/>
+<text x="125.0" y="105" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Checkout</text>
+<line x1="40" y1="118" x2="210" y2="118" stroke="#22304a" stroke-width="1.2"/>
+<text x="54" y="140" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ total()</text>
+<rect x="383" y="74" width="200" height="88" rx="8" fill="#000" opacity=".06"/>
+<rect x="380" y="70" width="200" height="88" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M380.8,126 V78 a7.2,7.2 0 0 1 7.2,-7.2 H572 a7.2,7.2 0 0 1 7.2,7.2 V126 Z" fill="#e5f4e3"/>
+<text x="480.0" y="89" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«interface»</text>
+<text x="480.0" y="113" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">PriceSource</text>
+<line x1="380" y1="126" x2="580" y2="126" stroke="#22304a" stroke-width="1.2"/>
+<text x="394" y="148" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ price(sku)</text>
+<rect x="123" y="264" width="200" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="120" y="260" width="200" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M120.8,298 V268 a7.2,7.2 0 0 1 7.2,-7.2 H312 a7.2,7.2 0 0 1 7.2,7.2 V298 Z" fill="#eef0f3"/>
+<text x="220.0" y="285" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">PriceService</text>
+<line x1="120" y1="298" x2="320" y2="298" stroke="#22304a" stroke-width="1.2"/>
+<text x="134" y="320" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ price(sku)</text>
+<rect x="563" y="254" width="206" height="98" rx="8" fill="#000" opacity=".06"/>
+<rect x="560" y="250" width="206" height="98" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M560.8,288 V258 a7.2,7.2 0 0 1 7.2,-7.2 H758 a7.2,7.2 0 0 1 7.2,7.2 V288 Z" fill="#fde3c4"/>
+<text x="663.0" y="275" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle" font-style="italic">PriceDecorator</text>
+<line x1="560" y1="288" x2="766" y2="288" stroke="#22304a" stroke-width="1.2"/>
+<text x="574" y="310" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >- @inner: PriceSource</text>
+<line x1="568" y1="318" x2="758" y2="318" stroke="#c3c8d2" stroke-width="1"/>
+<text x="574" y="338" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ price(sku)</text>
+<rect x="363" y="424" width="180" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="360" y="420" width="180" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M360.8,458 V428 a7.2,7.2 0 0 1 7.2,-7.2 H532 a7.2,7.2 0 0 1 7.2,7.2 V458 Z" fill="#fde3c4"/>
+<text x="450.0" y="445" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">LoggingPrices</text>
+<line x1="360" y1="458" x2="540" y2="458" stroke="#22304a" stroke-width="1.2"/>
+<text x="374" y="480" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ price(sku)</text>
+<rect x="583" y="424" width="180" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="580" y="420" width="180" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M580.8,458 V428 a7.2,7.2 0 0 1 7.2,-7.2 H752 a7.2,7.2 0 0 1 7.2,7.2 V458 Z" fill="#fde3c4"/>
+<text x="670.0" y="445" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">CachingPrices</text>
+<line x1="580" y1="458" x2="760" y2="458" stroke="#22304a" stroke-width="1.2"/>
+<text x="594" y="480" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ price(sku)</text>
+<rect x="803" y="424" width="180" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="800" y="420" width="180" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M800.8,458 V428 a7.2,7.2 0 0 1 7.2,-7.2 H972 a7.2,7.2 0 0 1 7.2,7.2 V458 Z" fill="#fde3c4"/>
+<text x="890.0" y="445" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">RetryingPrices</text>
+<line x1="800" y1="458" x2="980" y2="458" stroke="#22304a" stroke-width="1.2"/>
+<text x="814" y="480" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ price(sku)</text>
+<text x="842" y="196" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">@inner</text>
+<path d="M60,380 h177 l14,14 v80 h-191 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M237,380 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="72" y="404" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >def price(sku)</text>
+<text x="72" y="423" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  # làm thêm việc</text>
+<text x="72" y="442" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  @inner.price(sku)</text>
+<text x="72" y="461" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >end</text>
+<line x1="60" y1="427" x2="360" y2="427" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+</svg>

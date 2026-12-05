@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520">
+<defs>
+  <marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L13,7 L1,13 Z" fill="#fff" stroke="#22304a" stroke-width="1.5"/></marker>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="dia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#22304a"/></marker>
+  <marker id="odia" viewBox="0 0 22 12" refX="1" refY="6" markerWidth="22" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,6 L11,1 L21,6 L11,11 Z" fill="#fff" stroke="#22304a" stroke-width="1.4"/></marker>
+</defs>
+<rect width="920" height="520" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a">Factory Method</text>
+<path d="M158.4,260 L158.4,224.0 L158.5,224.0 L158.5,188" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M60,445.0 L35,445 L35,150 L60,150.0" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#tri)"/>
+<path d="M735.5,260 L735.5,158" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M851,435.0 L880,435 L880,114 L851,114.0" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#tri)"/>
+<path d="M257,129.0 L438.5,129.0 L438.5,129.0 L620,129.0" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M269,295.1 L444.5,295.1 L444.5,295.0 L620,295.0" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<path d="M269,435.1 L444.5,435.1 L444.5,435.0 L620,435.0" fill="none" stroke="#22304a" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<rect x="63" y="74" width="197" height="118" rx="8" fill="#000" opacity=".06"/>
+<rect x="60" y="70" width="197" height="118" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M60.8,108 V78 a7.2,7.2 0 0 1 7.2,-7.2 H249 a7.2,7.2 0 0 1 7.2,7.2 V108 Z" fill="#fde3c4"/>
+<text x="158.5" y="95" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle" font-style="italic">OrderNotifier</text>
+<line x1="60" y1="108" x2="257" y2="108" stroke="#22304a" stroke-width="1.2"/>
+<text x="74" y="130" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ notify(order)</text>
+<line x1="68" y1="138" x2="249" y2="138" stroke="#c3c8d2" stroke-width="1"/>
+<text x="74" y="158" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" ># channel(): Channel</text>
+<text x="74" y="178" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" ># recipient(order)</text>
+<rect x="63" y="264" width="209" height="90" rx="8" fill="#000" opacity=".06"/>
+<rect x="60" y="260" width="209" height="90" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M60.8,298 V268 a7.2,7.2 0 0 1 7.2,-7.2 H261 a7.2,7.2 0 0 1 7.2,7.2 V298 Z" fill="#fde3c4"/>
+<text x="164.5" y="285" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">EmailOrderNotifier</text>
+<line x1="60" y1="298" x2="269" y2="298" stroke="#22304a" stroke-width="1.2"/>
+<text x="74" y="320" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" ># channel()</text>
+<text x="74" y="340" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" ># recipient(order)</text>
+<rect x="63" y="404" width="209" height="90" rx="8" fill="#000" opacity=".06"/>
+<rect x="60" y="400" width="209" height="90" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M60.8,438 V408 a7.2,7.2 0 0 1 7.2,-7.2 H261 a7.2,7.2 0 0 1 7.2,7.2 V438 Z" fill="#fde3c4"/>
+<text x="164.5" y="425" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">SmsOrderNotifier</text>
+<line x1="60" y1="438" x2="269" y2="438" stroke="#22304a" stroke-width="1.2"/>
+<text x="74" y="460" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" ># channel()</text>
+<text x="74" y="480" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" ># recipient(order)</text>
+<rect x="623" y="74" width="231" height="88" rx="8" fill="#000" opacity=".06"/>
+<rect x="620" y="70" width="231" height="88" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M620.8,126 V78 a7.2,7.2 0 0 1 7.2,-7.2 H843 a7.2,7.2 0 0 1 7.2,7.2 V126 Z" fill="#e5f4e3"/>
+<text x="735.5" y="89" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">«interface»</text>
+<text x="735.5" y="113" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Channel</text>
+<line x1="620" y1="126" x2="851" y2="126" stroke="#22304a" stroke-width="1.2"/>
+<text x="634" y="148" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ send_message(to, text)</text>
+<rect x="623" y="264" width="231" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="620" y="260" width="231" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M620.8,298 V268 a7.2,7.2 0 0 1 7.2,-7.2 H843 a7.2,7.2 0 0 1 7.2,7.2 V298 Z" fill="#f3e6f7"/>
+<text x="735.5" y="285" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">EmailChannel</text>
+<line x1="620" y1="298" x2="851" y2="298" stroke="#22304a" stroke-width="1.2"/>
+<text x="634" y="320" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ send_message(to, text)</text>
+<rect x="623" y="404" width="231" height="70" rx="8" fill="#000" opacity=".06"/>
+<rect x="620" y="400" width="231" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M620.8,438 V408 a7.2,7.2 0 0 1 7.2,-7.2 H843 a7.2,7.2 0 0 1 7.2,7.2 V438 Z" fill="#f3e6f7"/>
+<text x="735.5" y="425" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">SmsChannel</text>
+<line x1="620" y1="438" x2="851" y2="438" stroke="#22304a" stroke-width="1.2"/>
+<text x="634" y="460" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="14" fill="#2b3446" >+ send_message(to, text)</text>
+<path d="M300,152 h245 l14,14 v80 h-259 Z" fill="#fffbe6" stroke="#b9a24a" stroke-width="1.2"/>
+<path d="M545,152 v14 h14" fill="none" stroke="#b9a24a" stroke-width="1.2"/>
+<text x="312" y="176" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >def notify(order)</text>
+<text x="312" y="195" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >  channel.send_message(</text>
+<text x="312" y="214" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >    recipient(order), text)</text>
+<text x="312" y="233" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="13.5" fill="#4a3d12" >end</text>
+<line x1="300" y1="199" x2="257" y2="188" stroke="#b9a24a" stroke-width="1.2" stroke-dasharray="4 4"/>
+<text x="420" y="121" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">dùng</text>
+<text x="420" y="287" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">tạo</text>
+<text x="420" y="427" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start" font-style="italic">tạo</text>
+</svg>
