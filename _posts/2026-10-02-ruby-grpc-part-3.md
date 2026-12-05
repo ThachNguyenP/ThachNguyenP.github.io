@@ -4,7 +4,7 @@ title:  "067. Making api with gRPC (Error & Authentication)."
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_067/grpc-error-auth.png
+image: assets/images/post_065/grpc.jpg
 series: ruby-grpc
 ---
 Tiếp tục với project Rails ở bài trước, bài này về 2 thứ không thể thiếu: trả lỗi và authentication.

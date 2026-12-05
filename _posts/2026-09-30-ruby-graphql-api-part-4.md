@@ -4,7 +4,7 @@ title:  "064. Making api with GraphQL (Pagination & N+1)."
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_064/graphql-pagination.png
+image: assets/images/post_061/graphql.jpg
 series: ruby-graphql-api
 ---
 Bài này nói về 2 vấn đề gần như dự án nào cũng gặp: phân trang và N+1 query.

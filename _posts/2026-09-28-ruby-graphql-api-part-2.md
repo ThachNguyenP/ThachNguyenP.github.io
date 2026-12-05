@@ -4,7 +4,7 @@ title:  "062. Making api with GraphQL (Type & Query)."
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_062/graphql-type-query.png
+image: assets/images/post_061/graphql.jpg
 series: ruby-graphql-api
 ---
 Bài trước chúng ta đã có query <mark>hello</mark>. Giờ làm việc với dữ liệu thật trong database.

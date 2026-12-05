@@ -5,7 +5,7 @@ date:   2026-12-04 14:03:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_266/graphql-protect.png
+image: assets/images/post_061/graphql.jpg
 series: ruby-graphql-api
 ---
 Điểm mạnh nhất của GraphQL là client muốn lấy gì thì lấy. Đó cũng là điểm yếu nhất: client có thể gửi một câu query lồng rất sâu, hoặc lặp lại một field hàng trăm lần, và server sẽ cố gắng chạy hết. Với REST, mỗi endpoint làm bao nhiêu việc là do backend quyết định. Với GraphQL thì không, nên chúng ta phải tự đặt giới hạn.

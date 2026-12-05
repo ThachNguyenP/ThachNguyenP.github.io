@@ -5,7 +5,7 @@ date:   2026-12-04 14:06:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_269/graphql-client.png
+image: assets/images/post_061/graphql.jpg
 series: ruby-graphql-api
 ---
 Bài cuối của series. Các bài trước tập trung vào phía server, bài này nhìn từ phía client: những cú pháp của câu query mà FE hay dùng, cách đưa schema cho FE, và cách thay đổi schema mà không làm hỏng app đang chạy.

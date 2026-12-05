@@ -5,7 +5,7 @@ date:   2026-12-04 14:01:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_264/graphql-subscription.png
+image: assets/images/post_061/graphql.jpg
 series: ruby-graphql-api
 ---
 Bài 1 có nhắc tới loại operation thứ 3 của GraphQL: <mark>Subscription</mark>, dùng cho dữ liệu **realtime**. Client đăng ký một lần, sau đó mỗi khi có sự kiện thì server tự đẩy dữ liệu về, không cần client hỏi lại.

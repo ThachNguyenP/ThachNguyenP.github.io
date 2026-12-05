@@ -4,7 +4,7 @@ title:  "066. Making api with gRPC (Rails)."
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_066/grpc-rails.png
+image: assets/images/post_065/grpc.jpg
 series: ruby-grpc
 ---
 Bài trước chúng ta đã có gRPC hello world bằng Ruby thuần. Giờ đưa nó vào Rails để dùng được model, database.

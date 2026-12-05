@@ -4,7 +4,7 @@ title:  "063. Making api with GraphQL (Mutation)."
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_063/graphql-mutation.png
+image: assets/images/post_061/graphql.jpg
 series: ruby-graphql-api
 ---
 Query dùng để đọc, còn muốn tạo, sửa, xóa dữ liệu thì dùng <mark>Mutation</mark>.

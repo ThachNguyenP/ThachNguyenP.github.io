@@ -5,7 +5,7 @@ date:   2026-12-04 14:05:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_268/graphql-types.png
+image: assets/images/post_061/graphql.jpg
 series: ruby-graphql-api
 ---
 Ở bài 2 chúng ta mới dùng **Object type** (<mark>UserType</mark>, <mark>PostType</mark>) và các type có sẵn như <mark>String</mark>, <mark>ID</mark>. GraphQL còn 5 loại type nữa, generator ở bài 1 đã tạo sẵn base class cho tất cả (<mark>BaseEnum</mark>, <mark>BaseInterface</mark>...) nhưng chúng ta chưa dùng tới. Bài này đi qua từng loại, kèm thêm mutation xóa post mà bài 3 còn thiếu.

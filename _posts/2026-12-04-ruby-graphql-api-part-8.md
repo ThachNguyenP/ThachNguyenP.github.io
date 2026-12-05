@@ -5,7 +5,7 @@ date:   2026-12-04 14:04:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails, Testing]
-image: assets/images/post_267/graphql-testing.png
+image: assets/images/post_061/graphql.jpg
 series: ruby-graphql-api
 ---
 Tới giờ chúng ta toàn test bằng curl. Được, nhưng mỗi lần sửa code lại phải gọi tay từng câu. Bài này viết test tự động bằng RSpec cho những gì đã làm: query, mutation, phân quyền, N+1, giới hạn của schema.

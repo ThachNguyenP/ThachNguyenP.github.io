@@ -5,7 +5,7 @@ date:   2026-12-04 14:02:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_265/graphql-auth.png
+image: assets/images/post_061/graphql.jpg
 series: ruby-graphql-api
 ---
 Tới giờ API của chúng ta ai gọi cũng được: ai cũng tạo post, ai cũng sửa user. Bài này sẽ thêm 2 thứ:
