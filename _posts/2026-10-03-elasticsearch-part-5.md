@@ -5,7 +5,7 @@ date:   2026-10-03 01:56:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_109/elasticsearch-facet.png
+image: assets/images/post_105/elasticsearch.jpg
 series: elasticsearch
 ---
 Trang danh sách sản phẩm của các sàn TMĐT có cột bên trái: **Thương hiệu** Samsung (12), Apple (8)... **Khoảng giá** Dưới 5 triệu (20)... Con số trong ngoặc thay đổi theo từ khóa và các bộ lọc đang chọn. Làm bằng SQL thì mỗi nhóm một câu <mark>GROUP BY</mark>, chậm và phức tạp. Với Elasticsearch, tất cả nằm trong **một request**, nhờ **aggregation**.

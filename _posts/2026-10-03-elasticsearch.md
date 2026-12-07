@@ -5,7 +5,7 @@ date:   2026-10-03 01:48:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_105/elasticsearch-intro.png
+image: assets/images/post_105/elasticsearch.jpg
 series: elasticsearch
 ---
 Ô tìm kiếm của shop thường bắt đầu như thế này

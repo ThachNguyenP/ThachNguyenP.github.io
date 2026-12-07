@@ -5,7 +5,7 @@ date:   2026-10-03 00:20:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_070/mongoid-relation.png
+image: assets/images/post_069/mongodb.jpg
 series: rails-mongoid
 ---
 Tiếp theo bài trước, bài này nói về quan hệ giữa các document, index, và câu hỏi quan trọng nhất: khi nào nên dùng MongoDB.

@@ -5,7 +5,7 @@ date:   2026-10-03 02:12:00 +0700
 author: thach
 categories: [Coding]
 tags: [Javascript, Front End]
-image: assets/images/post_117/jquery-to-es6-fetch.png
+image: assets/images/post_115/jquery-to-es6.jpg
 series: jquery-to-es6
 ---
 <mark>$.ajax</mark>, <mark>$.get</mark>, <mark>$.post</mark> là lý do nhiều dự án vẫn giữ jQuery. <mark>fetch</mark> có trong mọi trình duyệt từ lâu và kết hợp với <mark>async/await</mark> ([bài 044](/javascript-async-await/)) thì còn dễ đọc hơn. Bài này đi qua các trường hợp hay gặp, đặc biệt là những chỗ <mark>fetch</mark> hành xử **khác** <mark>$.ajax</mark> và gây bug nếu không biết.

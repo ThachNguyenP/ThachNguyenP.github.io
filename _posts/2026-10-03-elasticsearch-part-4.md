@@ -5,7 +5,7 @@ date:   2026-10-03 01:54:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_108/elasticsearch-full-text.png
+image: assets/images/post_105/elasticsearch.jpg
 series: elasticsearch
 ---
 Dữ liệu đã vào index, giờ là lúc tìm kiếm. Các ví dụ dùng 6 sản phẩm sau

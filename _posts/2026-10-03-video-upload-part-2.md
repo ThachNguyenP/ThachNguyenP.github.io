@@ -5,7 +5,7 @@ date:   2026-10-03 02:30:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_126/video-transcode.png
+image: assets/images/post_125/video.jpg
 series: video-upload
 ---
 File gốc đã nằm trên S3. Bài này biến nó thành thứ phát được ở mọi nơi và tải nhanh. Mọi số liệu đều đo thật trên một video mẫu 1 phút, bạn làm theo được ngay cả khi không có sẵn video nào.

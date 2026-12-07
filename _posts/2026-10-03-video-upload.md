@@ -5,7 +5,7 @@ date:   2026-10-03 02:28:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_125/video-upload.png
+image: assets/images/post_125/video.jpg
 series: video-upload
 ---
 Tính năng "đăng video" nghe đơn giản: một ô chọn file, một nút gửi. Rồi production xuất hiện đủ thứ: upload 200MB làm treo server, video quay bằng iPhone không xem được trên Chrome, trang có video load 10 giây, 4G xem giật. Series này đi qua cả vòng đời của một video, với số liệu đo thật trên một video mẫu: **upload** (bài này), **xử lý** bằng ffmpeg và HLS ([bài 126](/video-upload-part-2/)), và **phát** sao cho nhanh ([bài 127](/video-upload-part-3/)).
