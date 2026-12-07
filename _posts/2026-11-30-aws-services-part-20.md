@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "243. AWS service cơ bản (Bài 20: ECR – kho lưu Docker image riêng trên AWS)."
+title:  "243. AWS cho backend developer (Bài 24: ECR – kho lưu Docker image riêng trên AWS)."
 date:   2026-11-30 06:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, ECR]
-image: assets/images/post_243/aws-ecr.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 24
 ---
 [Bài trước](/aws-services-part-19/) là <mark>EC2 Instance</mark>. Bài này về chỗ chứa Docker image: **ECR**.
 
@@ -45,5 +46,3 @@ Tính theo **dung lượng lưu trữ** image mỗi tháng và **lưu lượng t
 - Trả tiền theo dung lượng và truyền dữ liệu ra.
 - Luôn đặt lifecycle policy và tag có ý nghĩa.
 - Dùng VPC endpoint để kéo image từ private subnet cho gọn chi phí.
-
-Bài tiếp theo: [ECS](/aws-services-part-21/)

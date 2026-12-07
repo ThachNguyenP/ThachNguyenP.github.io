@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "236. AWS service cơ bản (Bài 13: CodeDeploy – tự động triển khai bản mới lên server, ECS, Lambda)."
+title:  "236. AWS cho backend developer (Bài 42: CodeDeploy – tự động triển khai bản mới lên server, ECS, Lambda)."
 date:   2026-11-30 05:00:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CodeDeploy]
-image: assets/images/post_236/aws-codedeploy.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 42
 ---
 [Bài trước](/aws-services-part-12/) là <mark>CodeCommit</mark>, nơi chứa source. Build xong rồi thì phải đưa bản mới lên chạy, và đó là việc của **CodeDeploy**.
 
@@ -47,5 +48,3 @@ Triển khai lên **EC2 và on-premises** theo mô hình đã được AWS công
 - Điểm mạnh là chiến lược triển khai (in-place, blue/green, canary) và rollback tự động.
 - Với EC2 cần agent và AppSpec; với ECS và Lambda thì cấu hình gọn hơn.
 - Luôn kèm health check để rollback đúng lúc.
-
-Bài tiếp theo: [CodePipeline](/aws-services-part-14/)

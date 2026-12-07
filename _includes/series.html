@@ -2,10 +2,13 @@
 Series navigation for posts with `series: <key>` (names live in _data/series.yml).
   {% include series.html position="top" %}     -> "Series: X · Part 2 of 9" with the full list
   {% include series.html position="bottom" %}  -> previous / next part cards
-Parts are ordered by post date.
+Parts are ordered by post date, or by `series_order: N` when every part of the
+series sets it (lets a series be re-ordered or extended without changing dates).
 {%- endcomment -%}
 {%- if page.series -%}
 {%- assign series_posts = site.posts | where: "series", page.series | sort: "date" -%}
+{%- assign ordered_posts = series_posts | where_exp: "p", "p.series_order" -%}
+{%- if ordered_posts.size == series_posts.size -%}{%- assign series_posts = series_posts | sort: "series_order" -%}{%- endif -%}
 {%- assign series_total = series_posts | size -%}
 {%- if series_total > 1 -%}
 {%- assign series_info = site.data.series[page.series] -%}

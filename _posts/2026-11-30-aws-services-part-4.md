@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "227. AWS service cơ bản (Bài 4: AWS Batch – chạy job nặng theo lô)."
+title:  "227. AWS cho backend developer (Bài 33: AWS Batch – chạy job nặng theo lô)."
 date:   2026-11-30 03:30:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, Batch]
-image: assets/images/post_227/aws-batch.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 33
 ---
 [Bài trước](/aws-services-part-3/) nói chuyện deploy cho dịch vụ chạy liên tục. Bài này là loại tải ngược lại: những **job chạy một lúc rồi kết thúc**, như xử lý video, tính báo cáo, huấn luyện mô hình.
 
@@ -44,5 +45,3 @@ Batch miễn phí, trả tiền cho **EC2 hoặc Fargate** mà job dùng, theo t
 - AWS Batch tự dựng máy, xếp hàng và chạy job container theo lô, xong là thu máy.
 - Khái niệm cốt lõi: job definition, job queue, compute environment.
 - Hợp với job nặng, số lượng lớn; nhớ giới hạn vCPU và xử lý Spot bị ngắt.
-
-Bài tiếp theo: [CloudFront – CDN phân phối nội dung](/aws-services-part-5/)

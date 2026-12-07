@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="560" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">VPC của todo app: 2 AZ, subnet public và private</text>
+<rect x="383" y="60" width="200" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="380" y="56" width="200" height="50" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<text x="480.0" y="86.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Internet</text>
+<rect x="24" y="120" width="912" height="380" rx="12" fill="none" stroke="#5b6478" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="38" y="142" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#5b6478" text-anchor="start">VPC todo-vpc  10.0.0.0/16</text>
+<rect x="403" y="144" width="160" height="46" rx="8" fill="#000" opacity="0.06"/>
+<rect x="400" y="140" width="160" height="46" rx="8" fill="#fff" stroke="#ef7d22" stroke-width="1.6"/>
+<text x="480.0" y="168.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Internet Gateway</text>
+<path d="M480,108 L480,138" fill="none" stroke="#ef7d22" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+<rect x="44" y="200" width="408" height="284" rx="12" fill="none" stroke="#22304a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="58" y="222" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="start">AZ ap-southeast-1a</text>
+<rect x="65" y="240" width="372" height="96" rx="8" fill="#000" opacity="0.06"/>
+<rect x="62" y="236" width="372" height="96" rx="8" fill="#fff" stroke="#ef7d22" stroke-width="1.6"/>
+<path d="M62.8,270 V244 a7.2,7.2 0 0 1 7.2,-7.2 H426 a7.2,7.2 0 0 1 7.2,7.2 V270 Z" fill="#fde3c4"/>
+<path d="M62,270 H434" stroke="#ef7d22" stroke-width="1"/>
+<text x="248.0" y="259" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Public subnet 10.0.0.0/24</text>
+<text x="248.0" y="292" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">route 0.0.0.0/0 → Internet Gateway</text>
+<text x="248.0" y="312" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">ALB, NAT Gateway, (lab) EC2 có IP công khai</text>
+<rect x="65" y="360" width="372" height="108" rx="8" fill="#000" opacity="0.06"/>
+<rect x="62" y="356" width="372" height="108" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M62.8,390 V364 a7.2,7.2 0 0 1 7.2,-7.2 H426 a7.2,7.2 0 0 1 7.2,7.2 V390 Z" fill="#eef0f3"/>
+<path d="M62,390 H434" stroke="#22304a" stroke-width="1"/>
+<text x="248.0" y="379" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Private subnet 10.0.10.0/24</text>
+<text x="248.0" y="412" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">chỉ có route nội bộ 10.0.0.0/16</text>
+<text x="248.0" y="432" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">EC2/ECS của app, RDS, ElastiCache</text>
+<text x="248.0" y="452" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">không ai từ Internet vào được</text>
+<rect x="508" y="200" width="408" height="284" rx="12" fill="none" stroke="#22304a" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="522" y="222" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="start">AZ ap-southeast-1b</text>
+<rect x="529" y="240" width="372" height="96" rx="8" fill="#000" opacity="0.06"/>
+<rect x="526" y="236" width="372" height="96" rx="8" fill="#fff" stroke="#ef7d22" stroke-width="1.6"/>
+<path d="M526.8,270 V244 a7.2,7.2 0 0 1 7.2,-7.2 H890 a7.2,7.2 0 0 1 7.2,7.2 V270 Z" fill="#fde3c4"/>
+<path d="M526,270 H898" stroke="#ef7d22" stroke-width="1"/>
+<text x="712.0" y="259" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Public subnet 10.0.1.0/24</text>
+<text x="712.0" y="292" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">route 0.0.0.0/0 → Internet Gateway</text>
+<text x="712.0" y="312" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">ALB, NAT Gateway, (lab) EC2 có IP công khai</text>
+<rect x="529" y="360" width="372" height="108" rx="8" fill="#000" opacity="0.06"/>
+<rect x="526" y="356" width="372" height="108" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M526.8,390 V364 a7.2,7.2 0 0 1 7.2,-7.2 H890 a7.2,7.2 0 0 1 7.2,7.2 V390 Z" fill="#eef0f3"/>
+<path d="M526,390 H898" stroke="#22304a" stroke-width="1"/>
+<text x="712.0" y="379" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Private subnet 10.0.11.0/24</text>
+<text x="712.0" y="412" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">chỉ có route nội bộ 10.0.0.0/16</text>
+<text x="712.0" y="432" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">EC2/ECS của app, RDS, ElastiCache</text>
+<text x="712.0" y="452" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">không ai từ Internet vào được</text>
+<path d="M480,188 L480,220 L250,220 L250,236" fill="none" stroke="#ef7d22" stroke-width="1.6"/>
+<path d="M480,220 L714,220 L714,236" fill="none" stroke="#ef7d22" stroke-width="1.6"/>
+<rect x="372" y="508" width="216" height="34" rx="17.0" fill="#fde3c4"/>
+<text x="480.0" y="530.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">S3 gateway endpoint</text>
+<text x="600" y="530" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="start">← route tới S3 đi trong mạng AWS, miễn phí</text>
+</svg>

@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "226. AWS service cơ bản (Bài 3: ALB Blue/Green – deploy không downtime)."
+title:  "226. AWS cho backend developer (Bài 44: ALB Blue/Green – deploy không downtime)."
 date:   2026-11-30 03:20:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, ALB]
-image: assets/images/post_226/aws-alb-bg.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 44
 ---
 [Bài trước](/aws-services-part-2/) giới thiệu ALB. Bài này là một cách dùng ALB rất đáng biết: **Blue/Green deployment**, deploy phiên bản mới mà người dùng không thấy gián đoạn.
 
@@ -45,5 +46,3 @@ Bản thân việc chuyển trọng số **không tính thêm**. Chi phí nằm 
 - Blue/Green là chạy hai môi trường song song rồi đổi traffic bằng trọng số trên ALB.
 - Rollback nhanh, test được trước, đổi lại tốn gấp đôi tài nguyên tạm thời.
 - Cẩn thận nhất ở thay đổi schema database.
-
-Bài tiếp theo: [AWS Batch – chạy job nặng theo lô](/aws-services-part-4/)

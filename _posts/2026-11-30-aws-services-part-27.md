@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "250. AWS service cơ bản (Bài 27: OpenSearch – tìm kiếm và phân tích log)."
+title:  "250. AWS cho backend developer (Bài 37: OpenSearch – tìm kiếm và phân tích log)."
 date:   2026-11-30 07:20:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, OpenSearch]
-image: assets/images/post_250/aws-opensearch.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 37
 ---
 [Bài trước](/aws-services-part-26/) là code chạy theo sự kiện. Bài này nói về chỗ để tìm kiếm trong lượng dữ liệu lớn: <mark>OpenSearch</mark>.
 
@@ -47,5 +48,3 @@ Mô hình chung với domain: tính theo **giờ chạy của các node**, cộn
 - <mark>OpenSearch</mark> là dịch vụ tìm kiếm và phân tích do AWS quản lý, mạnh về tìm văn bản và log.
 - Giữ dữ liệu gốc ở database khác, OpenSearch chỉ là bản để tìm.
 - Chi phí chạy theo node nên cần cấp vừa đủ, quản shard và vòng đời dữ liệu.
-
-Bài tiếp theo: [RDS](/aws-services-part-28/)

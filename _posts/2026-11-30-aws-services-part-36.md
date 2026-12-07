@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "259. AWS service cơ bản (Bài 36: SQS – hàng đợi thông điệp không cần quản server)."
+title:  "259. AWS cho backend developer (Bài 29: SQS – hàng đợi thông điệp không cần quản server)."
 date:   2026-11-30 08:50:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, SQS]
-image: assets/images/post_259/aws-sqs.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 29
 ---
 [Bài trước](/aws-services-part-35/) là SNS phát thông điệp đi nhiều nơi. Bài này là bạn đồng hành của nó: **SQS**, nơi thông điệp xếp hàng chờ được xử lý.
 
@@ -51,5 +52,3 @@ Tính theo **số request** (gửi, nhận, xoá đều là request) và dữ li
 - <mark>SQS</mark> là hàng đợi được quản lý, tách phía gửi và phía nhận.
 - Nhớ visibility timeout, long polling và DLQ; worker phải idempotent.
 - Ghép với SNS để fanout, với Lambda hoặc ECS để xử lý nền.
-
-Bài tiếp theo: [SSM Parameter Store](/aws-services-part-37/)

@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "258. AWS service cơ bản (Bài 35: SNS – phát thông báo tới nhiều nơi)."
+title:  "258. AWS cho backend developer (Bài 30: SNS – phát thông báo tới nhiều nơi)."
 date:   2026-11-30 08:40:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, SNS]
-image: assets/images/post_258/aws-sns.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 30
 ---
 [Bài trước](/aws-services-part-34/) là SES gửi email. Bài này là **SNS**, dịch vụ phát thông điệp mà SES, CloudWatch và nhiều service khác dùng để báo tin.
 
@@ -49,5 +50,3 @@ Tính theo **số lần publish** và **số lượt gửi tới subscriber**, m
 - <mark>SNS</mark> là pub/sub: một thông điệp, nhiều người nhận.
 - Kết hợp SNS với SQS để vừa fanout vừa bền vững.
 - Nhớ cấp quyền, xác nhận subscription và thiết kế phía nhận chịu được tin trùng.
-
-Bài tiếp theo: [SQS](/aws-services-part-36/)

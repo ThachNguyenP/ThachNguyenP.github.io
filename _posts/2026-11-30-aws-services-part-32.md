@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "255. AWS service cơ bản (Bài 32: S3 – kho lưu trữ đối tượng gần như vô hạn)."
+title:  "255. AWS cho backend developer (Bài 14: S3 – kho lưu trữ đối tượng gần như vô hạn)."
 date:   2026-11-30 08:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, S3]
-image: assets/images/post_255/aws-s3.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 14
 ---
 [Bài trước](/aws-services-part-31/) nói về Route 53. Bài này đến với service lâu đời và phổ biến bậc nhất của AWS: **S3**.
 
@@ -45,5 +46,3 @@ Tính theo ba thứ chính: **dung lượng lưu theo GB mỗi tháng** (tuỳ s
 - <mark>S3</mark> là kho object bền vững, không giới hạn, truy cập qua HTTPS.
 - Chọn storage class theo tần suất truy cập, bật versioning và lifecycle.
 - Luôn chặn truy cập công khai và phân quyền bằng IAM.
-
-Bài tiếp theo: [Security Group](/aws-services-part-33/)

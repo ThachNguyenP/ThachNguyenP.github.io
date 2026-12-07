@@ -2,14 +2,17 @@
 One card on the /series page. include.group is a group_by result:
 name = series key, items = its posts, newest first.
 Optional per-series fields in _data/series.yml: description, status: ongoing.
+Parts follow `series_order` when every part sets it, else post date.
 {%- endcomment -%}
 {%- assign g = include.group -%}
 {%- assign info = site.data.series[g.name] -%}
 {%- assign name = info.title | default: g.name -%}
 {%- assign parts = g.items | reverse -%}
+{%- assign ordered_parts = parts | where_exp: "p", "p.series_order" -%}
+{%- if ordered_parts.size == parts.size -%}{%- assign parts = parts | sort: "series_order" -%}{%- endif -%}
 {%- assign first = parts.first -%}
 {%- assign latest = g.items.first -%}
-{%- assign from = first.date | date: "%m/%Y" -%}
+{%- assign from = g.items.last.date | date: "%m/%Y" -%}
 {%- assign to = latest.date | date: "%m/%Y" -%}
 <article class="series-card">
     <a class="series-card__cover" href="{{ site.baseurl }}{{ first.url }}" tabindex="-1" aria-hidden="true">

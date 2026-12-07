@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "257. AWS service cơ bản (Bài 34: SES – gửi email hàng loạt giá rẻ)."
+title:  "257. AWS cho backend developer (Bài 32: SES – gửi email hàng loạt giá rẻ)."
 date:   2026-11-30 08:30:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, SES]
-image: assets/images/post_257/aws-ses.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 32
 ---
 [Bài trước](/aws-services-part-33/) là Security Group. Bài này là chuyện gửi email từ ứng dụng với **SES**.
 
@@ -45,5 +46,3 @@ Tính theo **số email gửi** (mỗi nghìn email) và **dung lượng đính 
 - <mark>SES</mark> gửi email giao dịch và hàng loạt, rẻ và đáng tin nếu cấu hình xác thực đúng.
 - Việc đầu tiên: xác minh tên miền và xin ra khỏi sandbox.
 - Theo dõi bounce, complaint để giữ danh tiếng gửi mail.
-
-Bài tiếp theo: [SNS](/aws-services-part-35/)

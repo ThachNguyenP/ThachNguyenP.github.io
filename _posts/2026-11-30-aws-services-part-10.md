@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "233. AWS service cơ bản (Bài 10: CloudWatch Log Group – nơi chứa log)."
+title:  "233. AWS cho backend developer (Bài 34: CloudWatch Log Group – nơi chứa log)."
 date:   2026-11-30 04:30:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CloudWatch]
-image: assets/images/post_233/aws-cloudwatch-log-group.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 34
 ---
 [Bài trước](/aws-services-part-9/) nói cách dùng log để tạo metric và đẩy đi nơi khác. Bài này quay về gốc: log nằm ở đâu và quản lý ra sao, tức **CloudWatch Log Group**.
 
@@ -44,5 +45,3 @@ Tính chủ yếu theo **lượng log ghi vào** (ingestion) và **dung lượng
 - Log group là nơi gom log tập trung, mỗi group chứa nhiều log stream.
 - Retention mặc định là vô hạn, hãy đặt ngay để tránh tốn tiền.
 - Chi phí chính ở lượng log ghi vào; không ghi dữ liệu nhạy cảm.
-
-Bài tiếp theo: [CodeBuild – build và test trên cloud](/aws-services-part-11/)

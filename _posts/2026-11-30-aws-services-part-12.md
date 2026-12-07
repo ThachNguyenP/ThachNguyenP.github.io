@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "235. AWS service cơ bản (Bài 12: CodeCommit – Git repository do AWS quản lý)."
+title:  "235. AWS cho backend developer (Bài 40: CodeCommit – Git repository do AWS quản lý)."
 date:   2026-11-30 04:50:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CodeCommit]
-image: assets/images/post_235/aws-codecommit.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 40
 ---
 [Bài trước](/aws-services-part-11/) là <mark>CodeBuild</mark>. Bài này nói về chỗ chứa code mà các dịch vụ CI/CD của AWS có thể lấy source: **CodeCommit**.
 
@@ -15,7 +16,7 @@ series: aws-services
 
 So với việc tự dựng GitLab trên VPS (phải lo nâng cấp, backup, đĩa), CodeCommit không có server nào để bạn chăm. Tuy vậy, về tính năng cộng tác nó khá giản dị so với GitHub.
 
-**Lưu ý về tình trạng dịch vụ**: AWS từng ngừng nhận khách hàng mới cho CodeCommit vào năm 2024, sau đó có thay đổi về chính sách. Vì chuyện này đổi theo thời gian, bạn hãy kiểm tra trạng thái hiện hành trên tài liệu của AWS trước khi quyết định dùng cho dự án mới.
+**Lưu ý về tình trạng dịch vụ**: tháng 7/2024 AWS ngừng nhận khách hàng mới cho CodeCommit, nhưng ngày 24/11/2025 đã đưa dịch vụ **trở lại GA** và mở lại cho tài khoản mới. Bạn có thể đọc tài liệu cũ hoặc bài blog nói CodeCommit "đã khai tử"; thông tin đó không còn đúng.
 
 #### Khái niệm cần nhớ
 - **Repository**: kho Git, mỗi repo có URL clone qua HTTPS hoặc SSH.
@@ -33,13 +34,12 @@ So với việc tự dựng GitLab trên VPS (phải lo nâng cấp, backup, đ�
 | Review code, issue, wiki, hệ sinh thái | Hạn chế | Rất phong phú |
 | Cộng đồng, tài liệu, người biết dùng | Ít | Nhiều |
 
-Dùng khi yêu cầu bắt buộc code phải nằm trong ranh giới tài khoản AWS của công ty. Không dùng khi team cần trải nghiệm cộng tác tốt, hoặc khi bạn chưa chắc dịch vụ có mở cho tài khoản mới.
+Dùng khi yêu cầu bắt buộc code phải nằm trong ranh giới tài khoản AWS của công ty. Không dùng khi team cần trải nghiệm cộng tác tốt (review, issue, hệ sinh thái action).
 
 #### Chi phí
 Mô hình thường là tính theo số **người dùng hoạt động** mỗi tháng, kèm hạn mức nhất định về số repo, dung lượng và số request Git, vượt hạn mức thì tính thêm. Chi tiết và điều kiện hiện hành bạn xem trên trang giá của AWS thay vì tin con số nhớ lại.
 
 #### Lưu ý khi làm thật
-- **Kiểm tra trạng thái dịch vụ** cho tài khoản mới trước khi thiết kế quy trình xoay quanh nó.
 - **Quên cấp quyền IAM** (ví dụ thiếu quyền kéo code) khiến CodeBuild hoặc CodePipeline không đọc được repo.
 - **Credential Git của IAM user** là thông tin nhạy cảm: đừng commit, đừng chia sẻ chung.
 - Không có giao diện review mạnh như GitHub nên quy trình duyệt code cần thống nhất rõ.
@@ -49,6 +49,4 @@ Mô hình thường là tính theo số **người dùng hoạt động** mỗi 
 - CodeCommit là Git hosting do AWS quản lý, xác thực bằng IAM.
 - Hợp khi cần giữ code trong tài khoản AWS và nối thẳng vào CI/CD của AWS.
 - Kém GitHub/GitLab ở tính năng cộng tác.
-- Luôn kiểm tra tình trạng nhận khách mới trên tài liệu AWS trước khi chọn.
-
-Bài tiếp theo: [CodeDeploy](/aws-services-part-13/)
+- Đã mở lại cho tài khoản mới từ 11/2025, sau một thời gian tạm ngừng.

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="400" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Security Group tham chiếu nhau theo vai trò</text>
+<rect x="27" y="154" width="140" height="70" rx="8" fill="#000" opacity="0.06"/>
+<rect x="24" y="150" width="140" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M24.8,184 V158 a7.2,7.2 0 0 1 7.2,-7.2 H156 a7.2,7.2 0 0 1 7.2,7.2 V184 Z" fill="#eef0f3"/>
+<path d="M24,184 H164" stroke="#22304a" stroke-width="1"/>
+<text x="94.0" y="173" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Internet</text>
+<text x="94.0" y="206" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">người dùng</text>
+<rect x="217" y="124" width="200" height="130" rx="8" fill="#000" opacity="0.06"/>
+<rect x="214" y="120" width="200" height="130" rx="8" fill="#fff" stroke="#ef7d22" stroke-width="1.6"/>
+<path d="M214.8,154 V128 a7.2,7.2 0 0 1 7.2,-7.2 H406 a7.2,7.2 0 0 1 7.2,7.2 V154 Z" fill="#fde3c4"/>
+<path d="M214,154 H414" stroke="#ef7d22" stroke-width="1"/>
+<text x="314.0" y="143" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">alb-sg</text>
+<text x="314.0" y="176" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">vào: 443 từ 0.0.0.0/0</text>
+<text x="314.0" y="196" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle"></text>
+<text x="314.0" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">ALB</text>
+<rect x="467" y="124" width="200" height="130" rx="8" fill="#000" opacity="0.06"/>
+<rect x="464" y="120" width="200" height="130" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M464.8,154 V128 a7.2,7.2 0 0 1 7.2,-7.2 H656 a7.2,7.2 0 0 1 7.2,7.2 V154 Z" fill="#eef0f3"/>
+<path d="M464,154 H664" stroke="#22304a" stroke-width="1"/>
+<text x="564.0" y="143" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">app-sg</text>
+<text x="564.0" y="176" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">vào: 8000 từ alb-sg</text>
+<text x="564.0" y="196" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle"></text>
+<text x="564.0" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">EC2 / ECS task</text>
+<rect x="717" y="124" width="222" height="130" rx="8" fill="#000" opacity="0.06"/>
+<rect x="714" y="120" width="222" height="130" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M714.8,154 V128 a7.2,7.2 0 0 1 7.2,-7.2 H928 a7.2,7.2 0 0 1 7.2,7.2 V154 Z" fill="#eef0f3"/>
+<path d="M714,154 H936" stroke="#22304a" stroke-width="1"/>
+<text x="825.0" y="143" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">db-sg</text>
+<text x="825.0" y="176" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">vào: 5432 từ app-sg</text>
+<text x="825.0" y="196" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle"></text>
+<text x="825.0" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">RDS PostgreSQL</text>
+<path d="M166,185 L212,185" fill="none" stroke="#ef7d22" stroke-width="1.8" marker-end="url(#arrow-accent)"/>
+<text x="189" y="176" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#ef7d22" text-anchor="middle">443</text>
+<path d="M416,185 L462,185" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="439" y="176" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">8000</text>
+<path d="M666,185 L712,185" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="689" y="176" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">5432</text>
+<text x="480" y="300" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="middle">Luật ghi "nguồn là một Security Group", không ghi IP: thêm bớt máy, đổi IP, luật vẫn đúng.</text>
+<text x="480" y="330" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Chỉ alb-sg mở ra Internet. Database không bao giờ nhận kết nối trực tiếp từ ngoài.</text>
+<text x="480" y="365" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">Network ACL nằm ở biên subnet: lớp lọc thứ hai, thô hơn, dùng khi cần chặn cứng (deny).</text>
+</svg>

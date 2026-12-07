@@ -68,7 +68,9 @@ relative-clauses:
 investing-basics:
   title: "Đầu tư cho người mới"
 aws-services:
-  title: "AWS service cơ bản"
+  title: "AWS cho backend developer"
+  description: "Lộ trình học AWS cho backend developer mới làm quen cloud, 48 bài chia 8 phần: khởi động (tài khoản an toàn, CLI và SDK, IAM), mạng và máy chủ, lưu trữ và database, bảo mật, container, serverless và hàng đợi, giám sát, CI/CD và hạ tầng dạng code. Mỗi bài có lab từng bước với một todo API chuyển dần từ VPS lên AWS, chi phí và cách dọn tài nguyên, map với domain đề thi Cloud Practitioner (CLF-C02), Solutions Architect Associate (SAA-C03), Developer Associate (DVA-C03) và câu hỏi ôn tập."
+  status: ongoing
 mon-viet:
   title: "Nấu món Việt tại nhà"
   description: "14 món Việt nấu tại nhà: phở, mì Quảng, bún bò Huế, bò kho, bánh canh cá bã trầu, bánh mì, súp cua, canh chua mực, canh bí đao nấu tôm, cá kho tộ, thịt kho tàu, gà chiên nước mắm, bánh xèo, cháo lòng. Kèm nơi mua nguyên liệu, cách thay thế, thời gian, mức lửa và cách nêm gia vị."

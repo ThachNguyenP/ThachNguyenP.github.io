@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "228. AWS service cơ bản (Bài 5: CloudFront – CDN phân phối nội dung)."
+title:  "228. AWS cho backend developer (Bài 15: CloudFront – CDN phân phối nội dung)."
 date:   2026-11-30 03:40:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CloudFront]
-image: assets/images/post_228/aws-cloudfront.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 15
 ---
 [Bài trước](/aws-services-part-4/) là chuyện chạy job. Quay lại phía người dùng cuối: làm sao để trang web và file tĩnh tải nhanh dù người xem ở bên kia địa cầu. Đó là việc của **CloudFront**.
 
@@ -42,5 +43,3 @@ Tính chủ yếu theo **lượng dữ liệu truyền ra** và **số request**
 - CloudFront là CDN, cache nội dung ở edge gần người dùng, giảm độ trễ và tải cho origin.
 - Cần nắm distribution, origin, cache behavior, TTL, invalidation, OAC.
 - Chú ý cache nhầm nội dung riêng tư và quy tắc chứng chỉ ở us-east-1.
-
-Bài tiếp theo: [CloudTrail – nhật ký ai làm gì trên AWS](/aws-services-part-6/)

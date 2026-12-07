@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "244. AWS service cơ bản (Bài 21: ECS – chạy container không cần tự dựng cluster)."
+title:  "244. AWS cho backend developer (Bài 25: ECS – chạy container không cần tự dựng cluster)."
 date:   2026-11-30 06:20:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, ECS]
-image: assets/images/post_244/aws-ecs.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 25
 ---
 [Bài trước](/aws-services-part-20/) mình đã có image nằm trong ECR. Có image rồi thì phải có chỗ chạy nó, và đó là việc của <mark>ECS</mark> (Elastic Container Service).
 
@@ -46,5 +47,3 @@ Bản thân ECS không tính phí điều phối. Bạn trả tiền cho thứ n
 - <mark>ECS</mark> là bộ điều phối container của AWS: bạn khai báo trạng thái mong muốn, nó giữ cho đúng như vậy.
 - Task definition mô tả, task là bản chạy, service giữ số lượng, cluster là nhóm chứa.
 - Chọn Fargate nếu muốn khỏi quản máy, EC2 khi cần kiểm soát hoặc tối ưu chi phí ở quy mô lớn.
-
-Bài tiếp theo: [ECS Auto Scaling](/aws-services-part-22/)

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="420" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Tra todo.example.com: từ resolver tới Route 53</text>
+<rect x="27" y="164" width="170" height="80" rx="8" fill="#000" opacity="0.06"/>
+<rect x="24" y="160" width="170" height="80" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M24.8,194 V168 a7.2,7.2 0 0 1 7.2,-7.2 H186 a7.2,7.2 0 0 1 7.2,7.2 V194 Z" fill="#eef0f3"/>
+<path d="M24,194 H194" stroke="#22304a" stroke-width="1"/>
+<text x="109.0" y="183" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Trình duyệt, curl</text>
+<text x="109.0" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">hỏi resolver</text>
+<rect x="247" y="164" width="190" height="80" rx="8" fill="#000" opacity="0.06"/>
+<rect x="244" y="160" width="190" height="80" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M244.8,194 V168 a7.2,7.2 0 0 1 7.2,-7.2 H426 a7.2,7.2 0 0 1 7.2,7.2 V194 Z" fill="#eef0f3"/>
+<path d="M244,194 H434" stroke="#22304a" stroke-width="1"/>
+<text x="339.0" y="183" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Resolver</text>
+<text x="339.0" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">8.8.8.8, của nhà mạng,</text>
+<text x="339.0" y="236" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">có cache theo TTL</text>
+<path d="M196,200 L242,200" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="523" y="58" width="416" height="76" rx="8" fill="#000" opacity="0.06"/>
+<rect x="520" y="54" width="416" height="76" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M520.8,88 V62 a7.2,7.2 0 0 1 7.2,-7.2 H928 a7.2,7.2 0 0 1 7.2,7.2 V88 Z" fill="#eef0f3"/>
+<path d="M520,88 H936" stroke="#22304a" stroke-width="1"/>
+<text x="728.0" y="77" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Máy chủ của đuôi .com</text>
+<text x="728.0" y="110" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">"example.com do ns-xxx.awsdns-xx.* trả lời" (NS)</text>
+<text x="728.0" y="129" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">lấy từ nhà đăng ký: đây là bước đổi name server</text>
+<rect x="523" y="166" width="416" height="76" rx="8" fill="#000" opacity="0.06"/>
+<rect x="520" y="162" width="416" height="76" rx="8" fill="#fff" stroke="#ef7d22" stroke-width="1.6"/>
+<path d="M520.8,196 V170 a7.2,7.2 0 0 1 7.2,-7.2 H928 a7.2,7.2 0 0 1 7.2,7.2 V196 Z" fill="#fde3c4"/>
+<path d="M520,196 H936" stroke="#ef7d22" stroke-width="1"/>
+<text x="728.0" y="185" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Route 53: hosted zone example.com</text>
+<text x="728.0" y="218" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">4 name server awsdns, giữ các bản ghi</text>
+<text x="728.0" y="237" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">todo.example.com → alias tới ALB</text>
+<rect x="523" y="274" width="416" height="76" rx="8" fill="#000" opacity="0.06"/>
+<rect x="520" y="270" width="416" height="76" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M520.8,304 V278 a7.2,7.2 0 0 1 7.2,-7.2 H928 a7.2,7.2 0 0 1 7.2,7.2 V304 Z" fill="#eef0f3"/>
+<path d="M520,304 H936" stroke="#22304a" stroke-width="1"/>
+<text x="728.0" y="293" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">ALB todo-alb</text>
+<text x="728.0" y="326" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">trả về các IP hiện tại của ALB</text>
+<text x="728.0" y="345" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">(Route 53 tự theo dõi khi IP đổi)</text>
+<path d="M436,185 L518,92" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="470" y="130" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">1</text>
+<path d="M436,200 L518,200" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="478" y="192" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">2</text>
+<path d="M436,215 L518,308" fill="none" stroke="#5b6478" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+<text x="470" y="280" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">3</text>
+<text x="480" y="380" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle">Bước 1 thường được cache rất lâu (TTL NS 2 ngày); bước 2 cache theo TTL của bản ghi (alias tới ALB: 60 giây).</text>
+</svg>

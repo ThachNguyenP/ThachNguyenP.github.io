@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "253. AWS service cơ bản (Bài 30: ElastiCache Redis – bộ nhớ đệm trong RAM)."
+title:  "253. AWS cho backend developer (Bài 18: ElastiCache Redis – bộ nhớ đệm trong RAM)."
 date:   2026-11-30 07:50:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, ElastiCache]
-image: assets/images/post_253/aws-redis.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 18
 ---
 [Bài trước](/aws-services-part-29/) tôi nói về Aurora, cơ sở dữ liệu quan hệ do AWS quản lý. Bài này là một thứ nhẹ hơn nhưng cực hay gặp đi kèm với database: **ElastiCache**, dịch vụ chạy Redis (hoặc Memcached) trên AWS.
 
@@ -48,5 +49,3 @@ Mô hình truyền thống tính tiền theo **loại node, nhân số node, nh�
 - <mark>ElastiCache</mark> là Redis/Memcached được AWS vận hành, nằm trong VPC.
 - Dùng làm cache, session, bảng xếp hạng; đừng coi là nơi lưu dữ liệu duy nhất.
 - Bật Multi-AZ, mã hoá, đặt TTL, và chỉ cho phép truy cập qua security group.
-
-Bài tiếp theo: [Route 53](/aws-services-part-31/)

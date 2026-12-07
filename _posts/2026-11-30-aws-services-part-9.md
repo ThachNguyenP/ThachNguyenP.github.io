@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "232. AWS service cơ bản (Bài 9: CloudWatch Integration – từ log ra metric, alarm và đích khác)."
+title:  "232. AWS cho backend developer (Bài 35: CloudWatch Integration – từ log ra metric, alarm và đích khác)."
 date:   2026-11-30 04:20:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CloudWatch]
-image: assets/images/post_232/aws-cloudwatch-integration.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 35
 ---
 [Bài trước](/aws-services-part-8/) nói về EventBridge. Bài này gom các mảnh của CloudWatch lại: log của ứng dụng không chỉ để đọc, mà còn **biến thành số liệu, cảnh báo, và chuyển đi nơi khác** để xử lý.
 
@@ -45,5 +46,3 @@ Metric filter tạo **custom metric** nên tính phí theo metric. Subscription 
 - Từ log có thể tạo metric (metric filter) rồi đặt alarm, mà không đổi code.
 - Subscription filter đẩy log thời gian thực sang Lambda, Firehose hoặc Kinesis, rồi tiếp tới S3 hay OpenSearch.
 - Cẩn thận vòng lặp log, giới hạn filter và chi phí ở phía đích.
-
-Bài tiếp theo: [CloudWatch Log Group – nơi chứa log](/aws-services-part-10/)

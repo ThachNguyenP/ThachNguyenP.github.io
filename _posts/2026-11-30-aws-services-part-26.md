@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "249. AWS service cơ bản (Bài 26: Lambda – chạy code không cần server)."
+title:  "249. AWS cho backend developer (Bài 27: Lambda – chạy code không cần server)."
 date:   2026-11-30 07:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, Lambda]
-image: assets/images/post_249/aws-lambda.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 27
 ---
 [Bài trước](/aws-services-part-25/) là mã hóa. Giờ đến một cách chạy code hoàn toàn khác với container hay máy chủ: <mark>Lambda</mark>.
 
@@ -48,5 +49,3 @@ Mô hình tính tiền: theo **số lượt gọi** và theo **thời gian chạ
 - <mark>Lambda</mark> chạy hàm theo sự kiện, không quản server, trả tiền theo lượt gọi và thời gian chạy.
 - Hợp với việc ngắn, thưa, rời rạc; không hợp với tiến trình chạy dài hoặc tải cao đều.
 - Chú ý cold start, concurrency và idempotent.
-
-Bài tiếp theo: [OpenSearch](/aws-services-part-27/)

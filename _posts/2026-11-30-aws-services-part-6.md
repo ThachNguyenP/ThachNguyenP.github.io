@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "229. AWS service cơ bản (Bài 6: CloudTrail – nhật ký ai làm gì trên AWS)."
+title:  "229. AWS cho backend developer (Bài 23: CloudTrail – nhật ký ai làm gì trên AWS)."
 date:   2026-11-30 03:50:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CloudTrail]
-image: assets/images/post_229/aws-cloudtrail.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 23
 ---
 [Bài trước](/aws-services-part-5/) nói về phân phối nội dung. Bài này đổi sang một chủ đề ít hào nhoáng nhưng cứu bạn khi có chuyện: **ai đã làm gì** trong tài khoản AWS.
 
@@ -44,5 +45,3 @@ Một bản management event đầu tiên mỗi Region thường được cung c
 - CloudTrail ghi lại mọi lệnh gọi API: ai, lúc nào, từ đâu, làm gì.
 - Management event có mặc định; data event phải bật và tốn phí; muốn lưu lâu hãy tạo trail ra S3.
 - Bảo vệ bucket log và đặt cảnh báo cho các hành động nhạy cảm.
-
-Bài tiếp theo: [CloudWatch Alarm – cảnh báo khi hệ thống bất thường](/aws-services-part-7/)

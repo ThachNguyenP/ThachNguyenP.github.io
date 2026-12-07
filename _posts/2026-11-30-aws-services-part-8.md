@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "231. AWS service cơ bản (Bài 8: CloudWatch Event – EventBridge, phản ứng theo sự kiện và lịch)."
+title:  "231. AWS cho backend developer (Bài 31: CloudWatch Event – EventBridge, phản ứng theo sự kiện và lịch)."
 date:   2026-11-30 04:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, EventBridge]
-image: assets/images/post_231/aws-cloudwatch-event.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 31
 ---
 [Bài trước](/aws-services-part-7/) là alarm, phản ứng khi một con số vượt ngưỡng. Còn khi có một **sự kiện** xảy ra, ví dụ "EC2 vừa bị tắt" hay "task ECS vừa chết", hoặc khi tới **giờ hẹn**, ta dùng **CloudWatch Events**, tên mới là **Amazon EventBridge**.
 
@@ -43,5 +44,3 @@ Sự kiện do **service AWS phát ra** vào bus mặc định thường miễn 
 - EventBridge (tên cũ CloudWatch Events) khớp sự kiện hoặc lịch bằng rule rồi gửi tới target.
 - Thay thế cron và các hook phản ứng, không cần server.
 - Lưu ý idempotent, Region, múi giờ UTC và quyền cho target.
-
-Bài tiếp theo: [CloudWatch Integration – từ log ra metric, alarm và đích khác](/aws-services-part-9/)

@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "239. AWS service cơ bản (Bài 16: DynamoDB – NoSQL serverless, độ trễ thấp ở mọi quy mô)."
+title:  "239. AWS cho backend developer (Bài 19: DynamoDB – NoSQL serverless, độ trễ thấp ở mọi quy mô)."
 date:   2026-11-30 05:30:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, DynamoDB]
-image: assets/images/post_239/aws-dynamodb.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 19
 ---
 [Bài trước](/aws-services-part-15/) là <mark>DAX</mark>, cache của DynamoDB. Giờ nói về chính **DynamoDB**.
 
@@ -50,5 +51,3 @@ Hai cách tính chính: on-demand trả theo **số lượt đọc và ghi**, pr
 - Phải thiết kế theo cách truy vấn và chọn key cẩn thận.
 - Chọn on-demand cho tải khó đoán, provisioned cho tải ổn định.
 - Không thay thế được CSDL quan hệ khi cần truy vấn linh hoạt.
-
-Bài tiếp theo: [EC2 Auto Scaling](/aws-services-part-17/)

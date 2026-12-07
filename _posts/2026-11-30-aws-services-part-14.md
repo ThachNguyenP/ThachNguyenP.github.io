@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "237. AWS service cơ bản (Bài 14: CodePipeline – nối source, build, deploy thành một dây chuyền)."
+title:  "237. AWS cho backend developer (Bài 43: CodePipeline – nối source, build, deploy thành một dây chuyền)."
 date:   2026-11-30 05:10:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CodePipeline]
-image: assets/images/post_237/aws-codepipeline.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 43
 ---
 [Bài trước](/aws-services-part-13/) là <mark>CodeDeploy</mark>. Có source, có build, có deploy rồi, vậy ai nối chúng lại thành một quy trình tự chạy? Đó là **CodePipeline**.
 
@@ -46,5 +47,3 @@ Tính theo **pipeline**: pipeline đang hoạt động thì tính phí theo thá
 - Nó không tự làm việc nặng mà gọi các dịch vụ khác.
 - Trả tiền theo pipeline, nhớ dọn pipeline không dùng.
 - Phần lớn lỗi nằm ở quyền IAM và cấu hình source.
-
-Bài tiếp theo: [DAX](/aws-services-part-15/)

@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "230. AWS service cơ bản (Bài 7: CloudWatch Alarm – cảnh báo khi hệ thống bất thường)."
+title:  "230. AWS cho backend developer (Bài 36: CloudWatch Alarm – cảnh báo khi hệ thống bất thường)."
 date:   2026-11-30 04:00:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, CloudWatch]
-image: assets/images/post_230/aws-cloudwatch-alarm.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 36
 ---
 [Bài trước](/aws-services-part-6/) là CloudTrail, nhật ký hành động. Giờ sang phía vận hành: làm sao biết hệ thống đang có vấn đề **trước khi** khách hàng gọi điện. Đó là việc của **CloudWatch Alarm**.
 
@@ -44,5 +45,3 @@ Tính theo **số alarm mỗi tháng**, giá khác nhau giữa loại thường,
 - CloudWatch Alarm theo dõi một metric và đổi trạng thái OK/ALARM/INSUFFICIENT_DATA khi vượt ngưỡng.
 - Action phổ biến: gửi SNS hoặc kích hoạt scaling.
 - Điều chỉnh ngưỡng và cách xử lý dữ liệu thiếu để cảnh báo ít mà đúng.
-
-Bài tiếp theo: [CloudWatch Event (EventBridge) – phản ứng theo sự kiện và lịch](/aws-services-part-8/)

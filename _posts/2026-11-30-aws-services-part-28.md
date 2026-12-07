@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "251. AWS service cơ bản (Bài 28: RDS – database quan hệ có người trông giúp)."
+title:  "251. AWS cho backend developer (Bài 16: RDS – database quan hệ có người trông giúp)."
 date:   2026-11-30 07:30:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, RDS]
-image: assets/images/post_251/aws-rds.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 16
 ---
 [Bài trước](/aws-services-part-27/) nói về tìm kiếm. Quay lại nền tảng của hầu hết ứng dụng: database quan hệ, và <mark>RDS</mark> là cách AWS giúp bạn khỏi tự trông nó.
 
@@ -48,5 +49,3 @@ Mô hình chung: tính theo **giờ chạy của instance** (theo cỡ máy), c�
 - <mark>RDS</mark> là database quan hệ do AWS quản lý, bạn bỏ được việc vá, sao lưu, dự phòng.
 - Multi-AZ để chịu lỗi, read replica để chia tải đọc, hai thứ này khác nhau.
 - Giữ database trong private subnet, và thử khôi phục sao lưu trước khi cần đến nó.
-
-Bài tiếp theo: [Aurora](/aws-services-part-29/)

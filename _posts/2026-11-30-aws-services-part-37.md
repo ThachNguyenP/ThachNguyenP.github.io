@@ -1,12 +1,13 @@
 ---
 layout: post
-title:  "260. AWS service cơ bản (Bài 37: SSM Parameter Store – nơi cất cấu hình và secret)."
+title:  "260. AWS cho backend developer (Bài 21: SSM Parameter Store – nơi cất cấu hình và secret)."
 date:   2026-11-30 09:00:00 +0700
 author: thach
 categories: [Coding, DevOps]
 tags: [AWS, SSM]
-image: assets/images/post_260/aws-ssm-parameter.png
+image: assets/images/post_356/aws.jpg
 series: aws-services
+series_order: 21
 ---
 [Bài trước](/aws-services-part-36/) là SQS. Bài này nói về chỗ để ứng dụng lấy cấu hình và bí mật mà không phải nhét vào code: **SSM Parameter Store**.
 
@@ -47,5 +48,3 @@ Tầng Standard **không tính phí lưu trữ** tham số. Tầng Advanced tín
 - <mark>Parameter Store</mark> là kho cấu hình và secret tập trung, kiểm soát bằng IAM, mã hoá bằng KMS.
 - Đặt tên phân cấp, dùng SecureString cho thứ nhạy cảm.
 - Cần xoay vòng secret tự động thì chuyển sang Secrets Manager.
-
-Bài tiếp theo: [VPC](/aws-services-part-38/)
