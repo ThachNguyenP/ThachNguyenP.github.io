@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="960" height="440" rx="14" fill="#f8fafc"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#0f172a">User nhận quyền qua group. Policy nói: được làm gì, trên tài nguyên nào, khi nào</text>
+<g font-size="14">
+<rect x="28" y="78" width="170" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="44" y="101" fill="#64748b" font-size="12">IAM user</text><text x="44" y="122" font-weight="700" fill="#0f172a">binh</text>
+<rect x="28" y="152" width="170" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="44" y="175" fill="#64748b" font-size="12">IAM user</text><text x="44" y="196" font-weight="700" fill="#0f172a">an</text>
+<rect x="270" y="100" width="190" height="86" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<text x="288" y="130" fill="#1e3a8a" font-size="12">IAM group</text><text x="288" y="156" font-weight="700" fill="#1e3a8a" font-size="16">todo-backend</text>
+<path d="M198,106 L268,130" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M198,180 L268,158" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="206" y="98" fill="#475569" font-size="12">thành viên</text>
+<rect x="540" y="66" width="392" height="164" rx="10" fill="#fff7ed" stroke="#ff9900" stroke-width="2"/>
+<text x="556" y="90" fill="#7c2d12" font-size="12">Customer managed policy</text>
+<text x="556" y="112" font-weight="700" fill="#7c2d12" font-size="16">TodoAttachmentsAccess</text>
+<text x="556" y="140" font-weight="700" fill="#0f172a">1. Allow  s3:ListBucket</text>
+<text x="574" y="159" fill="#475569" font-size="13">trên bucket todo-attachments-lab</text>
+<text x="574" y="177" fill="#475569" font-size="13">chỉ khi s3:prefix khớp "uploads/*"</text>
+<text x="556" y="203" font-weight="700" fill="#0f172a">2. Allow  s3:GetObject, s3:PutObject</text>
+<text x="574" y="221" fill="#475569" font-size="13">trên object todo-attachments-lab/uploads/*</text>
+<path d="M460,143 L538,143" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="482" y="134" fill="#475569" font-size="12">gắn</text>
+<line x1="28" y1="256" x2="932" y2="256" stroke="#e2e8f0"/>
+<text x="28" y="282" font-weight="700" fill="#0f172a" font-size="15">Khi binh gửi một request:</text>
+<rect x="28" y="298" width="270" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="44" y="326" font-weight="700" fill="#0f172a">binh muốn s3:GetObject</text><text x="44" y="350" fill="#475569" font-size="13">trên uploads/a.png</text>
+<path d="M298,333 L356,333" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="358" y="298" width="290" height="70" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="374" y="326" font-weight="700" fill="#0f172a">AWS gom mọi policy của binh</text><text x="374" y="350" fill="#475569" font-size="13">(gắn trực tiếp + từ các group)</text>
+<path d="M648,322 C668,322 668,306 688,306" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M648,344 C668,344 668,362 688,362" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<rect x="690" y="284" width="242" height="44" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="704" y="311" fill="#14532d" font-weight="700">Có Allow khớp → Allowed</text>
+<rect x="690" y="340" width="242" height="44" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+<text x="704" y="367" fill="#7f1d1d" font-weight="700">Không gì khớp → Denied</text>
+<text x="28" y="414" fill="#475569" font-size="13">Mặc định mọi thứ đều bị từ chối (implicit deny). Chỉ những gì được Allow rõ ràng mới được làm. Deny rõ ràng luôn thắng Allow: Bài 7.</text>
+</g>
+</svg>

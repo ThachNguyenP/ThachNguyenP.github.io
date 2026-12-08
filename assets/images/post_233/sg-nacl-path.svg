@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+</defs>
+<rect width="960" height="640" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Một request từ web tới app đi qua bốn lớp kiểm tra, trả lời đi qua bốn lớp nữa</text>
+<text x="28" y="60" font-size="13" fill="#475569">Security Group (cam) bọc từng máy và nhớ kết nối. Network ACL (vàng) chắn ở mép subnet và không nhớ gì.</text>
+
+<!-- public subnet -->
+<rect x="28" y="84" width="420" height="330" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+<text x="44" y="106" font-size="13" font-weight="700" fill="#14532d">Subnet public 10.0.0.0/24</text>
+<rect x="404" y="84" width="44" height="330" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.2"/>
+<text x="426" y="150" font-size="12" font-weight="700" fill="#854d0e" text-anchor="middle" transform="rotate(-90 426 150)">NACL public</text>
+<text x="426" y="360" font-size="11" fill="#854d0e" text-anchor="middle" transform="rotate(-90 426 360)">allow all</text>
+
+<!-- private subnet -->
+<rect x="512" y="84" width="420" height="330" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="916" y="106" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="end">Subnet private 10.0.10.0/24</text>
+<rect x="512" y="84" width="44" height="330" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.2"/>
+<text x="534" y="150" font-size="12" font-weight="700" fill="#854d0e" text-anchor="middle" transform="rotate(-90 534 150)">NACL private</text>
+<text x="534" y="360" font-size="11" fill="#854d0e" text-anchor="middle" transform="rotate(-90 534 360)">custom</text>
+
+<!-- web instance with SG -->
+<rect x="70" y="150" width="240" height="200" rx="14" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="84" y="172" font-size="12" font-weight="700" fill="#c2410c">SG todo-web-sg</text>
+<rect x="110" y="200" width="160" height="110" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+<text x="190" y="240" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">EC2 web</text>
+<text x="190" y="260" font-size="12" fill="#115e59" text-anchor="middle">10.0.0.81</text>
+<text x="190" y="280" font-size="11" fill="#115e59" text-anchor="middle">cổng nguồn tạm: 4xxxx</text>
+
+<!-- app instance with SG -->
+<rect x="650" y="150" width="240" height="200" rx="14" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 4"/>
+<text x="876" y="172" font-size="12" font-weight="700" fill="#c2410c" text-anchor="end">SG todo-app-sg</text>
+<rect x="690" y="200" width="160" height="110" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.4"/>
+<text x="770" y="240" font-size="14" font-weight="700" fill="#0f766e" text-anchor="middle">EC2 app</text>
+<text x="770" y="260" font-size="12" fill="#115e59" text-anchor="middle">10.0.10.42</text>
+<text x="770" y="280" font-size="11" fill="#115e59" text-anchor="middle">nghe cổng 8080</text>
+
+<!-- request -->
+<path d="M270,225 L688,225" stroke="#2563eb" stroke-width="2.2" marker-end="url(#r)"/>
+<!-- reply -->
+<path d="M690,290 L272,290" stroke="#16a34a" stroke-width="2.2" marker-end="url(#b)"/>
+
+<!-- badges request -->
+<g font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">
+<circle cx="310" cy="225" r="11" fill="#2563eb"/><text x="310" y="229">1</text>
+<circle cx="426" cy="225" r="11" fill="#2563eb"/><text x="426" y="229">2</text>
+<circle cx="534" cy="225" r="11" fill="#2563eb"/><text x="534" y="229">3</text>
+<circle cx="650" cy="225" r="11" fill="#2563eb"/><text x="650" y="229">4</text>
+<circle cx="650" cy="290" r="11" fill="#16a34a"/><text x="650" y="294">5</text>
+<circle cx="534" cy="290" r="11" fill="#16a34a"/><text x="534" y="294">6</text>
+<circle cx="426" cy="290" r="11" fill="#16a34a"/><text x="426" y="294">7</text>
+<circle cx="310" cy="290" r="11" fill="#16a34a"/><text x="310" y="294">8</text>
+</g>
+
+<!-- legend -->
+<g font-size="12.5" fill="#0f172a">
+<text x="28" y="446" font-size="14" font-weight="700">Request <tspan font-weight="400" fill="#1d4ed8">10.0.0.81:4xxxx → 10.0.10.42:8080</tspan></text>
+<text x="28" y="470"><tspan font-weight="700" fill="#1d4ed8">1</tspan>  SG web, outbound: có rule cho phép đi ra không? (mặc định: allow all)</text>
+<text x="28" y="492"><tspan font-weight="700" fill="#1d4ed8">2</tspan>  NACL public, outbound: rule số nhỏ nhất khớp quyết định</text>
+<text x="28" y="514"><tspan font-weight="700" fill="#1d4ed8">3</tspan>  NACL private, inbound: rule 100 allow TCP 8080 từ 10.0.0.0/24</text>
+<text x="28" y="536"><tspan font-weight="700" fill="#1d4ed8">4</tspan>  SG app, inbound: TCP 8080 từ máy mang todo-web-sg</text>
+
+<text x="500" y="446" font-size="14" font-weight="700">Reply <tspan font-weight="400" fill="#15803d">10.0.10.42:8080 → 10.0.0.81:4xxxx</tspan></text>
+<text x="500" y="470"><tspan font-weight="700" fill="#15803d">5</tspan>  SG app: <tspan font-weight="700">stateful</tspan>, kết nối đã được cho vào thì tự cho ra</text>
+<text x="500" y="492"><tspan font-weight="700" fill="#15803d">6</tspan>  NACL private, outbound: <tspan font-weight="700">stateless</tspan>, phải có rule</text>
+<text x="514" y="510" fill="#475569">allow TCP 1024–65535 tới 10.0.0.0/24, nếu không: timeout</text>
+<text x="500" y="532"><tspan font-weight="700" fill="#15803d">7</tspan>  NACL public, inbound: xét lại từ đầu (allow all)</text>
+<text x="500" y="554"><tspan font-weight="700" fill="#15803d">8</tspan>  SG web: stateful, tự cho vào</text>
+</g>
+<rect x="28" y="574" width="904" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="44" y="596" font-size="12.5" fill="#334155">Cùng một subnet (hai máy cạnh nhau): gói tin không đi qua NACL, chỉ có Security Group.</text>
+<text x="44" y="614" font-size="12.5" fill="#334155">NACL cũng không chặn traffic tới DNS của AWS (10.0.0.2), metadata (169.254.169.254) và NTP của AWS.</text>
+</svg>

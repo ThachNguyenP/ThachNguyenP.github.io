@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 638" width="960" height="638" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="960" height="638" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">AWS quyết định một request như thế nào (cùng một tài khoản)</text>
+<text x="28" y="60" font-size="13" fill="#475569">Mặc định là từ chối. Đi từ trên xuống, dừng ở ô đầu tiên ra kết quả.</text>
+<rect x="28" y="78" width="560" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="44" y="102" font-size="15" font-weight="700" fill="#0f172a">1. Có statement Deny nào khớp?</text>
+<text x="44" y="122" font-size="12" fill="#475569">ở bất kỳ policy nào: identity, resource, boundary, session, SCP</text>
+<path d="M588,106.0 L676,106.0" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="632" y="99.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Có</text>
+<rect x="678" y="84" width="254" height="44" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="694" y="104" font-size="14" font-weight="700" fill="#991b1b">TỪ CHỐI</text>
+<text x="694" y="120" font-size="12" fill="#b91c1c">explicit deny, không gì gỡ được</text>
+<path d="M308,134 L308,156" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="318" y="151" font-size="12" fill="#334155">Không</text>
+<rect x="28" y="158" width="560" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="44" y="182" font-size="15" font-weight="700" fill="#0f172a">2. SCP / RCP của Organization cho phép?</text>
+<text x="44" y="202" font-size="12" fill="#475569">chỉ khi tài khoản nằm trong AWS Organizations (Bài 50)</text>
+<path d="M588,186.0 L676,186.0" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="632" y="179.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Không</text>
+<rect x="678" y="164" width="254" height="44" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="694" y="184" font-size="14" font-weight="700" fill="#991b1b">TỪ CHỐI</text>
+<text x="694" y="200" font-size="12" fill="#b91c1c">Organization không cho</text>
+<path d="M308,214 L308,236" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="318" y="231" font-size="12" fill="#334155">Có / không dùng</text>
+<rect x="28" y="238" width="560" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="44" y="262" font-size="15" font-weight="700" fill="#0f172a">3. Resource-based policy cho đúng principal này?</text>
+<text x="44" y="282" font-size="12" fill="#475569">ví dụ bucket policy ghi ARN của user/role</text>
+<path d="M588,266.0 L676,266.0" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="632" y="259.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Có</text>
+<rect x="678" y="244" width="254" height="44" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="694" y="264" font-size="14" font-weight="700" fill="#14532d">CHO PHÉP</text>
+<text x="694" y="280" font-size="12" fill="#15803d">cùng tài khoản: vậy là đủ</text>
+<path d="M308,294 L308,316" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="318" y="311" font-size="12" fill="#334155">Không / không có</text>
+<rect x="28" y="318" width="560" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="44" y="342" font-size="15" font-weight="700" fill="#0f172a">4. Identity-based policy cho phép?</text>
+<text x="44" y="362" font-size="12" fill="#475569">policy gắn vào user, group, role</text>
+<path d="M588,346.0 L676,346.0" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="632" y="339.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Không</text>
+<rect x="678" y="324" width="254" height="44" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="694" y="344" font-size="14" font-weight="700" fill="#991b1b">TỪ CHỐI</text>
+<text x="694" y="360" font-size="12" fill="#b91c1c">implicit deny</text>
+<path d="M308,374 L308,396" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="318" y="391" font-size="12" fill="#334155">Có</text>
+<rect x="28" y="398" width="560" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="44" y="422" font-size="15" font-weight="700" fill="#0f172a">5. Permissions boundary cho phép?</text>
+<text x="44" y="442" font-size="12" fill="#475569">chỉ xét khi principal có gắn boundary</text>
+<path d="M588,426.0 L676,426.0" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="632" y="419.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Không</text>
+<rect x="678" y="404" width="254" height="44" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="694" y="424" font-size="14" font-weight="700" fill="#991b1b">TỪ CHỐI</text>
+<text x="694" y="440" font-size="12" fill="#b91c1c">boundary chặn</text>
+<path d="M308,454 L308,476" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="318" y="471" font-size="12" fill="#334155">Có / không có</text>
+<rect x="28" y="478" width="560" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="44" y="502" font-size="15" font-weight="700" fill="#0f172a">6. Session policy cho phép?</text>
+<text x="44" y="522" font-size="12" fill="#475569">chỉ xét khi lúc assume role có truyền --policy</text>
+<path d="M588,506.0 L676,506.0" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="632" y="499.0" font-size="13" font-weight="700" fill="#334155" text-anchor="middle">Không</text>
+<rect x="678" y="484" width="254" height="44" rx="9" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6"/>
+<text x="694" y="504" font-size="14" font-weight="700" fill="#991b1b">TỪ CHỐI</text>
+<text x="694" y="520" font-size="12" fill="#b91c1c">session policy chặn</text>
+<path d="M308,534 L308,556" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="318" y="551" font-size="12" fill="#334155">Có / không có</text>
+<rect x="28" y="558" width="560" height="50" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="44" y="580" font-size="15" font-weight="700" fill="#14532d">CHO PHÉP</text>
+<text x="44" y="598" font-size="12" fill="#15803d">Qua hết mọi lớp: có ít nhất một Allow ở mỗi lớp áp dụng, và không có Deny nào</text>
+<text x="600" y="580" font-size="12" fill="#475569">Khác tài khoản: cả identity policy bên gọi</text>
+<text x="600" y="598" font-size="12" fill="#475569">và resource policy bên nhận đều phải Allow.</text>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><circle cx="5" cy="5" r="4" fill="#2563eb"/></marker>
+</defs>
+<rect width="960" height="560" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Peering nối từng cặp; Transit Gateway nối mọi thứ qua một trạm trung tâm</text>
+<text x="28" y="60" font-size="13" fill="#475569">Trái: 4 VPC cần 6 peering, và A không đi "nhờ" qua B để tới C. Phải: mỗi VPC và đường VPN/Direct Connect chỉ cần một attachment.</text>
+
+<!-- left panel -->
+<rect x="28" y="80" width="430" height="400" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="44" y="106" font-size="15" font-weight="700" fill="#0f172a">VPC Peering (full mesh)</text>
+<g stroke="#2563eb" stroke-width="2.2">
+<line x1="130" y1="175" x2="356" y2="175"/>
+<line x1="130" y1="175" x2="130" y2="385"/>
+<line x1="356" y1="175" x2="356" y2="385"/>
+<line x1="130" y1="385" x2="356" y2="385"/>
+<line x1="130" y1="175" x2="356" y2="385"/>
+<line x1="356" y1="175" x2="130" y2="385"/>
+</g>
+<g font-size="13" font-weight="700" text-anchor="middle">
+<rect x="70" y="145" width="120" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="130" y="171" fill="#1e3a8a">todo-vpc</text><text x="130" y="190" font-size="12" font-weight="400" fill="#1e40af">10.0.0.0/16</text>
+<rect x="296" y="145" width="120" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="356" y="171" fill="#1e3a8a">payment-vpc</text><text x="356" y="190" font-size="12" font-weight="400" fill="#1e40af">10.1.0.0/16</text>
+<rect x="70" y="355" width="120" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="130" y="381" fill="#1e3a8a">report-vpc</text><text x="130" y="400" font-size="12" font-weight="400" fill="#1e40af">10.2.0.0/16</text>
+<rect x="296" y="355" width="120" height="60" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="356" y="381" fill="#1e3a8a">shared-vpc</text><text x="356" y="400" font-size="12" font-weight="400" fill="#1e40af">10.3.0.0/16</text>
+</g>
+<text x="44" y="446" font-size="12.5" fill="#334155">n VPC cần n(n−1)/2 peering: 4 → 6, 10 → 45.</text>
+<text x="44" y="466" font-size="12.5" fill="#334155">Không bắc cầu (non-transitive), không trùng CIDR, free theo giờ.</text>
+
+<!-- right panel -->
+<rect x="502" y="80" width="430" height="400" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="518" y="106" font-size="15" font-weight="700" fill="#0f172a">Transit Gateway (hub and spoke)</text>
+<g stroke="#7c3aed" stroke-width="2.2">
+<line x1="717" y1="280" x2="590" y2="165"/>
+<line x1="717" y1="280" x2="844" y2="165"/>
+<line x1="717" y1="280" x2="590" y2="395"/>
+<line x1="717" y1="280" x2="844" y2="395"/>
+</g>
+<circle cx="717" cy="280" r="44" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+<text x="717" y="276" font-size="13" font-weight="700" fill="#5b21b6" text-anchor="middle">Transit</text>
+<text x="717" y="293" font-size="13" font-weight="700" fill="#5b21b6" text-anchor="middle">Gateway</text>
+<g font-size="13" font-weight="700" text-anchor="middle">
+<rect x="530" y="140" width="120" height="50" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="590" y="170" fill="#1e3a8a">todo-vpc</text>
+<rect x="784" y="140" width="120" height="50" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="844" y="170" fill="#1e3a8a">payment-vpc</text>
+<rect x="530" y="370" width="120" height="50" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="590" y="400" fill="#1e3a8a">report-vpc</text>
+<rect x="784" y="370" width="120" height="50" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="844" y="392" fill="#9a3412">Văn phòng</text>
+<text x="844" y="409" font-size="11" font-weight="400" fill="#9a3412">VPN / Direct Connect</text>
+</g>
+<text x="518" y="446" font-size="12.5" fill="#334155">n VPC cần n attachment. Có route table riêng để tách nhóm.</text>
+<text x="518" y="466" font-size="12.5" fill="#334155">Tính tiền mỗi attachment theo giờ và mỗi GB đi qua.</text>
+
+<rect x="28" y="494" width="904" height="50" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="44" y="516" font-size="12.5" fill="#334155"><tspan font-weight="700">Quy tắc nhanh:</tspan> 2–3 VPC nói chuyện với nhau → Peering. Nhiều VPC, nhiều account, có văn phòng → Transit Gateway.</text>
+<text x="44" y="534" font-size="12.5" fill="#334155">Chỉ cần lộ <tspan font-weight="700">một dịch vụ</tspan> (một cổng) cho VPC khác, kể cả trùng CIDR → PrivateLink (endpoint service).</text>
+</svg>

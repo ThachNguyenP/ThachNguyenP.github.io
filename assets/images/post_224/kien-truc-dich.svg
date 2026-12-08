@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" width="1000" height="620" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="1000" height="620" rx="14" fill="#f8fafc"/>
+<text x="24" y="40" font-size="22" font-weight="700" fill="#0f172a">Kiến trúc todo app ở cuối series</text>
+<g font-size="13" text-anchor="middle">
+<rect x="20" y="250" width="130" height="60" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/><text x="85" y="276" font-weight="700" fill="#0f172a">Người dùng</text><text x="85" y="294" fill="#64748b">trình duyệt</text>
+<rect x="190" y="110" width="150" height="58" rx="10" fill="#ede9fe" stroke="#7c3aed"/><text x="265" y="135" font-weight="700" fill="#4c1d95">Route 53</text><text x="265" y="153" fill="#4c1d95">DNS example.com</text>
+<rect x="190" y="250" width="150" height="60" rx="10" fill="#dcfce7" stroke="#16a34a"/><text x="265" y="275" font-weight="700" fill="#14532d">CloudFront</text><text x="265" y="293" fill="#14532d">CDN + HTTPS</text>
+<rect x="190" y="400" width="150" height="58" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="265" y="425" font-weight="700" fill="#78350f">S3</text><text x="265" y="443" fill="#78350f">frontend tĩnh</text>
+<rect x="380" y="64" width="400" height="450" rx="14" fill="none" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="396" y="86" text-anchor="start" font-weight="700" fill="#0f172a">VPC – mạng riêng, trải trên 2 AZ</text>
+<rect x="392" y="100" width="376" height="80" rx="8" fill="#ecfdf5"/><text x="760" y="116" text-anchor="end" font-size="11" fill="#15803d">public subnet</text>
+<rect x="392" y="190" width="376" height="314" rx="8" fill="#eff6ff"/><text x="760" y="206" text-anchor="end" font-size="11" fill="#1d4ed8">private subnet</text>
+<rect x="410" y="120" width="340" height="48" rx="8" fill="#ffffff" stroke="#ff9900" stroke-width="2"/><text x="580" y="141" font-weight="700" fill="#7c2d12">ALB – load balancer</text><text x="580" y="158" fill="#7c2d12">chứng chỉ HTTPS từ ACM</text>
+<rect x="410" y="218" width="150" height="58" rx="8" fill="#ffffff" stroke="#ff9900" stroke-width="2"/><text x="485" y="242" font-weight="700" fill="#7c2d12">ECS Fargate</text><text x="485" y="260" fill="#7c2d12">todo API (AZ a)</text>
+<rect x="600" y="218" width="150" height="58" rx="8" fill="#ffffff" stroke="#ff9900" stroke-width="2"/><text x="675" y="242" font-weight="700" fill="#7c2d12">ECS Fargate</text><text x="675" y="260" fill="#7c2d12">todo API (AZ b)</text>
+<rect x="410" y="330" width="150" height="58" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><text x="485" y="354" font-weight="700" fill="#1e3a8a">RDS PostgreSQL</text><text x="485" y="372" fill="#1e3a8a">bản chính</text>
+<rect x="600" y="330" width="150" height="58" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 3"/><text x="675" y="354" font-weight="700" fill="#1e3a8a">RDS standby</text><text x="675" y="372" fill="#1e3a8a">dự phòng (Multi-AZ)</text>
+<rect x="410" y="434" width="340" height="50" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/><text x="580" y="456" font-weight="700" fill="#7f1d1d">ElastiCache (Valkey)</text><text x="580" y="473" fill="#7f1d1d">cache, session</text>
+<rect x="820" y="100" width="160" height="56" rx="10" fill="#fef3c7" stroke="#d97706"/><text x="900" y="124" font-weight="700" fill="#78350f">S3</text><text x="900" y="142" fill="#78350f">file đính kèm</text>
+<rect x="820" y="190" width="160" height="50" rx="10" fill="#fce7f3" stroke="#db2777"/><text x="900" y="212" font-weight="700" fill="#831843">SQS</text><text x="900" y="229" fill="#831843">hàng đợi việc nền</text>
+<rect x="820" y="272" width="160" height="50" rx="10" fill="#fff7ed" stroke="#ea580c"/><text x="900" y="294" font-weight="700" fill="#7c2d12">Lambda</text><text x="900" y="311" fill="#7c2d12">worker gửi email</text>
+<rect x="820" y="364" width="160" height="46" rx="10" fill="#f1f5f9" stroke="#475569"/><text x="900" y="385" font-weight="700" fill="#0f172a">Secrets Manager</text><text x="900" y="401" fill="#475569">mật khẩu DB</text>
+<rect x="820" y="434" width="160" height="46" rx="10" fill="#f1f5f9" stroke="#475569"/><text x="900" y="455" font-weight="700" fill="#0f172a">CloudWatch</text><text x="900" y="471" fill="#475569">log, metric, cảnh báo</text>
+<rect x="380" y="548" width="190" height="48" rx="10" fill="#ffffff" stroke="#0f172a"/><text x="475" y="569" font-weight="700" fill="#0f172a">GitHub Actions</text><text x="475" y="586" fill="#64748b">build, deploy (OIDC)</text>
+<rect x="610" y="548" width="170" height="48" rx="10" fill="#ffffff" stroke="#ff9900"/><text x="695" y="569" font-weight="700" fill="#7c2d12">ECR</text><text x="695" y="586" fill="#7c2d12">kho Docker image</text>
+</g>
+<g stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#a)">
+<path d="M110,250 L210,170" stroke-dasharray="5 4"/>
+<path d="M150,280 L188,280"/>
+<path d="M265,310 L265,398"/>
+<path d="M340,280 C370,280 370,150 408,146"/>
+<path d="M520,168 L490,216"/><path d="M640,168 L670,216"/>
+<path d="M485,276 L485,328"/><path d="M750,262 C774,300 774,440 752,456"/>
+<path d="M750,236 C790,220 790,130 818,128"/>
+<path d="M750,252 L818,216"/>
+<path d="M900,240 L900,270"/>
+<path d="M570,572 L608,572"/>
+<path d="M562,359 L598,359"/>
+<path d="M695,546 C760,500 790,300 752,262"/>
+</g>
+<g font-size="12" fill="#334155">
+<text x="120" y="200">hỏi DNS</text>
+<text x="350" y="210">/api/*</text>
+<text x="272" y="360">/*</text>
+<text x="580" y="410" text-anchor="middle">sao chép liên tục</text>
+</g>
+</svg>

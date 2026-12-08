@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 450" width="960" height="450" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="960" height="450" rx="14" fill="#f8fafc"/>
+<text x="28" y="40" font-size="21" font-weight="700" fill="#0f172a">Một role có hai policy: ai được đội vào, và đội vào rồi thì được làm gì</text>
+<g font-size="14">
+<rect x="28" y="62" width="904" height="160" rx="12" fill="#ffffff" stroke="#ff9900" stroke-width="2"/>
+<text x="46" y="88" font-weight="700" fill="#7c2d12" font-size="16">IAM role: todo-api-ec2</text>
+<rect x="46" y="102" width="420" height="104" rx="10" fill="#eff6ff" stroke="#3b82f6"/>
+<text x="62" y="126" font-weight="700" fill="#1e3a8a">Trust policy  (ai được đội role?)</text>
+<text x="62" y="152" fill="#1e293b" font-family="Menlo, Consolas, monospace" font-size="13">Principal: ec2.amazonaws.com</text>
+<text x="62" y="174" fill="#1e293b" font-family="Menlo, Consolas, monospace" font-size="13">Action:    sts:AssumeRole</text>
+<text x="62" y="196" fill="#475569" font-size="12">Mỗi role có đúng một trust policy</text>
+<rect x="494" y="102" width="420" height="104" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+<text x="510" y="126" font-weight="700" fill="#14532d">Permissions policy  (được làm gì?)</text>
+<text x="510" y="152" fill="#1e293b" font-family="Menlo, Consolas, monospace" font-size="13">AmazonS3ReadOnlyAccess</text>
+<text x="510" y="174" fill="#1e293b" font-family="Menlo, Consolas, monospace" font-size="13">s3:Get*, s3:List* ...</text>
+<text x="510" y="196" fill="#475569" font-size="12">Managed hoặc inline, giống hệt policy của user</text>
+<text x="28" y="258" font-weight="700" fill="#0f172a" font-size="15">Khi todo API chạy trên máy EC2:</text>
+<rect x="28" y="272" width="204" height="104" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="42" y="296" font-weight="700" fill="#0f172a">1. Máy EC2</text>
+<text x="42" y="320" fill="#475569" font-size="13">gắn instance profile</text>
+<text x="42" y="340" fill="#475569" font-size="13">"todo-api-ec2"</text>
+<text x="42" y="360" fill="#475569" font-size="13">(cái hộp chứa role)</text>
+<path d="M232,324 L258,324" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="260" y="272" width="204" height="104" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="274" y="296" font-weight="700" fill="#0f172a">2. AWS STS</text>
+<text x="274" y="320" fill="#475569" font-size="13">kiểm tra trust policy,</text>
+<text x="274" y="340" fill="#475569" font-size="13">cấp credential tạm thời</text>
+<text x="274" y="360" fill="#475569" font-size="13">ASIA... + session token</text>
+<path d="M464,324 L490,324" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="492" y="272" width="204" height="104" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="506" y="296" font-weight="700" fill="#0f172a">3. Instance metadata</text>
+<text x="506" y="320" fill="#475569" font-size="13">169.254.169.254 trên máy</text>
+<text x="506" y="340" fill="#475569" font-size="13">giữ credential và tự làm</text>
+<text x="506" y="360" fill="#475569" font-size="13">mới trước khi hết hạn</text>
+<path d="M696,324 L722,324" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="724" y="272" width="208" height="104" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+<text x="738" y="296" font-weight="700" fill="#14532d">4. boto3 trong todo API</text>
+<text x="738" y="320" fill="#14532d" font-size="13">tự tìm credential theo</text>
+<text x="738" y="340" fill="#14532d" font-size="13">credential chain, gọi S3.</text>
+<text x="738" y="360" fill="#14532d" font-size="13">Code không chứa key nào</text>
+<text x="28" y="412" fill="#475569" font-size="13">Không có access key dài hạn nào nằm trên máy hay trong code. Credential tạm thời tự hết hạn; lộ ra cũng chỉ dùng được một thời gian ngắn.</text>
+<text x="28" y="434" fill="#475569" font-size="13">Người cũng dùng role y như vậy: IAM Identity Center cấp cho bạn credential của role AWSReservedSSO_... (Bài 2, Bài 3).</text>
+</g>
+</svg>

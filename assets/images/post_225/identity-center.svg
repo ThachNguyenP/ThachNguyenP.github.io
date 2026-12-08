@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="960" height="400" rx="14" fill="#f8fafc"/>
+<text x="28" y="40" font-size="22" font-weight="700" fill="#0f172a">IAM Identity Center: ai, được làm gì, ở tài khoản nào</text>
+<g font-size="14" text-anchor="middle">
+<rect x="28" y="80" width="190" height="96" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+<text x="123" y="108" font-weight="700" fill="#4c1d95">User</text>
+<text x="123" y="132" fill="#334155">an.dev</text>
+<text x="123" y="154" font-size="12" fill="#64748b">đăng nhập bằng mật khẩu + MFA</text>
+<rect x="28" y="196" width="190" height="64" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-dasharray="5 4"/>
+<text x="123" y="222" font-weight="700" fill="#4c1d95">Group (tuỳ chọn)</text>
+<text x="123" y="244" font-size="12" fill="#64748b">backend-team, ...</text>
+<rect x="385" y="80" width="190" height="180" rx="12" fill="#ffffff" stroke="#ff9900" stroke-width="2"/>
+<text x="480" y="108" font-weight="700" fill="#7c2d12">Permission set</text>
+<text x="480" y="132" fill="#334155">AdministratorAccess</text>
+<text x="480" y="160" font-size="12" fill="#64748b">= một bộ policy IAM</text>
+<text x="480" y="180" font-size="12" fill="#64748b">+ thời hạn phiên (1–12 giờ)</text>
+<text x="480" y="216" font-size="12" fill="#64748b">AWS tự tạo một IAM role</text>
+<text x="480" y="234" font-size="12" fill="#64748b">trong tài khoản được gán</text>
+<rect x="742" y="80" width="190" height="180" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="837" y="108" font-weight="700" fill="#1e3a8a">AWS account</text>
+<text x="837" y="132" fill="#334155">111122223333</text>
+<text x="837" y="168" font-size="12" fill="#64748b">có thể là nhiều tài khoản:</text>
+<text x="837" y="186" font-size="12" fill="#64748b">dev, staging, production</text>
+</g>
+<g stroke="#334155" stroke-width="1.8" fill="none" marker-end="url(#a)">
+<path d="M218,128 L383,150"/><path d="M218,228 L383,190"/><path d="M575,170 L740,170"/>
+</g>
+<text x="300" y="122" font-size="12" fill="#334155" text-anchor="middle">gán</text>
+<text x="658" y="160" font-size="12" fill="#334155" text-anchor="middle">gán vào</text>
+<rect x="28" y="290" width="904" height="86" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+<text x="48" y="318" font-size="14" font-weight="700" fill="#7c2d12">Khi đăng nhập</text>
+<text x="48" y="342" font-size="13" fill="#334155">Access portal liệt kê "tài khoản × permission set" mà user được gán. Chọn một dòng → AWS cấp credential tạm thời của role đó</text>
+<text x="48" y="362" font-size="13" fill="#334155">(hết hạn sau vài giờ) cho console và cho AWS CLI. Không có access key dài hạn nào nằm trên máy bạn.</text>
+</svg>

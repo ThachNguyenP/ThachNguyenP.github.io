@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 650" width="960" height="650" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+</defs>
+<rect width="960" height="650" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">VPC của todo API: 2 AZ, mỗi AZ một subnet public và một subnet private</text>
+<text x="28" y="60" font-size="13" fill="#475569">Subnet "public" hay "private" chỉ khác nhau ở route table: có hay không đường 0.0.0.0/0 đi ra Internet Gateway.</text>
+
+<!-- Internet -->
+<rect x="400" y="76" width="160" height="40" rx="20" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<text x="480" y="101" font-size="15" font-weight="700" fill="#3730a3" text-anchor="middle">Internet</text>
+<path d="M480,116 L480,184" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M470,184 L470,118" stroke="#334155" stroke-width="1.6" marker-end="url(#a)"/>
+
+<!-- VPC -->
+<rect x="28" y="206" width="904" height="424" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="44" y="228" font-size="14" font-weight="700" fill="#5b21b6">VPC todo-vpc · 10.0.0.0/16</text>
+<text x="44" y="244" font-size="12" fill="#6d28d9">region ap-southeast-1</text>
+
+<!-- IGW on border -->
+<rect x="396" y="186" width="168" height="42" rx="9" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="480" y="204" font-size="14" font-weight="700" fill="#9a3412" text-anchor="middle">Internet Gateway</text>
+<text x="480" y="220" font-size="12" fill="#c2410c" text-anchor="middle">todo-igw · miễn phí</text>
+
+<!-- arrows IGW -> public subnets -->
+<path d="M480,228 L480,256 L400,256 L400,290" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#a)"/>
+<path d="M480,256 L840,256 L840,290" fill="none" stroke="#16a34a" stroke-width="1.8" marker-end="url(#a)"/>
+
+<!-- AZ a -->
+<rect x="48" y="264" width="420" height="246" rx="10" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="62" y="284" font-size="13" font-weight="700" fill="#334155">AZ ap-southeast-1a (apse1-az1)</text>
+<!-- AZ b -->
+<rect x="492" y="264" width="420" height="246" rx="10" fill="none" stroke="#64748b" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="506" y="284" font-size="13" font-weight="700" fill="#334155">AZ ap-southeast-1b (apse1-az2)</text>
+
+<!-- public-a -->
+<rect x="62" y="292" width="392" height="96" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="76" y="314" font-size="14" font-weight="700" fill="#14532d">Subnet public: todo-public-a</text>
+<text x="76" y="333" font-size="12" fill="#166534">10.0.0.0/24 · 251 IP dùng được</text>
+<text x="76" y="351" font-size="12" fill="#166534">route table: todo-public-rt</text>
+<text x="76" y="369" font-size="12" fill="#166534">tự cấp public IPv4: bật</text>
+<rect x="320" y="318" width="120" height="56" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1.3"/>
+<text x="380" y="338" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">EC2 web (test)</text>
+<text x="380" y="353" font-size="11" fill="#115e59" text-anchor="middle">private 10.0.0.133</text>
+<text x="380" y="367" font-size="11" fill="#115e59" text-anchor="middle">public 18.x.x.x</text>
+
+<!-- private-a -->
+<rect x="62" y="402" width="392" height="96" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="76" y="424" font-size="14" font-weight="700" fill="#1e3a8a">Subnet private: todo-private-a</text>
+<text x="76" y="443" font-size="12" fill="#1d4ed8">10.0.10.0/24 · 251 IP dùng được</text>
+<text x="76" y="461" font-size="12" fill="#1d4ed8">route table: todo-private-rt</text>
+<text x="76" y="479" font-size="12" fill="#b91c1c">không có 0.0.0.0/0, không ra Internet</text>
+
+<!-- public-b -->
+<rect x="506" y="292" width="392" height="96" rx="9" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="520" y="314" font-size="14" font-weight="700" fill="#14532d">Subnet public: todo-public-b</text>
+<text x="520" y="333" font-size="12" fill="#166534">10.0.1.0/24 · 251 IP dùng được</text>
+<text x="520" y="351" font-size="12" fill="#166534">route table: todo-public-rt</text>
+<text x="520" y="369" font-size="12" fill="#166534">tự cấp public IPv4: bật</text>
+
+<!-- private-b -->
+<rect x="506" y="402" width="392" height="96" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="520" y="424" font-size="14" font-weight="700" fill="#1e3a8a">Subnet private: todo-private-b</text>
+<text x="520" y="443" font-size="12" fill="#1d4ed8">10.0.11.0/24 · 251 IP dùng được</text>
+<text x="520" y="461" font-size="12" fill="#1d4ed8">route table: todo-private-rt</text>
+<text x="520" y="479" font-size="12" fill="#b91c1c">không có 0.0.0.0/0, không ra Internet</text>
+
+<!-- route tables -->
+<rect x="48" y="526" width="420" height="88" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.4"/>
+<text x="62" y="548" font-size="13" font-weight="700" fill="#14532d">Route table todo-public-rt (gắn public-a, public-b)</text>
+<text x="62" y="570" font-size="12" font-family="Menlo, Consolas, monospace" fill="#0f172a">10.0.0.0/16  →  local</text>
+<text x="62" y="590" font-size="12" font-family="Menlo, Consolas, monospace" fill="#0f172a">0.0.0.0/0    →  igw-… (todo-igw)</text>
+<text x="62" y="606" font-size="11" fill="#475569">dòng thứ hai là thứ biến subnet thành "public"</text>
+
+<rect x="492" y="526" width="420" height="88" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="506" y="548" font-size="13" font-weight="700" fill="#1e3a8a">Route table todo-private-rt (gắn private-a, private-b)</text>
+<text x="506" y="570" font-size="12" font-family="Menlo, Consolas, monospace" fill="#0f172a">10.0.0.0/16  →  local</text>
+<text x="506" y="590" font-size="12" fill="#475569">chỉ nói chuyện được trong VPC.</text>
+<text x="506" y="606" font-size="11" fill="#475569">Bài 9 thêm NAT Gateway / VPC Endpoint cho nó.</text>
+</svg>

@@ -69,7 +69,7 @@ investing-basics:
   title: "Đầu tư cho người mới"
 aws-services:
   title: "AWS cho backend developer"
-  description: "Lộ trình học AWS cho backend developer mới làm quen cloud, 48 bài chia 8 phần: khởi động (tài khoản an toàn, CLI và SDK, IAM), mạng và máy chủ, lưu trữ và database, bảo mật, container, serverless và hàng đợi, giám sát, CI/CD và hạ tầng dạng code. Mỗi bài có lab từng bước với một todo API chuyển dần từ VPS lên AWS, chi phí và cách dọn tài nguyên, map với domain đề thi Cloud Practitioner (CLF-C02), Solutions Architect Associate (SAA-C03), Developer Associate (DVA-C03) và câu hỏi ôn tập."
+  description: "Học AWS từ góc nhìn một backend developer: đưa một todo API (Python) và frontend tĩnh từ máy bạn lên AWS, rồi thi chứng chỉ Solutions Architect Associate (SAA-C03). 54 bài chia 12 phần: tài khoản và công cụ (CLI, SDK, Terraform), IAM, VPC, EC2, load balancer và auto scaling, Route 53 và HTTPS, S3 và CloudFront, database, bảo mật, container (ECS Fargate), serverless và hàng đợi, vận hành và CI/CD, kiến trúc và ôn thi. Mỗi service được giải thích từng tham số, mỗi lab làm bằng console (ảnh chụp), AWS CLI và Terraform, kèm chi phí, cách dọn tài nguyên và câu hỏi ôn thi."
   status: ongoing
 mon-viet:
   title: "Nấu món Việt tại nhà"
