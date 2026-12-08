@@ -5,7 +5,7 @@ date:   2026-11-30 00:34:00 +0700
 author: thach
 categories: [Hobby]
 tags: [Movies, Anime]
-image: assets/images/post_223/anime-hidden-gems.png
+image: assets/images/post_223/anime-hidden-gems.jpg
 ---
 Nói tới anime, người ta thường nhắc ngay tới những cái tên đình đám. Nhưng còn rất nhiều bộ được làm chỉn chu, có câu chuyện hay, hình ảnh và âm nhạc tốt, mà lại ít được nhắc tới. Bài này giới thiệu 12 bộ như vậy mà mình đã xem và rất thích, từ hài hước nhẹ nhàng, chữa lành tới hành động, kinh dị, có cả hai phim điện ảnh.
 
