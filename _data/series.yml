@@ -77,3 +77,6 @@ mon-viet:
 design-patterns:
   title: "Design Pattern với Ruby"
   description: "13 design pattern hay dùng nhất trong code Ruby và Rails: Singleton, Factory Method, Builder, Adapter, Decorator, Facade, Proxy, Composite, Strategy, Observer, Command, State, Template Method. Mỗi bài bắt đầu từ một đoạn code có vấn đề, có sơ đồ class, code Ruby chạy được và chỉ ra pattern đó nằm ở đâu trong Ruby và Rails."
+devops-nen-tang:
+  title: "DevOps từ số 0: Nền tảng"
+  description: "Giai đoạn đầu tiên của lộ trình DevOps, 16 bài: Linux (shell, phân quyền, process, systemd, log, ổ đĩa và RAM), mạng (IP, port, DNS, HTTP/HTTPS, SSH), firewall và bảo mật server, Git, Nginx. Một todo app nhỏ đi xuyên suốt series, từ lệnh chạy trong terminal tới một server thật có domain và HTTPS, kết thúc bằng một quy trình debug sự cố."

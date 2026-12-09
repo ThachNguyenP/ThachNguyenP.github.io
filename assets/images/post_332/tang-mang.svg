@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="420" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Bốn tầng mạng: mỗi tầng bọc dữ liệu của tầng trên</text>
+<rect x="27" y="70" width="200" height="64" rx="8" fill="#000" opacity="0.06"/>
+<rect x="24" y="66" width="200" height="64" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M24.8,98 V74 a7.2,7.2 0 0 1 7.2,-7.2 H216 a7.2,7.2 0 0 1 7.2,7.2 V98 Z" fill="#fde3c4"/>
+<path d="M24,98 H224" stroke="#22304a" stroke-width="1"/>
+<text x="124.0" y="87.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Application</text>
+<text x="124.0" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">HTTP, DNS, SSH</text>
+<path d="M228,98.0 L692,98.0" fill="none" stroke="#5b6478" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="700" y="76" width="226" height="44" rx="6" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="813.0" y="103.0" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#22304a" text-anchor="middle">GET /todos HTTP/1.1</text>
+<rect x="27" y="152" width="200" height="64" rx="8" fill="#000" opacity="0.06"/>
+<rect x="24" y="148" width="200" height="64" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M24.8,180 V156 a7.2,7.2 0 0 1 7.2,-7.2 H216 a7.2,7.2 0 0 1 7.2,7.2 V180 Z" fill="#e3ecfa"/>
+<path d="M24,180 H224" stroke="#22304a" stroke-width="1"/>
+<text x="124.0" y="169.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Transport</text>
+<text x="124.0" y="202" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">TCP, UDP · port</text>
+<path d="M228,180.0 L542,180.0" fill="none" stroke="#5b6478" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="550" y="158" width="146" height="44" rx="6" fill="#e3ecfa" stroke="#22304a" stroke-width="1.6"/>
+<text x="623.0" y="185.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="middle">TCP port 443</text>
+<rect x="700" y="158" width="226" height="44" rx="6" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="813.0" y="185.0" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#22304a" text-anchor="middle">GET /todos HTTP/1.1</text>
+<rect x="27" y="234" width="200" height="64" rx="8" fill="#000" opacity="0.06"/>
+<rect x="24" y="230" width="200" height="64" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M24.8,262 V238 a7.2,7.2 0 0 1 7.2,-7.2 H216 a7.2,7.2 0 0 1 7.2,7.2 V262 Z" fill="#f3e6f7"/>
+<path d="M24,262 H224" stroke="#22304a" stroke-width="1"/>
+<text x="124.0" y="251.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Internet</text>
+<text x="124.0" y="284" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">IP · địa chỉ máy</text>
+<path d="M228,262.0 L392,262.0" fill="none" stroke="#5b6478" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="400" y="240" width="146" height="44" rx="6" fill="#f3e6f7" stroke="#22304a" stroke-width="1.6"/>
+<text x="473.0" y="267.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="middle">IP 203.0.113.10</text>
+<rect x="550" y="240" width="146" height="44" rx="6" fill="#e3ecfa" stroke="#22304a" stroke-width="1.6"/>
+<text x="623.0" y="267.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="middle">TCP port 443</text>
+<rect x="700" y="240" width="226" height="44" rx="6" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="813.0" y="267.0" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#22304a" text-anchor="middle">GET /todos HTTP/1.1</text>
+<rect x="27" y="316" width="200" height="64" rx="8" fill="#000" opacity="0.06"/>
+<rect x="24" y="312" width="200" height="64" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M24.8,344 V320 a7.2,7.2 0 0 1 7.2,-7.2 H216 a7.2,7.2 0 0 1 7.2,7.2 V344 Z" fill="#eef0f3"/>
+<path d="M24,344 H224" stroke="#22304a" stroke-width="1"/>
+<text x="124.0" y="333.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Link</text>
+<text x="124.0" y="366" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">Ethernet, Wi-Fi</text>
+<path d="M228,344.0 L242,344.0" fill="none" stroke="#5b6478" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="250" y="322" width="146" height="44" rx="6" fill="#eef0f3" stroke="#22304a" stroke-width="1.6"/>
+<text x="323.0" y="349.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="middle">Ethernet</text>
+<rect x="400" y="322" width="146" height="44" rx="6" fill="#f3e6f7" stroke="#22304a" stroke-width="1.6"/>
+<text x="473.0" y="349.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="middle">IP 203.0.113.10</text>
+<rect x="550" y="322" width="146" height="44" rx="6" fill="#e3ecfa" stroke="#22304a" stroke-width="1.6"/>
+<text x="623.0" y="349.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#22304a" text-anchor="middle">TCP port 443</text>
+<rect x="700" y="322" width="226" height="44" rx="6" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="813.0" y="349.0" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" font-weight="700" fill="#22304a" text-anchor="middle">GET /todos HTTP/1.1</text>
+<text x="24" y="404" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#5b6478" text-anchor="start">Gửi đi: đi từ trên xuống, mỗi tầng thêm phần đầu của mình.  Nhận về: đi từ dưới lên, mỗi tầng bóc một lớp.</text>
+</svg>

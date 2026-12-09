@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="400" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Đăng nhập SSH bằng cặp khóa</text>
+<rect x="24" y="62" width="300" height="300" rx="12" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<text x="174" y="92" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#22304a" text-anchor="middle">Máy của bạn</text>
+<rect x="47" y="116" width="260" height="70" rx="8" fill="#000" opacity="0.06"/>
+<rect x="44" y="112" width="260" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M44.8,144 V120 a7.2,7.2 0 0 1 7.2,-7.2 H296 a7.2,7.2 0 0 1 7.2,7.2 V144 Z" fill="#fbe0e0"/>
+<path d="M44,144 H304" stroke="#22304a" stroke-width="1"/>
+<text x="174.0" y="133.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Private key</text>
+<text x="174.0" y="166" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">~/.ssh/id_ed25519 · không rời máy</text>
+<rect x="47" y="206" width="260" height="70" rx="8" fill="#000" opacity="0.06"/>
+<rect x="44" y="202" width="260" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M44.8,234 V210 a7.2,7.2 0 0 1 7.2,-7.2 H296 a7.2,7.2 0 0 1 7.2,7.2 V234 Z" fill="#e5f4e3"/>
+<path d="M44,234 H304" stroke="#22304a" stroke-width="1"/>
+<text x="174.0" y="223.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Public key</text>
+<text x="174.0" y="256" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#5b6478" text-anchor="middle">~/.ssh/id_ed25519.pub</text>
+<rect x="636" y="62" width="300" height="300" rx="12" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<text x="786" y="92" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#22304a" text-anchor="middle">Server</text>
+<rect x="659" y="206" width="260" height="70" rx="8" fill="#000" opacity="0.06"/>
+<rect x="656" y="202" width="260" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M656.8,234 V210 a7.2,7.2 0 0 1 7.2,-7.2 H908 a7.2,7.2 0 0 1 7.2,7.2 V234 Z" fill="#e5f4e3"/>
+<path d="M656,234 H916" stroke="#22304a" stroke-width="1"/>
+<text x="786.0" y="223.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">authorized_keys</text>
+<text x="786.0" y="256" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">chứa public key của bạn</text>
+<rect x="659" y="116" width="260" height="70" rx="8" fill="#000" opacity="0.06"/>
+<rect x="656" y="112" width="260" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M656.8,144 V120 a7.2,7.2 0 0 1 7.2,-7.2 H908 a7.2,7.2 0 0 1 7.2,7.2 V144 Z" fill="#e3ecfa"/>
+<path d="M656,144 H916" stroke="#22304a" stroke-width="1"/>
+<text x="786.0" y="133.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">sshd</text>
+<text x="786.0" y="166" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">nghe port 22</text>
+<path d="M306,250 L652,250" fill="none" stroke="#5b6478" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow-muted)"/>
+<text x="479" y="242" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">0  chép một lần (ssh-copy-id)</text>
+<path d="M306,120 L652,120" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="479" y="114" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22304a" text-anchor="middle">1  kết nối, đề nghị dùng key này</text>
+<path d="M652,148 L306,148" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="479" y="142" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22304a" text-anchor="middle">2  thử thách: dữ liệu ngẫu nhiên</text>
+<path d="M306,176 L652,176" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="479" y="170" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22304a" text-anchor="middle">3  chữ ký tạo bằng private key</text>
+<rect x="656" y="292" width="260" height="52" rx="8" fill="#fff4c2" stroke="#5b6478" stroke-width="1"/>
+<text x="786" y="314" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22304a" text-anchor="middle">4  kiểm chữ ký bằng public key</text>
+<text x="786" y="333" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">khớp thì cho vào</text>
+<text x="24" y="386" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#5b6478" text-anchor="start">Private key không bao giờ đi qua mạng. Lộ public key không sao, lộ private key là mất quyền vào mọi server có public key đó.</text>
+</svg>

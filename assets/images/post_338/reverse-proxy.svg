@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="380" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Nginx là cánh cửa duy nhất nhìn ra ngoài</text>
+<rect x="27" y="144" width="150" height="80" rx="8" fill="#000" opacity="0.06"/>
+<rect x="24" y="140" width="150" height="80" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M24.8,174 V148 a7.2,7.2 0 0 1 7.2,-7.2 H166 a7.2,7.2 0 0 1 7.2,7.2 V174 Z" fill="#eef0f3"/>
+<path d="M24,174 H174" stroke="#22304a" stroke-width="1"/>
+<text x="99.0" y="162.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Người dùng</text>
+<text x="99.0" y="196" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">trình duyệt, curl</text>
+<rect x="236" y="62" width="700" height="280" rx="12" fill="#fff" stroke="#5b6478" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="256" y="88" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="start">Server</text>
+<rect x="250" y="104" width="16" height="222" rx="4" fill="#fbe0e0" stroke="#22304a" stroke-width="1.2"/>
+<text x="258" y="340" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="1" fill="#22304a" text-anchor="start"></text>
+<text x="290" y="118" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="start">ufw: chỉ mở 22, 80, 443</text>
+<rect x="333" y="144" width="220" height="80" rx="8" fill="#000" opacity="0.06"/>
+<rect x="330" y="140" width="220" height="80" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M330.8,174 V148 a7.2,7.2 0 0 1 7.2,-7.2 H542 a7.2,7.2 0 0 1 7.2,7.2 V174 Z" fill="#e5f4e3"/>
+<path d="M330,174 H550" stroke="#22304a" stroke-width="1"/>
+<text x="440.0" y="162.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Nginx</text>
+<text x="440.0" y="196" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#5b6478" text-anchor="middle">0.0.0.0:80, 0.0.0.0:443</text>
+<text x="440.0" y="214" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">worker chạy bằng www-data</text>
+<rect x="673" y="144" width="240" height="80" rx="8" fill="#000" opacity="0.06"/>
+<rect x="670" y="140" width="240" height="80" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M670.8,174 V148 a7.2,7.2 0 0 1 7.2,-7.2 H902 a7.2,7.2 0 0 1 7.2,7.2 V174 Z" fill="#fde3c4"/>
+<path d="M670,174 H910" stroke="#22304a" stroke-width="1"/>
+<text x="790.0" y="162.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">App todo</text>
+<text x="790.0" y="196" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#5b6478" text-anchor="middle">127.0.0.1:8000</text>
+<text x="790.0" y="214" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">user todo, systemd</text>
+<rect x="333" y="256" width="220" height="62" rx="8" fill="#000" opacity="0.06"/>
+<rect x="330" y="252" width="220" height="62" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M330.8,282 V260 a7.2,7.2 0 0 1 7.2,-7.2 H542 a7.2,7.2 0 0 1 7.2,7.2 V282 Z" fill="#e3ecfa"/>
+<path d="M330,282 H550" stroke="#22304a" stroke-width="1"/>
+<text x="440.0" y="272.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">File tĩnh</text>
+<text x="440.0" y="304" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12" fill="#5b6478" text-anchor="middle">/var/www/todo/static</text>
+<path d="M176,170 L326,170" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="212" y="160" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#22304a" text-anchor="middle">HTTPS</text>
+<path d="M552,170 L666,170" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="609" y="160" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#22304a" text-anchor="middle">proxy_pass</text>
+<text x="609" y="192" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6478" text-anchor="middle">+ header gốc</text>
+<path d="M440,222 L440,248" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M176,205 L244,205" fill="none" stroke="#ef7d22" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-accent)"/>
+<text x="150" y="250" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#ef7d22" text-anchor="middle">gọi thẳng :8000</text>
+<text x="150" y="268" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#ef7d22" text-anchor="middle">bị chặn, app không</text>
+<text x="150" y="285" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#ef7d22" text-anchor="middle">nghe ở card ngoài</text>
+<text x="24" y="368" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#5b6478" text-anchor="start">Nginx lo HTTPS, Host, giới hạn upload, file tĩnh, log. App chỉ nói HTTP thường với 127.0.0.1.</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" width="960" height="330">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="330" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Một request HTTPS mất thời gian ở đâu</text>
+<rect x="60" y="96" width="273.0" height="54" rx="6" fill="#e3ecfa" stroke="#22304a" stroke-width="1.6"/>
+<text x="196.5" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">DNS</text>
+<text x="196.5" y="139" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">60 ms</text>
+<text x="196.5" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">tra tên</text>
+<rect x="336.0" y="96" width="135.0" height="54" rx="6" fill="#f3e6f7" stroke="#22304a" stroke-width="1.6"/>
+<text x="403.5" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">TCP</text>
+<text x="403.5" y="139" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">30 ms</text>
+<text x="403.5" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">bắt tay</text>
+<rect x="474.0" y="96" width="185.6" height="54" rx="6" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="566.8" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">TLS</text>
+<text x="566.8" y="139" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">41 ms</text>
+<text x="566.8" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">bắt tay, chứng chỉ</text>
+<rect x="662.6" y="96" width="162.6" height="54" rx="6" fill="#e5f4e3" stroke="#22304a" stroke-width="1.6"/>
+<text x="743.9" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Chờ server</text>
+<text x="743.9" y="139" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">36 ms</text>
+<text x="743.9" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">app xử lý</text>
+<rect x="828.2" y="96" width="52.199999999999996" height="54" rx="6" fill="#eef0f3" stroke="#22304a" stroke-width="1.6"/>
+<text x="854.3000000000001" y="120" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Tải</text>
+<text x="854.3000000000001" y="139" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle"></text>
+<path d="M334.0,154 L334.0,170" fill="none" stroke="#5b6478" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="334.0" y="186" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#22304a" text-anchor="middle">time_namelookup</text>
+<path d="M472.0,154 L472.0,214" fill="none" stroke="#5b6478" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="472.0" y="230" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#22304a" text-anchor="middle">time_connect</text>
+<path d="M660.6,154 L660.6,170" fill="none" stroke="#5b6478" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="660.6" y="186" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#22304a" text-anchor="middle">time_appconnect</text>
+<path d="M826.2,154 L826.2,214" fill="none" stroke="#5b6478" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="826.2" y="230" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#22304a" text-anchor="middle">time_starttransfer</text>
+<path d="M881.4000000000001,154 L881.4000000000001,170" fill="none" stroke="#5b6478" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="881.4000000000001" y="186" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#22304a" text-anchor="middle">time_total</text>
+<text x="24" y="300" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#5b6478" text-anchor="start">Các mốc của curl -w là thời điểm tích lũy tính từ lúc bắt đầu. Trừ hai mốc liền nhau để có thời gian của từng bước.</text>
+</svg>

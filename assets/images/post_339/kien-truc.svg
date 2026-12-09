@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="500" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Server todo sau bài 15</text>
+<rect x="27" y="74" width="170" height="70" rx="8" fill="#000" opacity="0.06"/>
+<rect x="24" y="70" width="170" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M24.8,102 V78 a7.2,7.2 0 0 1 7.2,-7.2 H186 a7.2,7.2 0 0 1 7.2,7.2 V102 Z" fill="#eef0f3"/>
+<path d="M24,102 H194" stroke="#22304a" stroke-width="1"/>
+<text x="109.0" y="91.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Người dùng</text>
+<text x="109.0" y="124" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">todo.example.com</text>
+<rect x="27" y="200" width="170" height="70" rx="8" fill="#000" opacity="0.06"/>
+<rect x="24" y="196" width="170" height="70" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M24.8,228 V204 a7.2,7.2 0 0 1 7.2,-7.2 H186 a7.2,7.2 0 0 1 7.2,7.2 V228 Z" fill="#e3ecfa"/>
+<path d="M24,228 H194" stroke="#22304a" stroke-width="1"/>
+<text x="109.0" y="217.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">DNS</text>
+<text x="109.0" y="250" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12" fill="#5b6478" text-anchor="middle">A → 203.0.113.10</text>
+<rect x="27" y="334" width="170" height="84" rx="8" fill="#000" opacity="0.06"/>
+<rect x="24" y="330" width="170" height="84" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M24.8,362 V338 a7.2,7.2 0 0 1 7.2,-7.2 H186 a7.2,7.2 0 0 1 7.2,7.2 V362 Z" fill="#eef0f3"/>
+<path d="M24,362 H194" stroke="#22304a" stroke-width="1"/>
+<text x="109.0" y="351.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Laptop của bạn</text>
+<text x="109.0" y="384" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">Git, deploy.sh</text>
+<text x="109.0" y="402" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">SSH key</text>
+<path d="M109,142 L109,192" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="118" y="172" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="start">1 tra tên</text>
+<rect x="256" y="56" width="680" height="420" rx="12" fill="#fff" stroke="#5b6478" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="276" y="84" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="start">VPS Ubuntu 24.04 · 203.0.113.10</text>
+<rect x="268" y="98" width="14" height="364" rx="4" fill="#fbe0e0" stroke="#22304a" stroke-width="1.2"/>
+<text x="296" y="112" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="start">ufw + firewall của cloud: 22, 80, 443</text>
+<rect x="313" y="130" width="230" height="92" rx="8" fill="#000" opacity="0.06"/>
+<rect x="310" y="126" width="230" height="92" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M310.8,158 V134 a7.2,7.2 0 0 1 7.2,-7.2 H532 a7.2,7.2 0 0 1 7.2,7.2 V158 Z" fill="#e5f4e3"/>
+<path d="M310,158 H540" stroke="#22304a" stroke-width="1"/>
+<text x="425.0" y="147.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Nginx</text>
+<text x="425.0" y="180" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">TLS: Let's Encrypt</text>
+<text x="425.0" y="199" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">certbot.timer tự gia hạn</text>
+<rect x="653" y="130" width="266" height="92" rx="8" fill="#000" opacity="0.06"/>
+<rect x="650" y="126" width="266" height="92" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M650.8,158 V134 a7.2,7.2 0 0 1 7.2,-7.2 H908 a7.2,7.2 0 0 1 7.2,7.2 V158 Z" fill="#fde3c4"/>
+<path d="M650,158 H916" stroke="#22304a" stroke-width="1"/>
+<text x="783.0" y="147.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">todo.service</text>
+<text x="783.0" y="180" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">127.0.0.1:8000 · user todo</text>
+<text x="783.0" y="199" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#5b6478" text-anchor="middle">Restart=on-failure</text>
+<rect x="653" y="254" width="266" height="62" rx="8" fill="#000" opacity="0.06"/>
+<rect x="650" y="250" width="266" height="62" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M650.8,280 V258 a7.2,7.2 0 0 1 7.2,-7.2 H908 a7.2,7.2 0 0 1 7.2,7.2 V280 Z" fill="#fff4c2"/>
+<path d="M650,280 H916" stroke="#22304a" stroke-width="1"/>
+<text x="783.0" y="270.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">/var/lib/todo</text>
+<text x="783.0" y="302" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#5b6478" text-anchor="middle">todos.json</text>
+<rect x="653" y="348" width="266" height="92" rx="8" fill="#000" opacity="0.06"/>
+<rect x="650" y="344" width="266" height="92" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M650.8,376 V352 a7.2,7.2 0 0 1 7.2,-7.2 H908 a7.2,7.2 0 0 1 7.2,7.2 V376 Z" fill="#f3e6f7"/>
+<path d="M650,376 H916" stroke="#22304a" stroke-width="1"/>
+<text x="783.0" y="365.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">todo-backup.timer</text>
+<text x="783.0" y="398" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">02:00 mỗi ngày</text>
+<text x="783.0" y="417" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12.5" fill="#5b6478" text-anchor="middle">→ /var/backups/todo</text>
+<rect x="313" y="348" width="230" height="92" rx="8" fill="#000" opacity="0.06"/>
+<rect x="310" y="344" width="230" height="92" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M310.8,376 V352 a7.2,7.2 0 0 1 7.2,-7.2 H532 a7.2,7.2 0 0 1 7.2,7.2 V376 Z" fill="#e3ecfa"/>
+<path d="M310,376 H540" stroke="#22304a" stroke-width="1"/>
+<text x="425.0" y="365.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">sshd</text>
+<text x="425.0" y="398" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">chỉ nhận key, cấm root</text>
+<text x="425.0" y="417" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">fail2ban chặn kẻ dò</text>
+<rect x="313" y="254" width="230" height="62" rx="8" fill="#000" opacity="0.06"/>
+<rect x="310" y="250" width="230" height="62" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M310.8,280 V258 a7.2,7.2 0 0 1 7.2,-7.2 H532 a7.2,7.2 0 0 1 7.2,7.2 V280 Z" fill="#eef0f3"/>
+<path d="M310,280 H540" stroke="#22304a" stroke-width="1"/>
+<text x="425.0" y="270.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">unattended-upgrades</text>
+<text x="425.0" y="302" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6478" text-anchor="middle">vá bảo mật mỗi ngày</text>
+<path d="M196,100 L230,100 L230,160 L306,160" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="225" y="156" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="end">2 HTTPS</text>
+<path d="M542,172 L646,172" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="594" y="164" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="12" fill="#22304a" text-anchor="middle">proxy_pass</text>
+<path d="M783,220 L783,246" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M783,342 L783,316" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M196,372 L306,372" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="200" y="364" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="start">SSH :22</text>
+<text x="24" y="488" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="1" fill="#22304a" text-anchor="start"></text>
+</svg>

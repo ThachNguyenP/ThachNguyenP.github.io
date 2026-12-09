@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 506" width="960" height="506">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="506" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Debug từ ngoài vào trong, theo đường đi của request</text>
+<text x="270" y="78" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#5b6478" text-anchor="start">Câu hỏi</text>
+<text x="530" y="78" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#5b6478" text-anchor="start">Lệnh</text>
+<text x="750" y="78" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#5b6478" text-anchor="start">Triệu chứng thường thấy</text>
+<rect x="73" y="96" width="880" height="52" rx="8" fill="#000" opacity="0.05"/>
+<rect x="70" y="92" width="880" height="52" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.2"/>
+<rect x="70.7" y="92.7" width="180" height="50.6" rx="7" fill="#e3ecfa"/>
+<text x="84" y="124" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="start">1. DNS</text>
+<text x="270" y="124" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#22304a" text-anchor="start">Tên miền trỏ đúng IP?</text>
+<text x="530" y="124" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="start">dig +short tên</text>
+<text x="750" y="124" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ef7d22" text-anchor="start">Could not resolve host</text>
+<rect x="73" y="158" width="880" height="52" rx="8" fill="#000" opacity="0.05"/>
+<rect x="70" y="154" width="880" height="52" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.2"/>
+<rect x="70.7" y="154.7" width="180" height="50.6" rx="7" fill="#f3e6f7"/>
+<text x="84" y="186" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="start">2. Mạng, firewall</text>
+<text x="270" y="186" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#22304a" text-anchor="start">Tới được port 443?</text>
+<text x="530" y="186" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="start">nc -zv -w 3 IP 443</text>
+<text x="750" y="186" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ef7d22" text-anchor="start">timeout, refused</text>
+<rect x="73" y="220" width="880" height="52" rx="8" fill="#000" opacity="0.05"/>
+<rect x="70" y="216" width="880" height="52" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.2"/>
+<rect x="70.7" y="216.7" width="180" height="50.6" rx="7" fill="#fde3c4"/>
+<text x="84" y="248" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="start">3. TLS</text>
+<text x="270" y="248" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#22304a" text-anchor="start">Chứng chỉ còn hạn, đúng tên?</text>
+<text x="530" y="248" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="start">curl -sv https://…</text>
+<text x="750" y="248" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ef7d22" text-anchor="start">SSL certificate problem</text>
+<rect x="73" y="282" width="880" height="52" rx="8" fill="#000" opacity="0.05"/>
+<rect x="70" y="278" width="880" height="52" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.2"/>
+<rect x="70.7" y="278.7" width="180" height="50.6" rx="7" fill="#e5f4e3"/>
+<text x="84" y="310" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="start">4. Nginx</text>
+<text x="270" y="310" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#22304a" text-anchor="start">Nginx chạy? error.log nói gì?</text>
+<text x="530" y="310" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="start">systemctl status nginx</text>
+<text x="750" y="310" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ef7d22" text-anchor="start">502, 504</text>
+<rect x="73" y="344" width="880" height="52" rx="8" fill="#000" opacity="0.05"/>
+<rect x="70" y="340" width="880" height="52" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.2"/>
+<rect x="70.7" y="340.7" width="180" height="50.6" rx="7" fill="#fff4c2"/>
+<text x="84" y="372" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="start">5. App</text>
+<text x="270" y="372" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#22304a" text-anchor="start">App chạy, nghe đúng chỗ?</text>
+<text x="530" y="372" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="start">journalctl -u todo</text>
+<text x="750" y="372" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ef7d22" text-anchor="start">500, crash loop</text>
+<rect x="73" y="406" width="880" height="52" rx="8" fill="#000" opacity="0.05"/>
+<rect x="70" y="402" width="880" height="52" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.2"/>
+<rect x="70.7" y="402.7" width="180" height="50.6" rx="7" fill="#fbe0e0"/>
+<text x="84" y="434" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="start">6. Tài nguyên</text>
+<text x="270" y="434" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#22304a" text-anchor="start">Ổ đĩa, RAM, CPU còn không?</text>
+<text x="530" y="434" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="start">df -h · free -h</text>
+<text x="750" y="434" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#ef7d22" text-anchor="start">No space left, 137</text>
+<path d="M40,96 L40,450" fill="none" stroke="#22304a" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="30" y="278.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" fill="#5b6478" text-anchor="middle" transform="rotate(-90 30 278.0)">từ phía người dùng  →  vào trong máy</text>
+<text x="70" y="490" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#5b6478" text-anchor="start">Mẹo: curl -sv https://tên-miền từ máy bạn trả lời luôn chặng 1 tới 3, mã trạng thái cho biết request dừng ở đâu.</text>
+</svg>

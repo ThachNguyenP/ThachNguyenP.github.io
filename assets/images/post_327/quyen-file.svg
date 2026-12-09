@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 380" width="960" height="380">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="380" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Đọc chuỗi quyền  -rwxr-x---</text>
+<rect x="160" y="70" width="58" height="64" rx="8" fill="#eef0f3" stroke="#22304a" stroke-width="1.6"/>
+<text x="189.0" y="114" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#22304a" text-anchor="middle">-</text>
+<rect x="238" y="70" width="58" height="64" rx="8" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="267.0" y="114" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#22304a" text-anchor="middle">r</text>
+<rect x="302" y="70" width="58" height="64" rx="8" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="331.0" y="114" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#22304a" text-anchor="middle">w</text>
+<rect x="366" y="70" width="58" height="64" rx="8" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="395.0" y="114" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#22304a" text-anchor="middle">x</text>
+<rect x="444" y="70" width="58" height="64" rx="8" fill="#e3ecfa" stroke="#22304a" stroke-width="1.6"/>
+<text x="473.0" y="114" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#22304a" text-anchor="middle">r</text>
+<rect x="508" y="70" width="58" height="64" rx="8" fill="#e3ecfa" stroke="#22304a" stroke-width="1.6"/>
+<text x="537.0" y="114" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#22304a" text-anchor="middle">-</text>
+<rect x="572" y="70" width="58" height="64" rx="8" fill="#e3ecfa" stroke="#22304a" stroke-width="1.6"/>
+<text x="601.0" y="114" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#22304a" text-anchor="middle">x</text>
+<rect x="650" y="70" width="58" height="64" rx="8" fill="#f3e6f7" stroke="#22304a" stroke-width="1.6"/>
+<text x="679.0" y="114" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#22304a" text-anchor="middle">-</text>
+<rect x="714" y="70" width="58" height="64" rx="8" fill="#f3e6f7" stroke="#22304a" stroke-width="1.6"/>
+<text x="743.0" y="114" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#22304a" text-anchor="middle">-</text>
+<rect x="778" y="70" width="58" height="64" rx="8" fill="#f3e6f7" stroke="#22304a" stroke-width="1.6"/>
+<text x="807.0" y="114" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="34" font-weight="700" fill="#22304a" text-anchor="middle">-</text>
+<path d="M160,150 L160,158 L218,158 L218,150" fill="none" stroke="#22304a" stroke-width="1.4"/>
+<text x="189.0" y="184" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">loại</text>
+<text x="189.0" y="208" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13.5" fill="#5b6478" text-anchor="middle">-  d  l</text>
+<path d="M238,150 L238,158 L424,158 L424,150" fill="none" stroke="#22304a" stroke-width="1.4"/>
+<text x="331.0" y="184" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">user (chủ)</text>
+<text x="331.0" y="208" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13.5" fill="#5b6478" text-anchor="middle">rwx = 4+2+1</text>
+<path d="M331.0,218 L331.0,248" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="305.0" y="252" width="52" height="46" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<text x="331.0" y="284" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="26" font-weight="700" fill="#22304a" text-anchor="middle">7</text>
+<path d="M444,150 L444,158 L630,158 L630,150" fill="none" stroke="#22304a" stroke-width="1.4"/>
+<text x="537.0" y="184" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">group</text>
+<text x="537.0" y="208" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13.5" fill="#5b6478" text-anchor="middle">r-x = 4+0+1</text>
+<path d="M537.0,218 L537.0,248" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="511.0" y="252" width="52" height="46" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<text x="537.0" y="284" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="26" font-weight="700" fill="#22304a" text-anchor="middle">5</text>
+<path d="M650,150 L650,158 L836,158 L836,150" fill="none" stroke="#22304a" stroke-width="1.4"/>
+<text x="743.0" y="184" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">others</text>
+<text x="743.0" y="208" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13.5" fill="#5b6478" text-anchor="middle">--- = 0+0+0</text>
+<path d="M743.0,218 L743.0,248" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="717.0" y="252" width="52" height="46" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<text x="743.0" y="284" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="26" font-weight="700" fill="#22304a" text-anchor="middle">0</text>
+<text x="228" y="340" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="20" font-weight="700" fill="#22304a" text-anchor="start">→  chmod 750 file</text>
+<text x="528" y="340" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="16" fill="#5b6478" text-anchor="start">r = 4   w = 2   x = 1</text>
+</svg>

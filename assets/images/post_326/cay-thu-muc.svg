@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="430" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Cây thư mục Linux: một gốc duy nhất</text>
+<rect x="433" y="64" width="100" height="40" rx="8" fill="#000" opacity="0.06"/>
+<rect x="430" y="60" width="100" height="40" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<rect x="430.8" y="60.8" width="98.4" height="38.4" rx="7.2" fill="#eef0f3"/>
+<text x="480.0" y="86.48" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#22304a" text-anchor="middle">/</text>
+<path d="M480,102 L480,126" fill="none" stroke="#22304a" stroke-width="1.6"/>
+<path d="M78.0,126 L883.0,126" fill="none" stroke="#22304a" stroke-width="1.6"/>
+<path d="M78.0,126 L78.0,148" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="154" width="102" height="66" rx="8" fill="#000" opacity="0.06"/>
+<rect x="27" y="150" width="102" height="66" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M27.8,184 V158 a7.2,7.2 0 0 1 7.2,-7.2 H121 a7.2,7.2 0 0 1 7.2,7.2 V184 Z" fill="#fde3c4"/>
+<path d="M27,184 H129" stroke="#22304a" stroke-width="1"/>
+<text x="78.0" y="172.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">/etc</text>
+<text x="78.0" y="206" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">cấu hình</text>
+<path d="M39,216 L39,253 L49,253" fill="none" stroke="#5b6478" stroke-width="1.2"/>
+<rect x="49" y="238" width="80" height="30" rx="6" fill="#fff" stroke="#5b6478" stroke-width="1.2"/>
+<text x="89.0" y="258" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="middle">nginx/</text>
+<path d="M39,216 L39,295 L49,295" fill="none" stroke="#5b6478" stroke-width="1.2"/>
+<rect x="49" y="280" width="80" height="30" rx="6" fill="#fff" stroke="#5b6478" stroke-width="1.2"/>
+<text x="89.0" y="300" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="middle">ssh/</text>
+<path d="M39,216 L39,337 L49,337" fill="none" stroke="#5b6478" stroke-width="1.2"/>
+<rect x="49" y="322" width="80" height="30" rx="6" fill="#fff" stroke="#5b6478" stroke-width="1.2"/>
+<text x="89.0" y="342" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="middle">systemd/</text>
+<path d="M193.0,126 L193.0,148" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="145" y="154" width="102" height="66" rx="8" fill="#000" opacity="0.06"/>
+<rect x="142" y="150" width="102" height="66" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M142.8,184 V158 a7.2,7.2 0 0 1 7.2,-7.2 H236 a7.2,7.2 0 0 1 7.2,7.2 V184 Z" fill="#fde3c4"/>
+<path d="M142,184 H244" stroke="#22304a" stroke-width="1"/>
+<text x="193.0" y="172.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">/var</text>
+<text x="193.0" y="206" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">dữ liệu, log</text>
+<path d="M154,216 L154,253 L164,253" fill="none" stroke="#5b6478" stroke-width="1.2"/>
+<rect x="164" y="238" width="80" height="30" rx="6" fill="#fff" stroke="#5b6478" stroke-width="1.2"/>
+<text x="204.0" y="258" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="middle">log/</text>
+<path d="M154,216 L154,295 L164,295" fill="none" stroke="#5b6478" stroke-width="1.2"/>
+<rect x="164" y="280" width="80" height="30" rx="6" fill="#fff" stroke="#5b6478" stroke-width="1.2"/>
+<text x="204.0" y="300" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="middle">lib/</text>
+<path d="M154,216 L154,337 L164,337" fill="none" stroke="#5b6478" stroke-width="1.2"/>
+<rect x="164" y="322" width="80" height="30" rx="6" fill="#fff" stroke="#5b6478" stroke-width="1.2"/>
+<text x="204.0" y="342" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="middle">backups/</text>
+<path d="M308.0,126 L308.0,148" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="260" y="154" width="102" height="66" rx="8" fill="#000" opacity="0.06"/>
+<rect x="257" y="150" width="102" height="66" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M257.8,184 V158 a7.2,7.2 0 0 1 7.2,-7.2 H351 a7.2,7.2 0 0 1 7.2,7.2 V184 Z" fill="#e3ecfa"/>
+<path d="M257,184 H359" stroke="#22304a" stroke-width="1"/>
+<text x="308.0" y="172.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">/home</text>
+<text x="308.0" y="206" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">nhà của user</text>
+<path d="M269,216 L269,253 L279,253" fill="none" stroke="#5b6478" stroke-width="1.2"/>
+<rect x="279" y="238" width="80" height="30" rx="6" fill="#fff" stroke="#5b6478" stroke-width="1.2"/>
+<text x="319.0" y="258" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="middle">ubuntu/</text>
+<path d="M423.0,126 L423.0,148" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="375" y="154" width="102" height="66" rx="8" fill="#000" opacity="0.06"/>
+<rect x="372" y="150" width="102" height="66" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M372.8,184 V158 a7.2,7.2 0 0 1 7.2,-7.2 H466 a7.2,7.2 0 0 1 7.2,7.2 V184 Z" fill="#e3ecfa"/>
+<path d="M372,184 H474" stroke="#22304a" stroke-width="1"/>
+<text x="423.0" y="172.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">/root</text>
+<text x="423.0" y="206" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">nhà của root</text>
+<path d="M538.0,126 L538.0,148" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="490" y="154" width="102" height="66" rx="8" fill="#000" opacity="0.06"/>
+<rect x="487" y="150" width="102" height="66" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M487.8,184 V158 a7.2,7.2 0 0 1 7.2,-7.2 H581 a7.2,7.2 0 0 1 7.2,7.2 V184 Z" fill="#e5f4e3"/>
+<path d="M487,184 H589" stroke="#22304a" stroke-width="1"/>
+<text x="538.0" y="172.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">/opt</text>
+<text x="538.0" y="206" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">phần mềm thêm</text>
+<path d="M499,216 L499,253 L509,253" fill="none" stroke="#5b6478" stroke-width="1.2"/>
+<rect x="509" y="238" width="80" height="30" rx="6" fill="#fff" stroke="#5b6478" stroke-width="1.2"/>
+<text x="549.0" y="258" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="middle">todo/</text>
+<path d="M653.0,126 L653.0,148" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="605" y="154" width="102" height="66" rx="8" fill="#000" opacity="0.06"/>
+<rect x="602" y="150" width="102" height="66" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M602.8,184 V158 a7.2,7.2 0 0 1 7.2,-7.2 H696 a7.2,7.2 0 0 1 7.2,7.2 V184 Z" fill="#e5f4e3"/>
+<path d="M602,184 H704" stroke="#22304a" stroke-width="1"/>
+<text x="653.0" y="172.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">/usr</text>
+<text x="653.0" y="206" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">chương trình</text>
+<path d="M614,216 L614,253 L624,253" fill="none" stroke="#5b6478" stroke-width="1.2"/>
+<rect x="624" y="238" width="80" height="30" rx="6" fill="#fff" stroke="#5b6478" stroke-width="1.2"/>
+<text x="664.0" y="258" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="middle">bin/</text>
+<path d="M614,216 L614,295 L624,295" fill="none" stroke="#5b6478" stroke-width="1.2"/>
+<rect x="624" y="280" width="80" height="30" rx="6" fill="#fff" stroke="#5b6478" stroke-width="1.2"/>
+<text x="664.0" y="300" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="middle">local/</text>
+<path d="M768.0,126 L768.0,148" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="720" y="154" width="102" height="66" rx="8" fill="#000" opacity="0.06"/>
+<rect x="717" y="150" width="102" height="66" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M717.8,184 V158 a7.2,7.2 0 0 1 7.2,-7.2 H811 a7.2,7.2 0 0 1 7.2,7.2 V184 Z" fill="#eef0f3"/>
+<path d="M717,184 H819" stroke="#22304a" stroke-width="1"/>
+<text x="768.0" y="172.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">/tmp</text>
+<text x="768.0" y="206" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">file tạm</text>
+<path d="M883.0,126 L883.0,148" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="835" y="154" width="102" height="66" rx="8" fill="#000" opacity="0.06"/>
+<rect x="832" y="150" width="102" height="66" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M832.8,184 V158 a7.2,7.2 0 0 1 7.2,-7.2 H926 a7.2,7.2 0 0 1 7.2,7.2 V184 Z" fill="#f3e6f7"/>
+<path d="M832,184 H934" stroke="#22304a" stroke-width="1"/>
+<text x="883.0" y="172.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">/proc</text>
+<text x="883.0" y="206" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" fill="#5b6478" text-anchor="middle">do kernel tạo</text>
+<path d="M844,216 L844,253 L854,253" fill="none" stroke="#5b6478" stroke-width="1.2"/>
+<rect x="854" y="238" width="80" height="30" rx="6" fill="#fff" stroke="#5b6478" stroke-width="1.2"/>
+<text x="894.0" y="258" font-family="Menlo, Consolas, 'Courier New', monospace" font-size="13" fill="#22304a" text-anchor="middle">&lt;PID&gt;/</text>
+<text x="24" y="410" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13.5" fill="#5b6478" text-anchor="start">Đậm màu cam: hai nơi bạn vào nhiều nhất khi vận hành.  /etc/... là cấu hình,  /var/log/... là log.</text>
+</svg>

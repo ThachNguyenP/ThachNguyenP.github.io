@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="440" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Giai đoạn nền tảng: 16 bài, 4 nhóm</text>
+<rect x="24" y="66" width="918" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="21" y="62" width="918" height="44" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<rect x="21.8" y="62.8" width="916.4" height="42.4" rx="7.2" fill="#eef0f3"/>
+<text x="480.0" y="89.4" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">1. Mở đầu: DevOps là gì, dựng phòng lab, chạy app todo</text>
+<rect x="24" y="144" width="210" height="196" rx="8" fill="#000" opacity="0.06"/>
+<rect x="21" y="140" width="210" height="196" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M21.8,176 V148 a7.2,7.2 0 0 1 7.2,-7.2 H223 a7.2,7.2 0 0 1 7.2,7.2 V176 Z" fill="#fde3c4"/>
+<path d="M21,176 H231" stroke="#22304a" stroke-width="1"/>
+<text x="126.0" y="163.76" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Linux</text>
+<text x="37" y="198" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">2. Shell và hệ thống file</text>
+<text x="37" y="222" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">3. User và phân quyền</text>
+<text x="37" y="246" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">4. Process và tín hiệu</text>
+<text x="37" y="270" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">5. systemd</text>
+<text x="37" y="294" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">6. Log và xử lý văn bản</text>
+<text x="37" y="318" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">7. Gói, ổ đĩa và RAM</text>
+<path d="M233,158 L255,158" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="260" y="144" width="210" height="196" rx="8" fill="#000" opacity="0.06"/>
+<rect x="257" y="140" width="210" height="196" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M257.8,176 V148 a7.2,7.2 0 0 1 7.2,-7.2 H459 a7.2,7.2 0 0 1 7.2,7.2 V176 Z" fill="#e3ecfa"/>
+<path d="M257,176 H467" stroke="#22304a" stroke-width="1"/>
+<text x="362.0" y="163.76" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Mạng</text>
+<text x="273" y="198" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">8. IP, port, TCP và UDP</text>
+<text x="273" y="222" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">9. DNS</text>
+<text x="273" y="246" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">10. HTTP và HTTPS</text>
+<text x="273" y="270" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">11. SSH</text>
+<path d="M469,158 L491,158" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="496" y="144" width="210" height="196" rx="8" fill="#000" opacity="0.06"/>
+<rect x="493" y="140" width="210" height="196" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M493.8,176 V148 a7.2,7.2 0 0 1 7.2,-7.2 H695 a7.2,7.2 0 0 1 7.2,7.2 V176 Z" fill="#f3e6f7"/>
+<path d="M493,176 H703" stroke="#22304a" stroke-width="1"/>
+<text x="598.0" y="163.76" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Bảo mật và công cụ</text>
+<text x="509" y="198" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">12. Firewall, bảo mật</text>
+<text x="509" y="222" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">13. Git cho DevOps</text>
+<text x="509" y="246" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">14. Nginx</text>
+<path d="M705,158 L727,158" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="732" y="144" width="210" height="196" rx="8" fill="#000" opacity="0.06"/>
+<rect x="729" y="140" width="210" height="196" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M729.8,176 V148 a7.2,7.2 0 0 1 7.2,-7.2 H931 a7.2,7.2 0 0 1 7.2,7.2 V176 Z" fill="#e5f4e3"/>
+<path d="M729,176 H939" stroke="#22304a" stroke-width="1"/>
+<text x="834.0" y="163.76" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#22304a" text-anchor="middle">Dự án</text>
+<text x="745" y="198" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">15. Dựng server từ đầu</text>
+<text x="745" y="222" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="start">16. Debug khi có sự cố</text>
+<path d="M480,108 L480,136" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="480" y="380" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">App todo đi xuyên suốt series:</text>
+<text x="480" y="404" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" fill="#5b6478" text-anchor="middle">từ  python3 app.py  trong terminal  →  https://todo.example.com  chạy thật trên Internet</text>
+</svg>
