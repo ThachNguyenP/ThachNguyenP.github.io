@@ -5,7 +5,7 @@ date:   2026-10-04 09:50:00 +0700
 author: thach
 categories: [Coding]
 tags: [Javascript, Next.js]
-image: assets/images/post_143/nextjs-server-action.png
+image: assets/images/post_138/nextjs.jpg
 series: nextjs
 ---
 Nút "Thêm vào giỏ" ở [bài 140](/nextjs-part-3/) mới chỉ đổi state trong trình duyệt. Bài này làm giỏ hàng thật: thêm, sửa số lượng, xóa, lưu lại để tải lại trang vẫn còn. Công cụ là **Server Action**, cách Next.js xử lý form mà không cần viết API, và **cookie** để lưu giỏ của người chưa đăng nhập.

@@ -5,7 +5,7 @@ date:   2026-10-04 10:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Javascript, Next.js]
-image: assets/images/post_144/nextjs-checkout.png
+image: assets/images/post_138/nextjs.jpg
 series: nextjs
 ---
 Giỏ hàng đã có, giờ là bước quan trọng nhất của một shop: **đặt hàng**. Bài này có 3 việc mà mọi form nghiêm túc đều cần: kiểm tra dữ liệu người dùng nhập (validation với **Zod**), báo lỗi về đúng ô và giữ lại những gì đã nhập (**useActionState**), và ghi nhiều bảng cùng lúc mà không bao giờ bán quá tồn kho (**transaction**).

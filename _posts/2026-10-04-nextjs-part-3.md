@@ -5,7 +5,7 @@ date:   2026-10-04 09:20:00 +0700
 author: thach
 categories: [Coding]
 tags: [Javascript, Next.js]
-image: assets/images/post_140/nextjs-components.png
+image: assets/images/post_138/nextjs.jpg
 series: nextjs
 ---
 Đây là khái niệm quan trọng nhất của Next.js hiện đại, và cũng là thứ làm người mới rối nhất: có **hai loại component**, một loại chạy trên server, một loại chạy trong trình duyệt. Bài này làm rõ bằng 3 tính năng nhỏ: menu có mục đang chọn, menu di động bấm mở, và nút chọn số lượng ở trang sản phẩm.
