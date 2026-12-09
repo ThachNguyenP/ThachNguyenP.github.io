@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="360" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Fork ở block #9: nhánh nặng hơn thắng, nhánh kia bị bỏ</text>
+<rect x="24" y="224" width="110" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="21" y="220" width="110" height="50" rx="8" fill="#eef0f3" stroke="#22304a" stroke-width="1.6"/>
+<text x="76.0" y="242.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">#7</text>
+<text x="76.0" y="260.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">Chi</text>
+<rect x="174" y="224" width="110" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="171" y="220" width="110" height="50" rx="8" fill="#eef0f3" stroke="#22304a" stroke-width="1.6"/>
+<text x="226.0" y="242.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">#8</text>
+<text x="226.0" y="260.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">An</text>
+<path d="M133,245 L169,245" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="324" y="104" width="120" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="321" y="100" width="120" height="50" rx="8" fill="#fff" stroke="#5b6478" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="381.0" y="122.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#5b6478" text-anchor="middle">#9</text>
+<text x="381.0" y="140.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">An · 0000002321a0</text>
+<rect x="484" y="104" width="120" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="481" y="100" width="120" height="50" rx="8" fill="#fff" stroke="#5b6478" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="541.0" y="122.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#5b6478" text-anchor="middle">#10</text>
+<text x="541.0" y="140.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">An · 000005362516</text>
+<path d="M283,235 L319,130" fill="none" stroke="#5b6478" stroke-width="1.6" marker-end="url(#arrow-muted)" stroke-dasharray="6 4"/>
+<path d="M443,125 L479,125" fill="none" stroke="#5b6478" stroke-width="1.6" marker-end="url(#arrow-muted)" stroke-dasharray="6 4"/>
+<text x="660" y="122" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">stale: bị bỏ, An mất thưởng</text>
+<text x="660" y="142" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="start">giao dịch trong đó quay lại mempool</text>
+<rect x="324" y="224" width="120" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="321" y="220" width="120" height="50" rx="8" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="381.0" y="242.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">#9</text>
+<text x="381.0" y="260.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">Chi · 00000058d65f</text>
+<rect x="484" y="224" width="120" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="481" y="220" width="120" height="50" rx="8" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="541.0" y="242.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">#10</text>
+<text x="541.0" y="260.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">Chi · 00000c4ba945</text>
+<rect x="644" y="224" width="120" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="641" y="220" width="120" height="50" rx="8" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="701.0" y="242.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">#11</text>
+<text x="701.0" y="260.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">2 giao dịch của An</text>
+<rect x="804" y="224" width="120" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="801" y="220" width="120" height="50" rx="8" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="861.0" y="250.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">#12 …</text>
+<path d="M283,245 L319,245" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M443,245 L479,245" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M603,245 L639,245" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M763,245 L799,245" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<text x="480" y="312" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="middle">Luật của mọi node: đi theo chuỗi có tổng công lớn nhất. Không cần trọng tài, cả mạng tự hội tụ về một lịch sử.</text>
+<text x="480" y="336" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle" font-style="italic">(log thật từ 3 node chạy ở bài này)</text>
+</svg>

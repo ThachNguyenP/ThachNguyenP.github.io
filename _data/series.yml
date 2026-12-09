@@ -80,3 +80,6 @@ design-patterns:
 devops-nen-tang:
   title: "DevOps từ số 0: Nền tảng"
   description: "Giai đoạn đầu tiên của lộ trình DevOps, 16 bài: Linux (shell, phân quyền, process, systemd, log, ổ đĩa và RAM), mạng (IP, port, DNS, HTTP/HTTPS, SSH), firewall và bảo mật server, Git, Nginx. Một todo app nhỏ đi xuyên suốt series, từ lệnh chạy trong terminal tới một server thật có domain và HTTPS, kết thúc bằng một quy trình debug sự cố."
+blockchain:
+  title: "Blockchain từ khái niệm tới thực hành"
+  description: "15 bài về blockchain cho developer. Phần 1 tự xây một blockchain nhỏ bằng Ruby thuần: hàm băm và cây Merkle, khóa và chữ ký số, block và chuỗi, Proof of Work, giao dịch và mempool, 3 node P2P tự đồng thuận, rồi so sánh PoW, PoS, BFT. Phần 2 sang Ethereum: EVM và gas, Solidity với Foundry, token ERC-20 và NFT, bảo mật smart contract, kết nối ứng dụng bằng viem, và dự án gây quỹ cộng đồng có trang web kết nối ví. Bài cuối bàn về Layer 2, cầu nối, oracle, ứng dụng thực tế và khi nào nên dùng blockchain."

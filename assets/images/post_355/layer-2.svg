@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="420" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Rollup: thực thi ở Layer 2, lưu dữ liệu và kiểm tra trên Ethereum</text>
+<rect x="24" y="84" width="200" height="110" rx="8" fill="#000" opacity="0.06"/>
+<rect x="21" y="80" width="200" height="110" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M21.8,116 V88 a7.2,7.2 0 0 1 7.2,-7.2 H213 a7.2,7.2 0 0 1 7.2,7.2 V116 Z" fill="#eef0f3"/>
+<path d="M21,116 H221" stroke="#22304a" stroke-width="1"/>
+<text x="121.0" y="103.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Người dùng</text>
+<text x="35" y="140" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">hàng nghìn giao dịch</text>
+<text x="35" y="163" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">phí rất thấp</text>
+<rect x="304" y="84" width="300" height="110" rx="8" fill="#000" opacity="0.06"/>
+<rect x="301" y="80" width="300" height="110" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M301.8,116 V88 a7.2,7.2 0 0 1 7.2,-7.2 H593 a7.2,7.2 0 0 1 7.2,7.2 V116 Z" fill="#fde3c4"/>
+<path d="M301,116 H601" stroke="#22304a" stroke-width="1"/>
+<text x="451.0" y="103.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Sequencer (Layer 2)</text>
+<text x="315" y="140" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">sắp thứ tự, thực thi giao dịch</text>
+<text x="315" y="163" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">gom thành lô, nén dữ liệu</text>
+<path d="M223,135 L299,135" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="24" y="244" width="918" height="120" rx="8" fill="#000" opacity="0.06"/>
+<rect x="21" y="240" width="918" height="120" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M21.8,276 V248 a7.2,7.2 0 0 1 7.2,-7.2 H931 a7.2,7.2 0 0 1 7.2,7.2 V276 Z" fill="#f3e6f7"/>
+<path d="M21,276 H939" stroke="#22304a" stroke-width="1"/>
+<text x="480" y="263.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Ethereum (Layer 1): lưu dữ liệu lô và gốc trạng thái mới</text>
+<text x="37" y="302" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">Optimistic rollup (Arbitrum, Optimism, Base): tin trước, ai thấy sai thì nộp bằng chứng gian lận trong ~7 ngày</text>
+<text x="37" y="326" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">ZK rollup (zkSync, Starknet, Scroll, Linea): mỗi lô kèm bằng chứng hợp lệ, Ethereum kiểm tra bằng toán học</text>
+<text x="37" y="350" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">Dữ liệu nằm trên L1 (blob từ EIP-4844), nên kể cả khi sequencer biến mất, người dùng vẫn rút được tiền.</text>
+<path d="M451,192 L451,238" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<rect x="350.3" y="208" width="201.4" height="19" rx="3" fill="#fbfaf7"/>
+<text x="451" y="220" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ef7d22" text-anchor="middle">lô giao dịch + gốc trạng thái</text>
+<rect x="684" y="84" width="258" height="110" rx="8" fill="#000" opacity="0.06"/>
+<rect x="681" y="80" width="258" height="110" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M681.8,116 V88 a7.2,7.2 0 0 1 7.2,-7.2 H931 a7.2,7.2 0 0 1 7.2,7.2 V116 Z" fill="#e3ecfa"/>
+<path d="M681,116 H939" stroke="#22304a" stroke-width="1"/>
+<text x="810.0" y="103.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Cầu chính thức</text>
+<text x="695" y="140" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">nạp: L1 → L2 vài phút</text>
+<text x="695" y="163" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">rút: L2 → L1 theo bằng chứng</text>
+<path d="M810,192 L810,238" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M603,135 L679,135" fill="none" stroke="#5b6478" stroke-width="1.6" marker-end="url(#arrow-muted)" stroke-dasharray="6 4"/>
+</svg>

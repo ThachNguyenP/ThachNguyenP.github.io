@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="400" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Ký bằng khóa bí mật, kiểm tra bằng khóa công khai</text>
+<rect x="21" y="62" width="440" height="250" rx="8" fill="#fff" stroke="#5b6478" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="241" y="86" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#5b6478" text-anchor="middle">Máy của An (chỉ An làm được)</text>
+<rect x="48" y="109" width="180" height="46" rx="8" fill="#000" opacity="0.06"/>
+<rect x="45" y="105" width="180" height="46" rx="8" fill="#eef0f3" stroke="#22304a" stroke-width="1.6"/>
+<text x="135.0" y="125.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Thông điệp</text>
+<text x="135.0" y="143.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">An gửi Bình 10</text>
+<rect x="48" y="179" width="180" height="46" rx="8" fill="#000" opacity="0.06"/>
+<rect x="45" y="175" width="180" height="46" rx="8" fill="#fbe1df" stroke="#22304a" stroke-width="1.6"/>
+<text x="135.0" y="195.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Khóa bí mật</text>
+<text x="135.0" y="213.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">chỉ An giữ</text>
+<rect x="278" y="144" width="160" height="46" rx="8" fill="#000" opacity="0.06"/>
+<rect x="275" y="140" width="160" height="46" rx="8" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="355.0" y="168.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Ký (ECDSA)</text>
+<path d="M227,128 L273,155" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M227,198 L273,172" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="278" y="244" width="160" height="46" rx="8" fill="#000" opacity="0.06"/>
+<rect x="275" y="240" width="160" height="46" rx="8" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="355.0" y="260.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Chữ ký</text>
+<text x="355.0" y="278.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">3045022079ae…</text>
+<path d="M355,188 L355,238" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="499" y="62" width="440" height="250" rx="8" fill="#fff" stroke="#5b6478" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="719" y="86" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#5b6478" text-anchor="middle">Bất kỳ node nào</text>
+<rect x="526" y="109" width="180" height="46" rx="8" fill="#000" opacity="0.06"/>
+<rect x="523" y="105" width="180" height="46" rx="8" fill="#eef0f3" stroke="#22304a" stroke-width="1.6"/>
+<text x="613.0" y="125.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Thông điệp</text>
+<text x="613.0" y="143.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">An gửi Bình 10</text>
+<rect x="526" y="179" width="180" height="46" rx="8" fill="#000" opacity="0.06"/>
+<rect x="523" y="175" width="180" height="46" rx="8" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="613.0" y="203.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Chữ ký</text>
+<rect x="526" y="249" width="180" height="46" rx="8" fill="#000" opacity="0.06"/>
+<rect x="523" y="245" width="180" height="46" rx="8" fill="#e5f4e3" stroke="#22304a" stroke-width="1.6"/>
+<text x="613.0" y="265.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Khóa công khai</text>
+<text x="613.0" y="283.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">ai cũng biết</text>
+<rect x="756" y="179" width="160" height="46" rx="8" fill="#000" opacity="0.06"/>
+<rect x="753" y="175" width="160" height="46" rx="8" fill="#e3ecfa" stroke="#22304a" stroke-width="1.6"/>
+<text x="833.0" y="203.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Kiểm tra</text>
+<path d="M705,128 L751,190" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M705,198 L751,198" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M705,268 L751,206" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="833" y="250" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">đúng / sai</text>
+<path d="M833,223 L833,234" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M437,263 L521,198" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)" stroke-dasharray="6 4"/>
+<rect x="434.4" y="210" width="89.2" height="19" rx="3" fill="#fbfaf7"/>
+<text x="479" y="222" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ef7d22" text-anchor="middle">gửi qua mạng</text>
+<text x="480" y="350" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Khóa bí mật  →  khóa công khai  →  địa chỉ:  mỗi mũi tên chỉ đi được một chiều.</text>
+<text x="480" y="376" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="middle">Sửa một ký tự trong thông điệp, hoặc dùng khóa công khai của người khác, kết quả là "sai".</text>
+</svg>

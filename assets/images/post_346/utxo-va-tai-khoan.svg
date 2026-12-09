@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="400" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">An trả Bình 10: hai cách ghi sổ</text>
+<rect x="21" y="62" width="450" height="300" rx="8" fill="#fff" stroke="#5b6478" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="246" y="88" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">UTXO (Bitcoin): tiêu tờ cũ, tạo tờ mới</text>
+<rect x="48" y="124" width="120" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="45" y="120" width="120" height="44" rx="8" fill="#eef0f3" stroke="#22304a" stroke-width="1.6"/>
+<text x="105.0" y="139.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">7 · An</text>
+<text x="105.0" y="157.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">chưa tiêu</text>
+<rect x="48" y="194" width="120" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="45" y="190" width="120" height="44" rx="8" fill="#eef0f3" stroke="#22304a" stroke-width="1.6"/>
+<text x="105.0" y="209.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">5 · An</text>
+<text x="105.0" y="227.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">chưa tiêu</text>
+<rect x="203" y="154" width="100" height="54" rx="8" fill="#000" opacity="0.06"/>
+<rect x="200" y="150" width="100" height="54" rx="8" fill="#fde3c4" stroke="#22304a" stroke-width="1.6"/>
+<text x="250.0" y="182.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Giao dịch</text>
+<path d="M167,142 L198,168" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M167,212 L198,188" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="338" y="124" width="120" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="335" y="120" width="120" height="44" rx="8" fill="#e5f4e3" stroke="#22304a" stroke-width="1.6"/>
+<text x="395.0" y="139.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">10 · Bình</text>
+<text x="395.0" y="157.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">tờ mới</text>
+<rect x="338" y="194" width="120" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="335" y="190" width="120" height="44" rx="8" fill="#e5f4e3" stroke="#22304a" stroke-width="1.6"/>
+<text x="395.0" y="209.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">2 · An</text>
+<text x="395.0" y="227.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">tiền thối</text>
+<path d="M302,168 L333,142" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M302,188 L333,212" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="246" y="280" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">Hai tờ 7 và 5 bị đánh dấu đã tiêu, không dùng lại được.</text>
+<text x="246" y="302" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">Số dư của An = tổng các tờ chưa tiêu mang tên An = 2.</text>
+<text x="246" y="324" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">Ví tự cộng các tờ; sổ cái không có cột "số dư".</text>
+<rect x="489" y="62" width="450" height="300" rx="8" fill="#fff" stroke="#5b6478" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="714" y="88" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Tài khoản (Ethereum, minichain): sửa số dư</text>
+<rect x="516" y="116" width="160" height="120" rx="8" fill="#000" opacity="0.06"/>
+<rect x="513" y="112" width="160" height="120" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M513.8,144 V120 a7.2,7.2 0 0 1 7.2,-7.2 H665 a7.2,7.2 0 0 1 7.2,7.2 V144 Z" fill="#eef0f3"/>
+<path d="M513,144 H673" stroke="#22304a" stroke-width="1"/>
+<text x="593.0" y="133.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Trước</text>
+<text x="527" y="168" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">An: 12 · nonce 0</text>
+<text x="527" y="191" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">Bình: 0</text>
+<rect x="758" y="116" width="160" height="120" rx="8" fill="#000" opacity="0.06"/>
+<rect x="755" y="112" width="160" height="120" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M755.8,144 V120 a7.2,7.2 0 0 1 7.2,-7.2 H907 a7.2,7.2 0 0 1 7.2,7.2 V144 Z" fill="#e5f4e3"/>
+<path d="M755,144 H915" stroke="#22304a" stroke-width="1"/>
+<text x="835.0" y="133.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Sau</text>
+<text x="769" y="168" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">An: 2 · nonce 1</text>
+<text x="769" y="191" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">Bình: 10</text>
+<path d="M675,172 L753,172" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<rect x="669.4" y="148" width="89.2" height="19" rx="3" fill="#fbfaf7"/>
+<text x="714" y="160" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ef7d22" text-anchor="middle">An → Bình 10</text>
+<rect x="685.9" y="180" width="56.2" height="19" rx="3" fill="#fbfaf7"/>
+<text x="714" y="192" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#ef7d22" text-anchor="middle">nonce 0</text>
+<text x="714" y="280" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">Sổ cái giữ bảng địa chỉ → số dư, nonce.</text>
+<text x="714" y="302" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">Nonce tăng sau mỗi giao dịch: gửi lại giao dịch cũ</text>
+<text x="714" y="324" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">(nonce 0) sẽ bị từ chối, chống tiêu hai lần.</text>
+<text x="480" y="386" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle" font-style="italic">Ví dụ bỏ qua phí giao dịch cho gọn.</text>
+</svg>

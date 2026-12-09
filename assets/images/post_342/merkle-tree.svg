@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="470" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Cây Merkle của 4 giao dịch và bằng chứng cho giao dịch C</text>
+<rect x="383" y="74" width="200" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="380" y="70" width="200" height="50" rx="8" fill="#fff" stroke="#ef7d22" stroke-width="1.6"/>
+<text x="480.0" y="92.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Gốc Merkle</text>
+<text x="480.0" y="110.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">hash(AB + CD)</text>
+<rect x="153" y="174" width="200" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="150" y="170" width="200" height="50" rx="8" fill="#e3ecfa" stroke="#22304a" stroke-width="1.6"/>
+<text x="250.0" y="192.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">hash AB</text>
+<text x="250.0" y="210.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">hash(A + B)</text>
+<rect x="613" y="174" width="200" height="50" rx="8" fill="#000" opacity="0.06"/>
+<rect x="610" y="170" width="200" height="50" rx="8" fill="#fff" stroke="#ef7d22" stroke-width="1.6"/>
+<text x="710.0" y="192.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">hash CD</text>
+<text x="710.0" y="210.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">hash(C + D)</text>
+<rect x="63" y="274" width="150" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="60" y="270" width="150" height="44" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<text x="135.0" y="297.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="middle">hash A</text>
+<rect x="63" y="354" width="150" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="60" y="350" width="150" height="44" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<text x="135.0" y="376.68" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">An gửi Bình 10</text>
+<path d="M135,348 L135,318" fill="none" stroke="#5b6478" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+<rect x="293" y="274" width="150" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="290" y="270" width="150" height="44" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<text x="365.0" y="297.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="middle">hash B</text>
+<rect x="293" y="354" width="150" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="290" y="350" width="150" height="44" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<text x="365.0" y="376.68" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">Bình gửi Chi 3</text>
+<path d="M365,348 L365,318" fill="none" stroke="#5b6478" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+<rect x="523" y="274" width="150" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="520" y="270" width="150" height="44" rx="8" fill="#fff" stroke="#ef7d22" stroke-width="1.6"/>
+<text x="595.0" y="297.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">hash C</text>
+<rect x="523" y="354" width="150" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="520" y="350" width="150" height="44" rx="8" fill="#fde3c4" stroke="#ef7d22" stroke-width="1.6"/>
+<text x="595.0" y="376.68" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#22304a" text-anchor="middle">Chi gửi Dũng 7</text>
+<path d="M595,348 L595,318" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<rect x="753" y="274" width="150" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="750" y="270" width="150" height="44" rx="8" fill="#e3ecfa" stroke="#22304a" stroke-width="1.6"/>
+<text x="825.0" y="297.04" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">hash D</text>
+<rect x="753" y="354" width="150" height="44" rx="8" fill="#000" opacity="0.06"/>
+<rect x="750" y="350" width="150" height="44" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<text x="825.0" y="376.68" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">Dũng gửi An 1</text>
+<path d="M825,348 L825,318" fill="none" stroke="#5b6478" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+<path d="M135,268 L250,224" fill="none" stroke="#5b6478" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+<path d="M365,268 L250,224" fill="none" stroke="#5b6478" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+<path d="M595,268 L710,224" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M825,268 L710,224" fill="none" stroke="#5b6478" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+<path d="M250,168 L450,124" fill="none" stroke="#5b6478" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+<path d="M710,168 L510,124" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<text x="480" y="432" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="middle">Bằng chứng = hash D + hash AB (màu xanh). Người kiểm tra tự tính hash C → hash CD → gốc, rồi so với gốc trong header.</text>
+<text x="480" y="455" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">4 giao dịch: 2 hash · 4.000 giao dịch: 12 hash · 1 triệu giao dịch: 20 hash</text>
+</svg>

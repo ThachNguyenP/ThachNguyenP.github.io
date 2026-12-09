@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="360" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Mỗi block giữ hash của block trước</text>
+<rect x="24" y="74" width="286" height="200" rx="8" fill="#000" opacity="0.06"/>
+<rect x="21" y="70" width="286" height="200" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M21.8,106 V78 a7.2,7.2 0 0 1 7.2,-7.2 H299 a7.2,7.2 0 0 1 7.2,7.2 V106 Z" fill="#e3ecfa"/>
+<path d="M21,106 H307" stroke="#22304a" stroke-width="1"/>
+<text x="164.0" y="93.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Block #0 (genesis)</text>
+<text x="35" y="130" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">height: 0</text>
+<text x="35" y="153" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">prev_hash: 0000000000…</text>
+<text x="35" y="176" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">timestamp: 1767225600</text>
+<text x="35" y="199" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">merkle_root: e3b0c442…</text>
+<text x="164" y="296" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ef7d22" text-anchor="middle">hash = d56e0027…</text>
+<rect x="340" y="74" width="286" height="200" rx="8" fill="#000" opacity="0.06"/>
+<rect x="337" y="70" width="286" height="200" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M337.8,106 V78 a7.2,7.2 0 0 1 7.2,-7.2 H615 a7.2,7.2 0 0 1 7.2,7.2 V106 Z" fill="#fde3c4"/>
+<path d="M337,106 H623" stroke="#22304a" stroke-width="1"/>
+<text x="480.0" y="93.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Block #1</text>
+<text x="351" y="130" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">height: 1</text>
+<text x="351" y="153" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">prev_hash: d56e0027…</text>
+<text x="351" y="176" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">timestamp: lúc tạo block</text>
+<text x="351" y="199" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">merkle_root: f6de4938…</text>
+<text x="480" y="296" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ef7d22" text-anchor="middle">hash = e399833d…</text>
+<rect x="656" y="74" width="286" height="200" rx="8" fill="#000" opacity="0.06"/>
+<rect x="653" y="70" width="286" height="200" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M653.8,106 V78 a7.2,7.2 0 0 1 7.2,-7.2 H931 a7.2,7.2 0 0 1 7.2,7.2 V106 Z" fill="#fde3c4"/>
+<path d="M653,106 H939" stroke="#22304a" stroke-width="1"/>
+<text x="796.0" y="93.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Block #2</text>
+<text x="667" y="130" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">height: 2</text>
+<text x="667" y="153" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">prev_hash: e399833d…</text>
+<text x="667" y="176" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">timestamp: lúc tạo block</text>
+<text x="667" y="199" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">merkle_root: 2a52cc88…</text>
+<text x="796" y="296" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#ef7d22" text-anchor="middle">hash = ef3e39d7…</text>
+<path d="M339,148 L322,148 L322,291 L236,291" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M655,148 L638,148 L638,291 L552,291" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<text x="480" y="330" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5b6478" text-anchor="middle">hash = SHA-256(height | prev_hash | timestamp | merkle_root).  Sửa một giao dịch ở block #1 → merkle_root đổi → hash #1 đổi → prev_hash của #2 không khớp.</text>
+</svg>

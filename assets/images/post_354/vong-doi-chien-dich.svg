@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360">
+<defs>
+  <marker id="arrow" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#22304a" stroke-width="1.6"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#ef7d22" stroke-width="1.8"/></marker>
+  <marker id="arrow-muted" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1.5 L13,7 L1,12.5" fill="none" stroke="#5b6478" stroke-width="1.6"/></marker>
+</defs>
+<rect width="960" height="360" rx="14" fill="#fbfaf7"/>
+<text x="24" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#22304a" text-anchor="start">Vòng đời một chiến dịch gây quỹ</text>
+<rect x="24" y="114" width="230" height="130" rx="8" fill="#000" opacity="0.06"/>
+<rect x="21" y="110" width="230" height="130" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M21.8,146 V118 a7.2,7.2 0 0 1 7.2,-7.2 H243 a7.2,7.2 0 0 1 7.2,7.2 V146 Z" fill="#fde3c4"/>
+<path d="M21,146 H251" stroke="#22304a" stroke-width="1"/>
+<text x="136.0" y="133.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Đang gây quỹ</text>
+<text x="35" y="170" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">launch() tạo chiến dịch</text>
+<text x="35" y="193" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">pledge(): góp (cần approve)</text>
+<text x="35" y="216" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">unpledge(): rút bớt</text>
+<rect x="304" y="151" width="170" height="56" rx="8" fill="#000" opacity="0.06"/>
+<rect x="301" y="147" width="170" height="56" rx="8" fill="#eef0f3" stroke="#22304a" stroke-width="1.6"/>
+<text x="386.0" y="172.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">Hết hạn: endAt</text>
+<text x="386.0" y="190.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">block.timestamp ≥ endAt</text>
+<path d="M253,175 L299,175" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="534" y="74" width="190" height="110" rx="8" fill="#000" opacity="0.06"/>
+<rect x="531" y="70" width="190" height="110" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M531.8,104 V78 a7.2,7.2 0 0 1 7.2,-7.2 H713 a7.2,7.2 0 0 1 7.2,7.2 V104 Z" fill="#e5f4e3"/>
+<path d="M531,104 H721" stroke="#22304a" stroke-width="1"/>
+<text x="626.0" y="92.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Đủ mục tiêu</text>
+<text x="545" y="128" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">pledged ≥ goal</text>
+<text x="545" y="151" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">chỉ người tạo</text>
+<rect x="534" y="204" width="190" height="110" rx="8" fill="#000" opacity="0.06"/>
+<rect x="531" y="200" width="190" height="110" rx="8" fill="#fff" stroke="#22304a" stroke-width="1.6"/>
+<path d="M531.8,234 V208 a7.2,7.2 0 0 1 7.2,-7.2 H713 a7.2,7.2 0 0 1 7.2,7.2 V234 Z" fill="#fbe1df"/>
+<path d="M531,234 H721" stroke="#22304a" stroke-width="1"/>
+<text x="626.0" y="222.5" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#22304a" text-anchor="middle">Không đạt</text>
+<text x="545" y="258" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">pledged &lt; goal</text>
+<text x="545" y="281" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="start">từng người góp</text>
+<path d="M473,165 L529,125" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M473,185 L529,255" fill="none" stroke="#ef7d22" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<rect x="774" y="102" width="168" height="54" rx="8" fill="#000" opacity="0.06"/>
+<rect x="771" y="98" width="168" height="54" rx="8" fill="#e5f4e3" stroke="#22304a" stroke-width="1.6"/>
+<text x="855.0" y="122.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">claim()</text>
+<text x="855.0" y="140.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">nhận toàn bộ, 1 lần</text>
+<rect x="774" y="232" width="168" height="54" rx="8" fill="#000" opacity="0.06"/>
+<rect x="771" y="228" width="168" height="54" rx="8" fill="#fbe1df" stroke="#22304a" stroke-width="1.6"/>
+<text x="855.0" y="252.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#22304a" text-anchor="middle">refund()</text>
+<text x="855.0" y="270.0" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5b6478" text-anchor="middle">lấy lại phần mình</text>
+<path d="M723,125 L769,125" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M723,255 L769,255" fill="none" stroke="#22304a" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="480" y="342" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5b6478" text-anchor="middle">Mọi nhánh rẽ do code quyết định. Không ai, kể cả người viết contract, giữ được tiền của chiến dịch không đạt.</text>
+</svg>
