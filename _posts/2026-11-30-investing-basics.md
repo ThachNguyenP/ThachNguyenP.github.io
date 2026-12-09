@@ -5,7 +5,7 @@ date:   2026-11-30 00:20:00 +0700
 author: thach
 categories: [Finance]
 tags: [Investing, Economics]
-image: assets/images/post_210/investing-economy.png
+image: assets/images/post_210/investing.jpg
 series: investing-basics
 ---
 Đi làm được vài năm, có chút tiền để dành, rồi bắt đầu nghe mọi người bàn chuyện chứng khoán, vàng, đất, lãi suất... mà không hiểu gì nhiều. Series này là ghi chép của một người mới, đi từ gốc: nền kinh tế chạy thế nào, các thuật ngữ cơ bản, các kênh đầu tư, và những cái bẫy hay gặp, kèm ví dụ thật.

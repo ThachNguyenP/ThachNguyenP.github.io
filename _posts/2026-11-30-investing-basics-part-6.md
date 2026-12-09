@@ -5,7 +5,7 @@ date:   2026-11-30 00:25:00 +0700
 author: thach
 categories: [Finance]
 tags: [Investing, Economics]
-image: assets/images/post_215/investing-funds.png
+image: assets/images/post_210/investing.jpg
 series: investing-basics
 ---
 Không phải ai cũng có thời gian đọc báo cáo tài chính và theo dõi bảng giá mỗi ngày. Bài này nói về hai thứ giúp người mới đầu tư "nhẹ đầu" hơn: **trái phiếu** (cho vay lấy lãi) và **quỹ đầu tư** (giao tiền cho người chuyên nghiệp, hoặc mua cả thị trường).

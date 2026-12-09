@@ -5,7 +5,7 @@ date:   2026-11-30 00:23:00 +0700
 author: thach
 categories: [Finance]
 tags: [Investing, Economics]
-image: assets/images/post_213/investing-stocks.png
+image: assets/images/post_210/investing.jpg
 series: investing-basics
 ---
 Cổ phiếu nghe thì phức tạp, nhưng bản chất rất đơn giản: **mua cổ phiếu là mua một phần nhỏ của một doanh nghiệp**. Bài này đi qua các khái niệm cơ bản và cách thị trường chứng khoán Việt Nam hoạt động.

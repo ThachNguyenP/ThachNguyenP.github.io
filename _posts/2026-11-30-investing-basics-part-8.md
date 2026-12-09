@@ -5,7 +5,7 @@ date:   2026-11-30 00:27:00 +0700
 author: thach
 categories: [Finance]
 tags: [Investing, Economics]
-image: assets/images/post_217/investing-traps.png
+image: assets/images/post_210/investing.jpg
 series: investing-basics
 ---
 Các bài trước nói về kiến thức. Bài này nói về thứ làm hầu hết người mới mất tiền: **chính mình**. Hiểu P/E hay lãi kép là chưa đủ, nếu lúc thị trường hưng phấn thì lao vào, lúc hoảng loạn thì bán tháo.

@@ -5,7 +5,7 @@ date:   2026-11-30 00:29:00 +0700
 author: thach
 categories: [Finance]
 tags: [Investing, Economics]
-image: assets/images/post_219/investing-insurance.png
+image: assets/images/post_210/investing.jpg
 series: investing-basics
 ---
 Đầu tư giúp tài sản lớn lên, còn bảo hiểm giúp tài sản **không bị xóa sạch** chỉ vì một lần ốm nặng, tai nạn, hay người trụ cột trong nhà gặp chuyện. Thứ tự hợp lý là có lưới an toàn trước, rồi mới leo cao. Bài này nói về các loại bảo hiểm, cách chọn, và cái bẫy lớn nhất: nhầm bảo hiểm với tiết kiệm.

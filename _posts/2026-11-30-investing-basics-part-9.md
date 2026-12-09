@@ -5,7 +5,7 @@ date:   2026-11-30 00:28:00 +0700
 author: thach
 categories: [Finance]
 tags: [Investing, Economics]
-image: assets/images/post_218/investing-taxes.png
+image: assets/images/post_210/investing.jpg
 series: investing-basics
 ---
 Lời 10% chưa chắc đã bỏ túi được 10%. Mỗi kênh đầu tư có cách tính thuế khác nhau, có kênh mất thuế ngay cả khi lỗ, có kênh gần như không mất. Bài này tổng hợp các loại thuế, phí mà nhà đầu tư cá nhân ở Việt Nam hay gặp, kèm cách tính.

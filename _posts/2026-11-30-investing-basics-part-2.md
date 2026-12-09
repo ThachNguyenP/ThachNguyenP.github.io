@@ -5,7 +5,7 @@ date:   2026-11-30 00:21:00 +0700
 author: thach
 categories: [Finance]
 tags: [Investing, Economics]
-image: assets/images/post_211/investing-inflation.png
+image: assets/images/post_210/investing.jpg
 series: investing-basics
 ---
 Nếu chỉ được hiểu hai khái niệm kinh tế, thì nên là **lạm phát** và **lãi suất**. Chúng quyết định tiền để dành của mình đang lớn lên hay đang teo đi, và ảnh hưởng tới giá của gần như mọi tài sản.

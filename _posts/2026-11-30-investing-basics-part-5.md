@@ -5,7 +5,7 @@ date:   2026-11-30 00:24:00 +0700
 author: thach
 categories: [Finance]
 tags: [Investing, Economics]
-image: assets/images/post_214/investing-company.png
+image: assets/images/post_210/investing.jpg
 series: investing-basics
 ---
 Mua cổ phiếu là mua một phần doanh nghiệp, vậy thì phải biết doanh nghiệp đó làm ăn ra sao, và giá đang trả có đắt không. Bài này đi qua từng dòng quan trọng của báo cáo tài chính bằng một công ty ví dụ, rồi tới các chỉ số và những dấu hiệu cảnh báo. Không cần thành kế toán, chỉ cần biết nhìn vào đâu.

@@ -5,7 +5,7 @@ date:   2026-11-30 00:22:00 +0700
 author: thach
 categories: [Finance]
 tags: [Investing, Economics]
-image: assets/images/post_212/investing-channels.png
+image: assets/images/post_210/investing.jpg
 series: investing-basics
 ---
 Có tiền rồi, bỏ vào đâu? Ở Việt Nam, mấy kênh quen thuộc nhất là gửi tiết kiệm, vàng, nhà đất, cổ phiếu, trái phiếu, quỹ đầu tư, và gần đây là crypto. Bài này không chọn giùm kênh nào "tốt nhất", mà đưa ra cách so sánh để tự chọn.

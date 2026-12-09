@@ -5,7 +5,7 @@ date:   2026-11-30 00:26:00 +0700
 author: thach
 categories: [Finance]
 tags: [Investing, Economics]
-image: assets/images/post_216/investing-compound.png
+image: assets/images/post_210/investing.jpg
 series: investing-basics
 ---
 Nếu phải tóm cả series vào một bài, thì là bài này. Ba ý tưởng **lãi kép**, **rủi ro** và **đa dạng hóa** quan trọng hơn việc chọn đúng cổ phiếu nào.
