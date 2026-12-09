@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker></defs>
+<rect width="960" height="560" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Đặt todo API sau một Application Load Balancer</text>
+<text x="28" y="60" font-size="13" fill="#475569">Người dùng chỉ biết tên DNS của ALB. Máy chạy API nằm trong subnet private, không có IP public.</text>
+<rect x="370" y="76" width="220" height="44" rx="9" fill="#ffffff" stroke="#334155" stroke-width="1.3"/>
+<text x="480" y="96" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Trình duyệt / curl</text>
+<text x="480" y="112" font-size="11.5" fill="#475569" text-anchor="middle">todo-alb-…elb.amazonaws.com</text>
+<rect x="20" y="138" width="920" height="408" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="36" y="158" font-size="13" font-weight="700" fill="#6d28d9">VPC todo-vpc 10.0.0.0/16</text>
+<rect x="36" y="168" width="438" height="366" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="48" y="186" font-size="12" font-weight="700" fill="#475569">AZ ap-southeast-1a</text>
+<rect x="46" y="194" width="418" height="130" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.1"/>
+<text x="56" y="212" font-size="11.5" font-weight="700" fill="#166534">Subnet public: todo-public-a 10.0.0.0/24</text>
+<rect x="46" y="338" width="418" height="186" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1"/>
+<text x="56" y="356" font-size="11.5" font-weight="700" fill="#1e40af">Subnet private: todo-private-a 10.0.10.0/24</text>
+<rect x="486" y="168" width="438" height="366" rx="10" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="498" y="186" font-size="12" font-weight="700" fill="#475569">AZ ap-southeast-1b</text>
+<rect x="496" y="194" width="418" height="130" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.1"/>
+<text x="506" y="212" font-size="11.5" font-weight="700" fill="#166534">Subnet public: todo-public-b 10.0.1.0/24</text>
+<rect x="496" y="338" width="418" height="186" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.1"/>
+<text x="506" y="356" font-size="11.5" font-weight="700" fill="#1e40af">Subnet private: todo-private-b 10.0.11.0/24</text>
+<rect x="90" y="226" width="780" height="80" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+<text x="480" y="248" font-size="15" font-weight="700" fill="#9a3412" text-anchor="middle">Application Load Balancer todo-alb (mỗi AZ một node)</text>
+<text x="480" y="268" font-size="12.5" fill="#7c2d12" text-anchor="middle">Listener HTTP:80, hành động mặc định: forward tới target group todo-api-tg</text>
+<text x="480" y="288" font-size="12" fill="#475569" text-anchor="middle">SG todo-alb-sg: mở cổng 80 cho 0.0.0.0/0</text>
+<line x1="480" y1="120" x2="480" y2="224" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="470" y="216" font-size="12" font-weight="700" fill="#334155" text-anchor="end">HTTP :80</text>
+<rect x="66" y="368" width="828" height="146" rx="10" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="7 4"/>
+<text x="480" y="506" font-size="12.5" font-weight="700" fill="#9a3412" text-anchor="middle">Target group todo-api-tg: HTTP 8000, health check GET /health</text>
+<rect x="141" y="400" width="240" height="78" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="261" y="421" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">EC2 todo-api-a</text>
+<text x="261" y="439" font-size="12" fill="#334155" text-anchor="middle">10.0.10.162, app nghe cổng 8000</text>
+<text x="261" y="457" font-size="11.5" fill="#475569" text-anchor="middle">SG todo-app-sg: 8000 chỉ từ SG ALB</text>
+<line x1="231" y1="306" x2="231" y2="398" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="223" y="391" font-size="11.5" fill="#334155" text-anchor="end">request :8000</text>
+<line x1="291" y1="306" x2="291" y2="398" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ag)"/>
+<text x="299" y="391" font-size="11.5" fill="#166534">GET /health mỗi 10 giây</text>
+<rect x="591" y="400" width="240" height="78" rx="9" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+<text x="711" y="421" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">EC2 todo-api-b</text>
+<text x="711" y="439" font-size="12" fill="#334155" text-anchor="middle">10.0.11.55, app nghe cổng 8000</text>
+<text x="711" y="457" font-size="11.5" fill="#475569" text-anchor="middle">SG todo-app-sg: 8000 chỉ từ SG ALB</text>
+<line x1="681" y1="306" x2="681" y2="398" stroke="#334155" stroke-width="1.8" marker-end="url(#ar)"/>
+<text x="673" y="391" font-size="11.5" fill="#334155" text-anchor="end">request :8000</text>
+<line x1="741" y1="306" x2="741" y2="398" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ag)"/>
+<text x="749" y="391" font-size="11.5" fill="#166534">GET /health mỗi 10 giây</text>
+</svg>

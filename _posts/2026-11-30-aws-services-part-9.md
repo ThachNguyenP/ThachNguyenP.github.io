@@ -835,7 +835,7 @@ Plan: 0 to add, 0 to change, 8 to destroy.
 ```
 </details>
 
-Gateway endpoint S3 ở lại vì miễn phí. Các bài sau cần NAT (ví dụ EC2 private cài package ở Bài 13) chỉ việc `-var enable_nat_gateway=true` rồi tắt khi xong.
+Gateway endpoint S3 ở lại vì miễn phí. Các bài sau cần NAT (ví dụ máy EC2 private cần tải package ở các bài ALB và Auto Scaling, từ Bài 16) chỉ việc `-var enable_nat_gateway=true` rồi tắt khi xong.
 
 #### 7. Kiểm tra: đường ra đã chạy đúng chưa
 

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+<marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+</defs>
+<rect width="960" height="560" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Vào máy không cần cổng 22: Session Manager</text>
+<text x="28" y="60" font-size="13" fill="#475569">Không ai kết nối VÀO máy. SSM Agent trong máy tự gọi RA Systems Manager và nhận lệnh qua kết nối đó.</text>
+
+<!-- laptop -->
+<rect x="28" y="110" width="240" height="190" rx="10" fill="#ffffff" stroke="#475569" stroke-width="1.4"/>
+<text x="42" y="134" font-size="15" font-weight="700" fill="#0f172a">Laptop của bạn</text>
+<text x="42" y="158" font-size="12" fill="#334155">aws ssm start-session</text>
+<text x="42" y="176" font-size="12" fill="#334155">+ session-manager-plugin</text>
+<text x="42" y="200" font-size="12" fill="#334155">hoặc console: Connect →</text>
+<text x="42" y="218" font-size="12" fill="#334155">Session Manager (trình duyệt)</text>
+<rect x="42" y="234" width="212" height="52" rx="8" fill="#f1f5f9" stroke="#cbd5e1"/>
+<text x="54" y="256" font-size="12" font-weight="700" fill="#334155">Quyền của BẠN (IAM)</text>
+<text x="54" y="274" font-size="12" fill="#475569">ssm:StartSession, SendCommand</text>
+
+<!-- SSM service -->
+<rect x="350" y="96" width="300" height="120" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="366" y="120" font-size="15" font-weight="700" fill="#1e3a8a">AWS Systems Manager</text>
+<text x="366" y="142" font-size="12" fill="#1e40af">Session Manager · Run Command</text>
+<text x="366" y="164" font-size="12" fill="#1e40af">endpoint: ssm, ssmmessages, ec2messages</text>
+<text x="366" y="186" font-size="12" fill="#1e40af">ghi lại mọi phiên (ai, lúc nào, máy nào)</text>
+<text x="366" y="204" font-size="12" fill="#1e40af">→ CloudTrail, tuỳ chọn log nội dung ra S3</text>
+
+<!-- arrow laptop -> ssm -->
+<line x1="268" y1="150" x2="346" y2="150" stroke="#2563eb" stroke-width="2" marker-end="url(#b)"/>
+<text x="274" y="140" font-size="12" font-weight="700" fill="#1e3a8a">① HTTPS</text>
+
+<!-- VPC -->
+<rect x="330" y="250" width="602" height="290" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="916" y="272" text-anchor="end" font-size="13" font-weight="700" fill="#5b21b6">VPC todo-vpc · subnet todo-public-a</text>
+
+<!-- SG frame -->
+<rect x="420" y="286" width="496" height="240" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="432" y="306" font-size="12" font-weight="700" fill="#9a3412">SG todo-api-sg: vào chỉ 8000 từ IP laptop · KHÔNG có 22</text>
+
+<!-- instance -->
+<rect x="436" y="318" width="464" height="194" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="450" y="340" font-size="15" font-weight="700" fill="#1e3a8a">EC2 todo-api (t4g.micro, không key pair)</text>
+
+<rect x="450" y="352" width="196" height="70" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+<text x="462" y="374" font-size="13" font-weight="700" fill="#1e3a8a">SSM Agent (root)</text>
+<text x="462" y="393" font-size="12" fill="#1e40af">có sẵn trong Amazon Linux</text>
+<text x="462" y="411" font-size="12" fill="#1e40af">phiên chạy bằng ssm-user</text>
+
+<rect x="662" y="352" width="224" height="70" rx="8" fill="#ffffff" stroke="#86efac"/>
+<text x="674" y="374" font-size="13" font-weight="700" fill="#14532d">systemd: todo-api.service</text>
+<text x="674" y="393" font-size="12" fill="#166534">python3 app.py, user todo</text>
+<text x="674" y="411" font-size="12" fill="#166534">chết thì tự chạy lại, boot tự lên</text>
+
+<rect x="450" y="434" width="436" height="66" rx="8" fill="#faf5ff" stroke="#c4b5fd"/>
+<text x="462" y="456" font-size="13" font-weight="700" fill="#5b21b6">Role todo-api-ec2 (gắn qua instance profile)</text>
+<text x="462" y="476" font-size="12" fill="#6d28d9">AmazonSSMManagedInstanceCore: đủ để agent đăng ký và nhận lệnh</text>
+<text x="462" y="493" font-size="12" fill="#6d28d9">Không có role này, máy không hiện trong Systems Manager</text>
+
+<!-- agent -> ssm (outbound) -->
+<path d="M450,370 L400,370 L400,220" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#g)"/>
+<text x="410" y="240" font-size="12" font-weight="700" fill="#166534">② agent tự gọi RA, HTTPS 443</text>
+
+<!-- laptop -> 8000 -->
+<path d="M138,300 L138,470 L432,470" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#k)"/>
+<text x="150" y="458" font-size="12" font-weight="700" fill="#334155">③ curl :8000 (SG cho phép)</text>
+
+<!-- blocked 22 -->
+<path d="M200,300 L200,400 L400,400" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="402" y="406" font-size="18" font-weight="700" fill="#dc2626">✕</text>
+<text x="212" y="390" font-size="12" font-weight="700" fill="#b91c1c">ssh :22 → bị SG chặn</text>
+
+<text x="28" y="500" font-size="12" font-weight="700" fill="#475569">Máy ở subnet private, không NAT?</text>
+<text x="28" y="518" font-size="12" fill="#475569">Thêm 3 interface endpoint:</text>
+<text x="28" y="536" font-size="12" fill="#475569">ssm, ssmmessages, ec2messages</text>
+</svg>

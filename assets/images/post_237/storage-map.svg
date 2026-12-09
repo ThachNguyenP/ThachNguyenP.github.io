@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+</defs>
+<rect width="960" height="600" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Ổ đĩa cho EC2: dữ liệu nằm ở đâu, sống bao lâu</text>
+<text x="28" y="60" font-size="13" fill="#475569">EBS gắn vào một máy trong một AZ. Snapshot và AMI sống ở cấp region. EFS dùng chung cho nhiều máy ở nhiều AZ.</text>
+
+<!-- region -->
+<rect x="20" y="78" width="920" height="508" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="36" y="100" font-size="13" font-weight="700" fill="#334155">Region ap-southeast-1</text>
+
+<!-- AZ a -->
+<rect x="40" y="112" width="300" height="300" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+<text x="54" y="132" font-size="13" font-weight="700" fill="#14532d">AZ ap-southeast-1a</text>
+<rect x="60" y="142" width="260" height="96" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="72" y="163" font-size="14" font-weight="700" fill="#1e3a8a">EC2 todo-api</text>
+<rect x="72" y="174" width="236" height="52" rx="7" fill="#ffffff" stroke="#dc2626" stroke-dasharray="5 3"/>
+<text x="82" y="195" font-size="12" font-weight="700" fill="#b91c1c">Instance store (nếu loại máy có)</text>
+<text x="82" y="213" font-size="12" fill="#b91c1c">ổ trên chính host, mất khi stop</text>
+
+<rect x="60" y="262" width="120" height="78" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="72" y="284" font-size="13" font-weight="700" fill="#9a3412">EBS gốc</text>
+<text x="72" y="303" font-size="12" fill="#7c2d12">gp3 8 GiB</text>
+<text x="72" y="321" font-size="12" fill="#7c2d12">hệ điều hành</text>
+<rect x="200" y="262" width="120" height="78" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="212" y="284" font-size="13" font-weight="700" fill="#9a3412">EBS dữ liệu</text>
+<text x="212" y="303" font-size="12" fill="#7c2d12">gp3 2 GiB</text>
+<text x="212" y="321" font-size="12" fill="#7c2d12">/var/lib/todo</text>
+<line x1="120" y1="238" x2="120" y2="262" stroke="#ea580c" stroke-width="1.6"/>
+<line x1="260" y1="238" x2="260" y2="262" stroke="#ea580c" stroke-width="1.6"/>
+
+<rect x="110" y="362" width="160" height="38" rx="7" fill="#faf5ff" stroke="#7c3aed"/>
+<text x="122" y="380" font-size="12" font-weight="700" fill="#5b21b6">mount target 10.0.0.50</text>
+<text x="122" y="395" font-size="11" fill="#6d28d9">NFS 2049</text>
+<line x1="190" y1="238" x2="190" y2="362" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+<!-- AZ b -->
+<rect x="620" y="112" width="300" height="300" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+<text x="634" y="132" font-size="13" font-weight="700" fill="#14532d">AZ ap-southeast-1b</text>
+<rect x="640" y="142" width="260" height="96" rx="9" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="652" y="163" font-size="14" font-weight="700" fill="#1e3a8a">EC2 todo-api-b</text>
+<text x="652" y="184" font-size="12" fill="#1e40af">tạo từ AMI, không user data</text>
+<text x="652" y="202" font-size="12" fill="#1e40af">API chạy ngay, có sẵn 3 todo</text>
+<text x="652" y="220" font-size="12" fill="#1e40af">(bản sao lúc chụp, không đồng bộ)</text>
+
+<rect x="640" y="262" width="120" height="78" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="652" y="284" font-size="13" font-weight="700" fill="#9a3412">EBS gốc</text>
+<text x="652" y="303" font-size="12" fill="#7c2d12">từ snapshot</text>
+<text x="652" y="321" font-size="12" fill="#7c2d12">trong AMI</text>
+<rect x="780" y="262" width="120" height="78" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="792" y="284" font-size="13" font-weight="700" fill="#9a3412">EBS dữ liệu</text>
+<text x="792" y="303" font-size="12" fill="#7c2d12">từ snapshot</text>
+<text x="792" y="321" font-size="12" fill="#7c2d12">trong AMI</text>
+<line x1="700" y1="238" x2="700" y2="262" stroke="#ea580c" stroke-width="1.6"/>
+<line x1="840" y1="238" x2="840" y2="262" stroke="#ea580c" stroke-width="1.6"/>
+
+<rect x="690" y="362" width="160" height="38" rx="7" fill="#faf5ff" stroke="#7c3aed"/>
+<text x="702" y="380" font-size="12" font-weight="700" fill="#5b21b6">mount target 10.0.1.69</text>
+<text x="702" y="395" font-size="11" fill="#6d28d9">NFS 2049</text>
+<line x1="770" y1="238" x2="770" y2="362" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4 3"/>
+
+<!-- center: snapshot + AMI -->
+<rect x="370" y="142" width="220" height="96" rx="9" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="382" y="164" font-size="14" font-weight="700" fill="#854d0e">Snapshot EBS</text>
+<text x="382" y="184" font-size="12" fill="#713f12">lưu ở cấp region, không thuộc AZ</text>
+<text x="382" y="202" font-size="12" fill="#713f12">chỉ tính phần đã dùng (~73 MiB)</text>
+<text x="382" y="220" font-size="12" fill="#713f12">lần sau chỉ chép phần thay đổi</text>
+
+<rect x="370" y="262" width="220" height="96" rx="9" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="382" y="284" font-size="14" font-weight="700" fill="#854d0e">AMI todo-api-v3</text>
+<text x="382" y="304" font-size="12" fill="#713f12">= snapshot ổ gốc</text>
+<text x="382" y="322" font-size="12" fill="#713f12">+ snapshot ổ dữ liệu</text>
+<text x="382" y="340" font-size="12" fill="#713f12">+ cấu hình (kiến trúc, boot mode)</text>
+
+<!-- arrows -->
+<path d="M320,290 L345,290 L345,200 L366,200" fill="none" stroke="#ea580c" stroke-width="1.8" marker-end="url(#o)"/>
+<path d="M590,190 L612,190 L612,300 L636,300" fill="none" stroke="#ea580c" stroke-width="1.8" marker-end="url(#o)"/>
+<text x="327" y="252" font-size="13" font-weight="700" fill="#9a3412">①</text>
+<text x="595" y="252" font-size="13" font-weight="700" fill="#9a3412">②</text>
+<text x="300" y="434" font-size="12" fill="#9a3412">① create-snapshot (AZ a → region)</text>
+<text x="300" y="452" font-size="12" fill="#9a3412">② create-image, run-instances / create-volume ở AZ b</text>
+
+<!-- EFS -->
+<rect x="40" y="470" width="880" height="100" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="56" y="494" font-size="15" font-weight="700" fill="#5b21b6">EFS todo-efs: một file system dùng chung cho cả region</text>
+<text x="56" y="516" font-size="12" fill="#6d28d9">Hai máy ở hai AZ cùng mount một thư mục /mnt/efs, máy này ghi thì máy kia đọc được ngay.</text>
+<text x="56" y="536" font-size="12" fill="#6d28d9">Dung lượng tự co giãn (df báo 8.0E), trả tiền theo GB đã lưu. Không cần chọn kích thước.</text>
+<text x="56" y="556" font-size="12" fill="#6d28d9">Mỗi AZ một mount target; Security Group của EFS chỉ mở 2049 cho SG của máy.</text>
+<line x1="190" y1="400" x2="190" y2="470" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4 3"/>
+<line x1="770" y1="400" x2="770" y2="470" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="4 3"/>
+</svg>

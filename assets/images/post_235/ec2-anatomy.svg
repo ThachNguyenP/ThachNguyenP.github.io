@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 590" width="960" height="590" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs>
+<marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+<marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+</defs>
+<rect width="960" height="590" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Một EC2 gồm những mảnh nào</text>
+<text x="28" y="60" font-size="13" fill="#475569">Mỗi mảnh là một tham số trong màn hình Launch instance. Phần lớn nằm ngoài "máy" và có vòng đời riêng.</text>
+
+<!-- left column: inputs at launch -->
+<text x="28" y="98" font-size="12" font-weight="700" fill="#64748b">CHỌN LÚC TẠO MÁY</text>
+<rect x="28" y="108" width="214" height="74" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="40" y="130" font-size="14" font-weight="700" fill="#9a3412">AMI</text>
+<text x="40" y="149" font-size="12" fill="#7c2d12">al2023-ami-…-arm64</text>
+<text x="40" y="167" font-size="12" fill="#7c2d12">OS + snapshot ổ gốc (khuôn đúc)</text>
+
+<rect x="28" y="196" width="214" height="74" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.4"/>
+<text x="40" y="218" font-size="14" font-weight="700" fill="#854d0e">Key pair</text>
+<text x="40" y="237" font-size="12" fill="#713f12">public key → authorized_keys</text>
+<text x="40" y="255" font-size="12" fill="#713f12">private key ở laptop của bạn</text>
+
+<rect x="28" y="284" width="214" height="74" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+<text x="40" y="306" font-size="14" font-weight="700" fill="#14532d">User data</text>
+<text x="40" y="325" font-size="12" fill="#166534">script chạy MỘT lần bằng root</text>
+<text x="40" y="343" font-size="12" fill="#166534">ở lần boot đầu (cloud-init)</text>
+
+<rect x="28" y="372" width="214" height="74" rx="10" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="40" y="394" font-size="14" font-weight="700" fill="#5b21b6">IAM instance profile</text>
+<text x="40" y="413" font-size="12" fill="#6d28d9">role cho code trong máy gọi AWS</text>
+<text x="40" y="431" font-size="12" fill="#6d28d9">(gắn ở Bài 13)</text>
+
+<!-- VPC + subnet -->
+<rect x="280" y="84" width="440" height="480" rx="12" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="296" y="106" font-size="13" font-weight="700" fill="#5b21b6">VPC todo-vpc</text>
+<rect x="296" y="116" width="408" height="434" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.3"/>
+<text x="310" y="136" font-size="13" font-weight="700" fill="#14532d">Subnet todo-public-a · ap-southeast-1a</text>
+
+<!-- instance -->
+<rect x="316" y="150" width="250" height="196" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="330" y="173" font-size="15" font-weight="700" fill="#1e3a8a">Instance t4g.micro</text>
+<text x="330" y="192" font-size="12" fill="#1e40af">2 vCPU Graviton (ARM) · 1 GiB RAM</text>
+<rect x="330" y="204" width="222" height="56" rx="8" fill="#ffffff" stroke="#93c5fd"/>
+<text x="342" y="226" font-size="12" font-weight="700" fill="#1e3a8a">Amazon Linux 2023</text>
+<text x="342" y="245" font-size="12" fill="#1e40af">nginx, app của bạn, cloud-init</text>
+<rect x="330" y="272" width="222" height="60" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-dasharray="4 3"/>
+<text x="342" y="293" font-size="12" font-weight="700" fill="#1e3a8a">Metadata (IMDS)</text>
+<text x="342" y="311" font-size="12" fill="#1e40af">http://169.254.169.254</text>
+<text x="342" y="326" font-size="11" fill="#1e40af">ID, IP, AZ, user data, credential role</text>
+
+<!-- ENI -->
+<rect x="580" y="150" width="112" height="196" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="636" y="172" font-size="13" font-weight="700" fill="#9a3412" text-anchor="middle">ENI eth0</text>
+<text x="636" y="194" font-size="11" fill="#7c2d12" text-anchor="middle">IP private</text>
+<text x="636" y="209" font-size="11" fill="#7c2d12" text-anchor="middle">10.0.0.8</text>
+<text x="636" y="231" font-size="11" fill="#7c2d12" text-anchor="middle">IP public</text>
+<text x="636" y="246" font-size="11" fill="#7c2d12" text-anchor="middle">đổi khi stop</text>
+<rect x="590" y="262" width="92" height="70" rx="7" fill="#ffffff" stroke="#ea580c" stroke-dasharray="4 3"/>
+<text x="636" y="284" font-size="11" font-weight="700" fill="#9a3412" text-anchor="middle">Security</text>
+<text x="636" y="299" font-size="11" font-weight="700" fill="#9a3412" text-anchor="middle">Group</text>
+<text x="636" y="318" font-size="11" fill="#7c2d12" text-anchor="middle">22, 80 từ laptop</text>
+
+<!-- EBS -->
+<rect x="316" y="392" width="250" height="140" rx="10" fill="#ecfeff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="330" y="415" font-size="15" font-weight="700" fill="#155e75">EBS volume (ổ gốc)</text>
+<text x="330" y="436" font-size="12" fill="#0e7490">gp3 · 8 GiB · mã hoá · /dev/xvda</text>
+<text x="330" y="456" font-size="12" fill="#0e7490">tạo từ snapshot trong AMI</text>
+<text x="330" y="476" font-size="12" fill="#0e7490">ổ qua mạng · stop: dữ liệu còn</text>
+<text x="330" y="496" font-size="12" fill="#0e7490">terminate: xoá theo</text>
+<text x="330" y="514" font-size="12" fill="#0e7490">"Delete on termination"</text>
+<line x1="441" y1="346" x2="441" y2="390" stroke="#0891b2" stroke-width="2"/>
+<text x="450" y="373" font-size="11" fill="#0e7490">gắn (attach)</text>
+
+<!-- arrows from left -->
+<line x1="242" y1="145" x2="314" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#k)"/>
+<line x1="242" y1="233" x2="328" y2="226" stroke="#475569" stroke-width="1.5" marker-end="url(#k)"/>
+<line x1="242" y1="321" x2="328" y2="244" stroke="#475569" stroke-width="1.5" marker-end="url(#k)"/>
+<line x1="242" y1="409" x2="328" y2="318" stroke="#475569" stroke-width="1.5" marker-end="url(#k)"/>
+
+<!-- right column -->
+<rect x="748" y="84" width="184" height="62" rx="10" fill="#eef2ff" stroke="#6366f1" stroke-width="1.4"/>
+<text x="840" y="110" font-size="14" font-weight="700" fill="#3730a3" text-anchor="middle">Laptop của bạn</text>
+<text x="840" y="129" font-size="12" fill="#4338ca" text-anchor="middle">ssh :22 · curl :80</text>
+<rect x="748" y="196" width="184" height="50" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="840" y="226" font-size="13" font-weight="700" fill="#9a3412" text-anchor="middle">Internet Gateway</text>
+<line x1="840" y1="146" x2="840" y2="194" stroke="#ea580c" stroke-width="1.6" marker-end="url(#o)"/>
+<line x1="748" y1="232" x2="694" y2="240" stroke="#ea580c" stroke-width="1.6" marker-end="url(#o)"/>
+
+<rect x="748" y="300" width="184" height="118" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="760" y="322" font-size="13" font-weight="700" fill="#0f172a">Tính tiền theo giây</text>
+<text x="760" y="342" font-size="12" fill="#334155">running: giờ máy</text>
+<text x="760" y="360" font-size="12" fill="#334155">+ IPv4 public</text>
+<text x="760" y="378" font-size="12" fill="#334155">stopped: chỉ còn EBS</text>
+<text x="760" y="396" font-size="12" fill="#334155">terminated: hết</text>
+<text x="760" y="412" font-size="11" fill="#64748b">(tối thiểu 60 giây mỗi lần chạy)</text>
+</svg>

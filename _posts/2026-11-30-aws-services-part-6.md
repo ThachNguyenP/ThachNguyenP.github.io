@@ -183,7 +183,7 @@ Gắn tag, **Create role**. Mở role vừa tạo:
 
 ![Trang role todo-api-ec2: Summary có ARN của role, Instance profile ARN, Maximum session duration 1 hour, Sign-in duration 1 hour; các tab Permissions, Trust relationships, Tags, Last Accessed, Revoke sessions]({{ site.baseurl }}/assets/images/post_229/console-07-role-summary.jpg)
 
-Để ý ô **Instance profile ARN**: console đã tự tạo instance profile `todo-api-ec2`. Khi tạo máy EC2 ở Bài 12, bạn sẽ chọn tên này ở ô *IAM instance profile*.
+Để ý ô **Instance profile ARN**: console đã tự tạo instance profile `todo-api-ec2`. Khi đưa todo API lên EC2 ở Bài 13, bạn sẽ chọn tên này ở ô *IAM instance profile*.
 
 Các tab trên trang role:
 

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="960" height="430" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Cross-zone load balancing: chia theo AZ hay chia theo máy</text>
+<text x="28" y="60" font-size="13" fill="#475569">DNS chia đều 50/50 cho hai node. AZ a có 2 máy, AZ b có 8 máy. Số trên mỗi máy là phần trăm tổng traffic máy đó nhận.</text>
+<rect x="20" y="78" width="440" height="336" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="38" y="104" font-size="17" font-weight="700" fill="#b91c1c">Tắt</text>
+<text x="38" y="124" font-size="12.5" fill="#475569">Node chỉ gửi cho máy cùng AZ</text>
+<rect x="36" y="140" width="196" height="260" rx="9" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="48" y="160" font-size="12" font-weight="700" fill="#475569">AZ a</text>
+<rect x="74" y="172" width="120" height="40" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="134" y="190" font-size="12.5" font-weight="700" fill="#9a3412" text-anchor="middle">node LB</text>
+<text x="134" y="205" font-size="11.5" fill="#7c2d12" text-anchor="middle">nhận 50%</text>
+<rect x="50" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="70" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="70" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">25%</text>
+<rect x="95" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="115" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="115" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">25%</text>
+<line x1="134" y1="212" x2="134" y2="256" stroke="#334155" stroke-width="1.6"/>
+<rect x="248" y="140" width="196" height="260" rx="9" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="260" y="160" font-size="12" font-weight="700" fill="#475569">AZ b</text>
+<rect x="286" y="172" width="120" height="40" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="346" y="190" font-size="12.5" font-weight="700" fill="#9a3412" text-anchor="middle">node LB</text>
+<text x="346" y="205" font-size="11.5" fill="#7c2d12" text-anchor="middle">nhận 50%</text>
+<rect x="262" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="282" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="282" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">6,25%</text>
+<rect x="307" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="327" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="327" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">6,25%</text>
+<rect x="352" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="372" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="372" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">6,25%</text>
+<rect x="397" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="417" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="417" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">6,25%</text>
+<rect x="262" y="324" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="282" y="342" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="282" y="359" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">6,25%</text>
+<rect x="307" y="324" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="327" y="342" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="327" y="359" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">6,25%</text>
+<rect x="352" y="324" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="372" y="342" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="372" y="359" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">6,25%</text>
+<rect x="397" y="324" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="417" y="342" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="417" y="359" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">6,25%</text>
+<line x1="346" y1="212" x2="346" y2="256" stroke="#334155" stroke-width="1.6"/>
+<rect x="500" y="78" width="440" height="336" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="518" y="104" font-size="17" font-weight="700" fill="#166534">Bật</text>
+<text x="518" y="124" font-size="12.5" fill="#475569">Node gửi cho mọi máy ở mọi AZ</text>
+<rect x="516" y="140" width="196" height="260" rx="9" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="528" y="160" font-size="12" font-weight="700" fill="#475569">AZ a</text>
+<rect x="554" y="172" width="120" height="40" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="614" y="190" font-size="12.5" font-weight="700" fill="#9a3412" text-anchor="middle">node LB</text>
+<text x="614" y="205" font-size="11.5" fill="#7c2d12" text-anchor="middle">nhận 50%</text>
+<rect x="530" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="550" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="550" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">10%</text>
+<rect x="575" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="595" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="595" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">10%</text>
+<line x1="614" y1="212" x2="614" y2="256" stroke="#334155" stroke-width="1.6"/>
+<rect x="728" y="140" width="196" height="260" rx="9" fill="none" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="740" y="160" font-size="12" font-weight="700" fill="#475569">AZ b</text>
+<rect x="766" y="172" width="120" height="40" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.4"/>
+<text x="826" y="190" font-size="12.5" font-weight="700" fill="#9a3412" text-anchor="middle">node LB</text>
+<text x="826" y="205" font-size="11.5" fill="#7c2d12" text-anchor="middle">nhận 50%</text>
+<rect x="742" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="762" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="762" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">10%</text>
+<rect x="787" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="807" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="807" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">10%</text>
+<rect x="832" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="852" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="852" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">10%</text>
+<rect x="877" y="262" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="897" y="280" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="897" y="297" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">10%</text>
+<rect x="742" y="324" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="762" y="342" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="762" y="359" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">10%</text>
+<rect x="787" y="324" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="807" y="342" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="807" y="359" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">10%</text>
+<rect x="832" y="324" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="852" y="342" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="852" y="359" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">10%</text>
+<rect x="877" y="324" width="40" height="44" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="897" y="342" font-size="10.5" fill="#1e3a8a" text-anchor="middle">EC2</text>
+<text x="897" y="359" font-size="11.5" font-weight="700" fill="#0f172a" text-anchor="middle">10%</text>
+<line x1="826" y1="212" x2="826" y2="256" stroke="#334155" stroke-width="1.6"/>
+<line x1="614" y1="230" x2="826" y2="248" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 3"/>
+<line x1="826" y1="230" x2="614" y2="248" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 3"/>
+</svg>
