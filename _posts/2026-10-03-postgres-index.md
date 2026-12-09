@@ -5,7 +5,7 @@ date:   2026-10-03 02:00:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_111/postgres-index-btree.png
+image: assets/images/post_111/postgres-index.jpg
 series: postgres-index
 ---
 Trang "Đơn hàng của tôi" mất 2 giây để load. Thêm một dòng <mark>add_index :orders, :user_id</mark>, còn 2 mili giây. Index là thứ mang lại hiệu quả lớn nhất với công sức ít nhất khi tối ưu database, nhưng cũng rất dễ dùng sai: thêm index mà query vẫn chậm, hoặc thêm quá nhiều làm ghi chậm đi. Series này gồm 3 bài: index B-tree và cách đọc <mark>EXPLAIN</mark>, các loại index khác, và tối ưu những query hay gặp.

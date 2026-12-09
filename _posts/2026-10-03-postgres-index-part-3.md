@@ -5,7 +5,7 @@ date:   2026-10-03 02:04:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_113/postgres-index-optimize.png
+image: assets/images/post_111/postgres-index.jpg
 series: postgres-index
 ---
 Đã có index rồi mà vẫn chậm. Bài này đi qua các bước: **tìm** query chậm, **đọc** plan để biết chậm ở đâu, và các lỗi hay gặp nhất cùng cách sửa. Dữ liệu mẫu tiếp tục từ [bài 111](/postgres-index/).

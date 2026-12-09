@@ -5,7 +5,7 @@ date:   2026-10-03 02:02:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby, Rails]
-image: assets/images/post_112/postgres-index-gin.png
+image: assets/images/post_111/postgres-index.jpg
 series: postgres-index
 ---
 B-tree chỉ giúp được khi query so sánh **trực tiếp** giá trị của cột: <mark>=</mark>, <mark><</mark>, <mark>></mark>, <mark>BETWEEN</mark>, <mark>IN</mark>, <mark>ORDER BY</mark>. Bài này đi qua những trường hợp B-tree thường không giúp được và cách xử lý từng trường hợp. Dữ liệu mẫu tiếp tục từ [bài 111](/postgres-index/).
