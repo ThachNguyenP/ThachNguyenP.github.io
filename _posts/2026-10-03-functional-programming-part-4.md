@@ -5,7 +5,7 @@ date:   2026-10-03 02:22:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby]
-image: assets/images/post_122/fp-data-transformation.png
+image: assets/images/post_119/functional-programming.jpg
 series: functional-programming
 ---
 [Bài 119](/functional-programming/) nói không nên mutation. Nhưng chương trình thì phải thay đổi dữ liệu: thêm sản phẩm vào giỏ, cập nhật số lượng, gom nhóm báo cáo. Bài này trả lời câu hỏi "không sửa thì làm sao?", với giỏ hàng làm ví dụ xuyên suốt.

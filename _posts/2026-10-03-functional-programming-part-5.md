@@ -5,7 +5,7 @@ date:   2026-10-03 02:24:00 +0700
 author: thach
 categories: [Coding]
 tags: [Ruby]
-image: assets/images/post_123/fp-result.png
+image: assets/images/post_119/functional-programming.jpg
 series: functional-programming
 ---
 Đăng ký tài khoản: kiểm tra email, kiểm tra mật khẩu, tạo user, gửi email chào mừng. Bước nào cũng có thể thất bại. Cách viết hay gặp
