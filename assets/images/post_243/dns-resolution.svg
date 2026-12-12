@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="960" height="480" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Một câu hỏi DNS: api.example.com là IP nào?</text>
+<text x="28" y="60" font-size="13" fill="#475569">Resolver đi hỏi từ trên xuống. Câu trả lời ở mỗi bước được nhớ (cache) theo TTL, nên lần sau resolver bỏ qua các bước đã biết.</text>
+<rect x="290" y="96" width="190" height="296" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="385" y="236" font-size="14" fill="#1e3a8a" text-anchor="middle" font-weight="700">Resolver</text>
+<text x="385" y="254" font-size="11.5" fill="#1e3a8a" text-anchor="middle">nhà mạng, 1.1.1.1, 8.8.8.8</text>
+<text x="385" y="272" font-size="11.5" fill="#1e3a8a" text-anchor="middle">nhớ câu trả lời theo TTL</text>
+<rect x="30" y="212" width="150" height="64" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="105.0" y="241.0" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Máy bạn</text>
+<text x="105.0" y="259.0" font-size="11.5" fill="#0f172a" text-anchor="middle">curl, trình duyệt</text>
+<rect x="652" y="96" width="280" height="76" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="792" y="118" font-size="14" fill="#334155" text-anchor="middle" font-weight="700">Root server  .</text>
+<text x="792" y="136" font-size="11.5" fill="#334155" text-anchor="middle">biết máy chủ của mọi TLD</text>
+<text x="792" y="158" font-size="11.5" fill="#475569" text-anchor="middle">→ hỏi máy chủ .com</text>
+<rect x="652" y="206" width="280" height="76" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="792" y="228" font-size="14" fill="#334155" text-anchor="middle" font-weight="700">Máy chủ TLD  .com</text>
+<text x="792" y="246" font-size="11.5" fill="#334155" text-anchor="middle">giữ NS do nhà đăng ký gửi lên</text>
+<text x="792" y="268" font-size="11.5" fill="#475569" text-anchor="middle">→ ns-1403.awsdns-47.org, ns-236…</text>
+<rect x="652" y="316" width="280" height="76" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="792" y="338" font-size="14" fill="#065f46" text-anchor="middle" font-weight="700">Route 53: hosted zone</text>
+<text x="792" y="356" font-size="11.5" fill="#065f46" text-anchor="middle">4 name server, giữ bản ghi của bạn</text>
+<text x="792" y="378" font-size="11.5" fill="#065f46" text-anchor="middle" font-weight="700">→ A 18.136.x.x, 13.228.x.x, TTL 60</text>
+<line x1="180" y1="234" x2="288" y2="234" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="288" y1="256" x2="180" y2="256" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<circle cx="234" cy="218" r="10" fill="#0f172a"/>
+<text x="234" y="222" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">1</text>
+<circle cx="234" cy="274" r="10" fill="#0f172a"/>
+<text x="234" y="278" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">5</text>
+<text x="234" y="298" font-size="11.5" fill="#334155" text-anchor="middle">IP, nhớ 60 giây</text>
+<line x1="480" y1="126" x2="650" y2="126" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="650" y1="148" x2="480" y2="148" stroke="#334155" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<circle cx="500" cy="110" r="10" fill="#0f172a"/>
+<text x="500" y="114" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">2</text>
+<text x="516" y="114" font-size="11" fill="#334155" text-anchor="start">hỏi .com ở đâu?</text>
+<line x1="480" y1="236" x2="650" y2="236" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="650" y1="258" x2="480" y2="258" stroke="#334155" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<circle cx="500" cy="220" r="10" fill="#0f172a"/>
+<text x="500" y="224" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">3</text>
+<text x="516" y="224" font-size="11" fill="#334155" text-anchor="start">NS của example.com?</text>
+<line x1="480" y1="346" x2="650" y2="346" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<line x1="650" y1="368" x2="480" y2="368" stroke="#334155" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<circle cx="500" cy="330" r="10" fill="#0f172a"/>
+<text x="500" y="334" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
+<text x="516" y="334" font-size="11" fill="#334155" text-anchor="start">A của api.example.com?</text>
+<rect x="20" y="414" width="920" height="54" rx="10" fill="none" stroke="#94a3b8" stroke-dasharray="6 4"/>
+<text x="36" y="436" font-size="12.5" fill="#334155" text-anchor="start">Bạn sửa ở hai chỗ:  ① nhà đăng ký tên miền: nhập 4 name server  →  bước 3 trả về đúng Route 53</text>
+<text x="36" y="456" font-size="12.5" fill="#334155" text-anchor="start">② hosted zone trên Route 53: tạo bản ghi A, CNAME, Alias…  →  bước 4 trả về IP</text>
+</svg>
