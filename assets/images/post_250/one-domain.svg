@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="960" height="520" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Một tên miền, ba cache behavior, hai origin</text>
+<text x="28" y="60" font-size="13" fill="#475569">CloudFront so đường dẫn của request với các path pattern theo thứ tự ưu tiên; không khớp pattern nào thì đi theo default behavior.</text>
+<rect x="30" y="226" width="150" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="105" y="256" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Trình duyệt</text>
+<text x="105" y="275" font-size="11.5" fill="#0f172a" text-anchor="middle">todo.example.com</text>
+<rect x="240" y="90" width="330" height="400" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="405" y="116" font-size="15" font-weight="700" fill="#1e3a8a" text-anchor="middle">CloudFront distribution</text>
+<text x="405" y="134" font-size="11.5" fill="#1e3a8a" text-anchor="middle">chứng chỉ ACM (us-east-1) cho todo.example.com</text>
+<rect x="258" y="150" width="294" height="96" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+<text x="272" y="172" font-size="13" font-weight="700" fill="#0f172a">0 · /api/*</text>
+<text x="272" y="192" font-size="11.5" fill="#334155">Cache policy: CachingDisabled</text>
+<text x="272" y="209" font-size="11.5" fill="#334155">Origin request: AllViewerExceptHostHeader</text>
+<text x="272" y="226" font-size="11.5" fill="#334155">Cho phép GET, POST, PUT, DELETE...</text>
+<rect x="258" y="258" width="294" height="96" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+<text x="272" y="280" font-size="13" font-weight="700" fill="#0f172a">1 · /private/*</text>
+<text x="272" y="300" font-size="11.5" fill="#334155">Cache policy: CachingOptimized</text>
+<text x="272" y="317" font-size="11.5" fill="#334155">Chỉ nhận signed URL (key group)</text>
+<text x="272" y="334" font-size="11.5" fill="#334155">Chỉ GET, HEAD</text>
+<rect x="258" y="366" width="294" height="108" rx="9" fill="#ffffff" stroke="#93c5fd"/>
+<text x="272" y="388" font-size="13" font-weight="700" fill="#0f172a">Default (*)</text>
+<text x="272" y="408" font-size="11.5" fill="#334155">Cache policy: CachingOptimized</text>
+<text x="272" y="425" font-size="11.5" fill="#334155">Function (viewer request): pretty-urls</text>
+<text x="272" y="442" font-size="11.5" fill="#334155">/about thành /about.html</text>
+<text x="272" y="459" font-size="11.5" fill="#334155">Chỉ GET, HEAD</text>
+<rect x="650" y="120" width="280" height="140" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="790" y="146" font-size="14" font-weight="700" fill="#7c2d12" text-anchor="middle">Origin: ALB</text>
+<text x="790" y="166" font-size="11.5" fill="#7c2d12" text-anchor="middle">api.example.com, chỉ HTTPS</text>
+<text x="790" y="184" font-size="11.5" fill="#7c2d12" text-anchor="middle">SG chỉ nhận IP của CloudFront</text>
+<text x="790" y="202" font-size="11.5" fill="#7c2d12" text-anchor="middle">listener rule kiểm tra header bí mật</text>
+<text x="790" y="236" font-size="11.5" fill="#7c2d12" text-anchor="middle">Auto Scaling Group, todo API (Bài 18)</text>
+<rect x="650" y="320" width="280" height="140" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="790" y="346" font-size="14" font-weight="700" fill="#14532d" text-anchor="middle">Origin: bucket S3</text>
+<text x="790" y="366" font-size="11.5" fill="#14532d" text-anchor="middle">đóng kín, chỉ đọc qua OAC (Bài 26)</text>
+<text x="790" y="384" font-size="11.5" fill="#14532d" text-anchor="middle">index.html, about.html, assets/*</text>
+<text x="790" y="402" font-size="11.5" fill="#14532d" text-anchor="middle">private/* (file cần signed URL)</text>
+<path d="M180 261 L236 261" stroke="#334155" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M552 198 L646 190" stroke="#ea580c" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M552 306 L646 380" stroke="#16a34a" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M552 420 L646 400" stroke="#16a34a" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+</svg>

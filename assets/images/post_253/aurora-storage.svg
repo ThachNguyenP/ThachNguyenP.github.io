@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<rect width="960" height="520" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Aurora: các instance dùng chung một cluster volume</text>
+<text x="28" y="60" font-size="13" fill="#475569">Writer ghi vào volume, volume giữ sáu bản sao trên ba AZ. Reader đọc thẳng từ volume đó, nên không có ổ riêng phải đồng bộ.</text>
+
+<rect x="28" y="92" width="200" height="58" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="128" y="117" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">App</text>
+<text x="128" y="136" font-size="11.5" fill="#334155" text-anchor="middle">ghi và đọc</text>
+
+<rect x="28" y="190" width="200" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="128" y="214" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">Cluster endpoint</text>
+<text x="128" y="233" font-size="11.5" fill="#1e3a8a" text-anchor="middle">luôn trỏ tới writer</text>
+<rect x="28" y="270" width="200" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="128" y="294" font-size="13" font-weight="700" fill="#1e3a8a" text-anchor="middle">Reader endpoint</text>
+<text x="128" y="313" font-size="11.5" fill="#1e3a8a" text-anchor="middle">chia cho các reader</text>
+<line x1="100" y1="150" x2="100" y2="188" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M28,121 L14,121 L14,299 L26,299" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<rect x="280" y="92" width="652" height="400" rx="14" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="296" y="114" font-size="13" font-weight="700" fill="#0f766e">Cluster todo-aurora</text>
+
+<rect x="300" y="130" width="196" height="40" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+<text x="398" y="155" font-size="13" font-weight="700" fill="#065f46" text-anchor="middle">AZ ap-southeast-1a</text>
+<rect x="516" y="130" width="196" height="40" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+<text x="614" y="155" font-size="13" font-weight="700" fill="#065f46" text-anchor="middle">AZ ap-southeast-1b</text>
+<rect x="732" y="130" width="180" height="40" rx="8" fill="#ecfdf5" stroke="#0f766e"/>
+<text x="822" y="155" font-size="13" font-weight="700" fill="#065f46" text-anchor="middle">AZ ap-southeast-1c</text>
+
+<rect x="310" y="190" width="176" height="64" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="398" y="216" font-size="14" font-weight="700" fill="#7c2d12" text-anchor="middle">Writer</text>
+<text x="398" y="236" font-size="11.5" fill="#7c2d12" text-anchor="middle">đọc và ghi</text>
+<rect x="526" y="190" width="176" height="64" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+<text x="614" y="216" font-size="14" font-weight="700" fill="#7c2d12" text-anchor="middle">Reader</text>
+<text x="614" y="236" font-size="11.5" fill="#7c2d12" text-anchor="middle">chỉ đọc, thay writer khi lỗi</text>
+<rect x="742" y="190" width="160" height="64" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="822" y="216" font-size="13" font-weight="700" fill="#475569" text-anchor="middle">Reader khác</text>
+<text x="822" y="236" font-size="11.5" fill="#475569" text-anchor="middle">tuỳ chọn, tối đa 15</text>
+
+<line x1="230" y1="219" x2="308" y2="219" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M230,299 L300,299 L300,272 L560,272 L560,256" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M560,272 L780,272 L780,256" fill="none" stroke="#334155" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#ar)"/>
+
+<line x1="398" y1="254" x2="398" y2="318" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<text x="406" y="298" font-size="11" fill="#1d4ed8">ghi log</text>
+<line x1="660" y1="320" x2="660" y2="256" stroke="#2563eb" stroke-width="2" marker-end="url(#ab)"/>
+<text x="668" y="298" font-size="11" fill="#1d4ed8">đọc trang dữ liệu</text>
+
+<rect x="300" y="320" width="612" height="152" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="606" y="344" font-size="14" font-weight="700" fill="#312e81" text-anchor="middle">Cluster volume (dùng chung, tự tăng theo dữ liệu)</text>
+<g font-size="12" fill="#312e81" text-anchor="middle">
+<rect x="320" y="360" width="76" height="40" rx="6" fill="#ffffff" stroke="#6366f1"/><text x="358" y="385">bản 1</text>
+<rect x="404" y="360" width="76" height="40" rx="6" fill="#ffffff" stroke="#6366f1"/><text x="442" y="385">bản 2</text>
+<rect x="536" y="360" width="76" height="40" rx="6" fill="#ffffff" stroke="#6366f1"/><text x="574" y="385">bản 3</text>
+<rect x="620" y="360" width="76" height="40" rx="6" fill="#ffffff" stroke="#6366f1"/><text x="658" y="385">bản 4</text>
+<rect x="744" y="360" width="76" height="40" rx="6" fill="#ffffff" stroke="#6366f1"/><text x="782" y="385">bản 5</text>
+<rect x="828" y="360" width="76" height="40" rx="6" fill="#ffffff" stroke="#6366f1"/><text x="866" y="385">bản 6</text>
+</g>
+<text x="606" y="428" font-size="12" fill="#3730a3" text-anchor="middle">Một lần ghi thành công khi 4 trong 6 bản đã nhận; đọc cần 3 trong 6.</text>
+<text x="606" y="450" font-size="12" fill="#3730a3" text-anchor="middle">Mất cả một AZ (2 bản) vẫn đọc và ghi được. Sao lưu liên tục sang S3.</text>
+</svg>

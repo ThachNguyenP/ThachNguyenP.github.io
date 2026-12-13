@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker></defs>
+<rect width="960" height="560" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Bài 28: mọi máy app dùng chung một database</text>
+<text x="28" y="60" font-size="13" fill="#475569">Database nằm trong subnet private, chỉ nhận cổng 5432 từ SG của máy app. Mật khẩu nằm trong Secrets Manager, máy app đọc bằng IAM role.</text>
+
+<rect x="28" y="96" width="130" height="62" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="93" y="122" font-size="14" font-weight="700" fill="#0f172a" text-anchor="middle">Trình duyệt</text>
+<text x="93" y="141" font-size="11.5" fill="#334155" text-anchor="middle">todo.example.com</text>
+<rect x="28" y="190" width="130" height="62" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="93" y="216" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">CloudFront</text>
+<text x="93" y="235" font-size="11.5" fill="#1e3a8a" text-anchor="middle">/api/* tới ALB</text>
+<line x1="93" y1="158" x2="93" y2="188" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<rect x="28" y="420" width="130" height="62" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="93" y="446" font-size="14" font-weight="700" fill="#4c1d95" text-anchor="middle">Laptop</text>
+<text x="93" y="465" font-size="11.5" fill="#4c1d95" text-anchor="middle">psql, quản trị</text>
+
+<rect x="190" y="84" width="742" height="456" rx="14" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="206" y="106" font-size="13" font-weight="700" fill="#0f766e">todo-vpc 10.0.0.0/16</text>
+
+<rect x="210" y="186" width="130" height="70" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="275" y="212" font-size="14" font-weight="700" fill="#7c2d12" text-anchor="middle">ALB</text>
+<text x="275" y="231" font-size="11.5" fill="#7c2d12" text-anchor="middle">subnet public</text>
+<line x1="158" y1="221" x2="208" y2="221" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<rect x="380" y="120" width="250" height="150" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="505" y="142" font-size="13" font-weight="700" fill="#14532d" text-anchor="middle">Auto Scaling Group (2 AZ)</text>
+<rect x="396" y="154" width="105" height="62" rx="8" fill="#ffffff" stroke="#86efac"/>
+<text x="448" y="178" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">app v3</text>
+<text x="448" y="196" font-size="11" fill="#334155" text-anchor="middle">1a</text>
+<rect x="510" y="154" width="105" height="62" rx="8" fill="#ffffff" stroke="#86efac"/>
+<text x="562" y="178" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">app v3</text>
+<text x="562" y="196" font-size="11" fill="#334155" text-anchor="middle">1b</text>
+<text x="505" y="240" font-size="11.5" fill="#14532d" text-anchor="middle">SG todo-asg-app-sg</text>
+<text x="505" y="257" font-size="11.5" fill="#14532d" text-anchor="middle">IAM role todo-asg-app-role</text>
+<line x1="340" y1="214" x2="378" y2="194" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+
+<rect x="680" y="120" width="230" height="96" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="795" y="144" font-size="13.5" font-weight="700" fill="#713f12" text-anchor="middle">Secrets Manager</text>
+<text x="795" y="163" font-size="11.5" fill="#713f12" text-anchor="middle">interface endpoint (443)</text>
+<text x="795" y="181" font-size="11.5" fill="#713f12" text-anchor="middle">secret rds!db-... do RDS tạo</text>
+<text x="795" y="199" font-size="11.5" fill="#713f12" text-anchor="middle">tự đổi mật khẩu 7 ngày một lần</text>
+<line x1="630" y1="168" x2="678" y2="168" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="654" y="160" font-size="10.5" fill="#334155" text-anchor="middle">đọc</text>
+
+<rect x="400" y="330" width="210" height="110" rx="12" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+<text x="505" y="356" font-size="14.5" font-weight="700" fill="#312e81" text-anchor="middle">RDS PostgreSQL 18</text>
+<text x="505" y="376" font-size="11.5" fill="#312e81" text-anchor="middle">todo-db-tf · db.t4g.micro</text>
+<text x="505" y="394" font-size="11.5" fill="#312e81" text-anchor="middle">subnet private · không IP public</text>
+<text x="505" y="412" font-size="11.5" fill="#312e81" text-anchor="middle">gp3 20 GiB, mã hoá · TLS bắt buộc</text>
+<text x="505" y="430" font-size="11.5" fill="#312e81" text-anchor="middle">SG: 5432 chỉ từ SG của máy app</text>
+<line x1="505" y1="270" x2="505" y2="328" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="514" y="304" font-size="11" fill="#334155">5432, TLS</text>
+
+<rect x="210" y="420" width="140" height="62" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="280" y="446" font-size="13" font-weight="700" fill="#4c1d95" text-anchor="middle">EC2 Instance</text>
+<text x="280" y="464" font-size="13" font-weight="700" fill="#4c1d95" text-anchor="middle">Connect Endpoint</text>
+<line x1="158" y1="451" x2="208" y2="451" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#ag)"/>
+<path d="M 330 420 C 360 330, 390 280, 420 218" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ag)"/>
+<text x="318" y="330" font-size="11" fill="#4c1d95">SSH 22</text>
+<text x="210" y="508" font-size="11.5" fill="#4c1d95">Laptop mở SSH tới một máy app qua endpoint,</text>
+<text x="210" y="524" font-size="11.5" fill="#4c1d95">rồi chuyển cổng tới database (mục 5).</text>
+</svg>
