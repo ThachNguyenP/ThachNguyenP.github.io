@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="960" height="600" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Bảng todos: partition key chọn partition, sort key xếp thứ tự</text>
+<text x="28" y="60" font-size="13" fill="#475569">DynamoDB băm giá trị owner để chọn partition. Trong một partition, các item cùng owner nằm cạnh nhau, xếp theo todo_id.</text>
+
+<!-- Bảng chính -->
+<text x="28" y="96" font-size="15" font-weight="700" fill="#1e3a8a">Bảng todos (khoá chính: owner + todo_id)</text>
+<rect x="28" y="108" width="280" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="44" y="132" font-size="13" font-weight="700" fill="#1e3a8a">Partition A</text>
+<text x="44" y="154" font-size="12" fill="#0f172a">owner = u01</text>
+<text x="60" y="173" font-size="11.5" fill="#334155">todo_id 1797001000000-…  "Việc số 0"</text>
+<text x="60" y="191" font-size="11.5" fill="#334155">todo_id 1797001001000-…  "Việc số 1"</text>
+<text x="44" y="215" font-size="12" fill="#0f172a">owner = u12</text>
+<text x="60" y="234" font-size="11.5" fill="#334155">todo_id 1797012000000-…  …</text>
+
+<rect x="330" y="108" width="280" height="150" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="346" y="132" font-size="13" font-weight="700" fill="#1e3a8a">Partition B</text>
+<text x="346" y="154" font-size="12" fill="#0f172a">owner = u07  (item collection)</text>
+<text x="362" y="173" font-size="11.5" fill="#334155">todo_id 1797007000000-…  due 2026-12-20</text>
+<text x="362" y="191" font-size="11.5" fill="#334155">todo_id 1797007001000-…  (không có due)</text>
+<text x="362" y="209" font-size="11.5" fill="#334155">todo_id 1797007002000-…  due 2026-12-14</text>
+<text x="346" y="234" font-size="12" fill="#0f172a">owner = public  (todo tạo qua API)</text>
+
+<rect x="632" y="108" width="300" height="150" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="648" y="132" font-size="13" font-weight="700" fill="#0f172a">Query và Scan</text>
+<text x="648" y="156" font-size="12" fill="#334155">Query owner = u07: đi thẳng tới</text>
+<text x="648" y="174" font-size="12" fill="#334155">partition B, đọc đúng 100 item.</text>
+<text x="648" y="202" font-size="12" fill="#334155">Scan: đọc mọi partition, mọi item,</text>
+<text x="648" y="220" font-size="12" fill="#334155">rồi mới lọc. Tốn RCU theo số item</text>
+<text x="648" y="238" font-size="12" fill="#334155">được đọc, không theo số item trả về.</text>
+
+<!-- LSI -->
+<text x="28" y="340" font-size="15" font-weight="700" fill="#065f46">LSI owner-due: cùng partition key, sort key khác</text>
+<rect x="28" y="352" width="430" height="128" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+<text x="44" y="376" font-size="12" fill="#0f172a">owner = u07, xếp theo due</text>
+<text x="60" y="396" font-size="11.5" fill="#334155">due 2026-12-14  todo_id 1797007002000-…</text>
+<text x="60" y="414" font-size="11.5" fill="#334155">due 2026-12-20  todo_id 1797007000000-…</text>
+<text x="44" y="440" font-size="11.5" fill="#065f46">Nằm cạnh bảng trong cùng partition. Item không có due</text>
+<text x="44" y="458" font-size="11.5" fill="#065f46">không có mặt trong index (sparse). Đọc được strongly consistent.</text>
+<text x="44" y="472" font-size="11.5" fill="#065f46">Chỉ tạo được lúc tạo bảng.</text>
+
+<!-- GSI -->
+<text x="490" y="340" font-size="15" font-weight="700" fill="#7c2d12">GSI due-owner: partition key khác hẳn</text>
+<rect x="490" y="352" width="442" height="128" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="506" y="376" font-size="12" fill="#0f172a">due = 2026-12-20, xếp theo owner</text>
+<text x="522" y="396" font-size="11.5" fill="#334155">owner public  "Học DynamoDB"</text>
+<text x="522" y="414" font-size="11.5" fill="#334155">owner u01  "Việc số 92 của u01"   owner u02  …</text>
+<text x="506" y="440" font-size="11.5" fill="#7c2d12">Một bảng riêng do DynamoDB tự chép sang (bất đồng bộ),</text>
+<text x="506" y="458" font-size="11.5" fill="#7c2d12">nên chỉ đọc eventually consistent. Chỉ chứa thuộc tính đã</text>
+<text x="506" y="472" font-size="11.5" fill="#7c2d12">project (ở đây: khoá và title). Thêm, xoá lúc nào cũng được.</text>
+
+<!-- arrows -->
+<path d="M470,262 L250,322" stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M470,262 L700,322" stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<text x="610" y="282" font-size="11.5" fill="#334155">mỗi lần ghi vào bảng, DynamoDB cập nhật cả index</text>
+
+<rect x="28" y="508" width="904" height="70" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="44" y="532" font-size="13" font-weight="700" fill="#0f172a">Chi phí ghi đo được trong lab</text>
+<text x="44" y="554" font-size="12" fill="#334155">Ghi một todo có due: 3 WCU (bảng 1 + LSI 1 + GSI 1). Ghi todo không có due: 1 WCU. Sửa done: 2 WCU (bảng + LSI chứa mọi thuộc tính;</text>
+<text x="44" y="571" font-size="12" fill="#334155">GSI không chứa done nên không phải ghi). Mỗi index là thêm một lần ghi, nên chỉ project những gì thật sự cần đọc.</text>
+</svg>
