@@ -20,7 +20,7 @@ Từ bài sau, mọi lab đều đưa một thứ gì đó lên AWS. Thứ đư�
 > - **Docker image**: một gói chứa app cùng mọi thứ nó cần để chạy (Python, thư viện, code). Build một lần, chạy ở đâu cũng giống nhau.
 > - **Container**: một bản đang chạy của image.
 > - **Volume**: ổ đĩa gắn vào container, dữ liệu trong đó còn lại khi container bị xoá.
-> - **Health check**: một URL mà load balancer gọi định kỳ để biết app còn sống không.
+> - **Health check**: một URL mà load balancer gọi định kỳ để biết app còn chạy bình thường không.
 > - **CORS**: luật của trình duyệt. Trang ở domain A muốn gọi API ở domain B thì API phải cho phép.
 > - **Stateless** (không giữ trạng thái): app không lưu dữ liệu nào trên máy đang chạy nó, nên có thể chạy nhiều bản, xoá bản nào cũng được.
 
@@ -43,7 +43,7 @@ API có bốn endpoint:
 | Method | Đường dẫn | Trả về | Dùng để |
 |---|---|---|---|
 | GET | `/health` | `{"status": "ok"}` | Load balancer kiểm tra app còn sống (Bài 16) |
-| GET | `/api/info` | Phiên bản app và tên máy đang trả lời | Thấy load balancer chia request cho máy nào (Bài 16), thấy bản deploy mới (Bài 40) |
+| GET | `/api/info` | Phiên bản app và tên máy đang trả lời | Thấy load balancer chia request cho máy nào (Bài 16), thấy bản mới vừa deploy (Bài 40) |
 | GET | `/api/todos` | Danh sách todo | Frontend hiển thị |
 | POST | `/api/todos` | Todo vừa tạo, body gửi lên là `{"title": "..."}` | Frontend thêm việc |
 
@@ -263,7 +263,7 @@ Từng dòng nghĩa là gì:
 | `EXPOSE 8000` | Ghi chú rằng app dùng port 8000 | Chỉ là tài liệu, không tự mở port |
 | `CMD ["python", "app.py"]` | Lệnh chạy khi container khởi động | |
 
-Build và chạy thử một mình API:
+Build và chạy thử riêng API:
 
 ```bash
 cd ~/aws-todo
@@ -460,7 +460,8 @@ cd ~/aws-todo
 docker compose down -v
 ```
 
-`-v` xoá luôn volume `todo-data`. Bỏ `-v` nếu muốn giữ dữ liệu cho lần sau. Giữ lại thư mục `~/aws-todo`: các bài sau dùng tiếp.
+`-v` xoá cả volume
+ `todo-data`. Bỏ `-v` nếu muốn giữ dữ liệu cho lần sau. Giữ lại thư mục `~/aws-todo`: các bài sau dùng tiếp.
 
 #### Tóm tắt
 
@@ -474,7 +475,7 @@ docker compose down -v
 | Đề nói | Hướng tới |
 |---|---|
 | "nhiều máy EC2 sau load balancer, người dùng bị đăng xuất ngẫu nhiên" | Session đang lưu trong máy. Chuyển session ra **ElastiCache** hoặc **DynamoDB** để app stateless. Sticky session của ALB (Bài 17) chỉ là cách tạm |
-| "Auto Scaling xoá máy làm mất file người dùng upload" | Đừng lưu trên ổ của máy. Dùng **S3** (hoặc **EFS** nếu cần ổ chia sẻ dạng file) |
+| "Auto Scaling terminate máy làm mất file người dùng upload" | Đừng lưu trên ổ của máy. Dùng **S3** (hoặc **EFS** nếu cần ổ chia sẻ dạng file) |
 | "load balancer báo target unhealthy dù app vẫn chạy" | Kiểm tra đường dẫn health check, port, Security Group, và app có lắng nghe đúng địa chỉ không |
 | "tách cấu hình khỏi code, không lưu mật khẩu trong code" | **Parameter Store**, **Secrets Manager**, truyền vào qua biến môi trường |
 

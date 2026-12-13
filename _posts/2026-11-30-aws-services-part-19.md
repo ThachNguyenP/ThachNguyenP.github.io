@@ -11,7 +11,7 @@ series_order: 19
 ---
 Ở Bài 18, ASG giữ đúng số máy và tự thay máy hỏng. Nhưng số máy vẫn do ta đặt: `desired = 2`. Lúc ít khách thì 2 máy là thừa, lúc đông khách thì 2 máy là thiếu.
 
-Bài này cho ASG **tự đổi desired theo tải**. Ta bắn tải thật vào API bằng `curl` và xem ASG tăng từ 2 lên 4 máy, rồi giảm về 2 khi hết tải. Sau đó ta thêm **lifecycle hook** để chen việc của mình vào lúc máy lên và lúc máy bị xoá, và thử **warm pool** để xem máy chuẩn bị sẵn có giúp scale out nhanh hơn không.
+Bài này cho ASG **tự đổi desired theo tải**. Ta tạo tải thật vào API bằng `curl` và xem ASG tăng từ 2 lên 4 máy, rồi giảm về 2 khi hết tải. Sau đó ta thêm **lifecycle hook** để chen việc của mình vào lúc máy lên và lúc máy bị xoá, và thử **warm pool** để xem máy chuẩn bị sẵn có giúp scale out nhanh hơn không.
 
 > **Trong bài này**
 > - Bạn sẽ làm được: tạo **target tracking** theo số request mỗi máy và xem nó scale out, scale in thật; tạo **step scaling** với CloudWatch alarm tự viết; đặt **scheduled action** một lần và lặp lại theo giờ Việt Nam; đọc form **predictive scaling**; gắn **lifecycle hook** lúc máy lên và lúc máy bị xoá; thử **warm pool**; hiểu **cooldown** và **instance warmup**; làm lại bằng Terraform.
@@ -20,7 +20,7 @@ Bài này cho ASG **tự đổi desired theo tải**. Ta bắn tải thật vào
 
 > **Thuật ngữ trong bài**
 > - **Scaling policy**: quy tắc để ASG tự đổi desired capacity. Có ba loại "động" (dynamic): **target tracking**, **step**, **simple**.
-> - **Target tracking**: bạn chọn một số đo và một giá trị đích (ví dụ 100 request mỗi máy mỗi phút). ASG tự thêm bớt máy để số đo quanh giá trị đó.
+> - **Target tracking**: bạn chọn một số đo và một giá trị đích (ví dụ 100 request mỗi máy mỗi phút). ASG tự scale để số đo quanh giá trị đó.
 > - **CloudWatch alarm**: theo dõi một số đo, chuyển sang trạng thái `ALARM` khi số đo vượt ngưỡng đủ lâu. Alarm có thể gọi scaling policy.
 > - **Scheduled action**: đổi min/desired/max vào một giờ định trước.
 > - **Predictive scaling**: AWS dự báo tải theo lịch sử và tạo máy trước giờ cao điểm.
@@ -60,7 +60,7 @@ Hai alarm này không đối xứng: trong lab, `AlarmHigh` cần **3 phút** li
 | **ALB request count per target** | Số request ALB gửi tới **mỗi máy** mỗi phút | API sau ALB, mỗi request tốn công gần như nhau |
 | **Custom metric** | Số đo của bạn đẩy lên CloudWatch | Worker đọc hàng đợi: số message chờ chia cho số máy |
 
-Lab chọn **request count per target**. Todo API rất nhẹ: vài request mỗi giây không làm CPU nhúc nhích, nên scale theo CPU sẽ không thấy gì. Số request thì đo đúng thứ ta muốn: mỗi máy phục vụ tối đa khoảng 100 request mỗi phút.
+Lab chọn **request count per target**. Todo API rất nhẹ: vài request mỗi giây gần như không làm CPU tăng, nên scale theo CPU sẽ không thấy gì. Số request thì đo đúng thứ ta muốn: mỗi máy phục vụ tối đa khoảng 100 request mỗi phút.
 
 #### 2. Chuẩn bị
 
@@ -85,7 +85,7 @@ LABEL=app/todo-asg-tf-alb/dcbf40504ff88327/targetgroup/todo-asg-tf-tg/da0e728cf5
 U=http://todo-asg-tf-alb-1882429277.ap-southeast-1.elb.amazonaws.com
 ```
 
-Ta cần hai script: một cái bắn tải, một cái ghi lại ASG mỗi 30 giây.
+Ta cần hai script: một script tạo tải, và một script ghi lại trạng thái ASG mỗi 30 giây.
 
 <details markdown="1">
 <summary><code>load.sh</code> và <code>watch.sh</code></summary>
@@ -135,7 +135,7 @@ Mở ô **Metric type** để thấy các số đo có sẵn:
 | **Metric type** | Số đo cần giữ | ALB request count per target (chọn thêm target group) | CPU nếu app nặng CPU; custom cho worker đọc hàng đợi |
 | **Target value** | Giá trị đích | 100 (request mỗi máy mỗi phút) | Đo xem một máy chịu được bao nhiêu rồi đặt thấp hơn một chút |
 | **Instance warmup** | Bao lâu sau khi máy mới lên thì số đo của nó mới được tính | Để trống (mặc định 300 giây) | Đặt bằng thời gian app thật sự sẵn sàng; mục 9 |
-| **Disable scale in** | Chỉ cho tăng, không cho giảm | Không tick | Khi bạn muốn tự giảm bằng cách khác (scheduled, tay) |
+| **Disable scale in** | Chỉ cho tăng, không cho giảm | Không chọn | Khi bạn muốn tự giảm bằng cách khác (scheduled, tay) |
 
 Lựa chọn **Average CPU utilization (10-second)** là loại mới: CPU đo mỗi 10 giây thay vì mỗi phút, phản ứng nhanh hơn. Lab không dùng nên ta không bàn thêm.
 
@@ -180,7 +180,7 @@ Trên tab **Automatic scaling** policy hiện thành thẻ:
 
 ##### 3.3. Bắn tải: scale out
 
-Chạy song song: theo dõi 25 phút, bắn tải 12 phút. Hai phút sau thêm `load2.sh` cho tải rõ ràng vượt ngưỡng.
+Chạy song song hai script: theo dõi trong 25 phút, tạo tải trong 12 phút. Hai phút sau thêm `load2.sh` cho tải rõ ràng vượt ngưỡng.
 
 ```bash
 ./watch.sh 1500 > watch.log &
@@ -243,7 +243,7 @@ aws autoscaling describe-scaling-activities --auto-scaling-group-name $ASG --max
 
 Hết tải chính lúc 08:26. Mình để `load3.sh` chạy (0,45 request/giây) cho ALB còn số đo: không có request nào thì ALB không gửi số liệu, alarm rơi vào `INSUFFICIENT_DATA` và không ai biết tải đã thấp.
 
-Trong lúc chờ, mình xem lại `AlarmLow` và thấy một điều thú vị: **ngưỡng của nó đã đổi**. Lệnh dưới chạy lúc 08:45, sau lần bớt máy đầu tiên:
+Trong lúc chờ, tôi xem lại `AlarmLow` và thấy một điều thú vị: **ngưỡng của nó đã đổi**. Lệnh dưới chạy lúc 08:45, sau lần bớt máy đầu tiên:
 
 ```bash
 aws cloudwatch describe-alarms --alarm-name-prefix TargetTracking-$ASG \
@@ -289,8 +289,8 @@ aws autoscaling describe-scaling-activities --auto-scaling-group-name $ASG --max
 ```
 
 - Bớt **từng máy một**: 4 → 3 lúc 08:43, 3 → 2 lúc 08:45 (alarm vẫn `ALARM` nên policy được gọi lại). Không xuống dưới min 2.
-- Trạng thái `Terminating:Wait` là do lifecycle hook mình đã gắn trong lúc chờ (mục 7).
-- `load.sh` và `load2.sh` gửi 2.579 + 1.038 = 3.617 request; `load3.sh` (chạy tới 09:04, qua cả mục 4 và 5) gửi 1.128 request. **Tất cả 200**. Thêm và bớt máy không làm khách thấy lỗi: máy mới chỉ nhận request khi khoẻ, máy cũ được huỷ đăng ký (30 giây deregistration delay) trước khi tắt.
+- Trạng thái `Terminating:Wait` là do lifecycle hook tôi đã gắn trong lúc chờ (mục 7).
+- `load.sh` và `load2.sh` gửi 2.579 + 1.038 = 3.617 request; `load3.sh` (chạy tới 09:04, qua cả mục 4 và 5) gửi 1.128 request. **Tất cả 200**. Scale out và scale in không làm khách thấy lỗi: máy mới chỉ nhận request khi healthy, máy cũ được huỷ đăng ký (30 giây deregistration delay) trước khi tắt.
 
 #### 4. Step scaling (và simple scaling)
 
@@ -535,7 +535,7 @@ aws autoscaling describe-lifecycle-hooks --auto-scaling-group-name $ASG \
 | **Global timeout** | Giới hạn tổng kể cả khi gia hạn: 100 lần heartbeat (tối đa 48 giờ) | 30000 (AWS tự tính) | Không đặt được |
 | **Default result** | Hết giờ thì làm gì: `CONTINUE` hay `ABANDON` | CONTINUE | Hook lúc lên: `ABANDON` nếu máy chưa sẵn sàng thì thà bỏ |
 | **Notification target / Role** | Gửi thông báo tới SNS hoặc SQS | Không | Dùng EventBridge thì không cần |
-| **Termination hook abandon behavior** | Hook lúc xoá bị `ABANDON` thì xoá máy (mặc định) hay giữ máy ở trạng thái `Retained` để điều tra | Mặc định | Cần giữ máy lỗi lại xem |
+| **Termination hook abandon behavior** | Hook lúc xoá bị `ABANDON` thì terminate máy (mặc định) hay giữ máy ở trạng thái `Retained` để điều tra | Mặc định | Cần giữ máy lỗi lại xem |
 
 ##### 7.3. Xem hook chạy
 
@@ -603,7 +603,7 @@ Hook làm mỗi lần thêm hay bớt máy chậm thêm đúng bằng thời gia
 
 Máy mới phải: khởi động hệ điều hành, chạy user data (cài gói, tải code), app khởi động, nạp cache. Với app nặng, việc này mất vài phút, và target tracking đã chậm sẵn vài phút (mục 3.3).
 
-**Warm pool** làm trước các bước đó: tạo máy, chạy user data, rồi **stop** máy và để đó. Khi ASG cần thêm máy, nó **bật** máy trong warm pool thay vì tạo máy mới. Máy stop chỉ tốn tiền ổ EBS.
+**Warm pool** làm trước các bước đó: tạo máy, chạy user data, rồi **stop** máy và để sẵn đó. Khi ASG cần thêm máy, nó **start** máy trong warm pool thay vì tạo máy mới. Máy đang stop chỉ tốn tiền ổ EBS.
 
 ##### 8.2. Trên console
 
@@ -615,7 +615,7 @@ Tab **Instance management → Warm pool → Create warm pool**:
 |---|---|---|---|
 | **Warm pool instance state** | Máy trong pool để `Stopped`, `Running` hay `Hibernated` | Stopped | `Hibernated`: giữ cả RAM, app nạp cache sẵn; `Running`: nhanh nhất nhưng tốn tiền như máy thường |
 | **Minimum warm pool size** | Ít nhất bao nhiêu máy trong pool | 1 | |
-| **Reuse on scale in** | Scale in thì trả máy về pool (stop) thay vì xoá | Không | Tải lên xuống nhiều lần trong ngày |
+| **Reuse on scale in** | Khi scale in thì stop máy và trả về pool thay vì xoá | Không | Tải lên xuống nhiều lần trong ngày |
 | **Warm pool size** | Mặc định: **max − desired**. Custom: đặt "max prepared capacity" | Mặc định: 4 − 2 = 2 | Max lớn mà chỉ cần ít máy chờ thì đặt custom |
 
 ##### 8.3. Bằng CLI
@@ -709,7 +709,7 @@ Không có warm pool:
 ```
 </details>
 
-| | Có warm pool (máy `703c` bật lại) | Máy mới hoàn toàn (`8aaf`) |
+| | Có warm pool (máy `703c` start lại) | Máy mới hoàn toàn (`8aaf`) |
 |---|---|---|
 | Vào `Pending:Wait` | 09:02:45 | 09:05:02 |
 | Script gọi complete | 09:03:05 | 09:05:22 |
@@ -720,7 +720,7 @@ Không có warm pool:
 
 Hai điều nữa thấy được:
 
-- Máy bật lại từ pool chạy app ngay vì app là service systemd đã `enable`. User data **không chạy lại** khi máy bật lại; việc gì phải làm mỗi lần bật thì đặt trong service, không đặt trong user data.
+- Máy start lại từ pool chạy app ngay vì app là service systemd đã `enable`. User data **không chạy lại** khi máy start lại; việc gì phải làm mỗi lần start thì đặt trong service, không đặt trong user data.
 - Xoá pool và giảm desired thì máy trong pool cũng đi qua hook lúc xoá (`Warmed:Terminating:Wait`).
 
 #### 9. Cooldown và instance warmup
@@ -814,7 +814,7 @@ output "scaling_policy_name" { value = aws_autoscaling_policy.req_per_target.nam
 
 ##### 10.2. Một lỗi thật: quên `-var`
 
-Bài 18 deploy v2 bằng `terraform apply -var app_version=v2`. Lần này mình chạy `terraform plan` mà quên `-var`:
+Bài 18 deploy v2 bằng `terraform apply -var app_version=v2`. Lần này tôi chạy `terraform plan` mà quên `-var`:
 
 ```
   # aws_autoscaling_group.api will be updated in-place
@@ -909,7 +909,7 @@ aws autoscaling describe-instance-refreshes --auto-scaling-group-name todo-api-t
 | v2 đầu tiên / v1 cuối cùng | 09:10:50 / 09:11:52 |
 | Thời gian refresh | 4 phút 41 giây (Bài 18 khoảng 3,5 phút) |
 
-Refresh lâu hơn Bài 18 vì mỗi máy cũ phải nằm 120 giây ở hook `tf-drain-before-terminate`. Đó là cái giá của hook: an toàn hơn cho việc đang dở, chậm hơn khi deploy.
+Refresh lâu hơn Bài 18 vì mỗi máy cũ phải nằm 120 giây ở hook `tf-drain-before-terminate`. Đó là cái giá của hook: an toàn hơn cho việc đang dở, nhưng chậm hơn khi deploy.
 
 Kiểm tra những gì Terraform tạo:
 
@@ -938,7 +938,7 @@ tf-drain-before-terminate	autoscaling:EC2_INSTANCE_TERMINATING	120	CONTINUE
 - Max/desired của hai schedule là `None`: giữ nguyên, đúng ý `-1`.
 - Lịch 20 giờ chạy lần tới lúc 13:00 UTC hôm nay, lịch 8 giờ lúc 01:00 UTC ngày mai.
 
-Phần scale out/in theo tải mình đã thử bằng CLI ở mục 3 và không lặp lại với Terraform: cùng loại policy, cùng số đo, cùng đích.
+Phần scale out/in theo tải tôi đã thử bằng CLI ở mục 3 và không lặp lại với Terraform: cùng loại policy, cùng số đo, cùng đích.
 
 #### 11. Kiểm tra: ASG co giãn có đúng không
 
@@ -966,7 +966,7 @@ Phần scale out/in theo tải mình đã thử bằng CLI ở mục 3 và khôn
 | Thử | Cách | Kết quả đúng | Nếu sai thì nghi |
 |---|---|---|---|
 | Scale out | Bắn tải vượt đích (mục 3.3) | Vài phút sau desired tăng, không có lỗi 5xx | Alarm `INSUFFICIENT_DATA`: sai resource label; max đã chạm trần |
-| Scale in | Dừng tải, chờ 15 phút trở lên | Bớt từng máy, không dưới min | Không còn request nào → không có số đo (mục 3.4); scale in bị tắt |
+| Scale in | Dừng tải, chờ 15 phút trở lên | Bớt từng máy, không dưới min | Không còn request nào thì không có số đo (mục 3.4); hoặc scale in đang bị tắt |
 | Step | Tải vượt nhiều | Thêm đúng số máy của bước | Khoảng của bước tính nhầm theo giá trị tuyệt đối thay vì so với ngưỡng |
 | Lịch | Đặt action `Once` vài phút tới | Chạy đúng giờ, rồi biến mất | Nhầm UTC và giờ địa phương |
 | Hook | Thêm/bớt một máy | Máy ở `*:Wait` rồi đi tiếp | Máy không có quyền gọi API; không có đường ra Internet/endpoint |
@@ -1034,7 +1034,7 @@ Tất cả trả về `0`. Có thêm `stopped` trong bộ lọc máy: máy warm 
 
 | Tài nguyên | Trạng thái | Tốn tiền nếu quên? |
 |---|---|---|
-| Policy, alarm, scheduled action, hook, warm pool tạo bằng CLI | Đã xoá | Alarm: rất ít; warm pool: ổ EBS của máy stop |
+| Policy, alarm, scheduled action, hook, warm pool tạo bằng CLI | Đã xoá | Alarm: rất ít; warm pool: ổ EBS của các máy đang stop |
 | Stack `infra/asg` | Đã xoá | Có: ALB, IPv4 và máy |
 | Stack `network` | Giữ | Không |
 
@@ -1047,8 +1047,8 @@ Tất cả trả về `0`. Có thêm `stopped` trong bộ lọc máy: máy warm 
 - **Scheduled**: đặt múi giờ thật; đi cùng target tracking thì đổi **min**, không đổi desired. Action `Once` chạy xong tự mất.
 - **Predictive**: cần lịch sử, chạy thử ở chế độ chỉ dự báo trước, dùng cùng target tracking.
 - **Lifecycle hook** giữ máy ở `Pending:Wait` / `Terminating:Wait` tới khi có `complete-lifecycle-action` hoặc hết heartbeat (rồi theo default result). Mỗi lần thêm/bớt máy và mỗi lần instance refresh chậm thêm đúng bằng thời gian giữ.
-- **Warm pool** giữ máy đã cài sẵn ở trạng thái stop. Chỉ đáng khi máy mới cần vài phút; app của ta 30 giây nên có hay không cũng 39 giây.
-- Terraform: `aws_autoscaling_policy`, `aws_autoscaling_schedule` (ô không đổi đặt -1), `aws_autoscaling_lifecycle_hook`; nhớ `ignore_changes = [desired_capacity]`, ghi giá trị deploy vào tfvars, và đọc kỹ dòng `Plan:`.
+- **Warm pool** giữ máy đã cài sẵn ở trạng thái stop. Nó chỉ đáng dùng khi máy mới cần vài phút để sẵn sàng; app của ta khởi động trong 30 giây, nên có hay không có warm pool thì máy mới vẫn mất khoảng 39 giây.
+- Terraform: `aws_autoscaling_policy`, `aws_autoscaling_schedule` (ô không đổi đặt -1), `aws_autoscaling_lifecycle_hook`; nhớ `ignore_changes = [desired_capacity]`, ghi giá trị đã deploy vào tfvars, và đọc kỹ dòng `Plan:`.
 
 #### Góc ôn thi SAA
 
@@ -1068,7 +1068,7 @@ Tất cả trả về `0`. Có thêm `stopped` trong bộ lọc máy: máy warm 
 
 #### Câu hỏi ôn tập
 
-**Câu 1.** Một nhóm worker trong ASG đọc message từ hàng đợi SQS. Số message tăng giảm thất thường trong ngày. Cần ASG tự thêm bớt máy để mỗi máy xử lý khoảng 50 message đang chờ. Cách nào phù hợp nhất?
+**Câu 1.** Một nhóm worker trong ASG đọc message từ hàng đợi SQS. Số message tăng giảm thất thường trong ngày. Cần ASG tự scale để mỗi máy xử lý khoảng 50 message đang chờ. Cách nào phù hợp nhất?
 
 - A. Target tracking trên CPU trung bình 50%.
 - B. Tạo custom metric "số message chờ chia cho số máy", dùng target tracking với đích 50.
@@ -1130,7 +1130,7 @@ Tất cả trả về `0`. Có thêm `stopped` trong bộ lọc máy: máy warm 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**A.** Máy trong warm pool đã cài đặt xong, đang stop: chỉ trả tiền ổ đĩa; khi cần thì bật lên nhanh hơn nhiều so với tạo mới. Lab cho thấy warm pool không giúp gì khi máy khởi động chỉ 30 giây, nhưng với 8 phút thì khác hẳn. B tốn tiền. C, D không làm máy sẵn sàng nhanh hơn.
+**A.** Máy trong warm pool đã cài đặt xong và đang stop, nên chỉ phải trả tiền ổ đĩa; khi cần thì bật lên nhanh hơn nhiều so với tạo mới. Lab cho thấy warm pool không giúp gì khi máy khởi động chỉ 30 giây, nhưng với 8 phút thì khác hẳn. B tốn tiền. C, D không làm máy sẵn sàng nhanh hơn.
 </details>
 
 Bài 20 rời EC2 để sang **Route 53**: tạo hosted zone cho tên miền thật, các loại bản ghi (A, AAAA, CNAME, alias), để người dùng gõ một tên dễ nhớ thay cho cái tên dài kiểu `todo-asg-tf-alb-1882429277.ap-southeast-1.elb.amazonaws.com`.

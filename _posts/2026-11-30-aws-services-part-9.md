@@ -99,7 +99,7 @@ Từ bên ngoài nhìn vào, mọi máy private đều có chung **một IP publ
 
 ##### 2.3. Một NAT hay một NAT mỗi AZ
 
-Một NAT Gateway zonal nằm trong **một AZ**. Nếu AZ đó gặp sự cố, mọi subnet private trỏ vào nó đều mất đường ra, kể cả subnet ở AZ khác đang khoẻ mạnh.
+Một NAT Gateway zonal nằm trong **một AZ**. Nếu AZ đó gặp sự cố, mọi subnet private trỏ vào nó đều mất đường ra, kể cả subnet ở AZ khác đang hoạt động bình thường.
 
 | Thiết kế | Chi phí NAT/tháng (Singapore) | Khi một AZ hỏng | Hợp với |
 |---|---|---|---|
@@ -122,20 +122,20 @@ Trước khi có NAT Gateway (2015), người ta tự chạy một EC2 làm NAT.
 | Cấu hình đặc biệt | Không | Phải tắt **Source/Destination Check** của EC2 |
 | Chi phí | Theo giờ + theo GB | Giá EC2 (có thể rẻ hơn khi traffic nhỏ) |
 
-Ghi nhớ cho đề: "ít công quản lý", "chịu tải cao" → NAT Gateway. Có chữ "source/destination check" → đang nói về NAT instance.
+Mẹo cho đề thi: thấy các cụm "ít công quản lý" hay "chịu tải cao" thì chọn NAT Gateway; thấy nhắc tới "source/destination check" thì câu hỏi đang nói về NAT instance.
 
 > **IPv6** không cần NAT: mọi địa chỉ IPv6 đều public. Muốn "chỉ cho ra, không cho vào" với IPv6, dùng **Egress-only Internet Gateway** (miễn phí).
 
 #### 3. VPC Endpoint: tới dịch vụ AWS mà không ra Internet
 
-NAT Gateway giải quyết được hết, nhưng mọi gói tin tới S3, ECR, SSM... cũng đi qua NAT và **tính phí 0,059 USD/GB**. Một API đọc ghi S3 nhiều, hay kéo image Docker mỗi lần deploy, có thể tốn tiền NAT nhiều hơn tiền EC2. VPC Endpoint cho traffic tới dịch vụ AWS một lối riêng.
+NAT Gateway giải quyết được hết, nhưng mọi gói tin tới S3, ECR, SSM... cũng đi qua NAT và **tính phí 0,059 USD/GB**. Một API đọc ghi S3 nhiều, hay kéo image Docker mỗi lần deploy, có thể tốn tiền NAT nhiều hơn tiền EC2. VPC Endpoint mở cho traffic tới dịch vụ AWS một lối đi riêng.
 
 ##### 3.1. Gateway endpoint (S3, DynamoDB)
 
 - Chỉ có cho **S3** và **DynamoDB**.
 - **Miễn phí**: không tính theo giờ, không tính theo GB.
 - Không có IP, không có card mạng. Nó chỉ thêm vào route table một dòng `pl-xxxx → vpce-xxxx`, trong đó `pl-xxxx` là danh sách dải IP của S3 ở region đó.
-- Vì prefix list cụ thể hơn `0.0.0.0/0`, traffic tới S3 **tự động** đi endpoint thay vì NAT. Ứng dụng không phải sửa gì.
+- Vì prefix list cụ thể hơn `0.0.0.0/0`, traffic tới S3 **tự động** đi qua endpoint thay vì NAT. Ứng dụng không phải sửa gì.
 - Chỉ dùng được **trong cùng region** và **từ bên trong VPC**. Máy on-premises (qua VPN) hay VPC khác (qua peering) không dùng ké được.
 
 Không có lý do gì để không bật Gateway endpoint cho S3 ở mọi VPC có subnet private.
@@ -238,7 +238,7 @@ Bấm **Create NAT gateway**. Trạng thái **Pending** khoảng 1,5 phút rồi
 
 ![NAT gateway todo-nat-a: State Available, Connectivity type Public, Primary public IPv4 address (đã che), Primary private IPv4 address 10.0.0.213, Subnet todo-public-a, Primary network interface ID; khung cảnh báo NAT gateway charges: tính tiền mỗi giờ kể cả khi không có traffic, hiện chưa route table nào gửi traffic qua NAT này]({{ site.baseurl }}/assets/images/post_232/console-04-nat-details.jpg)
 
-Đọc kỹ khung xanh: AWS tính tiền **mỗi giờ NAT tồn tại**, kể cả khi không có traffic. Và nó nhắc luôn: chưa route table nào dùng NAT này. Tạo NAT xong mới được nửa việc.
+Đọc kỹ khung xanh: AWS tính tiền **mỗi giờ NAT tồn tại**, kể cả khi không có traffic nào. Và nó nhắc luôn: chưa route table nào dùng NAT này. Tạo NAT xong mới được nửa việc.
 
 ##### 4.2. Thêm route trong subnet private
 
@@ -537,7 +537,7 @@ aws ec2 get-managed-prefix-list-entries --prefix-list-id $PL --query "Entries[].
 ```
 </details>
 
-Mỗi dải trong danh sách (ví dụ `/21`) cụ thể hơn `0.0.0.0/0`, nên traffic tới S3 đi endpoint. AWS tự cập nhật danh sách khi S3 thêm dải IP; bạn không phải làm gì.
+Mỗi dải trong danh sách (ví dụ `/21`) cụ thể hơn `0.0.0.0/0`, nên traffic tới S3 đi qua endpoint. AWS tự cập nhật danh sách khi S3 thêm dải IP; bạn không phải làm gì.
 
 ##### 5.4. Bỏ NAT, thay bằng Interface endpoint cho SSM
 
@@ -930,7 +930,7 @@ Gateway	com.amazonaws.ap-southeast-1.s3
 | "High availability cho NAT" | Một NAT Gateway **mỗi AZ**, route table riêng mỗi AZ |
 | "Ít công quản lý" so với NAT instance | NAT Gateway |
 | "Source/destination check" | NAT instance |
-| "Truy cập S3/DynamoDB không qua Internet", "giảm chi phí NAT cho traffic S3" | **Gateway endpoint** |
+| "Truy cập S3/DynamoDB không qua Internet", "giảm chi phí NAT cho traffic tới S3" | **Gateway endpoint** |
 | "Truy cập SQS, KMS, Secrets Manager... không qua Internet" | **Interface endpoint** (PrivateLink) |
 | "Truy cập S3 từ on-premises qua Direct Connect/VPN một cách private" | **Interface endpoint** cho S3 (Gateway endpoint không dùng được từ ngoài VPC) |
 | "Chỉ cho phép truy cập bucket từ VPC" | Bucket policy với `aws:SourceVpce` hoặc `aws:SourceVpc` |
@@ -975,7 +975,8 @@ Gateway	com.amazonaws.ap-southeast-1.s3
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**A.** Gateway endpoint miễn phí và tự đưa traffic S3 ra khỏi NAT, ứng dụng không phải sửa. B cũng tránh được NAT nhưng tốn tiền theo giờ và GB. C làm tăng phí truyền dữ liệu. D tốn công quản lý.
+**A.** Gateway endpoint miễn phí và tự đưa traffic tới S3 ra khỏi NAT
+, ứng dụng không phải sửa. B cũng tránh được NAT nhưng tốn tiền theo giờ và GB. C làm tăng phí truyền dữ liệu. D tốn công quản lý.
 </details>
 
 **Câu 4.** Đội bảo mật yêu cầu subnet private **không có bất kỳ đường nào ra Internet**, nhưng EC2 trong đó vẫn phải lấy secret từ Secrets Manager. Giải pháp?
@@ -995,7 +996,7 @@ Gateway	com.amazonaws.ap-southeast-1.s3
 
 - A. NAT mới chưa có Elastic IP. Gắn EIP.
 - B. Route vẫn trỏ vào NAT cũ đã xoá. Sửa route `0.0.0.0/0` sang NAT mới.
-- C. Phải khởi động lại EC2 để nhận NAT mới.
+- C. Phải reboot EC2 để nhận NAT mới.
 - D. Internet Gateway bị gỡ cùng NAT cũ.
 
 <details markdown="1">

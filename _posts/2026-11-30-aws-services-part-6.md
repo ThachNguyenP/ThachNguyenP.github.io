@@ -157,7 +157,7 @@ Bước 2, **Add permissions**:
 
 | Tham số | Nghĩa là gì | Chọn gì trong lab | Khi nào nên đổi |
 |---|---|---|---|
-| **Use existing policy** | Gắn managed policy (AWS hoặc của bạn) | Chọn, tìm và tick `AmazonS3ReadOnlyAccess` | |
+| **Use existing policy** | Gắn managed policy (AWS hoặc của bạn) | Chọn, tìm và tích chọn `AmazonS3ReadOnlyAccess` | |
 | **Create inline policy** | Viết policy riêng cho role này | | Quyền gắn chặt với role, không dùng lại ở đâu |
 | **Set permissions boundary** | Mức trần quyền cho role (Bài 7) | Để trống | Khi cho người khác tự tạo role mà không vượt quyền bạn cho phép |
 
@@ -894,7 +894,8 @@ Cả hai phải in `[]`.
 **B.** External ID chống *confused deputy*: bên thứ ba chỉ assume được role của bạn khi gửi đúng ID họ cấp cho bạn, nên khách hàng khác không thể khai ARN role của bạn để mượn quyền. A là key dài hạn. C và D thì không bao giờ.
 </details>
 
-**Câu 4.** Một job xử lý dữ liệu chạy 3 giờ, dùng credential lấy từ `sts:AssumeRole` với `DurationSeconds` mặc định. Job hay chết sau khoảng 1 giờ với lỗi `ExpiredToken`. Cách sửa phù hợp nhất?
+**Câu 4.** Một job xử lý dữ liệu chạy 3 giờ, dùng credential lấy từ `sts:AssumeRole` với `DurationSeconds` mặc định. Job thường bị lỗi sau khoảng 1 giờ
+ với lỗi `ExpiredToken`. Cách sửa phù hợp nhất?
 
 - A. Dùng access key của root user.
 - B. Tăng Maximum session duration của role lên 4 giờ và gọi `AssumeRole` với `DurationSeconds` = 14400, hoặc cho job tự assume lại trước khi hết hạn.

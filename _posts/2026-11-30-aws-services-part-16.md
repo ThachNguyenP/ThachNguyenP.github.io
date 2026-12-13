@@ -11,11 +11,11 @@ series_order: 16
 ---
 Ở phần EC2 (Bài 12–15), todo API chạy trên **một máy** có IP public. Cách này có ba vấn đề:
 
-1. Máy đó chết là API chết theo.
+1. Máy đó hỏng thì API cũng ngừng phục vụ.
 2. Muốn thêm máy thứ hai thì người dùng phải biết thêm một địa chỉ nữa.
-3. Máy phải mở cổng ra Internet, nên ai cũng gõ cửa được.
+3. Máy phải mở cổng ra Internet, nên ai cũng gửi request thẳng tới máy được.
 
-**Load balancer** giải quyết cả ba. Người dùng chỉ biết **một tên DNS**. Load balancer nhận request rồi chia cho các máy phía sau, và tự bỏ qua máy nào không khoẻ. Các máy thì nằm trong **subnet private**, không có IP public.
+**Load balancer** giải quyết cả ba. Người dùng chỉ biết **một tên DNS**. Load balancer nhận request rồi chia cho các máy phía sau, và tự bỏ qua máy nào unhealthy. Các máy thì nằm trong **subnet private**, không có IP public.
 
 Bài này dựng một **Application Load Balancer (ALB)** trước hai máy API ở hai AZ, rồi thử làm hỏng từng phần để xem ALB phản ứng thế nào.
 
@@ -30,7 +30,7 @@ Bài này dựng một **Application Load Balancer (ALB)** trước hai máy API
 > - **Listener**: cổng và giao thức load balancer lắng nghe, ví dụ HTTP:80.
 > - **Target**: một đích nhận request: một máy EC2, một IP, một hàm Lambda.
 > - **Target group**: nhóm các target cùng làm một việc, kèm cách kiểm tra sức khoẻ của chúng.
-> - **Health check**: request load balancer tự gửi định kỳ tới từng target để biết target còn khoẻ không.
+> - **Health check**: request load balancer tự gửi định kỳ tới từng target để biết target còn healthy không.
 > - **Deregistration delay** (còn gọi là *connection draining*): thời gian load balancer chờ các request đang chạy xong trước khi rút hẳn một target.
 
 #### 1. Load balancer làm gì
@@ -77,7 +77,7 @@ aws pricing get-products --region us-east-1 --service-code AWSELB \
 
 1. Trình duyệt hỏi DNS tên của ALB và nhận về các IP của **ALB node** (mỗi AZ một node).
 2. **Listener** HTTP:80 nhận request. Mỗi listener có một **hành động mặc định** và có thể có thêm **rule** (Bài 17). Ở đây chỉ có hành động mặc định: *forward* tới target group `todo-api-tg`.
-3. **Target group** chọn một target **khoẻ** và gửi request tới cổng 8000 của nó.
+3. **Target group** chọn một target **healthy** và gửi request tới cổng 8000 của nó.
 4. Song song, ALB gửi `GET /health` tới từng target theo chu kỳ. Target trả lỗi vài lần liên tiếp thì bị đánh dấu **unhealthy** và không nhận request nữa.
 
 Thứ tự tạo ngược lại: máy trước, target group sau, rồi tới ALB, cuối cùng là listener nối ALB với target group.
@@ -175,14 +175,14 @@ i-088feff336c6cce25	ap-southeast-1b	10.0.11.55	None
 |---|---|---|---|---|
 | **Health check protocol / path** | ALB gửi request gì để hỏi sức khoẻ | HTTP, `/` | `/health` | Luôn dùng một đường dẫn riêng, nhẹ, không cần đăng nhập |
 | **Health check port** | Cổng để hỏi. *Traffic port* = cổng của target | Traffic port | Traffic port | App có cổng quản trị riêng |
-| **Healthy threshold** | Bao nhiêu lần **đạt liên tiếp** thì coi là khoẻ | 5 | **2** | Tăng nếu app hay "lúc được lúc không" khi mới khởi động |
-| **Unhealthy threshold** | Bao nhiêu lần **trượt liên tiếp** thì coi là ốm | 2 | 2 | |
+| **Healthy threshold** | Bao nhiêu lần **đạt liên tiếp** thì coi là healthy | 5 | **2** | Tăng nếu app hay "lúc được lúc không" khi mới khởi động |
+| **Unhealthy threshold** | Bao nhiêu lần **trượt liên tiếp** thì coi là unhealthy | 2 | 2 | |
 | **Timeout** | Chờ trả lời bao lâu | 5 giây | 5 | Phải nhỏ hơn interval |
 | **Interval** | Bao lâu hỏi một lần | 30 giây | **10** | 10 giây cho phát hiện nhanh; 30 cho đỡ tải |
 | **Success codes** | Mã HTTP nào tính là đạt | 200 | 200 | `200-399` nếu `/health` có redirect |
 | **Target optimizer** | Giới hạn số request đồng thời trên mỗi target, cần cài agent riêng trên target | Off | Off | Tải nặng như suy luận AI, mỗi máy chỉ chịu vài request một lúc |
 
-Với cấu hình lab, một máy mới cần khoảng **2 × 10 = 20 giây** để thành *healthy*; một máy chết bị loại sau khoảng **2 × 10 = 20 giây**. Với mặc định của console thì là 150 giây và 60 giây.
+Với cấu hình lab, một máy mới cần khoảng **2 × 10 = 20 giây** để thành *healthy*; một máy hỏng bị loại sau khoảng **2 × 10 = 20 giây**. Với mặc định của console thì là 150 giây và 60 giây.
 
 Một `/health` tốt chỉ trả lời "process này còn phục vụ được không". Đừng để nó gọi database: database chậm một lúc là **mọi** máy cùng trượt health check cùng lúc (xem mục 5.3 để biết ALB làm gì khi đó).
 
@@ -278,7 +278,7 @@ aws elbv2 describe-target-health --target-group-arn $TG \
 | **Availability Zones and subnets** | Mỗi AZ chọn **một subnet**. Bắt buộc **ít nhất hai AZ**. ALB đặt một node ở mỗi subnet | `todo-public-a`, `todo-public-b` | Chọn đủ mọi AZ có target. Subnet phải còn ít nhất 8 IP trống |
 | **Security groups** | SG gắn vào các node của ALB. Mặc định là SG `default` của VPC, nên bỏ đi | `todo-alb-sg` | |
 | **Listener: Protocol / Port** | ALB nghe gì | HTTP:80 | HTTPS:443 khi có chứng chỉ (Bài 22) |
-| **Default action** | Làm gì với request không khớp rule nào: **Forward** tới target group, **Redirect** tới URL khác, **Return fixed response** (trả nội dung cố định) | Forward tới `todo-api-tg` | Redirect HTTP→HTTPS ở Bài 22 |
+| **Default action** | Làm gì với request không khớp rule nào: **Forward** tới target group, **Redirect** tới URL khác, **Return fixed response** (trả nội dung cố định) | Forward tới `todo-api-tg` | Chuyển hướng HTTP sang HTTPS ở Bài 22 |
 | **Weight** | Khi forward tới nhiều target group: chia theo tỉ lệ | Một group, 100% | Chia v1/v2 ở Bài 17 |
 | **Target group stickiness** | Giữ một người dùng ở cùng một target group | Tắt | Bài 17 |
 
@@ -435,7 +435,7 @@ Tab **Resource map** vẽ đúng chuỗi ở mục 1.2, rất tiện khi cần t
 
 ![Resource map của todo-alb: Listeners (1) HTTP:80, 1 rule → Rules (1): Priority default, Forward to target group, Conditions (If): If no other rule applies → Target groups (1): Instance, HTTP todo-api-tg, 2 targets, 2 khoẻ → Targets (2): i-03d4d3cf3e1e8bca2 Healthy, i-088feff336c6cce25 Healthy]({{ site.baseurl }}/assets/images/post_239/console-16-alb-resource-map.jpg)
 
-Nút **Unhealthy target map** bên cạnh chỉ hiện những target đang ốm, cùng lý do.
+Nút **Unhealthy target map** bên cạnh chỉ hiện những target đang unhealthy, kèm lý do.
 
 ##### 4.4. Hai máy, hai dữ liệu
 
@@ -507,7 +507,8 @@ aws elbv2 describe-target-group-attributes --target-group-arn $TG --output table
 
 ##### 5.1. Tắt một máy đột ngột
 
-Vừa stop máy `todo-api-a`, vừa gọi ALB mỗi 3 giây, vừa xem trạng thái của máy đó trong target group:
+Stop máy `todo-api-a`, đồng thời gọi ALB mỗi 3 giây và theo dõi trạng thái của máy đó trong target group:
+
 
 ```bash
 aws ec2 stop-instances --instance-ids $IA
@@ -545,7 +546,7 @@ Diễn biến:
 
 Vậy ALB giúp hệ thống **tự hồi phục** sau vài giây, nhưng tắt máy đột ngột vẫn làm vài request lỗi. Muốn rút máy mà không lỗi request nào thì làm như mục sau.
 
-Bật lại máy a: khoảng **45 giây** sau nó `healthy` trở lại (máy boot, app chạy, rồi đạt 2 lần health check).
+Start lại máy a: khoảng **45 giây** sau nó `healthy` trở lại (máy boot, app chạy, rồi đạt 2 lần health check).
 
 ##### 5.2. Rút máy đúng cách: deregister rồi chờ draining
 
@@ -579,9 +580,9 @@ deregistration_delay.timeout_seconds	30
 aws elbv2 register-targets --target-group-arn $TG --targets Id=$IB
 ```
 
-##### 5.3. Health check sai: mọi máy đều "ốm"
+##### 5.3. Health check sai: mọi máy đều "unhealthy"
 
-Đổi đường dẫn health check sang một đường không tồn tại, giống như lúc deploy bản mới quên route `/health`:
+Đổi đường dẫn health check sang một đường không tồn tại, giống như lúc deploy bản mới mà quên route `/health`:
 
 ```bash
 aws elbv2 modify-target-group --target-group-arn $TG --health-check-path /healthz
@@ -608,8 +609,8 @@ for i in $(seq 1 6); do curl -s -w ' %{http_code}\n' $U/api/info; done
 
 Hai điều:
 
-1. Lý do ghi rất rõ: `ResponseCodeMismatch`, mã nhận được là **404**. Khi target ốm, đọc cột này trước tiên.
-2. Cả hai máy đều `unhealthy` nhưng **request vẫn được phục vụ**. Khi **mọi** target trong group đều ốm, ALB **fail open**: gửi cho tất cả, vì dù sao vẫn tốt hơn là không gửi cho ai. Đây là lý do `/health` không nên phụ thuộc database: database có sự cố thì mọi máy cùng trượt, ALB rơi vào fail open và việc lọc máy ốm mất tác dụng.
+1. Lý do ghi rất rõ: `ResponseCodeMismatch`, mã nhận được là **404**. Khi target unhealthy, hãy đọc cột này trước tiên.
+2. Cả hai máy đều `unhealthy` nhưng **request vẫn được phục vụ**. Khi **mọi** target trong group đều unhealthy, ALB chuyển sang **fail open**: gửi request cho tất cả, vì như vậy vẫn tốt hơn là không gửi cho ai. Đây là lý do `/health` không nên phụ thuộc database: database có sự cố thì mọi máy cùng trượt health check, ALB rơi vào fail open, và việc lọc bỏ máy hỏng mất tác dụng.
 
 Sửa lại:
 
@@ -637,8 +638,8 @@ Ngược lại với fail open, nếu target group **không còn target nào đ�
 |---|---|---|
 | `initial` | Vừa đăng ký, đang chờ đủ số lần health check đạt | Mục 4.2 |
 | `healthy` | Đang nhận request | |
-| `unhealthy` | Trượt health check, không nhận request (trừ khi mọi target đều ốm) | Mục 5.3 |
-| `unused` | Không nhận request vì lý do khác: target group chưa gắn listener (`NotInUse`), máy đang dừng (`InvalidState`), đã gỡ (`NotRegistered`) | Mục 3.4, 5.1, 5.2 |
+| `unhealthy` | Trượt health check, không nhận request (trừ khi mọi target đều unhealthy) | Mục 5.3 |
+| `unused` | Không nhận request vì lý do khác: target group chưa gắn listener (`NotInUse`), máy đang stop (`InvalidState`), đã gỡ (`NotRegistered`) | Mục 3.4, 5.1, 5.2 |
 | `draining` | Đang gỡ, chờ request cũ chạy xong | Mục 5.2 |
 | `unavailable` | Health check đang tắt | |
 
@@ -928,9 +929,9 @@ Bài 17 dùng tiếp stack này.
 
 | Kiểm tra | Lệnh / nơi xem | Kết quả đúng |
 |---|---|---|
-| Mọi target khoẻ | `describe-target-health` | Mọi dòng `healthy` |
-| Target ốm vì sao | `describe-target-health` → `Reason`, `Description`; hoặc console **Resource map → Unhealthy target map** | Đọc mã lỗi: `ResponseCodeMismatch` (sai path/mã), `Timeout` (SG chặn, app treo), `FailedHealthChecks` (app không nghe cổng) |
-| ALB có trả lỗi không | **CloudWatch → Metrics → ApplicationELB**: `HTTPCode_ELB_5XX_Count`, `HTTPCode_Target_5XX_Count`, `UnHealthyHostCount` | ELB 5xx gần 0. ELB 5xx cao mà Target 5xx thấp: lỗi giữa ALB và máy (SG, máy chết). Bài 47 đặt alarm |
+| Mọi target healthy | `describe-target-health` | Mọi dòng `healthy` |
+| Vì sao target unhealthy | `describe-target-health`, các trường `Reason` và `Description`; hoặc console **Resource map → Unhealthy target map** | Đọc mã lỗi: `ResponseCodeMismatch` (sai path/mã), `Timeout` (SG chặn, app treo), `FailedHealthChecks` (app không nghe cổng) |
+| ALB có trả lỗi không | **CloudWatch → Metrics → ApplicationELB**: `HTTPCode_ELB_5XX_Count`, `HTTPCode_Target_5XX_Count`, `UnHealthyHostCount` | ELB 5xx gần 0. ELB 5xx cao mà Target 5xx thấp: lỗi giữa ALB và máy (SG chặn, máy hỏng). Bài 47 đặt alarm |
 
 ##### 7.3. Thử thật
 
@@ -939,7 +940,7 @@ Bài 17 dùng tiếp stack này.
 | ALB chia đều | `curl` 10 lần `/api/info` | Hai host khác nhau, gần 5/5 | Một máy `unhealthy`; chỉ chọn một AZ |
 | Không gọi thẳng được máy | Gọi IP private của máy từ laptop | Không tới (không có đường) | Máy lỡ có IP public và SG mở rộng |
 | Rút máy không lỗi | Mục 5.2 | Không có 5xx khi deregister | `deregistration_delay` quá ngắn so với request dài nhất |
-| Máy chết bị bỏ qua | Mục 5.1 | Sau vài giây mọi request đi máy còn lại | Health check interval/threshold quá lớn |
+| Máy hỏng bị bỏ qua | Mục 5.1 | Sau vài giây mọi request đi máy còn lại | Health check interval/threshold quá lớn |
 
 #### Dọn tài nguyên
 
@@ -988,9 +989,9 @@ cd infra/alb && terraform destroy
 #### Tóm tắt
 
 - **ELB** có bốn loại: **ALB** (HTTP, tầng 7), **NLB** (TCP/UDP, tầng 4, IP tĩnh), **GWLB** (chuyển gói tin qua thiết bị bảo mật), **Classic** (cũ). Web và API thì dùng ALB.
-- Chuỗi xử lý: **listener** (cổng, giao thức) → **rule** / hành động mặc định → **target group** → **target** khoẻ. Health check chỉ chạy khi target group đã gắn vào listener.
+- Một request đi qua **listener** (cổng, giao thức), được **rule** hoặc hành động mặc định chuyển tới một **target group**, rồi tới một **target** đang healthy. Health check chỉ chạy khi target group đã gắn vào listener.
 - ALB cần **ít nhất hai AZ**, mỗi AZ một subnet; internet-facing thì đặt ở subnet public. Máy đặt ở subnet private, SG chỉ nhận từ **SG của ALB**. Luôn dùng **tên DNS** của ALB, IP của nó có thể đổi.
-- Health check: lab dùng interval 10 giây, threshold 2/2 nên phát hiện trong khoảng 20 giây. Khi **mọi** target ốm, ALB **fail open**. `/health` không nên phụ thuộc database.
+- Health check: lab dùng interval 10 giây, threshold 2/2 nên phát hiện trong khoảng 20 giây. Khi **mọi** target đều unhealthy, ALB chuyển sang **fail open**. `/health` không nên phụ thuộc database.
 - Tắt máy đột ngột làm vài request lỗi (**502**, treo). **Deregister trước** để ALB **draining** (mặc định 300 giây) thì không lỗi request nào. Target group rỗng trả **503**.
 - Có load balancer thì app phải **stateless**: dữ liệu ở database, session ở cache dùng chung.
 
@@ -998,10 +999,10 @@ cd infra/alb && terraform destroy
 
 | Đề nói | Nghĩ ngay tới |
 |---|---|
-| "Chia traffic HTTP/HTTPS cho nhiều máy, route theo path hoặc host" | **ALB** |
+| "Chia traffic HTTP/HTTPS cho nhiều máy, định tuyến theo path hoặc host" | **ALB** |
 | "TCP/UDP, hàng triệu request mỗi giây, độ trễ cực thấp, IP tĩnh" | **NLB** |
 | "Đưa traffic qua firewall/IDS của bên thứ ba một cách trong suốt" | **GWLB** |
-| "Máy hỏng phải tự động không nhận traffic" | **Health check** của target group |
+| "Máy hỏng phải tự động ngừng nhận traffic" | **Health check** của target group |
 | "Gỡ máy khỏi load balancer mà không cắt request đang chạy" | **Deregistration delay** (connection draining) |
 | "Máy chỉ được nhận traffic từ load balancer" | SG của máy cho phép **SG của load balancer** làm nguồn |
 | "Máy app không được lộ ra Internet" | Máy ở **subnet private**; ALB **internet-facing** ở subnet public |
@@ -1010,7 +1011,7 @@ cd infra/alb && terraform destroy
 | "Chịu được mất một AZ" | Load balancer và target trải **ít nhất hai AZ** |
 | "Người dùng thấy dữ liệu lúc có lúc không sau khi thêm load balancer" | App lưu trạng thái trên máy: chuyển sang **stateless** (RDS, DynamoDB, ElastiCache) |
 | "ALB trả 503" | Target group **không có target** đăng ký |
-| "ALB trả 502" | Target từ chối/đóng kết nối, app chết, trả về sai định dạng |
+| "ALB trả 502" | Target từ chối hoặc đóng kết nối, app không chạy, hoặc trả về sai định dạng |
 
 #### Câu hỏi ôn tập
 
@@ -1019,7 +1020,7 @@ cd infra/alb && terraform destroy
 - A. Network Load Balancer.
 - B. Application Load Balancer với hai target group.
 - C. Route 53 với hai bản ghi A trỏ vào IP của từng máy.
-- D. Một Elastic IP gắn lần lượt vào máy còn sống.
+- D. Một Elastic IP gắn lần lượt vào máy còn chạy.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -1043,7 +1044,7 @@ cd infra/alb && terraform destroy
 **Câu 3.** Mỗi lần deploy, đội vận hành terminate máy cũ và thấy một số người dùng bị lỗi 502 trong vài giây. Cách sửa đơn giản nhất?
 
 - A. Tăng health check interval lên 300 giây.
-- B. Deregister máy khỏi target group trước, chờ hết deregistration delay rồi mới terminate.
+- B. Deregister máy khỏi target group trước, chờ hết deregistration delay rồi mới terminate máy.
 - C. Bật deletion protection cho ALB.
 - D. Chuyển sang NLB.
 
@@ -1076,7 +1077,7 @@ cd infra/alb && terraform destroy
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**C.** App trở thành stateless: request rơi vào máy nào cũng thấy cùng giỏ hàng, máy chết cũng không mất dữ liệu. A chữa tạm được nhưng máy chết thì người dùng của máy đó vẫn mất giỏ, và tải chia không đều (Bài 17). B bỏ mất lợi ích của load balancer. D không liên quan.
+**C.** App trở thành stateless: request rơi vào máy nào cũng thấy cùng giỏ hàng, và máy hỏng cũng không làm mất dữ liệu. A chữa tạm được, nhưng khi một máy hỏng thì người dùng của máy đó vẫn mất giỏ hàng, và tải chia không đều (Bài 17). B bỏ mất lợi ích của load balancer. D không liên quan.
 </details>
 
 Bài 17 dùng tiếp ALB này: thêm **listener rule** để route theo path và host, chia traffic giữa **v1 và v2**, thử **sticky session**, tìm hiểu **cross-zone**, rồi dựng một **NLB** để so sánh.

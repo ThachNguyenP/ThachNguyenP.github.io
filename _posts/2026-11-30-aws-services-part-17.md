@@ -381,7 +381,7 @@ AWSALBTG
 ##### 3.6. Khi nào không nên dùng sticky
 
 - **Tải lệch**: vài người dùng nặng dính vào một máy, máy đó quá tải trong khi máy khác rảnh.
-- **Máy chết vẫn mất session**: cookie trỏ tới máy đã chết thì ALB chọn máy khác, và session trong RAM máy cũ mất theo.
+- **Máy hỏng thì vẫn mất session**: nếu cookie trỏ tới một máy đã hỏng, ALB chọn máy khác, và session nằm trong RAM của máy cũ mất theo.
 - **Scale out chậm có tác dụng**: máy mới chỉ nhận người dùng mới, người cũ vẫn dính máy cũ.
 
 Như Bài 16, mục 4.4: cách đúng là app **stateless**, session ở ElastiCache (Bài 31) hay DynamoDB (Bài 32). Sticky là cách chữa tạm cho app cũ chưa sửa được.
@@ -394,9 +394,9 @@ Như Bài 16, mục 4.4: cách đúng là app **stateless**, session ở ElastiC
 |---|---|---|---|
 | **Round robin** (mặc định) | Lần lượt từng target | Request giống nhau, máy giống nhau. Bài 16 thấy chia 5/5 | |
 | **Least outstanding requests** | Target đang có **ít request dở dang nhất** | Request nặng nhẹ khác nhau (báo cáo, upload xen với đọc nhẹ) | Slow start |
-| **Weighted random** | Ngẫu nhiên; bật **anomaly mitigation** thì ALB tự giảm phần cho target trả lỗi nhiều hơn hẳn các target khác | Muốn ALB tự né máy "ốm mà vẫn qua health check" | Slow start, sticky session |
+| **Weighted random** | Ngẫu nhiên; bật **anomaly mitigation** thì ALB tự giảm phần cho target trả lỗi nhiều hơn hẳn các target khác | Muốn ALB tự tránh những máy đang có vấn đề nhưng vẫn qua được health check | Slow start, sticky session |
 
-Theo ghi chú trên console (Bài 16, ảnh tab Targets), anomaly detection chỉ áp dụng khi target group có **ít nhất 3 target khoẻ**, nên lab hai máy không thử được.
+Theo ghi chú trên console (Bài 16, ảnh tab Targets), anomaly detection chỉ áp dụng khi target group có **ít nhất 3 target healthy**, nên lab hai máy không thử được.
 
 #### 5. Cross-zone load balancing
 
@@ -438,7 +438,7 @@ ap-southeast-1a	10.0.0.173	18.141.x.x
   10 ip-10-0-10-54.ap-southeast-1.compute.internal
 ```
 
-Mỗi node chỉ gửi cho máy **cùng AZ**: node 1b → `10.0.11.x`, node 1a → `10.0.10.x`. Bật cross-zone:
+Mỗi node chỉ gửi cho máy **cùng AZ**: node ở 1b chỉ gửi tới `10.0.11.x`, node ở 1a chỉ gửi tới `10.0.10.x`. Giờ bật cross-zone:
 
 ```bash
 aws elbv2 modify-load-balancer-attributes --load-balancer-arn $NLB \
@@ -460,7 +460,7 @@ load_balancing.cross_zone.enabled	true
 
 Giờ mỗi node chia cho cả hai AZ.
 
-Một hệ quả nữa của việc tắt cross-zone: nếu một AZ **không còn máy khoẻ nào**, node ở AZ đó không có chỗ gửi. NLB rút IP của node đó khỏi DNS để người dùng đi sang AZ khác, nhưng client đã cache IP cũ vẫn có thể gặp lỗi một lúc.
+Một hệ quả nữa của việc tắt cross-zone: nếu một AZ **không còn máy healthy nào**, node ở AZ đó không có chỗ gửi. NLB rút IP của node đó khỏi DNS để người dùng đi sang AZ khác, nhưng client đã cache IP cũ vẫn có thể gặp lỗi một lúc.
 
 #### 6. Network Load Balancer
 
@@ -548,7 +548,7 @@ App chỉ trả `version` và `host`, không trả IP người gọi, nên bài 
 
 #### 7. Gateway Load Balancer
 
-GWLB không dùng để phục vụ app. Nó dùng để **đẩy toàn bộ traffic đi qua một dàn thiết bị bảo mật** (firewall, IDS/IPS, lọc URL của các hãng như Palo Alto, Fortinet, Check Point) mà ứng dụng không cần biết:
+GWLB không dùng để phục vụ app. Nó dùng để **đưa toàn bộ traffic đi qua một dàn thiết bị bảo mật** (firewall, IDS/IPS, lọc URL của các hãng như Palo Alto, Fortinet, Check Point) mà ứng dụng không cần biết:
 
 ![How Gateway Load Balancers work: 1. client gửi request tới ứng dụng; 2. GWLB nhận request dựa trên route table của VPC, Internet Gateway hoặc Transit Gateway; 3. GWLB gửi tới target group gồm dàn thiết bị ảo (firewall, deep packet inspection, lọc URL); 4. thiết bị xử lý rồi trả lại GWLB hoặc huỷ gói tin, hoạt động như "bump-in-the-wire" giữa nguồn và đích; 5. GWLB chuyển traffic tới đích. Sơ đồ bên phải: người dùng → GWLB → các thiết bị → máy đích]({{ site.baseurl }}/assets/images/post_240/console-07-gwlb-how.jpg)
 
@@ -837,7 +837,7 @@ resource "aws_lb_listener" "nlb_tcp" {
 | `forward { stickiness }` | Group stickiness (`AWSALBTG`) | Bật, 300 giây | Bắt buộc khi target group bên trong có sticky |
 | `aws_lb_target_group.stickiness` | Target stickiness (`AWSALB`) | `lb_cookie`, 300 giây | `app_cookie` khi dựa vào cookie của app |
 | `aws_lb.load_balancer_type = "network"` | NLB | | |
-| `enable_cross_zone_load_balancing` | Cross-zone của NLB | `true` | Tắt nếu muốn traffic ở lại AZ và tránh phí giữa AZ |
+| `enable_cross_zone_load_balancing` | Cross-zone của NLB | `true` | Tắt nếu muốn traffic ở lại trong AZ và tránh phí truyền dữ liệu giữa AZ |
 | `aws_lb.security_groups` (NLB) | SG của NLB | Có | Đừng bỏ: không thêm được sau |
 
 Chạy:
@@ -927,7 +927,7 @@ after 30s:   20 v2
 after 45s:   20 v2
 ```
 
-Thay đổi rule cần **vài giây tới chục giây** để tới mọi node. Trong quy trình deploy, chờ một nhịp rồi mới đo kết quả, đừng kết luận "đổi trọng số không ăn" ngay sau `apply`.
+Thay đổi rule cần **vài giây tới chục giây** để tới mọi node. Trong quy trình deploy, hãy chờ một lúc rồi mới đo kết quả, đừng vội kết luận "đổi trọng số không có tác dụng" ngay sau `apply`.
 
 #### 9. Kiểm tra: rule có đi đúng đường
 
@@ -936,16 +936,16 @@ Thay đổi rule cần **vài giây tới chục giây** để tới mọi node.
 | Kiểm tra | Lệnh | Kết quả đúng |
 |---|---|---|
 | Thứ tự rule | `aws elbv2 describe-rules --listener-arn $LST --query "Rules[].[Priority,Conditions[0].Field,Actions[0].Type]" --output table` | Rule cụ thể (path hẹp, host) có priority **nhỏ hơn** rule chung (`/api/*`) |
-| Trọng số | `describe-rules` → `Actions[0].ForwardConfig.TargetGroups[].Weight` | Đúng tỉ lệ mong muốn |
-| Sticky | `describe-target-group-attributes` → `stickiness.*`; `describe-rules` → `TargetGroupStickinessConfig` | Bật ở cả hai mức nếu target group nằm trong rule có trọng số |
-| Cross-zone của NLB | `describe-load-balancer-attributes` → `load_balancing.cross_zone.enabled` | Đúng lựa chọn của bạn (mặc định `false`) |
+| Trọng số | `describe-rules`, trường `Actions[0].ForwardConfig.TargetGroups[].Weight` | Đúng tỉ lệ mong muốn |
+| Sticky | `describe-target-group-attributes` (các khoá `stickiness.*`) và `describe-rules` (trường `TargetGroupStickinessConfig`) | Bật ở cả hai mức nếu target group nằm trong rule có trọng số |
+| Cross-zone của NLB | `describe-load-balancer-attributes`, khoá `load_balancing.cross_zone.enabled` | Đúng lựa chọn của bạn (mặc định `false`) |
 
 ##### 9.2. Hỏi AWS
 
 | Kiểm tra | Nơi xem | Kết quả đúng |
 |---|---|---|
 | Request rơi vào rule nào | Console: **Resource map** của ALB (Bài 16, mục 4.3) | Mỗi rule nối đúng target group |
-| Traffic từng target group | **CloudWatch → ApplicationELB → Per AppELB, per TG Metrics → RequestCountPerTarget** | v2 nhận khoảng phần trăm đã đặt |
+| Traffic của từng target group | **CloudWatch → ApplicationELB → Per AppELB, per TG Metrics → RequestCountPerTarget** | v2 nhận khoảng phần trăm đã đặt |
 | Lỗi của bản mới | `HTTPCode_Target_5XX_Count` theo target group v2 | Không cao hơn v1. Cao thì đưa trọng số v2 về 0 |
 
 ##### 9.3. Thử thật
@@ -1034,7 +1034,7 @@ default
 
 - **Listener rule** xét theo **priority nhỏ trước**, khớp rule đầu tiên thì dừng. Điều kiện: host, path, query string, method, header, source IP. Hành động: **forward** (một hoặc nhiều target group), **redirect**, **fixed response**.
 - Path so **phân biệt hoa thường** và glob `/admin*` khớp cả `/administrator`. Rule ở load balancer không thay được kiểm tra quyền trong app.
-- **Weighted target group** chia traffic v1/v2 theo trọng số, đổi có hiệu lực sau vài giây, hợp cho canary và blue/green.
+- **Weighted target group** chia traffic giữa v1 và v2 theo trọng số, đổi có hiệu lực sau vài giây, hợp cho canary và blue/green.
 - **Sticky session** có hai mức: máy (`AWSALB`, thuộc tính target group) và target group (`AWSALBTG`, trong hành động forward). Target nằm trong rule có trọng số thì phải bật mức target group trước. Sticky dựa vào client gửi lại cookie; là cách chữa tạm, app stateless vẫn tốt hơn.
 - Thuật toán: **round robin** (mặc định), **least outstanding requests** (request nặng nhẹ khác nhau), **weighted random** + anomaly mitigation.
 - **Cross-zone**: ALB luôn bật (tắt được theo target group), NLB và GWLB mặc định **tắt** và bật thì tính phí giữa AZ. Tắt mà số máy giữa các AZ lệch thì tải lệch.
@@ -1060,7 +1060,7 @@ default
 
 #### Câu hỏi ôn tập
 
-**Câu 1.** Một ALB có hai rule: priority 10 `path /api/*` → target group A; priority 20 `host api-v2.example.com` → target group B. Request `GET https://api-v2.example.com/api/todos` đi đâu?
+**Câu 1.** Một ALB có hai rule: rule priority 10 chuyển `path /api/*` tới target group A; rule priority 20 chuyển `host api-v2.example.com` tới target group B. Request `GET https://api-v2.example.com/api/todos` đi đâu?
 
 - A. Target group B, vì host cụ thể hơn path.
 - B. Target group A, vì rule priority 10 được xét trước và đã khớp.
@@ -1083,7 +1083,7 @@ default
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** Đổi trọng số trên ALB có hiệu lực sau vài giây (lab mục 8 đo được dưới 15 giây), không ai bị cache DNS giữ lại. A cũng chia theo tỉ lệ được nhưng chịu TTL và cache DNS của client. C là chuyển một lần, không dần. D không chia traffic.
+**B.** Đổi trọng số trên ALB có hiệu lực sau vài giây (lab mục 8 đo được dưới 15 giây), không ai bị cache DNS giữ lại. A cũng chia theo tỉ lệ được nhưng chịu TTL và cache DNS của client. C chuyển một lần chứ không chuyển dần. D không chia traffic.
 </details>
 
 **Câu 3.** Một ứng dụng cũ lưu giỏ hàng trong bộ nhớ máy, chưa sửa được ngay. Sau khi đặt sau ALB, người dùng bị mất giỏ hàng. Cách khắc phục nhanh nhất?
@@ -1096,7 +1096,7 @@ default
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**A.** Cookie `AWSALB` giữ người dùng ở cùng máy, nên giỏ hàng còn. Lâu dài vẫn nên đưa session ra ElastiCache hay DynamoDB, vì máy chết là giỏ hàng trên máy đó mất. B, C, D không giữ người dùng ở một máy.
+**A.** Cookie `AWSALB` giữ người dùng ở cùng máy, nên giỏ hàng còn. Lâu dài vẫn nên đưa session ra ElastiCache hay DynamoDB, vì khi máy hỏng thì giỏ hàng lưu trên máy đó cũng mất. B, C, D không giữ người dùng ở một máy.
 </details>
 
 **Câu 4.** Một NLB có 2 máy ở AZ a và 6 máy ở AZ b, cross-zone đang tắt. Hai máy ở AZ a luôn quá tải. Nguyên nhân và cách sửa?
@@ -1122,7 +1122,8 @@ default
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** GWLB làm đúng việc này: nhận mọi gói tin ở tầng 3, chuyển qua firewall bằng GENEVE, có health check và scale theo dàn máy. A, C dùng để phục vụ ứng dụng, không trong suốt với gói tin. D không phải firewall của bên thứ ba.
+**B.** GWLB làm đúng việc này: nhận mọi gói tin ở tầng 3, chuyển qua firewall bằng GENEVE, có health check và scale theo dàn máy.
+ A, C dùng để phục vụ ứng dụng, không trong suốt với gói tin. D không phải firewall của bên thứ ba.
 </details>
 
 Bài 18 bỏ hẳn việc tạo máy bằng tay: **launch template** mô tả máy, **Auto Scaling Group** giữ đủ số máy, tự thay máy hỏng, tự đăng ký vào target group của ALB, và **instance refresh** để thay toàn bộ máy sang bản mới mà không gián đoạn.

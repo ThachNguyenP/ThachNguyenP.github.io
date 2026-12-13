@@ -11,7 +11,7 @@ series_order: 1
 ---
 Bạn đã viết API, đã chạy nó trên laptop, có thể đã từng thuê một VPS, cài Nginx, cài Postgres và trỏ domain về. Giờ công ty nói "mình chạy trên AWS", hoặc bạn muốn tự học để đi làm. Bạn mở console AWS ra và thấy hơn 200 service, tên nào cũng lạ: EC2, VPC, IAM, S3, ECS, RDS...
 
-Series này giúp bạn đi qua đống tên đó theo **đúng thứ tự mà một backend developer cần**: đưa API lên mạng, có domain, có HTTPS, có database, có chỗ chứa file, deploy frontend, xem log, deploy tự động. Đi hết series, bạn cũng có đủ kiến thức để thi chứng chỉ **AWS Certified Solutions Architect – Associate (SAA-C03)**.
+Series này giúp bạn đi qua các tên đó theo **đúng thứ tự mà một backend developer cần**: đưa API lên mạng, có domain, có HTTPS, có database, có chỗ chứa file, deploy frontend, xem log, deploy tự động. Đi hết series, bạn cũng có đủ kiến thức để thi chứng chỉ **AWS Certified Solutions Architect – Associate (SAA-C03)**.
 
 Bài đầu tiên không có lab. Nó trả lời bốn câu hỏi: AWS khác VPS chỗ nào, máy của AWS nằm ở đâu, việc nào bạn phải lo và việc nào AWS lo, và series sẽ đi theo lộ trình nào.
 
@@ -73,7 +73,7 @@ Hình dưới cho thấy, ứng với mỗi cách, phần việc nào bạn ph�
 Ba ý cần nhớ từ hình này:
 
 - **Hàng dưới cùng luôn là AWS.** Bạn không bao giờ phải lo ổ cứng hỏng, cháy nổ data center hay dây mạng bị đứt.
-- **Hàng trên cùng luôn là bạn.** Dù dùng service "xịn" đến đâu, việc ai được đọc dữ liệu, mật khẩu có bị lộ không, bucket có lỡ để public không vẫn là trách nhiệm của bạn. Phần lớn sự cố bảo mật trên cloud nằm ở hàng này.
+- **Hàng trên cùng luôn là bạn.** Dù dùng service cao cấp đến đâu, việc ai được đọc dữ liệu, mật khẩu có bị lộ không, bucket có lỡ để public không vẫn là trách nhiệm của bạn. Phần lớn sự cố bảo mật trên cloud nằm ở hàng này.
 - **Càng sang phải, càng ít việc vận hành, nhưng cũng càng ít quyền kiểm soát.** Lambda không cho bạn chọn hệ điều hành và giới hạn mỗi lần chạy tối đa 15 phút. Không có cách nào "tốt nhất cho mọi trường hợp"; đề thi SAA rất hay hỏi chọn cách nào cho tình huống nào.
 
 Cách AWS chia việc như vậy có tên chính thức là **Shared Responsibility Model** (mô hình trách nhiệm chung). AWS tóm tắt bằng hai câu:
@@ -127,7 +127,7 @@ Một vài thứ âm thầm tốn tiền mà người mới hay quên:
 
 Vì vậy, mỗi bài có lab trong series đều có hai mục: **"Chi phí lab"** ở đầu bài và **"Dọn tài nguyên"** ở cuối bài. Bài 2 sẽ cài cảnh báo chi phí để bạn nhận email trước khi hoá đơn kịp lớn.
 
-Muốn ước lượng trước khi tạo, dùng [AWS Pricing Calculator](https://calculator.aws/). Series không ghi đơn giá cụ thể vì giá thay đổi theo Region và theo thời gian. Khi cần, mình sẽ trỏ tới trang giá chính thức.
+Muốn ước lượng trước khi tạo, dùng [AWS Pricing Calculator](https://calculator.aws/). Series không ghi đơn giá cụ thể vì giá thay đổi theo Region và theo thời gian. Khi cần, tôi sẽ trỏ tới trang giá chính thức.
 
 #### 5. Bốn cách làm việc với AWS
 
@@ -175,7 +175,8 @@ Trông nhiều, nhưng mỗi ô chỉ là một bài. Ta sẽ không dựng tấ
 | 4 | Dữ liệu chuyển từ file JSON sang RDS, thêm cache | Phần 6–7 |
 | 5 | Bỏ EC2, chạy container trên ECS Fargate | Phần 8 |
 | 6 | Việc chạy nền bằng SQS + Lambda, thử API Gateway | Phần 9 |
-| 7 | Log, cảnh báo, deploy tự động, toàn bộ bằng Terraform | Phần 10–11 |
+| 7 | Log, cảnh báo, deploy tự động, toàn bộ bằng Terraform |
+ Phần 10–11 |
 
 #### 7. Chứng chỉ SAA-C03 và series này liên quan thế nào
 
@@ -240,8 +241,8 @@ Bạn không cần thi để đọc series. Nhưng nếu muốn thi, hãy đọc
 |---|---|
 | "dữ liệu phải nằm trong lãnh thổ nước X" | Chọn Region theo **quy định pháp lý** trước, rồi mới xét độ trễ và giá |
 | "người dùng ở khắp thế giới, cần giảm độ trễ cho file tĩnh" | Edge location, **CloudFront** |
-| "chịu được sự cố của một data center" | Triển khai trên **nhiều AZ** |
-| "chịu được sự cố của cả một Region" | Triển khai trên **nhiều Region** (Bài 51) |
+| "chịu được sự cố của một data center" | Deploy trên **nhiều AZ** |
+| "chịu được sự cố của cả một Region" | Deploy trên **nhiều Region** (Bài 51) |
 | "ít công vận hành nhất" | Ưu tiên **managed service** và serverless: RDS thay vì tự cài DB trên EC2, Fargate/Lambda thay vì tự quản máy |
 | "ai chịu trách nhiệm vá hệ điều hành của EC2?" | **Khách hàng**. Với RDS, Lambda, Fargate: AWS |
 
@@ -288,7 +289,7 @@ Bạn không cần thi để đọc series. Nhưng nếu muốn thi, hãy đọc
 
 **Câu 4.** Một developer tạo máy EC2 hôm qua, hôm nay mở console thì không thấy máy đâu, nhưng hoá đơn vẫn tăng. Nguyên nhân có khả năng nhất là gì?
 
-- A. AWS đã tự xoá máy vì không dùng.
+- A. AWS đã tự terminate máy vì không dùng.
 - B. Console đang chọn một Region khác với Region đã tạo máy.
 - C. Máy đã được chuyển sang AZ khác.
 - D. Máy đang ở trạng thái stopped nên bị ẩn.

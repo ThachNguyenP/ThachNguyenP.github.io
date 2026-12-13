@@ -16,9 +16,9 @@ Với VPS, bạn vào trang nhà cung cấp, chọn "Ubuntu, 2 CPU, 2 GB RAM", b
 Bài này đi qua **từng ô** trên màn hình đó, theo đúng thứ tự console hiển thị. Máy tạo ra chạy nginx, tự in ra ID và AZ của mình. Bạn sẽ SSH vào, đọc metadata, tắt bật máy, đổi cấu hình, rồi làm lại tất cả bằng CLI và Terraform.
 
 > **Trong bài này**
-> - Bạn sẽ làm được: đọc tên một instance type và chọn cho đúng; tìm AMI mới nhất mà không cần chép tay ID; tạo máy EC2 bằng console, CLI và Terraform với ổ đĩa mã hoá, chỉ cho phép IMDSv2, user data cài nginx; SSH vào máy, đọc metadata; hiểu cái gì tính tiền và cái gì thay đổi khi stop, start, terminate.
+> - Bạn sẽ làm được: đọc tên một instance type và chọn cho đúng; tìm AMI mới nhất mà không cần chép tay ID; tạo máy EC2 bằng console, CLI và Terraform với ổ đĩa mã hoá, chỉ cho phép IMDSv2, user data cài nginx; SSH vào máy, đọc metadata; hiểu cái gì tính tiền và cái gì thay đổi khi stop, start và terminate máy.
 > - Lab: 60 phút. Chi phí: khoảng **0,05 USD** (vài máy `t4g.micro` trong khoảng một giờ, 0,0106 USD/giờ mỗi máy, cộng 0,005 USD/giờ cho mỗi IPv4 public).
-> - Đề thi SAA-C03: D2 (bền vững), D3 (hiệu năng), D4 (chi phí). Đề hay hỏi chọn họ máy theo tải, user data, IMDSv2, stop và terminate khác nhau thế nào, IP public đổi sau khi stop.
+> - Đề thi SAA-C03: D2 (bền vững), D3 (hiệu năng), D4 (chi phí). Đề hay hỏi chọn họ máy theo tải, user data, IMDSv2, stop máy và terminate máy khác nhau thế nào, và vì sao IP public đổi sau khi dừng rồi bật lại.
 
 > **Thuật ngữ trong bài**
 > - **Instance**: một máy ảo EC2. Mỗi máy có ID dạng `i-07c02edaaecb526d1`.
@@ -36,13 +36,14 @@ Trên VPS, "máy" là một khối: CPU, RAM, ổ đĩa, IP đi cùng nhau, hỏ
 
 ![Sơ đồ các mảnh của một EC2: bên trái là những thứ chọn lúc tạo máy gồm AMI (hệ điều hành và snapshot ổ gốc), key pair (public key vào authorized_keys), user data (script chạy một lần lúc boot đầu), IAM instance profile (role, gắn ở Bài 13). Ở giữa là instance t4g.micro 2 vCPU 1 GiB trong subnet todo-public-a của todo-vpc, bên trong có Amazon Linux 2023 và địa chỉ metadata 169.254.169.254. Bên phải instance là card mạng ENI eth0 với IP private 10.0.0.8, IP public đổi khi stop, Security Group mở 22 và 80 cho laptop. Bên dưới là EBS volume gốc gp3 8 GiB mã hoá, tạo từ snapshot trong AMI. Laptop đi qua Internet Gateway tới ENI. Ghi chú tính tiền: running tính giờ máy cộng IPv4 public, stopped chỉ còn EBS, terminated hết]({{ site.baseurl }}/assets/images/post_235/ec2-anatomy.svg)
 
-| Mảnh | Trên VPS tương đương | Sống bao lâu |
+| Mảnh | Trên VPS tương đương | Tồn tại bao lâu |
 |---|---|---|
-| **Instance** (CPU + RAM) | Con máy | Tới khi terminate |
+| **Instance** (CPU + RAM) | Chính con VPS | Tới khi terminate máy |
 | **AMI** | File ISO, hoặc bản cài sẵn của nhà cung cấp | Độc lập với máy. Một AMI tạo được hàng nghìn máy |
-| **EBS volume** | Ổ cứng | Có thể sống lâu hơn máy, tháo ra gắn sang máy khác (Bài 14) |
+| **EBS volume** | Ổ cứng | Có thể tồn tại lâu hơn máy, tháo ra gắn sang máy khác (Bài 14) |
+
 | **ENI** (card mạng) + **Security Group** | Card mạng + `ufw` | ENI chính đi theo máy. SG dùng chung cho nhiều máy |
-| **IP public** | IP của VPS | **Mất khi stop**, nhận IP mới khi start. Muốn cố định dùng Elastic IP (Bài 15) |
+| **IP public** | IP của VPS | **Mất khi stop máy**, nhận IP mới khi start lại. Muốn cố định dùng Elastic IP (Bài 15) |
 | **Key pair** | `~/.ssh/authorized_keys` | Chỉ dùng lúc tạo máy, AWS chép public key vào máy |
 | **User data** | Script cài đặt bạn tự chạy sau khi nhận máy | Chạy một lần ở lần boot đầu |
 
@@ -114,12 +115,12 @@ Cộng thêm hai khoản luôn đi kèm:
 - **IPv4 public**: 0,005 USD/giờ mỗi địa chỉ (~3,65 USD/tháng). Với `t4g.nano`, tiền IP gần bằng tiền máy.
 - **Ổ EBS gp3**: 0,096 USD mỗi GB mỗi tháng. Ổ gốc 8 GB là ~0,77 USD/tháng, **vẫn tính khi máy đã stop**.
 
-EC2 Linux tính tiền **theo giây**, tối thiểu 60 giây mỗi lần máy chạy. Chạy lab một giờ rồi terminate, bạn chỉ trả một giờ.
+EC2 Linux tính tiền **theo giây**, tối thiểu 60 giây mỗi lần máy chạy. Chạy lab một giờ rồi terminate máy, bạn chỉ trả tiền một giờ.
 
 Hai điều nên nhớ khi chọn:
 
 - **Graviton (`g`) rẻ hơn x86 cùng cỡ** (ở bảng trên, `t4g.micro` rẻ hơn `t3.micro` khoảng 20%). Python, Node.js, Java, Go đều chạy tốt trên ARM. Chỉ cần cẩn thận nếu dùng thư viện native chỉ có bản x86, hoặc Docker image chỉ build cho `amd64`.
-- **Bắt đầu nhỏ, đo rồi mới tăng.** Đổi instance type chỉ cần stop máy, đổi, start lại (mục 5.5). Không cần chọn "dư cho chắc".
+- **Bắt đầu nhỏ, đo rồi mới tăng.** Muốn đổi instance type chỉ cần stop máy, đổi, rồi start lại (mục 5.5). Không cần chọn "dư cho chắc".
 
 ##### 2.3. Họ `t` và CPU credit
 
@@ -160,7 +161,7 @@ Nếu một máy `t` **luôn** chạy trên mức nền, đó là dấu hiệu n
 | **Hibernate** | Ngủ đông | Còn, kèm nội dung RAM ghi xuống ổ | Được khôi phục | Giữ | Mất | Ngừng tính | Tính |
 | **Terminate** | Huỷ VPS | Ổ gốc bị xoá (nếu *Delete on termination* = Yes) | Mất | Mất | Mất | Ngừng | Ngừng (ổ đã xoá) |
 
-Khi stop rồi start, máy có thể được chuyển sang **một máy chủ vật lý khác** trong cùng AZ. Đó là cách đơn giản nhất để "chữa" một máy chạy trên phần cứng hỏng: AWS gửi thông báo "scheduled retirement", bạn stop và start là xong.
+Khi stop rồi start lại, máy có thể được chuyển sang **một máy chủ vật lý khác** trong cùng AZ. Đó là cách đơn giản nhất để xử lý một máy đang chạy trên phần cứng hỏng: khi AWS gửi thông báo "scheduled retirement", bạn chỉ cần stop máy rồi start lại.
 
 Hibernate phải bật **lúc tạo máy**, ổ gốc phải mã hoá và đủ chỗ chứa RAM. Lab này không dùng, nhưng đề thi hay hỏi "khởi động lại nhanh, giữ nguyên trạng thái trong RAM".
 
@@ -239,7 +240,7 @@ Bấm **Advanced** ở góc khung để thấy đủ các ô của ổ gốc:
 | **Size (GiB)** | Dung lượng ổ gốc. Không được nhỏ hơn snapshot của AMI | 8 | Tăng sau được mà không tắt máy (Bài 14) |
 | **Volume type** | Loại ổ. `gp3` là SSD đa dụng, rẻ hơn `gp2` | `gp3` | Bài 14 so sánh đủ các loại |
 | **IOPS**, **Throughput** | Tốc độ ổ. `gp3` có sẵn 3000 IOPS và 125 MiB/s, mua thêm nếu cần | Mặc định | Database ghi nhiều |
-| **Delete on termination** | Terminate máy thì xoá luôn ổ này | Yes | **No** khi ổ chứa dữ liệu cần giữ lại sau khi xoá máy |
+| **Delete on termination** | Terminate máy thì xoá luôn ổ này | Yes | **No** khi ổ chứa dữ liệu cần giữ lại sau khi terminate máy |
 | **Encrypted** | Mã hoá ổ bằng KMS. Gần như không ảnh hưởng tốc độ | **Encrypted** | Luôn bật. Tốt hơn nữa: bật *EBS encryption by default* cho cả region (Bài 14) |
 | **KMS key** | Key dùng để mã hoá. Bỏ trống là dùng key AWS quản lý `aws/ebs` | Bỏ trống | Key riêng khi cần kiểm soát ai giải mã được (Bài 35) |
 | **Snapshot** | Ổ gốc được tạo từ snapshot nằm trong AMI | Tự điền | |
@@ -261,10 +262,10 @@ Khung cuối cùng, mặc định đóng. Nhiều ô ở đây ảnh hưởng t�
 | **IAM instance profile** | Role cho code trong máy gọi API của AWS mà không cần access key (Bài 6) | **Bỏ trống** (để thấy metadata trả `404` ở mục 5.4) | Bài 13 gắn `todo-api-ec2` để dùng Session Manager |
 | **Hostname type** | Tên máy dạng `ip-10-0-0-72` (*IP name*) hay `i-0c79...` (*Resource name*) | IP name | Resource name dễ đọc trong log hơn |
 | **Instance auto-recovery** | Phần cứng hỏng thì AWS tự chuyển máy sang host khác, giữ ID, IP, ổ EBS | Mặc định (bật) | |
-| **Shutdown behavior** | Khi bạn chạy `sudo shutdown` **trong máy**: stop hay terminate | Stop | Terminate cho máy chạy một lần rồi tự huỷ (batch job) |
+| **Shutdown behavior** | Khi bạn chạy `sudo shutdown` **trong máy** thì máy dừng (stop) hay bị xoá (terminate) | Stop | Terminate cho máy chạy một lần rồi tự huỷ (batch job) |
 | **Stop - Hibernate behavior** | Cho phép hibernate (mục 3) | Bỏ trống | |
-| **Termination protection** | Chặn terminate bằng console/API cho tới khi tắt cờ này | Bỏ trống (bật thử bằng CLI ở mục 5.5) | Máy production quan trọng |
-| **Stop protection** | Giống trên, cho stop | Bỏ trống | |
+| **Termination protection** | Chặn việc terminate máy bằng console hay API cho tới khi tắt cờ này | Bỏ trống (bật thử bằng CLI ở mục 5.5) | Máy production quan trọng |
+| **Stop protection** | Giống trên, nhưng chặn việc stop máy | Bỏ trống | |
 | **Detailed CloudWatch monitoring** | Metric mỗi 1 phút thay vì 5 phút, có tính phí | Tắt | Khi cần Auto Scaling phản ứng nhanh (Bài 19) |
 
 ![Advanced details phần sau: Metric categories, Credit specification đổi thành Standard, Placement group, EBS-optimized instance Enable, Instance bandwidth configuration, Purchasing option: None, Interruptible Capacity Reservations]({{ site.baseurl }}/assets/images/post_235/console-08-advanced-3.jpg)
@@ -309,7 +310,7 @@ systemctl enable --now nginx
 | Điều cần biết về user data | Chi tiết |
 |---|---|
 | Ai chạy | **cloud-init** trong máy, bằng **root** |
-| Khi nào | **Chỉ lần boot đầu tiên**. Stop/start, reboot không chạy lại (mục 5.5 chứng minh) |
+| Khi nào | **Chỉ lần boot đầu tiên**. Stop rồi start lại, hay reboot, đều không chạy lại (mục 5.5 chứng minh) |
 | Dòng đầu | `#!/bin/bash` để chạy như script shell. cloud-init còn hiểu định dạng YAML `#cloud-config` |
 | Giới hạn | 16 KB trước khi mã hoá base64 |
 | Log | `/var/log/cloud-init-output.log` trong máy |
@@ -338,10 +339,10 @@ Bấm vào ID máy:
 
 | Ô | Ý nghĩa |
 |---|---|
-| **Public IPv4 address** | IP public hiện tại. Mất khi stop |
-| **Private IPv4 addresses** | IP trong subnet. Giữ nguyên tới khi terminate |
+| **Public IPv4 address** | IP public hiện tại. Mất khi stop máy |
+| **Private IPv4 addresses** | IP trong subnet. Giữ nguyên tới khi terminate máy |
 | **Public DNS** | Tên DNS tương ứng với IP public, dạng `ec2-<ip>.ap-southeast-1.compute.amazonaws.com` |
-| **Auto-assigned IP address** | Ghi rõ IP public là loại tự cấp (sẽ mất khi stop), khác với **Elastic IP** (giữ lại) |
+| **Auto-assigned IP address** | Ghi rõ IP public là loại tự cấp (sẽ mất khi stop máy), khác với **Elastic IP** (giữ lại) |
 | **IAM role** | Trống vì chưa gắn instance profile |
 
 Menu **Instance state** gom các hành động ở mục 3:
@@ -356,7 +357,7 @@ Tab **Status and alarms**, sau khoảng 2–3 phút:
 
 | Kiểm tra | AWS kiểm tra gì | Lỗi thì làm gì |
 |---|---|---|
-| **System status** | Phần **của AWS**: máy chủ vật lý, mạng, nguồn điện | Stop rồi start để chuyển sang host khác. Auto-recovery làm việc này tự động |
+| **System status** | Phần **của AWS**: máy chủ vật lý, mạng, nguồn điện | Stop máy rồi start lại để chuyển sang host khác. Auto-recovery làm việc này tự động |
 | **Instance status** | Phần **của bạn**: hệ điều hành có khởi động xong, có trả lời mạng không | Xem *Actions → Monitor and troubleshoot → Get system log*. Thường do cấu hình OS sai, ổ đầy, `fstab` lỗi |
 | **Attached EBS status** | Ổ EBS gắn vào có đọc ghi được không | Xem trạng thái volume |
 
@@ -644,9 +645,9 @@ aws ec2 get-console-output --instance-id $I --latest --output text --query Outpu
 Amazon Linux 2023.12.20261204
 ```
 
-##### 5.5. Vòng đời: termination protection, stop, đổi cấu hình, start
+##### 5.5. Vòng đời: termination protection, stop máy, đổi cấu hình, start lại
 
-Bật termination protection rồi thử xoá máy:
+Bật termination protection rồi thử terminate máy:
 
 ```bash
 aws ec2 modify-instance-attribute --instance-id $I --disable-api-termination
@@ -657,7 +658,7 @@ aws ec2 terminate-instances --instance-ids $I
 An error occurred (OperationNotPermitted) when calling the TerminateInstances operation: The instance 'i-07c02edaaecb526d1' may not be terminated. Modify its 'disableApiTermination' instance attribute and try again.
 ```
 
-Tắt cờ đó đi, rồi **stop** máy:
+Tắt cờ đó đi, rồi **dừng** máy (stop):
 
 ```bash
 aws ec2 modify-instance-attribute --instance-id $I --no-disable-api-termination
@@ -680,7 +681,7 @@ running	stopping
 }
 ```
 
-IP private giữ nguyên, **IP public đã mất**. Đổi instance type khi máy đang stopped, rồi start:
+IP private giữ nguyên, **IP public đã mất**. Đổi instance type khi máy đang ở trạng thái `stopped`, rồi start lại:
 
 ```bash
 aws ec2 modify-instance-attribute --instance-id $I --instance-type t4g.small
@@ -713,11 +714,11 @@ Ba điều đọc được từ kết quả này:
 
 1. **IP public đổi** từ `13.229.x.x` sang `47.129.x.x`. Ai đã trỏ DNS hoặc lưu IP cũ đều hỏng. Đó là lý do có Elastic IP (Bài 15) và load balancer (Bài 16).
 2. **Ổ gốc vẫn là `vol-0309efae5fae1acd9`**: nginx và trang chủ còn nguyên. Máy mạnh gấp đôi mà không phải cài lại gì.
-3. Trang chủ **vẫn ghi `t4g.micro`**, dù máy giờ là `t4g.small`. User data không chạy lại sau khi start, nên file `index.html` vẫn là bản viết lúc tạo máy. Muốn chạy việc gì **mỗi lần boot**, hãy dùng service systemd (Bài 13), không dùng user data.
+3. Trang chủ **vẫn ghi `t4g.micro`**, dù máy giờ là `t4g.small`. User data không chạy lại sau khi start lại máy, nên file `index.html` vẫn là bản viết lúc tạo máy. Muốn chạy việc gì **mỗi lần máy boot**, hãy dùng service systemd (Bài 13), không dùng user data.
 
 Đổi instance type chỉ làm được khi máy **stopped**, và loại mới phải cùng kiến trúc (`t4g` ARM sang `t3` x86 sẽ không boot được với AMI ARM).
 
-Status check sau khi start:
+Xem status check sau khi start lại:
 
 ```bash
 aws ec2 wait instance-status-ok --instance-ids $I     # 23:31:35 → 23:34:22
@@ -944,7 +945,7 @@ terraform plan -var my_ip=$(curl -s https://checkip.amazonaws.com)/32 -var insta
 Plan: 0 to add, 1 to change, 0 to destroy.
 ```
 
-Terraform biết đổi instance type là **update in-place**: provider tự stop máy, đổi, start lại. Và nó biết trước **IP public sẽ đổi** (`known after apply`), khớp với thí nghiệm ở mục 5.5.
+Terraform biết đổi instance type là **update in-place**: provider tự stop máy, đổi, rồi start lại. Và nó biết trước **IP public sẽ đổi** (`known after apply`), khớp với thí nghiệm ở mục 5.5.
 
 Dọn stack:
 
@@ -984,7 +985,7 @@ and found no differences, so no changes are needed.
 
 | Kiểm tra | Lệnh | Kết quả đúng |
 |---|---|---|
-| Phần cứng và hệ điều hành ổn | `aws ec2 describe-instance-status --instance-ids $I` | `System ok`, `Instance ok`, `EBS ok` (mục 5.5). Cần 2–3 phút sau khi start |
+| Phần cứng và hệ điều hành ổn | `aws ec2 describe-instance-status --instance-ids $I` | `System ok`, `Instance ok`, `EBS ok` (mục 5.5). Cần 2–3 phút sau khi start máy |
 | Máy có boot tới đâu | `aws ec2 get-console-output --instance-id $I --latest` | Thấy dòng cloud-init và dấu nhắc đăng nhập. Rất hữu ích khi SSH không vào được |
 | Laptop tới được cổng 22, 80 | Reachability Analyzer với nguồn là Internet Gateway, đích là máy (Bài 10, mục 8.2) | `NetworkPathFound: True`. Lab này không chạy, mỗi lần ~0,10 USD |
 
@@ -1020,13 +1021,13 @@ i-0c793f7c38e78cbb9	running	shutting-down
 0
 ```
 
-(`$IC` là ID máy tạo bằng console.) Không còn ổ đĩa nào: cả hai ổ gốc đã đi theo máy. Máy đã terminate còn hiện trong danh sách thêm khoảng một giờ với trạng thái `terminated`, không tính tiền, rồi tự biến mất.
+(`$IC` là ID máy tạo bằng console.) Không còn ổ đĩa nào: cả hai ổ gốc đã bị xoá cùng máy. Máy đã terminate còn hiện trong danh sách thêm khoảng một giờ với trạng thái `terminated`, không tính tiền, rồi tự biến mất.
 
 #### Tóm tắt
 
 - Một máy EC2 được lắp từ nhiều mảnh: **instance** (CPU, RAM), **AMI**, **ổ EBS**, **card mạng + Security Group**, **IP public**, key pair, user data, role. Mỗi mảnh có vòng đời riêng.
 - Tên instance type = họ + thế hệ + thuộc tính + cỡ. Chọn thế hệ mới, ưu tiên Graviton (`g`), bắt đầu nhỏ rồi đo. Họ `t` chạy bằng CPU credit.
-- **Stop**: giữ ổ và IP private, **mất IP public**, chỉ còn trả tiền ổ. **Terminate**: mất hết, ổ gốc bị xoá. Đổi instance type cần stop.
+- **Stop máy** giữ ổ và IP private nhưng **mất IP public**, và bạn chỉ còn trả tiền ổ. **Terminate máy** thì mất hết, ổ gốc bị xoá theo. Muốn đổi instance type phải stop máy trước.
 - **User data** chạy một lần bằng root ở lần boot đầu, ai trong máy cũng đọc được: không đặt bí mật vào đó.
 - **IMDSv2** (`HttpTokens=required`) chặn kiểu tấn công SSRF lấy credential của role. AL2023 bật sẵn; vẫn nên ghi rõ trong code.
 - Không chép tay AMI ID: đọc tham số SSM `/aws/service/ami-amazon-linux-latest/...`.
@@ -1038,29 +1039,29 @@ i-0c793f7c38e78cbb9	running	shutting-down
 | "Chạy script cài đặt khi máy khởi động lần đầu" | **User data** |
 | "Code trong EC2 cần biết instance ID, AZ, IP của chính nó" | **Instance metadata** `169.254.169.254` |
 | "Ngăn SSRF lấy credential từ metadata" | Bắt buộc **IMDSv2** (`HttpTokens=required`) |
-| "Sau khi stop/start, ứng dụng bên ngoài không gọi được EC2 nữa" | IP public đổi → **Elastic IP** hoặc load balancer/DNS |
+| "Sau khi stop/start, ứng dụng bên ngoài không gọi được EC2 nữa" | IP public đã đổi: dùng **Elastic IP**, hoặc load balancer kèm DNS |
 | "Khởi động lại nhanh, giữ nguyên trạng thái trong RAM" | **Hibernate** (bật lúc tạo, ổ gốc mã hoá) |
-| "Ngăn ai đó vô tình xoá máy" | **Termination protection** (lưu ý: không chặn `shutdown` trong máy nếu shutdown behavior là terminate) |
+| "Ngăn ai đó vô tình terminate máy" | **Termination protection** (lưu ý: không chặn `shutdown` trong máy nếu shutdown behavior là terminate) |
 | "Tải CPU thấp, thỉnh thoảng tăng đột biến, chi phí thấp" | Họ **`t`** (burstable) |
-| "Máy `t` chạy chậm hẳn sau một thời gian tải cao" | Hết **CPU credit** ở chế độ standard → unlimited hoặc đổi sang `m`/`c` |
+| "Máy `t` chạy chậm hẳn sau một thời gian tải cao" | Máy đã hết **CPU credit** ở chế độ standard: chuyển sang unlimited, hoặc đổi sang họ `m`/`c` |
 | "Nhiều RAM cho cache trong bộ nhớ" / "nhiều CPU cho batch" | Họ **`r`** / họ **`c`** |
 | "Giá tốt nhất trên mỗi đơn vị hiệu năng, ứng dụng hỗ trợ ARM" | **Graviton** |
-| "System status check failed" | Lỗi phía AWS → stop/start (chuyển host) hoặc auto-recovery |
-| "Instance status check failed" | Lỗi trong hệ điều hành của bạn → xem system log, sửa cấu hình |
+| "System status check failed" | Lỗi phía AWS: stop rồi start lại máy (để chuyển host), hoặc dùng auto-recovery |
+| "Instance status check failed" | Lỗi trong hệ điều hành của bạn: xem system log và sửa cấu hình |
 
 #### Câu hỏi ôn tập
 
-**Câu 1.** Một máy EC2 chạy API, client bên ngoài gọi bằng IP public. Sau đợt bảo trì, kỹ sư stop rồi start máy, client không gọi được nữa dù máy `running` và status check `ok`. Nguyên nhân có khả năng nhất?
+**Câu 1.** Một máy EC2 chạy API, client bên ngoài gọi bằng IP public. Sau đợt bảo trì, kỹ sư stop rồi start lại máy, client không gọi được nữa dù máy `running` và status check `ok`. Nguyên nhân có khả năng nhất?
 
-- A. Security Group bị xoá khi stop.
-- B. Máy nhận IP public mới khi start; client vẫn gọi IP cũ.
-- C. Ổ EBS bị xoá khi stop.
+- A. Security Group bị xoá khi stop máy.
+- B. Máy nhận IP public mới khi start lại; client vẫn gọi IP cũ.
+- C. Ổ EBS bị xoá khi stop máy.
 - D. User data chạy lại và ghi đè cấu hình.
 
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** IP public tự cấp không giữ được qua stop/start. Cách sửa: Elastic IP, hoặc tốt hơn là đặt máy sau load balancer và dùng DNS. A, C sai: SG và ổ EBS không đổi khi stop. D sai: user data chỉ chạy lần boot đầu.
+**B.** IP public tự cấp không giữ được qua một lần stop rồi start lại. Cách sửa là dùng Elastic IP, hoặc tốt hơn là đặt máy sau load balancer và dùng DNS. A và C sai vì SG và ổ EBS không đổi khi stop máy. D sai vì user data chỉ chạy ở lần boot đầu tiên.
 </details>
 
 **Câu 2.** Đội bảo mật phát hiện ứng dụng web trên EC2 có lỗi SSRF. Họ lo kẻ tấn công lấy được credential của IAM role gắn vào máy. Thay đổi nào giảm rủi ro này nhanh nhất mà không cần sửa code ứng dụng?
@@ -1105,7 +1106,7 @@ i-0c793f7c38e78cbb9	running	shutting-down
 
 **Câu 5.** Một ứng dụng cần khởi động lại nhanh vào đầu giờ làm việc và giữ nguyên dữ liệu đã nạp vào RAM (mất 15 phút để nạp lại từ đầu). Ban đêm muốn tắt máy để tiết kiệm. Giải pháp?
 
-- A. Stop máy ban đêm, start buổi sáng.
+- A. Stop máy ban đêm, start lại buổi sáng.
 - B. Bật hibernate lúc tạo máy (ổ gốc mã hoá, đủ chỗ cho RAM), hibernate ban đêm.
 - C. Reboot máy mỗi sáng.
 - D. Terminate máy ban đêm, tạo lại từ AMI buổi sáng.
@@ -1113,7 +1114,8 @@ i-0c793f7c38e78cbb9	running	shutting-down
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** Hibernate ghi RAM xuống ổ EBS, lúc start thì nạp lại, ứng dụng chạy tiếp như chưa từng tắt. Trong lúc ngủ chỉ trả tiền ổ. A làm mất RAM, phải nạp lại 15 phút. C không tiết kiệm gì. D mất cả dữ liệu trên ổ gốc.
+**B.** Hibernate ghi RAM xuống ổ EBS, lúc start lại thì nạp lại,
+ ứng dụng chạy tiếp như chưa từng tắt. Trong lúc ngủ chỉ trả tiền ổ. A làm mất RAM, phải nạp lại 15 phút. C không tiết kiệm gì. D mất cả dữ liệu trên ổ gốc.
 </details>
 
 Máy đã chạy được nginx. Bài tiếp theo đặt **todo API thật** lên EC2: user data viết service systemd, máy có role, và bạn sẽ vào máy bằng **Session Manager** thay cho SSH, không cần mở cổng 22 hay giữ file key nào.

@@ -11,14 +11,14 @@ series_order: 18
 ---
 Ở Bài 16 và 17, máy chạy API do ta tạo bằng tay (hoặc bằng `aws_instance` trong Terraform). Cách đó có ba vấn đề:
 
-- **Máy chết thì không ai thay.** ALB ngừng gửi request cho nó, nhưng hệ thống chỉ còn một máy cho tới khi bạn phát hiện và tạo máy mới.
+- **Máy hỏng thì không ai thay.** ALB ngừng gửi request cho nó, nhưng hệ thống chỉ còn một máy cho tới khi bạn phát hiện và tạo máy mới.
 - **Deploy bản mới là việc tay.** Ở Bài 17 ta phải tạo hẳn hai máy v2 và một target group mới.
 - **Không tự tăng giảm theo tải.** Đây là chuyện của Bài 19.
 
 **Auto Scaling Group** (ASG) giải quyết cả ba. Bài này lo hai việc đầu: mô tả máy bằng **launch template**, để ASG giữ đủ số máy, tự thay máy hỏng, và dùng **instance refresh** để thay toàn bộ máy sang bản mới mà không gián đoạn.
 
 > **Trong bài này**
-> - Bạn sẽ làm được: tạo **launch template** và hiểu vì sao nó thay launch configuration; tạo **Auto Scaling Group** gắn với target group của ALB, đặt min/desired/max, chọn **health check EC2 hay ELB**, **grace period**, **instance maintenance policy**; tự tay "giết" một máy và xem ASG thay nó; xem điều gì xảy ra khi health check sai đường dẫn; deploy v1 → v2 bằng **instance refresh** không có request lỗi; làm lại tất cả bằng Terraform, nơi đổi một biến là chạy instance refresh.
+> - Bạn sẽ làm được: tạo **launch template** và hiểu vì sao nó thay launch configuration; tạo **Auto Scaling Group** gắn với target group của ALB, đặt min/desired/max, chọn **health check EC2 hay ELB**, **grace period**, **instance maintenance policy**; tự tay xoá một máy và xem ASG thay nó; xem điều gì xảy ra khi health check sai đường dẫn; deploy từ v1 lên v2 bằng **instance refresh** mà không có request nào lỗi; làm lại tất cả bằng Terraform, nơi đổi một biến là chạy instance refresh.
 > - Lab: 60 phút. Chi phí: khoảng **0,1 USD**. ASG và launch template miễn phí; bạn trả tiền ALB (0,0252 USD/giờ cộng IPv4 public) và các máy `t4g.micro` (0,0106 USD/giờ mỗi máy).
 > - Đề thi SAA-C03: D2 và D3. Đề hay hỏi: health check EC2 hay ELB, grace period, máy được chọn để xoá khi scale in, launch template hay launch configuration, ASG nhiều AZ.
 
@@ -28,7 +28,7 @@ series_order: 18
 > - **Scale out / scale in**: thêm máy / bớt máy.
 > - **Health check grace period**: khoảng thời gian sau khi máy khởi động mà ASG chưa xét health check, để app kịp chạy.
 > - **Instance refresh**: ASG thay lần lượt các máy hiện có bằng máy mới theo launch template mới.
-> - **Instance maintenance policy**: quy định khi thay máy thì giữ tối thiểu bao nhiêu phần trăm máy khoẻ và được vượt tối đa bao nhiêu.
+> - **Instance maintenance policy**: quy định khi thay máy thì giữ tối thiểu bao nhiêu phần trăm máy healthy và được vượt tối đa bao nhiêu.
 
 #### 1. ASG làm gì
 
@@ -40,7 +40,7 @@ series_order: 18
 |---|---|---|
 | **Launch template** | Tạo máy *thế nào* | Bản vẽ |
 | **Auto Scaling Group** | Tạo *bao nhiêu*, ở *đâu*, thay khi nào | Quản đốc giữ đủ người trong ca |
-| **Target group / ALB** | Gửi request tới máy nào, máy nào khoẻ | Bàn tiếp tân |
+| **Target group / ALB** | Gửi request tới máy nào, máy nào healthy | Bàn tiếp tân |
 
 ASG gắn với target group thì máy mới **tự đăng ký** vào target group, máy bị xoá **tự huỷ đăng ký** (có deregistration delay như Bài 16, mục 5.2). Bạn không còn gọi `register-targets` nữa.
 
@@ -58,11 +58,11 @@ Desired phải nằm trong `[min, max]`. Đặt `desired = 5` khi `max = 4` thì
 
 | Loại | ASG coi máy hỏng khi | Bắt được | Không bắt được |
 |---|---|---|---|
-| **EC2** (luôn bật) | Máy không còn `running` (bị stop, terminate), hoặc status check của EC2 hỏng | Máy chết, phần cứng lỗi | App chết nhưng máy vẫn chạy |
-| **ELB** (bật thêm) | Target group báo máy `unhealthy` | Cả app chết, cổng không mở, `/health` trả lỗi | |
+| **EC2** (luôn bật) | Máy không còn `running` (bị stop hay terminate), hoặc status check của EC2 báo lỗi | Máy hỏng, phần cứng lỗi | App bị treo hay đã thoát, nhưng máy vẫn chạy |
+| **ELB** (bật thêm) | Target group báo máy `unhealthy` | Cả trường hợp app không chạy, cổng không mở, hay `/health` trả lỗi | |
 | **EBS**, **VPC Lattice** (bật thêm) | Ổ đĩa đứng; VPC Lattice báo hỏng | | |
 
-Có ALB thì **nên bật ELB**: máy chạy nhưng app chết là lỗi hay gặp nhất, và chỉ health check của target group mới thấy.
+Có ALB thì **nên bật ELB**: máy vẫn chạy nhưng app đã ngừng là lỗi hay gặp nhất, và chỉ health check của target group mới phát hiện được.
 
 ##### 1.4. Launch template hay launch configuration
 
@@ -134,7 +134,7 @@ User data dùng lại file `userdata-v1.sh` và `userdata-v2.sh` của Bài 16 (
 |---|---|---|---|
 | **Launch template name** | Tên, duy nhất trong region | `todo-api-lt` | |
 | **Template version description** | Ghi chú cho version này | `v1` | Ghi rõ đổi gì: "v2: app 2.0", "AMI tháng 12" |
-| **Auto Scaling guidance** | Console đánh dấu các ô ASG cần và ẩn những ô không hợp | Tick | |
+| **Auto Scaling guidance** | Console đánh dấu các ô ASG cần và ẩn những ô không hợp | Tích chọn | |
 | **AMI, Instance type** | Như Bài 12 | AL2023 arm64, `t4g.micro` | |
 | **Key pair** | Như Bài 12 | Không | Bài 13: dùng Session Manager thay SSH |
 | **Subnet / AZ** | **Để trống**: ASG chọn subnet. Ghi subnet vào template thì ASG không rải máy ra nhiều AZ được | Don't include | |
@@ -211,7 +211,7 @@ Template có hai con số: **default version** (bản dùng khi không nói gì)
 | Ô | Nghĩa là gì | Chọn gì trong lab | Khi nào nên đổi |
 |---|---|---|---|
 | **Load balancing** | Không có / gắn target group có sẵn / tạo LB mới | Gắn `todo-asg-tg` | |
-| **Turn on ELB health checks** | Dùng kết quả health check của target group để thay máy. Console cảnh báo đúng chỗ: health check sai là máy bị thay oan (mục 5.2) | Tick | |
+| **Turn on ELB health checks** | Dùng kết quả health check của target group để thay máy. Console cảnh báo đúng chỗ: health check cấu hình sai thì máy không có lỗi cũng bị thay (mục 5.2) | Tích chọn | |
 | **EBS health checks** | Thay máy khi ổ đĩa đứng | Không | App ghi đĩa nhiều, cần phát hiện ổ treo |
 | **Health check grace period** | Bao lâu sau khi máy chạy thì mới tính health check. Mặc định console 300 giây | **120** giây | Bằng thời gian máy khởi động + app sẵn sàng. Ngắn quá: máy chưa kịp chạy đã bị thay, vòng lặp tạo/xoá. Dài quá: máy hỏng lâu mới bị thay |
 
@@ -288,7 +288,7 @@ i-08a77bc3239c82b60	healthy
 
 - ASG tạo hai máy, **mỗi AZ một máy**, cả hai dùng launch template version 1.
 - Máy **tự vào target group**. Tạo ASG lúc 07:37:00, target `healthy` lúc 07:37:29: chưa tới 30 giây, nhờ app nhỏ và AMI có sẵn Python.
-- `describe-scaling-activities` là **nhật ký** của ASG: mọi lần tạo/xoá máy và **lý do**. Khi máy bị thay mà không hiểu vì sao, xem ở đây đầu tiên.
+- `describe-scaling-activities` là **nhật ký** của ASG: mọi lần tạo/terminate máy và **lý do**. Khi máy bị thay mà không hiểu vì sao, xem ở đây đầu tiên.
 
 Trên console:
 
@@ -311,7 +311,7 @@ Project	aws-lab
 
 Máy nằm trong subnet private, không có NAT nên không vào được bằng Session Manager (Bài 13). Ta làm hỏng từ bên ngoài, bằng API. Trong lúc thử, một vòng `curl` gọi `/api/info` mỗi 0,5–1 giây để đếm lỗi.
 
-##### 5.1. Máy chết đột ngột
+##### 5.1. Một máy bị xoá đột ngột
 
 Terminate thẳng máy ở AZ a bằng EC2, không qua ASG:
 
@@ -353,13 +353,13 @@ aws autoscaling describe-scaling-activities --auto-scaling-group-name todo-api-a
 | Lúc | Chuyện gì xảy ra |
 |---|---|
 | 07:37:43 | Terminate máy AZ a |
-| 07:37:45 – 07:38:01 | Request lỗi: **6 lần 502**, 3 lần timeout (`curl -m 3`). Giống Bài 16, mục 5.1: máy chết đột ngột thì ALB chưa biết ngay |
-| ~07:38:05 | Target group bỏ máy chết ra. Từ đây mọi request 200, nhưng **chỉ còn một máy** |
+| 07:37:45 – 07:38:01 | Request lỗi: **6 lần 502**, 3 lần timeout (`curl -m 3`). Giống Bài 16, mục 5.1: máy mất đột ngột thì ALB chưa biết ngay |
+| ~07:38:05 | Target group bỏ máy đã mất ra. Từ đây mọi request 200, nhưng **chỉ còn một máy** |
 | 07:39:12 | ASG mới nhận ra máy không còn chạy (*EC2 health check indicating it has been terminated*), khoảng **1,5 phút** sau |
 | 07:39:14 | ASG tạo máy mới ở **đúng AZ a** để giữ cân bằng |
 | 07:39:32 | Máy mới `healthy` trong target group. Trở lại 2 máy, **không ai phải làm gì** |
 
-Tổng cộng: 361 request 200, 6 lỗi 502, 3 timeout trong 4 phút. Lỗi trong khoảng 18 giây đầu là do máy chết đột ngột, ASG không tránh được. Cái ASG cho bạn là **tự trở về đủ máy** sau khoảng 2 phút.
+Tổng cộng: 361 request 200, 6 lỗi 502, 3 timeout trong 4 phút. Lỗi trong khoảng 18 giây đầu là do máy mất đột ngột, và ASG không tránh được điều này. Điều ASG mang lại là hệ thống **tự trở về đủ số máy** sau khoảng 2 phút.
 
 ##### 5.2. Health check sai đường dẫn
 
@@ -412,13 +412,13 @@ aws autoscaling describe-scaling-activities --auto-scaling-group-name todo-api-a
 
 1. **07:42:44**: cả hai máy `unhealthy` trong target group. App vẫn chạy bình thường; chỉ health check hỏi sai chỗ.
 2. **Người dùng không bị ảnh hưởng**: khi mọi target đều unhealthy, ALB *fail open*, vẫn gửi request cho tất cả (Bài 16, mục 5.3). 5 phút thử: 262 request 200, 1 lỗi 502, 1 timeout.
-3. **ASG thì có**: lần lượt đánh dấu từng máy `Unhealthy` và tạo máy thay (07:43:09, 07:45:09). Máy thay cũng `unhealthy` (cùng health check sai). Nhóm phình lên **4 máy = max**.
-4. ASG **không xoá máy cũ** trong lúc lỗi: instance maintenance policy *Launch before terminating, min 100%* bắt nó chờ máy thay khoẻ rồi mới xoá, mà máy thay không bao giờ khoẻ. Nhờ vậy không có vòng lặp xoá–tạo liên tục. Tôi không thử *Terminate and launch*; với lựa chọn đó ASG xoá máy cũ trước rồi mới tạo máy mới, nên khi health check sai thì nhiều khả năng sẽ thành vòng xoá–tạo liên tục.
-5. **Sửa xong (07:46:44), ASG vẫn xoá cả ba máy đã bị đánh dấu**, kể cả `i-08a77…` và `i-09a0b…` mà target group đã báo `healthy` trở lại. Máy đã bị ASG đánh dấu `Unhealthy` thì **không bao giờ tự khoẻ lại**; nó chắc chắn sẽ bị thay.
+3. **ASG thì có**: lần lượt đánh dấu từng máy `Unhealthy` và tạo máy thay (07:43:09, 07:45:09). Máy thay cũng `unhealthy` (cùng health check sai). Nhóm tăng lên **4 máy**, đúng bằng max.
+4. ASG **không terminate máy cũ** trong lúc lỗi: instance maintenance policy *Launch before terminating, min 100%* bắt nó chờ máy thay healthy rồi mới xoá, mà máy thay không bao giờ healthy. Nhờ vậy không có vòng lặp xoá–tạo liên tục. Tôi không thử *Terminate and launch*; với lựa chọn đó ASG terminate máy cũ trước rồi mới tạo máy mới, nên khi health check sai thì nhiều khả năng sẽ thành vòng xoá–tạo liên tục.
+5. **Sửa xong (07:46:44), ASG vẫn xoá cả ba máy đã bị đánh dấu**, kể cả `i-08a77…` và `i-09a0b…` mà target group đã báo `healthy` trở lại. Máy đã bị ASG đánh dấu `Unhealthy` thì **không bao giờ tự healthy trở lại**; nó chắc chắn sẽ bị thay.
 
 Kết quả: một lỗi cấu hình 5 phút làm ASG tạo thêm 3 máy và thay toàn bộ máy cũ. Bài học:
 
-- Health check của target group nên hỏi một đường dẫn **nhẹ và ổn định** (`/health`), đừng hỏi đường dẫn phụ thuộc database hay dịch vụ ngoài. DB chậm một lúc mà health check fail thì ASG sẽ thay hết máy, trong khi lỗi không nằm ở máy.
+- Health check của target group nên hỏi một đường dẫn **nhẹ và ổn định** (`/health`), đừng hỏi đường dẫn phụ thuộc database hay dịch vụ ngoài. DB chậm một lúc mà health check trượt thì ASG sẽ thay hết máy, trong khi lỗi không nằm ở máy.
 - Sửa health check thì thử trên target group không gắn ASG trước, hoặc tạm **suspend** tiến trình `ReplaceUnhealthy` của ASG (mục 7).
 - **Max** đã chặn số máy tạo thêm ở 4.
 
@@ -434,7 +434,7 @@ aws: [ERROR]: An error occurred (ValidationError) when calling the SetDesiredCap
 
 Muốn 5 máy thì phải nâng max trước. Max là chốt chặn cuối cùng cho hoá đơn.
 
-#### 6. Instance refresh: deploy v1 → v2
+#### 6. Instance refresh: deploy từ v1 lên v2
 
 ##### 6.1. Tạo launch template version 2
 
@@ -490,9 +490,9 @@ Vòng `curl` chạy suốt lúc refresh, đếm version theo từng 30 giây (g�
 …
 ```
 
-- Với min 100%, max 200%: ASG **tạo cả hai máy v2 trước** (4 máy cùng lúc), chờ chúng khoẻ, rồi mới xoá hai máy v1. Không lúc nào dưới 2 máy khoẻ.
+- Với min 100%, max 200%: ASG **tạo cả hai máy v2 trước** (4 máy cùng lúc), chờ chúng healthy, rồi mới xoá hai máy v1. Không lúc nào dưới 2 máy healthy.
 - Khoảng **2 phút** v1 và v2 cùng phục vụ (07:51 – 07:53). App phải chịu được việc này: API và database của bản mới phải **tương thích ngược** với bản cũ.
-- Máy v2 đã `InService` từ 07:51:06, nhưng tới 07:53:06 ASG mới xoá máy v1, dù `InstanceWarmup` là 30 giây. Khoảng chờ 2 phút này gần bằng **grace period 120 giây**; tôi đoán ASG chờ hết grace period trước khi coi máy mới là khoẻ, nhưng chưa thấy tài liệu nói rõ.
+- Máy v2 đã `InService` từ 07:51:06, nhưng tới 07:53:06 ASG mới terminate máy v1, dù `InstanceWarmup` là 30 giây. Khoảng chờ 2 phút này gần bằng **grace period 120 giây**; tôi đoán ASG chờ hết grace period trước khi coi máy mới là healthy, nhưng chưa thấy tài liệu nói rõ.
 - Tổng cộng **273 request 200, không có 5xx**. Có **một** request trả 400 không kèm nội dung lúc 07:50:49 (5 giây sau khi bắt đầu, lúc máy v2 còn đang tạo); tôi chưa giải thích được và không lặp lại ở lần chạy bằng Terraform (mục 8).
 
 ##### 6.3. Các lựa chọn của instance refresh
@@ -514,18 +514,18 @@ Trên console: **ASG → Instance refresh → Start instance refresh**:
 | **Checkpoints** | Dừng ở các mốc phần trăm (ví dụ 20%, 50%) để bạn kiểm tra | Tắt | Deploy production theo nấc, như canary |
 | **Bake time** | Chờ thêm bao lâu sau khi thay xong (0 tới 48 giờ) mới coi là thành công | | Đi cùng alarm: theo dõi bản mới một lúc |
 | **CloudWatch alarms** | Alarm báo động thì refresh dừng và coi là thất bại | | Ví dụ alarm 5xx tăng |
-| **Skip matching** | Bỏ qua máy đã đúng cấu hình mong muốn | Console tick sẵn | Chạy lại refresh bị dừng giữa chừng mà không thay lại máy đã xong |
-| **Desired configuration** | Nói rõ launch template + version muốn deploy. Refresh thành công thì ASG tự cập nhật sang cấu hình đó | Không (dùng `$Latest`) | Cần nếu muốn **auto rollback** |
+| **Skip matching** | Bỏ qua máy đã đúng cấu hình mong muốn | Console chọn sẵn | Chạy lại refresh bị dừng giữa chừng mà không thay lại máy đã xong |
+| **Desired configuration** | Nói rõ launch template và version muốn deploy. Refresh thành công thì ASG tự cập nhật sang cấu hình đó | Không (dùng `$Latest`) | Cần nếu muốn **auto rollback** |
 | **Auto rollback** | Refresh thất bại (hoặc alarm báo) thì tự quay về cấu hình cũ | Không | Deploy production |
 | **Start rollback** (nút) | Quay về tay trong lúc refresh đang chạy | | |
 
-Cách deploy an toàn hơn trong lab là: tạo version mới, chạy refresh với **desired configuration** chỉ tới version đó + **alarm** + **auto rollback**, thay vì để ASG trỏ `$Latest` (một version lỗi vừa tạo sẽ được dùng ngay khi ASG cần tạo máy, kể cả trước khi bạn chạy refresh).
+Cách deploy an toàn hơn cách làm trong lab là tạo version mới, rồi chạy refresh với **desired configuration** chỉ tới version đó, kèm **alarm** và **auto rollback**, thay vì để ASG trỏ `$Latest` (một version lỗi vừa tạo sẽ được dùng ngay khi ASG cần tạo máy, kể cả trước khi bạn chạy refresh).
 
 #### 7. Vài thứ khác của ASG cần biết (không lab)
 
 | Tính năng | Làm gì | Dùng khi |
 |---|---|---|
-| **Termination policy** | Scale in thì xoá máy nào. Mặc định: chọn AZ đang nhiều máy nhất, trong đó ưu tiên máy dùng launch template/configuration cũ nhất | Đổi sang `OldestInstance`, `NewestInstance`… khi cần |
+| **Termination policy** | Scale in thì terminate máy nào. Mặc định: chọn AZ đang nhiều máy nhất, trong đó ưu tiên máy dùng launch template/configuration cũ nhất | Đổi sang `OldestInstance`, `NewestInstance`… khi cần |
 | **Instance scale-in protection** | Máy được bảo vệ không bị xoá khi scale in | Máy đang chạy job dài |
 | **Standby** | Tạm đưa một máy ra khỏi phục vụ (huỷ đăng ký target group) nhưng vẫn giữ trong ASG | Gỡ lỗi, cập nhật một máy |
 | **Detach** | Đưa máy ra khỏi ASG hẳn, máy vẫn chạy | Giữ lại máy lỗi để điều tra |
@@ -792,7 +792,7 @@ aws autoscaling describe-instance-refreshes --auto-scaling-group-name todo-api-t
 | Kiểm tra | Nơi xem | Kết quả đúng |
 |---|---|---|
 | Máy chia đều AZ | `describe-auto-scaling-groups … Instances[].AvailabilityZone` | Mỗi AZ số máy gần bằng nhau |
-| Máy khoẻ ở cả hai phía | `HealthStatus` trong ASG và `describe-target-health` | `Healthy` và `healthy` |
+| Máy healthy ở cả hai phía | `HealthStatus` trong ASG và `describe-target-health` | `Healthy` và `healthy` |
 | Lịch sử tạo/xoá | `describe-scaling-activities`, tab **Activity** | Không có tạo/xoá lặp lại liên tục |
 | Instance refresh | `describe-instance-refreshes`, tab **Instance refresh** | `Successful` |
 
@@ -800,8 +800,8 @@ aws autoscaling describe-instance-refreshes --auto-scaling-group-name todo-api-t
 
 | Thử | Cách | Kết quả đúng | Nếu sai thì nghi |
 |---|---|---|---|
-| Thay máy chết | `aws ec2 terminate-instances` một máy | 1–2 phút sau có máy mới cùng AZ | ASG đang suspend `Launch`/`ReplaceUnhealthy`; hết dung lượng loại máy ở AZ đó |
-| App chết | Health check type ELB + làm app trả lỗi | ASG thay máy | Health check type vẫn là `EC2` |
+| Thay máy hỏng | `aws ec2 terminate-instances` một máy | 1–2 phút sau có máy mới cùng AZ | ASG đang suspend `Launch`/`ReplaceUnhealthy`; hết dung lượng loại máy ở AZ đó |
+| App ngừng phục vụ | Health check type ELB, rồi làm app trả lỗi | ASG thay máy | Health check type vẫn là `EC2` |
 | Máy mới bị xoá ngay sau khi tạo, lặp lại | Xem Activity | Không xảy ra | Grace period ngắn hơn thời gian app khởi động; health check sai đường dẫn |
 | Deploy | Instance refresh + `curl` liên tục | Không có 5xx | Min healthy < 100%; deregistration delay quá ngắn với request dài |
 
@@ -844,11 +844,11 @@ sg-0217576ed78002632	True
 
 - **Launch template** mô tả máy và có version; để trống subnet để ASG tự chọn. Launch configuration là cách cũ, đừng dùng.
 - **ASG** giữ số máy bằng desired, trong khoảng min–max, chia đều giữa các AZ, tự đăng ký máy vào target group. ASG miễn phí.
-- **Health check EC2** chỉ thấy máy chết; **ELB** thấy cả app chết. Có ALB thì bật ELB, đặt **grace period** đủ dài cho app khởi động.
-- Máy chết: ASG thay sau khoảng 1,5–2 phút, ở đúng AZ thiếu máy. Lỗi trong mấy giây đầu vẫn có, như Bài 16.
-- Máy đã bị ASG đánh dấu `Unhealthy` **luôn bị thay**. Health check sai làm ASG thay oan hàng loạt; **instance maintenance policy** *launch before terminating* và **max** giới hạn thiệt hại.
+- **Health check EC2** chỉ phát hiện máy hỏng; **ELB** phát hiện được cả khi app ngừng phục vụ. Có ALB thì bật ELB, đặt **grace period** đủ dài cho app khởi động.
+- Khi một máy mất, ASG thay nó sau khoảng 1,5–2 phút, ở đúng AZ đang thiếu máy. Vài giây đầu vẫn có request lỗi, như Bài 16.
+- Máy đã bị ASG đánh dấu `Unhealthy` **luôn bị thay**. Health check cấu hình sai làm ASG thay hàng loạt máy không có lỗi; **instance maintenance policy** *launch before terminating* và **max** giới hạn thiệt hại.
 - **Instance refresh** thay lần lượt máy sang version mới; với min 100%, max 200% thì không thiếu máy và không có request lỗi. Có checkpoint, bake time, alarm, auto rollback, skip matching.
-- Terraform: ASG trỏ `latest_version` của launch template + khối `instance_refresh` = đổi một biến là deploy.
+- Với Terraform, ASG trỏ tới `latest_version` của launch template, kèm khối `instance_refresh`, nên chỉ cần đổi một biến là deploy được bản mới.
 
 #### Góc ôn thi SAA
 
@@ -877,7 +877,7 @@ sg-0217576ed78002632	True
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** Health check EC2 chỉ xem máy còn chạy và status check của EC2; app treo thì máy vẫn "khoẻ". Bật health check type **ELB** để ASG dùng kết quả của target group.
+**B.** Health check EC2 chỉ xem máy còn chạy và status check của EC2; app treo thì máy vẫn "healthy". Bật health check type **ELB** để ASG dùng kết quả của target group.
 </details>
 
 **Câu 2.** Sau khi bật health check ELB, các máy mới cứ bị xoá sau khoảng 1 phút và ASG tạo máy khác, lặp mãi. App cần khoảng 4 phút để khởi động. Sửa thế nào?
@@ -890,10 +890,11 @@ sg-0217576ed78002632	True
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**A.** Grace period phải dài hơn thời gian khởi động để ASG chưa xét health check khi app chưa kịp chạy. B làm mất khả năng phát hiện app chết. C, D không liên quan.
+**A.** Grace period phải dài hơn thời gian khởi động để ASG chưa xét health check khi app chưa kịp chạy. B làm mất khả năng phát hiện app ngừng phục vụ.
+ C, D không liên quan.
 </details>
 
-**Câu 3.** Công ty cần cập nhật AMI mới (đã vá bảo mật) cho 20 máy trong một ASG, không được giảm dưới 20 máy khoẻ lúc nào. Cách đơn giản nhất?
+**Câu 3.** Công ty cần cập nhật AMI mới (đã vá bảo mật) cho 20 máy trong một ASG, không được giảm dưới 20 máy healthy lúc nào. Cách đơn giản nhất?
 
 - A. Sửa launch configuration đang dùng.
 - B. Tạo launch template version mới với AMI mới, chạy instance refresh với min healthy 100%.
@@ -903,7 +904,7 @@ sg-0217576ed78002632	True
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** Instance refresh thay lần lượt; min healthy 100% buộc ASG tạo máy mới trước rồi mới xoá máy cũ (cần max healthy > 100%). A: launch configuration không sửa được. C, D làm được nhưng thủ công và dễ thiếu máy.
+**B.** Instance refresh thay lần lượt; min healthy 100% buộc ASG tạo máy mới trước rồi mới terminate máy cũ (cần max healthy > 100%). A: launch configuration không sửa được. C, D làm được nhưng thủ công và dễ thiếu máy.
 </details>
 
 **Câu 4.** Một ASG trải trên 3 AZ, mỗi AZ có 2, 2 và 3 máy (cùng launch template). ASG cần scale in một máy. Với termination policy mặc định, máy nào bị xoá?
@@ -929,7 +930,8 @@ sg-0217576ed78002632	True
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** Đúng như mục 5.2: ALB fail open nên người dùng gần như không thấy lỗi, nhưng ASG vẫn đánh dấu và thay máy. Máy đã bị đánh dấu `Unhealthy` không tự khoẻ lại. A chỉ đúng về phía người dùng, không đúng về phía ASG.
+**B.** Đúng như mục 5.2: ALB fail open nên người dùng gần như không thấy lỗi, nhưng ASG vẫn đánh dấu và thay máy. Máy đã bị đánh dấu `Unhealthy` không tự trở lại healthy. A chỉ đúng về phía người dùng, không đúng về phía ASG.
 </details>
 
-Bài 19 cho ASG tự tăng giảm theo tải: **target tracking** theo số request mỗi máy (ta sẽ bắn tải thật bằng `curl`), **step scaling**, **scheduled scaling**, **predictive scaling**; thêm **lifecycle hook** để chạy việc trước khi máy vào phục vụ hay trước khi bị xoá, và **warm pool** để scale out nhanh hơn.
+Bài 19 cho ASG tự tăng giảm theo tải: **target tracking** theo số request mỗi máy (ta sẽ tạo tải thật bằng
+ `curl`), **step scaling**, **scheduled scaling**, **predictive scaling**; thêm **lifecycle hook** để chạy việc trước khi máy vào phục vụ hay trước khi bị xoá, và **warm pool** để scale out nhanh hơn.

@@ -178,7 +178,7 @@ Viết `ListBucket` với resource `.../uploads/*` thì không bao giờ khớp,
 
 ##### 4.3. Condition: thêm điều kiện
 
-`Condition` có ba tầng: **toán tử** → **condition key** → **giá trị**.
+`Condition` có ba tầng lồng nhau: ngoài cùng là **toán tử**, bên trong là **condition key**, và trong cùng là **giá trị**.
 
 ```json
 "Condition": {
@@ -246,7 +246,7 @@ Mục tiêu lab: tạo policy `TodoAttachmentsAccess`, group `todo-backend` gắ
 
 ![Visual editor, ô lọc GetObject: nhóm Read hiện 16 thao tác GetObject, GetObjectAcl, GetObjectAttributes, GetObjectTagging, GetObjectVersion...; Effect có hai lựa chọn Allow và Deny]({{ site.baseurl }}/assets/images/post_228/console-02-filter-actions.jpg)
 
-Chỉ tick `GetObject`. Lọc tiếp `PutObject` và tick `PutObject`, lọc `ListBucket` và tick `ListBucket`. Xoá ô lọc, bạn thấy số thao tác đã chọn theo từng access level:
+Chỉ tích chọn `GetObject`. Lọc tiếp `PutObject` rồi tích chọn `PutObject`, lọc `ListBucket` rồi tích chọn `ListBucket`. Xoá ô lọc, bạn thấy số thao tác đã chọn theo từng access level:
 
 ![Access level: List chọn 1 trên 18, Read 1 trên 68, Write 1 trên 58, Permissions management 27, Tagging 12. Phần Resources chọn Specific, có các dòng accesspoint, accesspointobject, bucket, object để thêm ARN]({{ site.baseurl }}/assets/images/post_228/console-03-access-level.jpg)
 
@@ -296,7 +296,7 @@ Bấm **Create policy**. Policy mới nằm trong danh sách cùng hơn 1.600 po
 |---|---|---|---|
 | **User group name** | Tên group, duy nhất trong tài khoản | `todo-backend` | Đặt theo vai trò công việc, không theo tên người |
 | **Add users to the group** | Thêm user có sẵn vào group | Để trống (chưa có user) | Khi đã có user |
-| **Attach permissions policies** | Gắn managed policy vào group, tối đa 10 | Tìm `TodoAttachments`, tick `TodoAttachmentsAccess` | Lọc theo **Type** = Customer managed để chỉ thấy policy của bạn |
+| **Attach permissions policies** | Gắn managed policy vào group, tối đa 10 | Tìm `TodoAttachments`, tích chọn `TodoAttachmentsAccess` | Lọc theo **Type** = Customer managed để chỉ thấy policy của bạn |
 
 ![Attach permissions policies: ô tìm kiếm TodoAttachments, 1 kết quả TodoAttachmentsAccess loại Customer managed đã được tick, nút Create user group]({{ site.baseurl }}/assets/images/post_228/console-08-group-attach-policy.jpg)
 
@@ -311,9 +311,9 @@ Bấm **Create user group**.
 | Tham số | Nghĩa là gì | Chọn gì trong lab | Khi nào nên đổi |
 |---|---|---|---|
 | **User name** | Tên đăng nhập, tối đa 64 ký tự, duy nhất trong tài khoản. Không phân biệt hoa thường | `binh` | |
-| **Provide user access to the AWS Management Console** | Tạo mật khẩu để user đăng nhập console | **Không tick** | Chỉ khi thật sự cần một IAM user đăng nhập console. Với người thật, dùng Identity Center (Bài 2) |
-| Khi tick: **Console password** | Mật khẩu tự sinh hoặc tự nhập | | |
-| Khi tick: **Users must create a new password at next sign-in** | Bắt đổi mật khẩu lần đầu | | Nên tick, để bạn không biết mật khẩu cuối cùng của họ |
+| **Provide user access to the AWS Management Console** | Tạo mật khẩu để user đăng nhập console | **Không chọn** | Chỉ khi thật sự cần một IAM user đăng nhập console. Với người thật, dùng Identity Center (Bài 2) |
+| Khi chọn: **Console password** | Mật khẩu tự sinh hoặc tự nhập | | |
+| Khi chọn: **Users must create a new password at next sign-in** | Bắt đổi mật khẩu lần đầu | | Nên chọn, để bạn không biết mật khẩu cuối cùng của họ |
 
 Lab không tạo mật khẩu và không tạo access key: `binh` chỉ là một identity để ta học gắn quyền và mô phỏng. Tài khoản lab còn chặn hẳn việc tạo hai thứ này (guardrail trong permission set `ClaudeLab`).
 
@@ -344,7 +344,8 @@ Cột **Attached via** cho biết quyền đến từ đâu: gắn trực tiếp
 Vào **IAM → Policy simulator** (nút **Simulate** trên trang user mở giao diện cũ, có nút chuyển sang giao diện mới). Simulator đánh giá policy **như AWS thật**, nhưng không gửi request nào tới S3. Bucket không cần tồn tại.
 
 1. **Identities**: Add identity → chọn `binh`. Simulator tự nạp mọi policy của `binh`, gồm policy từ group, permissions boundary và cả SCP của Organizations nếu có.
-2. **Add actions**: chọn service S3, tick `GetObject`, `PutObject`, `DeleteObject`, `ListBucket`.
+2. **Add actions**: chọn service S3, tích chọn `GetObject`,
+ `PutObject`, `DeleteObject`, `ListBucket`.
 3. **Resource**: bấm vào ô Resource của từng dòng, chọn Specific, chọn loại tài nguyên và nhập ARN:
    - ba thao tác object: `arn:aws:s3:::todo-attachments-lab/uploads/a.png`
    - `ListBucket`: `arn:aws:s3:::todo-attachments-lab`

@@ -11,19 +11,19 @@ series_order: 13
 ---
 Bài 12 tạo máy EC2 chạy nginx, vào máy bằng SSH với file key. Cách đó chạy được, nhưng có ba vấn đề khi đưa một API thật lên:
 
-1. **App chạy tay thì chết theo bạn.** Gõ `python3 app.py` trong phiên SSH, đóng terminal là app tắt. Máy reboot thì app không tự lên.
+1. **App chạy bằng tay thì dừng theo phiên làm việc của bạn.** Gõ `python3 app.py` trong phiên SSH, đóng terminal là app tắt. Máy reboot thì app cũng không tự chạy lại.
 2. **Cổng 22 mở ra Internet** và **file key** nằm trên laptop của từng người. Người nghỉ việc thì phải đi thu hồi key. Ai SSH vào làm gì cũng không có ghi chép.
 3. **Muốn chạy một lệnh trên máy** (đổi cấu hình, xem log) thì phải SSH vào từng máy.
 
 Bài này đưa **todo API** (viết ở Bài 4) lên EC2 cho đúng cách: user data cài app thành **service systemd**, máy có **IAM role**, và bạn vào máy bằng **Session Manager**: không cổng 22, không file key, mọi phiên đều có ghi chép. Bạn cũng sẽ chạy lệnh từ xa bằng **Run Command** và mở API qua **port forwarding** mà không cần mở cổng.
 
 > **Trong bài này**
-> - Bạn sẽ làm được: viết user data cài một app Python thành service systemd chạy bằng user riêng; tạo role và instance profile cho EC2; vào máy bằng Session Manager trên console và CLI; chuyển cổng 8000 của máy về laptop; chạy lệnh từ xa bằng Run Command; đọc credential tạm của role từ trong máy; chứng minh app tự sống lại khi bị kill và khi máy reboot; làm lại tất cả bằng Terraform.
+> - Bạn sẽ làm được: viết user data cài một app Python thành service systemd chạy bằng user riêng; tạo role và instance profile cho EC2; vào máy bằng Session Manager trên console và CLI; chuyển cổng 8000 của máy về laptop; chạy lệnh từ xa bằng Run Command; đọc credential tạm của role từ trong máy; chứng minh app tự chạy lại khi bị kill và khi máy reboot; làm lại tất cả bằng Terraform.
 > - Lab: 60 phút. Chi phí: khoảng **0,03 USD** (một máy `t4g.micro` trong khoảng một giờ, máy Terraform vài phút, mỗi máy cộng 0,005 USD/giờ cho IPv4 public). Session Manager và Run Command miễn phí với EC2.
 > - Đề thi SAA-C03: D1 (bảo mật), D2 (bền vững). Đề hay hỏi cách bỏ bastion và cổng 22, cách cấp quyền AWS cho code trong EC2, và vì sao máy không hiện trong Systems Manager.
 
 > **Thuật ngữ trong bài**
-> - **systemd**: chương trình quản lý tiến trình của Linux. Mỗi app khai báo bằng một **unit file**; systemd khởi động app lúc boot, chạy lại khi app chết, gom log.
+> - **systemd**: chương trình quản lý tiến trình của Linux. Mỗi app khai báo bằng một **unit file**; systemd chạy app khi máy boot, chạy lại app khi nó dừng bất ngờ, và gom log của app.
 > - **AWS Systems Manager (SSM)**: bộ công cụ quản lý máy của AWS. Bài này dùng ba phần: Fleet Manager (danh sách máy), **Session Manager** (mở shell vào máy) và **Run Command** (chạy lệnh từ xa).
 > - **SSM Agent**: chương trình chạy sẵn trong Amazon Linux, tự gọi ra Systems Manager để nhận việc.
 > - **Instance profile**: "vỏ" chứa một IAM role để gắn vào EC2 (Bài 6). Console tạo tự động, CLI và Terraform phải tạo riêng.
@@ -38,7 +38,7 @@ Trên VPS, nhiều người chạy app bằng `nohup python3 app.py &` hoặc tr
 |---|---|---|
 | Đóng terminal thì sao? | Thường sống, nhưng dễ quên `nohup` | Không liên quan tới terminal |
 | App crash thì sao? | Chết luôn | `Restart=always`: chạy lại sau 2 giây |
-| Máy reboot thì sao? | Không tự lên | `enable`: lên cùng máy |
+| Máy reboot thì sao? | App không tự chạy lại | `enable`: app chạy cùng lúc máy khởi động |
 | Chạy bằng user nào? | User của bạn, hay tệ hơn là root | User riêng `todo`, không đăng nhập được |
 | Log ở đâu? | File `nohup.out` tự xoay xở | `journalctl -u todo-api`, có thời gian, tự xoay vòng |
 | Cấu hình ở đâu? | Biến môi trường gõ tay | File `/etc/todo-api.env`, tách khỏi code |
@@ -54,7 +54,7 @@ Bấm **Connect** trên trang chi tiết của máy, console đưa ra bốn lự
 | Cách | Đi qua đâu | Cần mở cổng vào? | Xác thực | Khi nào dùng |
 |---|---|---|---|---|
 | **SSH** với key pair (Bài 12) | Internet → cổng 22 | **Có**, 22 | File private key | Máy cá nhân, lab nhanh. Tránh trên production |
-| **EC2 Instance Connect** | Internet → cổng 22 | **Có**, 22 (từ dải IP của dịch vụ nếu dùng trên trình duyệt) | IAM, AWS đẩy key tạm sống 60 giây | Không muốn quản lý file key, máy có IP public |
+| **EC2 Instance Connect** | Internet → cổng 22 | **Có**, 22 (từ dải IP của dịch vụ nếu dùng trên trình duyệt) | IAM, AWS đẩy một key tạm chỉ dùng được trong 60 giây | Không muốn quản lý file key, máy có IP public |
 | **EC2 Instance Connect Endpoint** | Endpoint trong VPC → cổng 22 | 22, nhưng chỉ từ endpoint | IAM + key tạm | Máy private, muốn dùng SSH quen thuộc |
 | **Session Manager** | Agent trong máy **tự gọi ra** HTTPS 443 | **Không** | IAM | **Mặc định cho production**: không cổng, không key, có log |
 | **Serial Console** | Cổng serial ảo | Không | IAM + mật khẩu Linux | Máy hỏng mạng, không boot được. Phải bật ở cấp tài khoản |
@@ -139,8 +139,8 @@ Unit file, từng dòng:
 | `User=` | User Linux chạy app | `todo` | Không bao giờ để root |
 | `EnvironmentFile=` | File chứa biến môi trường, mỗi dòng `KEY=value` | `/etc/todo-api.env` | Bí mật (mật khẩu DB) không đặt ở đây: dùng Parameter Store / Secrets Manager (Bài 34) |
 | `ExecStart=` | Lệnh chạy app, phải là đường dẫn tuyệt đối | `/usr/bin/python3 /opt/todo/app.py` | Production Python thường chạy qua `gunicorn` |
-| `Restart=` | Khi nào chạy lại | `always`: chết vì lý do gì cũng chạy lại | `on-failure`: không chạy lại nếu app tự thoát với mã 0 |
-| `RestartSec=` | Đợi bao lâu trước khi chạy lại | `2` giây | Tăng nếu app chết vì phụ thuộc chưa sẵn sàng (DB) |
+| `Restart=` | Khi nào chạy lại | `always`: app dừng vì bất kỳ lý do gì cũng được chạy lại | `on-failure`: không chạy lại nếu app tự thoát với mã 0 |
+| `RestartSec=` | Đợi bao lâu trước khi chạy lại | `2` giây | Tăng nếu app hay dừng vì một phụ thuộc (như DB) chưa sẵn sàng |
 | `NoNewPrivileges=` | App không thể leo quyền (ví dụ qua `sudo`, file setuid) | `true` | Không đổi |
 | `ProtectSystem=strict` | Toàn bộ hệ thống file **chỉ đọc** với app | `strict` | `full` nếu app cần ghi nhiều chỗ (nên tránh) |
 | `ReadWritePaths=` | Ngoại lệ của dòng trên: chỗ app được ghi | `/var/lib/todo` | Thêm thư mục log, upload nếu cần |
@@ -426,7 +426,8 @@ Session Manager là cho **người**: mở shell, gõ, xem. Run Command là cho 
 
 ##### 6.1. Trên console
 
-**Systems Manager → Run Command → Run a command**, chọn document **`AWS-RunShellScript`**, điền lệnh. Ví dụ deploy phiên bản `v3`:
+**Systems Manager → Run Command → Run a command**, chọn document **`AWS-RunShellScript`**, điền lệnh. Ví dụ deploy phiên bản
+ `v3`:
 
 ![Command parameters của AWS-RunShellScript, ô Commands có bốn dòng: sed -i đổi APP_VERSION thành v3 trong /etc/todo-api.env, systemctl restart todo-api, sleep 1, curl -s localhost:8000/api/info]({{ site.baseurl }}/assets/images/post_236/console-05-run-command-script.jpg)
 
@@ -435,10 +436,10 @@ Session Manager là cho **người**: mở shell, gõ, xem. Run Command là cho 
 | **Command document** | Loại việc. `AWS-RunShellScript` cho Linux, `AWS-RunPowerShellScript` cho Windows. Có hàng trăm document dựng sẵn (cài gói, patch, chạy Ansible) | `AWS-RunShellScript` | Tự viết document cho thao tác lặp lại của đội |
 | **Commands** | Script, mỗi dòng một lệnh | Bốn dòng ở trên | |
 | **Working directory** / **Execution timeout** | Thư mục chạy / giới hạn thời gian của script | Mặc định (3600 giây) | Script dài thì tăng |
-| **Target selection** | Chọn máy theo **tag**, **chọn tay**, hoặc **resource group** | *Choose instances manually*, tick `todo-api` | Production chọn theo tag, ví dụ `App=todo-api` |
+| **Target selection** | Chọn máy theo **tag**, **chọn tay**, hoặc **resource group** | *Choose instances manually*, tích chọn `todo-api` | Production chọn theo tag, ví dụ `App=todo-api` |
 | **Comment** | Ghi chú, hiện trong lịch sử lệnh | `deploy todo-api v3` | Luôn điền: đây là nhật ký thay đổi |
 | **Rate control** | Chạy song song bao nhiêu máy, dừng khi bao nhiêu máy lỗi | Mặc định | Deploy cho nhiều máy: chạy từng ít một, dừng khi lỗi đầu tiên |
-| **Output options** | Ghi output đầy đủ ra S3 hoặc CloudWatch Logs. Console chỉ giữ 24.000 ký tự đầu | **Bỏ tick** S3 | Production nên bật để lưu vết |
+| **Output options** | Ghi output đầy đủ ra S3 hoặc CloudWatch Logs. Console chỉ giữ 24.000 ký tự đầu | **Bỏ chọn** S3 | Production nên bật để lưu vết |
 
 Bấm **Run**. Vài giây sau:
 
@@ -538,7 +539,7 @@ arn:aws:sts::111122223333:assumed-role/todo-api-ec2/i-0030f5146dd4f458d
 - `aws` CLI trong máy **không cần cấu hình gì** mà vẫn biết mình là ai: `assumed-role/todo-api-ec2/<instance-id>`. Phần cuối là tên phiên, chính là ID của máy, nên CloudTrail cho biết **máy nào** gọi API.
 - Đây cũng là lý do cần IMDSv2 (Bài 12): ai đọc được địa chỉ này là có quyền của role.
 
-#### 7. Thử độ bền: kill, deploy, reboot
+#### 7. Thử độ bền: kill app, deploy bản mới, reboot máy
 
 ##### 7.1. App bị kill
 
@@ -576,9 +577,9 @@ active
 {"version": "v2", "host": "ip-10-0-0-158.ap-southeast-1.compute.internal"}
 ```
 
-Đây là kiểu deploy **sửa tại chỗ** (mutable): máy cũ, sửa file, restart. Nhanh, nhưng có hai nhược điểm. Thứ nhất, máy dần khác với những gì user data mô tả: tạo máy mới từ user data sẽ ra `v1`. Thứ hai, có nhiều máy thì dễ có máy sửa, máy chưa. Mục 8 cho thấy cách ngược lại: **thay máy** (immutable). Các bài sau dùng AMI riêng (Bài 14), Auto Scaling (Bài 18) và container trên ECS (Bài 39) để deploy theo kiểu thay máy.
+Đây là kiểu deploy **sửa tại chỗ** (mutable): giữ máy cũ, sửa file rồi restart service. Nhanh, nhưng có hai nhược điểm. Thứ nhất, máy dần khác với những gì user data mô tả: tạo máy mới từ user data sẽ ra `v1`. Thứ hai, có nhiều máy thì dễ có máy sửa, máy chưa. Mục 8 cho thấy cách ngược lại: **thay máy** (immutable). Các bài sau dùng AMI riêng (Bài 14), Auto Scaling (Bài 18) và container trên ECS (Bài 39) để deploy theo kiểu thay máy.
 
-##### 7.3. Máy reboot
+##### 7.3. Reboot máy
 
 ```bash
 aws ec2 reboot-instances --instance-ids $I
@@ -597,7 +598,7 @@ ssm_run 'uptime -s'
 2026-12-08 16:56:16
 ```
 
-19 giây sau lệnh reboot, API đã trả lời. `uptime -s` (giờ UTC) xác nhận máy vừa khởi động lại. App lên lại **không nhờ user data** (user data không chạy lại) mà nhờ `systemctl enable`. Vẫn là `v2`, vẫn đủ hai todo: dữ liệu nằm trên ổ EBS, reboot không mất. Reboot cũng **giữ IP public**, khác với stop/start.
+19 giây sau lệnh reboot, API đã trả lời. `uptime -s` (giờ UTC) xác nhận máy vừa reboot. App lên lại **không nhờ user data** (user data không chạy lại) mà nhờ `systemctl enable`. Vẫn là `v2`, vẫn đủ hai todo: dữ liệu nằm trên ổ EBS nên reboot không làm mất. Reboot cũng **giữ IP public**, khác với stop rồi start lại máy.
 
 #### 8. Làm bằng Terraform
 
@@ -823,7 +824,7 @@ terraform plan -var my_ip=$(curl -s https://checkip.amazonaws.com)/32 -var app_v
 Plan: 1 to add, 0 to change, 1 to destroy.
 ```
 
-Terraform chỉ đúng dòng thay đổi, và cho biết sẽ **thay máy** (`forces replacement`). Đây là deploy kiểu **immutable**: máy mới luôn khớp với code. Cái giá: máy mới có ổ gốc mới, **`todos.json` trên máy cũ mất theo**. Bài 14 sẽ giải quyết bằng cách tách dữ liệu ra một ổ EBS riêng.
+Terraform chỉ đúng dòng thay đổi, và cho biết sẽ **thay máy** (`forces replacement`). Đây là cách deploy kiểu **immutable**: máy mới luôn khớp với code. Đổi lại, máy mới có ổ gốc mới, **`todos.json` trên máy cũ mất theo**. Bài 14 sẽ giải quyết bằng cách tách dữ liệu ra một ổ EBS riêng.
 
 Dọn stack:
 
@@ -837,7 +838,7 @@ Destroy complete! Resources: 7 destroyed.
 
 #### 9. Kiểm tra: app và đường quản trị đã đúng chưa
 
-Vẫn ba tầng như Bài 8 (mục 7). Bài này có hai thứ cần kiểm tra: **app** (chạy đúng, tự sống lại) và **đường quản trị** (vào được bằng SSM, không vào được bằng SSH).
+Vẫn ba tầng như Bài 8 (mục 7). Bài này có hai thứ cần kiểm tra: **app** (chạy đúng và tự chạy lại khi bị dừng) và **đường quản trị** (vào được bằng SSM, không vào được bằng SSH).
 
 ##### 9.1. Đọc lại cấu hình
 
@@ -869,7 +870,7 @@ drwxr-xr-x. 2 todo todo 24 Dec  8 16:53 /var/lib/todo
 | Role | ARN `instance-profile/todo-api-ec2`, association `associated` | `None`: gắn bằng Modify IAM role |
 | Policy của role | `AmazonSSMManagedInstanceCore` | Thiếu thì agent không đăng ký được |
 | Rule vào của SG | Chỉ `8000`, chỉ IP của bạn | Thấy `22` hay `0.0.0.0/0`: xoá rule |
-| Service | `enabled` và `active` | `disabled`: thiếu `enable`, reboot sẽ mất app |
+| Service | `enabled` và `active` | `disabled`: thiếu `enable`, máy reboot thì app không chạy lại |
 | User data | `status: done` | `error`: đọc `/var/log/cloud-init-output.log` |
 | Quyền thư mục dữ liệu | Chủ sở hữu `todo` | `root`: app không ghi được, POST lỗi 500 |
 | Không có drift (Terraform) | `terraform plan -detailed-exitcode` ra mã `0` | Mã `2`: có người sửa tay trên console |
@@ -920,7 +921,7 @@ Bài 14 dùng tiếp máy `todo-api` để gắn ổ đĩa và tạo AMI, nên *
 | Tài nguyên | Cách dọn | Tốn tiền nếu quên? |
 |---|---|---|
 | Stack Terraform `infra/ec2-api` | Đã `terraform destroy` ở mục 8 | |
-| EC2 `todo-api` | **Giữ** cho Bài 14. Nghỉ lâu thì **stop** (chỉ còn trả ổ 8 GiB, ~0,77 USD/tháng; IP public sẽ đổi) | Có, ~0,37 USD/ngày khi chạy (máy + IPv4 public) |
+| EC2 `todo-api` | **Giữ** cho Bài 14. Nếu nghỉ lâu thì **stop máy** (chỉ còn trả tiền ổ 8 GiB, ~0,77 USD/tháng; IP public sẽ đổi) | Có, ~0,37 USD/ngày khi chạy (máy + IPv4 public) |
 | Role và instance profile `todo-api-ec2`, SG `todo-api-sg` | Giữ cho Bài 14–15 | Không |
 | SG `todo-ec2-sg`, key pair `todo-key` (Bài 12) | Giữ, dọn ở cuối Bài 15 | Không |
 
@@ -961,7 +962,7 @@ Phải đợi máy `terminated` hẳn mới xoá được SG (SG còn gắn vào
 | "Vá hệ điều hành định kỳ cho cả đội máy" | **Patch Manager** (cũng thuộc Systems Manager) |
 | "Truy cập database private từ laptop mà không mở cổng" | Session Manager **port forwarding** tới remote host |
 | "Script cài đặt khi máy khởi động lần đầu" | **User data** (chạy một lần; muốn chạy mỗi lần boot thì dùng service của hệ điều hành) |
-| "Gắn role cho máy đang chạy" | Được, **không cần stop** (Modify IAM role / `associate-iam-instance-profile`) |
+| "Gắn role cho máy đang chạy" | Được, **không cần stop máy** (Modify IAM role / `associate-iam-instance-profile`) |
 
 #### Câu hỏi ôn tập
 
@@ -1014,10 +1015,10 @@ Phải đợi máy `terminated` hẳn mới xoá được SG (SG còn gắn vào
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** Run Command chọn máy theo tag, chạy song song có kiểm soát, dừng khi số máy lỗi vượt ngưỡng. A và D là từng phiên thủ công. C không có tác dụng: user data không chạy lại khi reboot.
+**B.** Run Command chọn máy theo tag, chạy song song có kiểm soát, dừng khi số máy lỗi vượt ngưỡng. A và D là từng phiên thủ công. C không có tác dụng vì user data không chạy lại khi reboot máy.
 </details>
 
-**Câu 5.** Kỹ sư stop một máy EC2, sửa user data thêm lệnh cài một agent mới, rồi start lại. Agent không được cài. Vì sao?
+**Câu 5.** Kỹ sư dừng một máy EC2, sửa user data để thêm lệnh cài một agent mới, rồi start lại máy. Agent không được cài. Vì sao?
 
 - A. Phải terminate máy thì user data mới được sửa.
 - B. Mặc định user data chỉ chạy ở lần khởi động đầu tiên của máy.
@@ -1027,7 +1028,7 @@ Phải đợi máy `terminated` hẳn mới xoá được SG (SG còn gắn vào
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** cloud-init chạy user data một lần cho mỗi máy. Muốn áp dụng: chạy lệnh qua Run Command, hoặc tạo máy mới (cách Terraform `user_data_replace_on_change` làm). A sai, user data sửa được khi máy stop. C, D không liên quan.
+**B.** cloud-init chạy user data một lần cho mỗi máy. Muốn áp dụng: chạy lệnh qua Run Command, hoặc tạo máy mới (cách Terraform `user_data_replace_on_change` làm). A sai vì user data sửa được khi máy đang stop. C, D không liên quan.
 </details>
 
 Todo API đã chạy như một service thật, nhưng dữ liệu `todos.json` vẫn nằm trên ổ gốc: thay máy là mất. Bài tiếp theo tách dữ liệu sang **ổ EBS riêng**, tăng dung lượng khi máy đang chạy, chụp **snapshot**, đóng gói máy thành **AMI** riêng, và thử **EFS** để hai máy dùng chung một thư mục.

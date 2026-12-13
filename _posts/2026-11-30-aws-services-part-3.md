@@ -696,7 +696,8 @@ terraform plan -var monthly_limit_usd=10
 Plan: 0 to add, 1 to change, 0 to destroy.
 ```
 
-Dấu `~` là **sửa tại chỗ** (*update in-place*): budget giữ nguyên, chỉ đổi số tiền. Với một số tham số khác, AWS không cho sửa, và Terraform sẽ in ra `-/+` (*must be replaced*): xoá cái cũ, tạo cái mới. Với database, `-/+` có thể nghĩa là mất dữ liệu, nên luôn đọc kỹ plan. Ta không apply thay đổi này.
+Dấu `~` là **sửa tại chỗ** (*update in-place*): budget giữ nguyên, chỉ đổi số tiền. Với một số tham số khác, AWS không cho sửa, và Terraform sẽ in ra `-/+` (*must be replaced*): xoá tài nguyên cũ rồi tạo tài nguyên mới
+. Với database, `-/+` có thể nghĩa là mất dữ liệu, nên luôn đọc kỹ plan. Ta không apply thay đổi này.
 
 **`terraform destroy`**: xoá mọi thứ trong state:
 
@@ -860,7 +861,7 @@ Lưu vòng lặp này thành script `~/aws-todo/scripts/find-lab-resources.sh` v
 |---|---|
 | "ứng dụng trên EC2 cần gọi S3, cách an toàn nhất để cấp credential" | **IAM role** gắn vào máy (instance profile). **Không** lưu access key trên máy hay trong code |
 | "developer dùng CLI với credential tạm thời, đăng nhập một lần" | **IAM Identity Center** + `aws sso login` |
-| "triển khai cùng một hạ tầng cho nhiều môi trường, nhiều Region, lặp lại được" | **Infrastructure as Code**. Đề thi hỏi **CloudFormation** (công cụ IaC của AWS, Bài 48), cùng ý tưởng với Terraform |
+| "deploy cùng một hạ tầng cho nhiều môi trường, nhiều Region, lặp lại được" | **Infrastructure as Code**. Đề thi hỏi **CloudFormation** (công cụ IaC của AWS, Bài 48), cùng ý tưởng với Terraform |
 | "chạy lệnh AWS CLI ngay trong trình duyệt, không cài gì" | **AWS CloudShell** |
 | "access key bị lộ trên GitHub" | Vô hiệu hoá và xoá key ngay, xem CloudTrail để biết key đã làm gì, chuyển sang role / credential tạm thời |
 

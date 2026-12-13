@@ -102,7 +102,7 @@ Identity Center có bốn khái niệm:
 
 | Lựa chọn | Nghĩa là gì | Chọn gì |
 |---|---|---|
-| Organization instance | Identity Center quản lý quyền vào **các tài khoản AWS** trong organization | **Chọn cái này**. Chỉ kiểu này cho đăng nhập vào console và CLI |
+| Organization instance | Identity Center quản lý quyền vào **các tài khoản AWS** trong organization | **Chọn mục này**. Chỉ kiểu này cho đăng nhập vào console và CLI |
 | Account instance | Chỉ dùng cho **ứng dụng** của AWS (ví dụ Amazon Q), không cấp được quyền vào tài khoản AWS | Không dùng cho series |
 
 Sau bước này, bạn vẫn đang đăng nhập bằng root. Ta tạo user mới để không phải dùng root nữa.
@@ -118,7 +118,7 @@ Vào **Users** → **Add user**. Màn hình đầu tiên có các ô sau (ảnh 
 | Tham số | Nghĩa là gì | Chọn gì trong lab | Khi nào nên đổi |
 |---|---|---|---|
 | **Username** | Tên đăng nhập vào access portal. **Không đổi được** sau khi tạo | Tên ngắn, ví dụ `an.dev` | Ở công ty, theo quy ước chung, thường là email công ty |
-| **Password** → *Send an email...* | AWS gửi email chứa link để người dùng tự đặt mật khẩu | **Chọn cái này** | |
+| **Password** → *Send an email...* | AWS gửi email chứa link để người dùng tự đặt mật khẩu | **Chọn mục này** | |
 | **Password** → *Generate a one-time password* | Console hiện một mật khẩu dùng một lần, bạn tự gửi cho người dùng | | Khi người dùng không nhận được email, hoặc tạo user cho chính mình mà muốn làm ngay |
 | **Email address** | Email nhận thư mời và mã xác minh | Email thật của bạn | |
 | **First name, Last name** | Họ tên | Tuỳ | |
@@ -178,9 +178,10 @@ aws sso-admin list-managed-policies-in-permission-set --instance-arn ... --permi
 
 **Bước 3.4: Gán user và permission set vào tài khoản**
 
-1. Vào **AWS accounts**, tick tài khoản của bạn → **Assign users or groups**.
-2. Tab **Users**, tick `an.dev` → **Next**.
-3. Tick permission set `AdministratorAccess` → **Next** → **Submit**.
+1. Vào **AWS accounts**, tích chọn tài khoản của bạn, rồi bấm **Assign users or groups**.
+2. Ở tab **Users**, tích chọn `an.dev`, rồi bấm **Next**.
+3. Tích chọn permission set `AdministratorAccess`, bấm **Next**, rồi **Submit**.
+
 
 AWS mất vài giây để tạo role trong tài khoản. Từ giờ, `an.dev` vào được tài khoản này với quyền quản trị.
 
@@ -279,7 +280,7 @@ Kéo xuống là **Budget scope**:
 
 | Tham số | Nghĩa là gì | Chọn gì trong lab |
 |---|---|---|
-| **All AWS services** | Tính mọi chi phí của tài khoản | **Chọn cái này** |
+| **All AWS services** | Tính mọi chi phí của tài khoản | **Chọn mục này** |
 | **Filter specific AWS cost dimensions** | Chỉ tính một phần, lọc theo service, Region, tag... Ví dụ chỉ tính chi phí có tag `Project=aws-lab` | Dùng khi một tài khoản chạy nhiều dự án |
 | **Aggregate costs by** | Cách cộng chi phí: *Unblended* là giá thực bạn bị tính từng ngày; *Amortized* chia đều khoản trả trước (Savings Plans, Reserved) ra các ngày | Giữ **Unblended costs** |
 
@@ -295,7 +296,7 @@ Bước 3, **Configure alerts**. Mỗi budget có tối đa 5 alert. Bấm **Add
 | **Email recipients** | Email nhận cảnh báo | Email của bạn |
 | **Amazon SNS / Chatbot** | Gửi cảnh báo vào một SNS topic, hoặc vào Slack, Microsoft Teams | Bỏ qua. Bài 45 dùng SNS |
 
-Bước 4 (**Attach actions**) cho phép tự động làm việc gì đó khi vượt ngưỡng: gắn một IAM policy chặn tạo tài nguyên mới, hoặc dừng máy EC2, RDS. Bỏ qua bước này. Bước 5 xem lại rồi bấm **Create budget**.
+Bước 4 (**Attach actions**) cho phép tự động làm việc gì đó khi vượt ngưỡng: gắn một IAM policy chặn tạo tài nguyên mới, hoặc stop máy EC2, RDS. Bỏ qua bước này. Bước 5 xem lại rồi bấm **Create budget**.
 
 Bạn chỉ cần **một** budget. Nếu đã tạo bằng template thì bấm **Cancel** ở chế độ Customize. Bài 3 sẽ tạo lại đúng budget này bằng AWS CLI và bằng Terraform.
 

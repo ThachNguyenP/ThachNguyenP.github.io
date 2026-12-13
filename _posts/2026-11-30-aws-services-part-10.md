@@ -48,7 +48,7 @@ Máy web `10.0.0.81` ở subnet public gọi máy app `10.0.10.42:8080` ở subn
 | | Security Group | Network ACL |
 |---|---|---|
 | Gắn vào đâu | ENI (máy, DB, load balancer...) | Subnet |
-| Một đối tượng có mấy cái | Một ENI có **tối đa 5 SG** (mặc định) | Một subnet có **đúng 1 NACL** |
+| Số lượng gắn được | Một ENI có **tối đa 5 SG** (mặc định) | Một subnet có **đúng 1 NACL** |
 | Ghi nhớ kết nối | **Stateful**: trả lời tự đi qua | **Stateless**: trả lời cũng phải có rule |
 | Loại rule | Chỉ **allow** | **Allow** và **deny** |
 | Cách xét | Xét **tất cả** rule, chỉ cần một rule khớp là cho qua | Xét **theo số thứ tự từ nhỏ đến lớn**, rule đầu tiên khớp quyết định |
@@ -109,7 +109,7 @@ Không tầng nào có rule chứa IP cụ thể, trừ cửa vào ngoài cùng.
 
 Hai điều cần nhớ:
 
-- Rule tham chiếu SG chỉ khớp với traffic đi bằng **IP private**. Nếu máy web gọi app qua **IP public** của app, traffic đi vòng qua Internet Gateway và rule không khớp.
+- Rule tham chiếu SG chỉ khớp với traffic đi bằng **IP private**. Nếu máy web gọi app qua **IP public** của app, gói tin đi vòng qua Internet Gateway và rule không khớp.
 - SG chỉ tham chiếu được SG trong **cùng VPC**, hoặc VPC đã **peering** cùng region (Bài 11).
 
 ##### 2.3. Stateful: rule outbound không cần cho gói trả lời
@@ -146,7 +146,7 @@ Các giới hạn hay gặp:
 | SG mỗi region | 2500 | |
 | Xoá SG | Không xoá được khi còn gắn vào ENI **hoặc** đang được rule của SG khác tham chiếu | Lỗi `DependencyViolation`. Xoá `app-sg` (có rule trỏ tới `web-sg`) trước, rồi mới xoá `web-sg` |
 
-Sửa rule có hiệu lực ngay, không cần khởi động lại máy.
+Sửa rule có hiệu lực ngay, không cần reboot máy.
 
 #### 3. Network ACL
 
@@ -283,8 +283,8 @@ Tạo `todo-web-sg` trước, vì `todo-app-sg` cần chọn nó làm nguồn.
 
 ##### 5.2. Thử kết nối
 
-- Từ laptop: mở `http://<IP public của todo-web>` → thấy `web on ip-10-0-0-81...`.
-- Từ máy web (Session Manager, hoặc **Systems Manager → Run Command**): `curl -m 5 http://10.0.10.42:8080/` → thấy `todo-api on ip-10-0-10-42...`.
+- Từ laptop, mở `http://<IP public của todo-web>` sẽ thấy `web on ip-10-0-0-81...`.
+- Từ máy web (qua Session Manager, hoặc **Systems Manager → Run Command**), chạy `curl -m 5 http://10.0.10.42:8080/` sẽ thấy `todo-api on ip-10-0-10-42...`.
 
 Thí nghiệm stateful: vào `todo-app-sg` → tab **Outbound rules** → **Edit outbound rules** → **Delete** rule duy nhất → **Save rules**. Gọi lại từ máy web: vẫn chạy. Trang chi tiết ghi `Outbound rules count: 0 Permission entries` như ảnh ở phần 2.3.
 
@@ -317,7 +317,8 @@ PRI_A=$(aws ec2 describe-subnets --filters Name=tag:Name,Values=todo-private-a -
 MYIP=$(curl -s https://checkip.amazonaws.com)
 ```
 
-Để chạy lệnh trên máy web mà không cần SSH, mình dùng một script nhỏ `run.sh` gọi SSM Run Command:
+Để chạy lệnh trên máy web mà không cần SSH, tôi dùng
+ một script nhỏ `run.sh` gọi SSM Run Command:
 
 <details markdown="1">
 <summary><code>run.sh</code>: chạy lệnh trên EC2 qua SSM và in kết quả</summary>
@@ -452,7 +453,8 @@ WEB_PIP=$(aws ec2 describe-instances --instance-ids $WEB --query "Reservations[0
 APP_IP=$(aws ec2 describe-instances --instance-ids $APP --query "Reservations[0].Instances[0].PrivateIpAddress" --output text)
 ```
 
-`todo-public-a` đã bật tự gán IP public (Bài 8), nên máy web có IP public và tự ra Internet để nói chuyện với SSM. Máy app không cần SSM vì mình chỉ chạy lệnh trên máy web.
+`todo-public-a` đã bật tự gán IP public (Bài 8), nên máy web có IP public và tự ra Internet để nói chuyện với SSM. Máy app không cần SSM vì ta chỉ chạy lệnh trên máy web.
+
 </details>
 
 ```bash
@@ -675,7 +677,7 @@ Lỗi đổi từ **timeout** (5 giây) sang **refused** (0 ms). Gói tin đã q
 
 ##### 6.6. Dọn phần CLI
 
-Thứ tự quan trọng: trả subnet về NACL mặc định trước khi xoá NACL; xoá máy trước khi xoá SG; xoá `todo-app-sg` (có rule trỏ tới web) trước `todo-web-sg`.
+Thứ tự quan trọng: trả subnet về NACL mặc định trước khi xoá NACL; terminate máy trước khi xoá SG; xoá `todo-app-sg` (có rule trỏ tới web) trước `todo-web-sg`.
 
 ```bash
 ASSOC=$(aws ec2 describe-network-acls --filters Name=association.subnet-id,Values=$PRI_A \
@@ -1058,7 +1060,7 @@ Chỉ còn NACL mặc định, gắn với cả 4 subnet.
 
 - **Security Group** gắn vào ENI, **stateful**, chỉ có allow, xét tất cả rule. Nguồn có thể là CIDR, **SG khác**, hoặc prefix list.
 - SG mới: inbound chặn hết, outbound cho hết. Gói trả lời không cần rule outbound.
-- Dùng **SG tham chiếu SG** cho các tầng nội bộ: `alb-sg → app-sg → db-sg`. Không phụ thuộc IP, không phải sửa khi scale.
+- Dùng **SG tham chiếu SG** cho các tầng nội bộ: `alb-sg → app-sg → db-sg`. Cách này không phụ thuộc IP, nên không phải sửa rule khi scale.
 - **Network ACL** gắn vào subnet, **stateless**, có allow và deny, xét theo số thứ tự nhỏ đến lớn, rule đầu tiên khớp quyết định.
 - NACL mặc định cho hết; NACL tự tạo chặn hết. Phải mở **cả hai chiều**, chiều trả lời là dải **cổng tạm 1024–65535**.
 - Chặn một IP cụ thể: chỉ NACL làm được (rule deny số nhỏ hơn rule allow).
@@ -1076,7 +1078,7 @@ Chỉ còn NACL mặc định, gắn với cả 4 subnet.
 | "Rule deny không có tác dụng" | Rule allow số nhỏ hơn đã khớp trước |
 | "SG mới tạo, chưa thêm rule" | Không ai vào được; máy vẫn ra được |
 | "Thay đổi SG có hiệu lực khi nào" | Ngay lập tức, không cần restart |
-| "Một subnet gắn mấy NACL" | Đúng một. Một NACL gắn được nhiều subnet |
+| "Một subnet gắn được bao nhiêu NACL" | Đúng một. Một NACL gắn được nhiều subnet |
 | "Một instance có nhiều SG" | Được (5 SG mỗi ENI mặc định), rule cộng dồn |
 | "Kiểm soát ở cấp subnet" / "lớp phòng thủ thứ hai" | NACL |
 | "Chỉ cho CloudFront gọi vào ALB" | SG của ALB, nguồn là prefix list `com.amazonaws.global.cloudfront.origin-facing` |
@@ -1140,6 +1142,7 @@ Chỉ còn NACL mặc định, gắn với cả 4 subnet.
 - A. Rule được xét theo số thứ tự, rule đầu tiên khớp quyết định.
 - B. Một Security Group gắn vào subnet và áp dụng cho mọi máy trong subnet.
 - C. Security Group mới tạo cho phép mọi traffic đi ra và chặn mọi traffic đi vào.
+
 - D. Muốn trả lời request đã cho vào, phải có rule outbound tương ứng.
 
 <details markdown="1">

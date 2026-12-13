@@ -9,7 +9,7 @@ image: assets/images/post_356/aws.jpg
 series: aws-services
 series_order: 20
 ---
-Tới cuối Bài 19, todo API đã chạy sau một ALB và tự thêm bớt máy theo tải. Có một chuyện vẫn còn khó chịu: muốn gọi API, ta phải gõ một cái tên dài như `todo-asg-tf-alb-1009515688.ap-southeast-1.elb.amazonaws.com`. Không ai nhớ nổi tên này, không thể in nó lên tài liệu cho khách, và tệ hơn, mỗi lần xoá rồi tạo lại ALB thì con số ở giữa lại đổi, mọi client đang dùng tên cũ đều hỏng.
+Tới cuối Bài 19, todo API đã chạy sau một ALB và tự scale theo tải. Có một chuyện vẫn còn khó chịu: muốn gọi API, ta phải gõ một cái tên dài như `todo-asg-tf-alb-1009515688.ap-southeast-1.elb.amazonaws.com`. Không ai nhớ nổi tên này, không thể in nó lên tài liệu cho khách, và tệ hơn, mỗi lần xoá rồi tạo lại ALB thì con số ở giữa lại đổi, mọi client đang dùng tên cũ đều hỏng.
 
 Cách giải quyết quen thuộc là dùng tên miền riêng: khách gọi `api.example.com`, còn tên đó trỏ tới đâu thì ta tự quản lý và đổi được bất cứ lúc nào. Trên AWS, dịch vụ lo việc này là **Route 53**. Trong bài này, ta sẽ đưa một tên miền thật về Route 53, tạo các bản ghi để `api.example.com` trỏ tới ALB, so sánh các loại bản ghi hay gặp, và tận mắt xem vì sao đổi một bản ghi DNS không có tác dụng ngay với mọi người.
 
@@ -329,7 +329,7 @@ Chọn **Alias to Application and Classic Load Balancer**, chọn region **Asia 
 | **Value** (khi tắt Alias) | Các IP (với A) hay một tên (với CNAME), mỗi dòng một giá trị | | |
 | **TTL** (khi tắt Alias) | Số giây resolver được nhớ câu trả lời | 300 (mặc định) | Sắp đổi IP thì hạ xuống 60 từ trước (mục 8) |
 | **Routing policy** | Cách Route 53 chọn câu trả lời khi có nhiều bản ghi cùng tên | Simple | Bài 21 dùng weighted, latency, failover… |
-| **Evaluate target health** | Route 53 xem ALB còn máy khoẻ phía sau hay không | Yes | Chỉ thật sự có tác dụng khi dùng các routing policy ở Bài 21 |
+| **Evaluate target health** | Route 53 xem ALB còn máy healthy phía sau hay không | Yes | Chỉ thật sự có tác dụng khi dùng các routing policy ở Bài 21 |
 | **Record protection** | Chặn mọi thao tác sửa hay xoá bản ghi cho tới khi gỡ chặn | Tắt | Bật cho bản ghi production quan trọng, tránh xoá nhầm |
 
 Bấm **Create records**. Console báo tạo thành công và cho biết Route 53 sẽ đưa thay đổi tới mọi name server của nó trong vòng 60 giây:

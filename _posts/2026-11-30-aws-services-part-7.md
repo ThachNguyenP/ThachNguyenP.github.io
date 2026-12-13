@@ -325,7 +325,7 @@ Kéo xuống phần **Relevant policies**, AWS liệt kê từng lớp đã ki�
 
 Đây chính là sơ đồ ở mục 1, nhưng cho đúng request của bạn: lớp **Principal** (identity policy) cho phép, lớp **Session** cho phép, lớp **Permissions boundary** thì không. Bên dưới còn phần **Evaluation details** liệt kê mọi context key lúc đó (`aws:CurrentTime`, `aws:MultiFactorAuthPresent`, `aws:PrincipalAccount`...), rất có ích khi debug `Condition`.
 
-Nút **Copy URL** ở góc trên dành cho developer: copy link gửi cho người quản trị, kèm câu "em cần quyền này". Người quản trị mở link là thấy ngay lớp nào chặn.
+Nút **Copy URL** ở góc trên dành cho developer: sao chép link gửi cho người quản trị, kèm câu "em cần quyền này". Người quản trị mở link là thấy ngay lớp nào chặn.
 
 ##### 6.5. Kiểm tra bằng Policy simulator
 
@@ -379,7 +379,7 @@ Bấm **Create analyzer**. Analyzer quét ngay mọi tài nguyên được hỗ 
 
 Để có thứ cho nó "bắt", ta tạo một SQS queue (miễn phí khi không gửi tin) với policy cho `"Principal": "*"`, tức là **bất kỳ ai**, nhưng giới hạn trong dải IP `203.0.113.0/24`. Dải này dành riêng cho tài liệu, không ai trên Internet dùng, nên queue không thật sự bị lộ. Lệnh ở mục 7.5.
 
-> Lúc chuẩn bị lab, mình thử ghi một tài khoản bịa `999988887777` vào trust policy và queue policy. IAM và SQS đều từ chối với lỗi `Invalid principal in policy`. AWS kiểm tra principal có tồn tại không ngay khi bạn lưu policy. Vì vậy trong tài liệu bạn hay thấy `"Principal": "*"` kèm `Condition` thay vì một tài khoản giả.
+> Lúc chuẩn bị lab, tôi thử ghi một tài khoản bịa `999988887777` vào trust policy và queue policy. IAM và SQS đều từ chối với lỗi `Invalid principal in policy`. AWS kiểm tra principal có tồn tại không ngay khi bạn lưu policy. Vì vậy trong tài liệu bạn hay thấy `"Principal": "*"` kèm `Condition` thay vì một tài khoản giả.
 
 Sau một hai phút, trang **External access** có hai finding:
 
@@ -1102,7 +1102,7 @@ Ba lệnh đầu phải in `[]`, lệnh cuối không in gì.
 #### Tóm tắt
 
 - Mặc định mọi request bị từ chối (**implicit deny**). Cần ít nhất một Allow. Một **explicit deny** ở bất kỳ policy nào thì thắng tất cả.
-- Thứ tự xét: Deny → SCP/RCP → resource policy → identity policy → permissions boundary → session policy.
+- Thứ tự xét: Deny tường minh trước, rồi SCP/RCP, resource policy, identity policy, permissions boundary, và cuối cùng là session policy.
 - **Cùng tài khoản**: identity policy hoặc resource policy cho là đủ. **Khác tài khoản**: cả hai bên đều phải cho.
 - **Permissions boundary** và **session policy** chỉ **thu hẹp** quyền, không bao giờ cho thêm. Quyền thật là phần giao.
 - Mẫu cho developer tự tạo role an toàn: chỉ cho `iam:CreateRole` khi `iam:PermissionsBoundary` đúng boundary của bạn, và cấm gỡ hay sửa boundary.
@@ -1120,7 +1120,8 @@ Ba lệnh đầu phải in `[]`, lệnh cuối không in gì.
 | "tìm bucket, role, KMS key đang chia sẻ ra ngoài tài khoản/tổ chức" | **IAM Access Analyzer** (external access) |
 | "tìm role, access key không dùng 90 ngày" | Access Analyzer **unused access**, hoặc **Access Advisor** / credential report (Bài 5) |
 | "tạo policy least privilege dựa trên hoạt động thật" | Access Analyzer **policy generation** từ CloudTrail |
-| "kiểm tra policy trước khi deploy trong pipeline" | Access Analyzer **validate-policy** / custom policy checks |
+| "kiểm tra policy trước khi deploy trong pipeline" |
+ Access Analyzer **validate-policy** / custom policy checks |
 | "credential tạm thời cho client upload S3, chỉ đúng thư mục của user đó" | `AssumeRole` kèm **session policy** (hoặc presigned URL ở Bài 24) |
 | "chặn mọi thao tác ngoài region ap-southeast-1" | Deny với `aws:RequestedRegion`, thường đặt ở **SCP** |
 

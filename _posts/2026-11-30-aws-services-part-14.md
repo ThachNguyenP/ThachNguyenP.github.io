@@ -11,7 +11,7 @@ series_order: 14
 ---
 Cuối Bài 13 có hai vấn đề chưa giải:
 
-1. File `todos.json` nằm trên **ổ gốc** của máy. Terraform thay máy (deploy kiểu immutable) là dữ liệu đi theo máy cũ.
+1. File `todos.json` nằm trên **ổ gốc** của máy. Khi Terraform thay máy (deploy kiểu immutable), dữ liệu bị xoá cùng máy cũ.
 2. Hai máy chạy todo API thì mỗi máy có một `todos.json` riêng. Thêm todo ở máy này, máy kia không thấy.
 
 Trên VPS, bạn sẽ gắn thêm một ổ cứng cho dữ liệu, chép backup bằng `rsync`, và dựng NFS nếu nhiều máy cần chung thư mục. AWS có sẵn từng mảnh đó dưới dạng dịch vụ: **EBS** (ổ cứng mạng), **snapshot** (bản sao lưu của ổ), **AMI** (đóng gói cả máy), và **EFS** (NFS do AWS vận hành). Bài này dùng cả bốn trên máy `todo-api` của Bài 13, và nói rõ khi nào dùng cái nào.
@@ -27,7 +27,7 @@ Trên VPS, bạn sẽ gắn thêm một ổ cứng cho dữ liệu, chép backup
 > - **Throughput**: số MiB đọc/ghi mỗi giây. Quan trọng với file lớn, log, backup.
 > - **Snapshot**: bản sao lưu của một ổ EBS tại một thời điểm, lưu ở cấp region.
 > - **AMI riêng**: khuôn máy do bạn tạo từ một máy đang chạy, gồm snapshot của các ổ và cấu hình khởi động.
-> - **Instance store**: ổ SSD nằm ngay trên máy chủ vật lý chạy EC2. Rất nhanh, nhưng **mất dữ liệu** khi stop hoặc terminate.
+> - **Instance store**: ổ SSD nằm ngay trên máy chủ vật lý chạy EC2. Rất nhanh, nhưng **mất dữ liệu** khi stop máy hoặc terminate máy.
 > - **EFS** (Elastic File System): ổ mạng dạng NFS, nhiều máy ở nhiều AZ mount chung.
 > - **Mount target**: "cổng vào" của EFS trong một subnet, có IP private và Security Group.
 
@@ -40,12 +40,12 @@ Trên VPS, bạn sẽ gắn thêm một ổ cứng cho dữ liệu, chép backup
 | Giống trên VPS | Ổ cứng gắn thêm | Ổ NVMe gắn trong máy | Máy chủ NFS | Không có |
 | Mấy máy dùng cùng lúc | **Một** (trừ io1/io2 Multi-Attach) | Một, chính máy đó | **Hàng nghìn**, nhiều AZ | Không giới hạn, qua HTTP |
 | Phạm vi | **Một AZ** | Một máy chủ vật lý | Region | Region |
-| Dữ liệu sống tới khi | Bạn xoá ổ | **Máy stop/terminate**, host hỏng | Bạn xoá | Bạn xoá |
+| Dữ liệu còn tới khi | Bạn xoá ổ | **Máy bị stop hay terminate**, hoặc host hỏng | Bạn xoá | Bạn xoá |
 | Chọn dung lượng trước? | Có, trả tiền theo dung lượng đặt | Đi theo loại máy | Không, trả theo dung lượng dùng | Không |
 | Giá lưu trữ (Singapore) | gp3: 0,096 USD/GB-tháng | Gộp trong giá máy | Standard: 0,36 USD/GB-tháng | Bài 23 |
 | Dùng cho | Ổ gốc, database tự chạy, dữ liệu một máy | Cache, file tạm, dữ liệu đã có bản sao ở nơi khác | Thư mục chung: upload, CMS, file cấu hình chung | File tĩnh, backup, data lake |
 
-Ba câu hỏi để chọn: **mấy máy cần đọc ghi cùng lúc** (một → EBS, nhiều → EFS), **mất dữ liệu có sao không** (không sao → instance store được), **truy cập theo kiểu file hay kiểu object qua HTTP** (object → S3).
+Có ba câu hỏi giúp chọn đúng. Thứ nhất, **bao nhiêu máy cần đọc ghi cùng lúc**: một máy thì dùng EBS, nhiều máy thì dùng EFS. Thứ hai, **mất dữ liệu có sao không**: nếu không sao thì instance store là lựa chọn được. Thứ ba, **truy cập theo kiểu file hay kiểu object qua HTTP**: kiểu object thì dùng S3.
 
 #### 2. Các loại ổ EBS và giá
 
@@ -94,7 +94,7 @@ EBS tính tiền theo **dung lượng bạn đặt**, không phải dung lượn
 | **Snapshot ID** | Tạo ổ từ một snapshot có sẵn (mục 5) | Không | Khôi phục dữ liệu, chuyển ổ sang AZ khác |
 | **Multi-AZ setup** | Tuỳ chọn mới: ghi đồng bộ sang một AZ dự phòng (theo console: RPO 0). Giá gp3 Multi-AZ là 0,192 USD/GB-tháng, gấp đôi | Không | Cần ổ chịu được mất một AZ mà không tự làm replication. Đề SAA-C03 chưa hỏi |
 | **TRIM** | Tuỳ chọn mới, chỉ có lợi cho loại Adaptive (gp3a, io2a) | Không | |
-| **Encrypt this volume** | Mã hoá dữ liệu trên ổ, snapshot và đường truyền giữa máy với ổ. Không chậm hơn, không tốn thêm (trừ khi dùng key KMS riêng) | **Tick** | Luôn tick |
+| **Encrypt this volume** | Mã hoá dữ liệu trên ổ, snapshot và đường truyền giữa máy với ổ. Không chậm hơn, không tốn thêm (trừ khi dùng key KMS riêng) | **Tích chọn** | Luôn tích chọn |
 | **KMS key** | Key dùng để mã hoá. `aws/ebs` là key AWS quản lý, miễn phí | `aws/ebs` | Dùng key KMS riêng (Bài 35) khi cần **chia sẻ snapshot mã hoá sang tài khoản khác**: snapshot mã hoá bằng `aws/ebs` không chia sẻ được |
 | **Tags** | Nhãn | `Name`, `Project=aws-lab` | |
 
@@ -249,7 +249,7 @@ Dòng `/etc/fstab`, từng phần:
 
 | Phần | Giá trị | Vì sao |
 |---|---|---|
-| Nguồn | `UUID=b49c...` | **Không dùng `/dev/nvme1n1`**: thứ tự `nvme1`, `nvme2` có thể đổi sau khi gắn thêm ổ hay reboot. UUID nằm trong file system, đi theo ổ |
+| Nguồn | `UUID=b49c...` | **Không dùng `/dev/nvme1n1`**: thứ tự `nvme1`, `nvme2` có thể đổi sau khi gắn thêm ổ hay reboot máy. UUID nằm trong file system, đi theo ổ |
 | Điểm mount | `/var/lib/todo` | Thư mục dữ liệu của app (Bài 13) |
 | Tuỳ chọn | `defaults,nofail` | **`nofail`**: thiếu ổ thì máy vẫn boot tiếp. Không có nó, ổ bị tháo là máy kẹt ở emergency mode, Session Manager cũng không vào được |
 | `0 2` | dump, thứ tự fsck | Ổ không phải ổ gốc thì để `2` |
@@ -308,7 +308,7 @@ modifying	1	2
 00:13:17 optimizing	5
 ```
 
-Ba trạng thái: `modifying` → `optimizing` → `completed`. Từ lúc **`optimizing`**, dung lượng mới đã dùng được (AWS vẫn tối ưu phía sau). Nhưng mới chỉ **ổ** lớn lên, **file system** thì chưa:
+Ổ lần lượt đi qua ba trạng thái `modifying`, `optimizing` rồi `completed`. Từ lúc **`optimizing`**, dung lượng mới đã dùng được (AWS vẫn tối ưu phía sau). Nhưng mới chỉ **ổ** lớn lên, **file system** thì chưa:
 
 ```bash
 ssm_run 'lsblk -o NAME,SIZE /dev/nvme1n1' 'df -h /var/lib/todo' 'xfs_growfs /var/lib/todo | tail -1' 'df -h /var/lib/todo'
@@ -414,7 +414,7 @@ Những thứ nên biết về snapshot (lab không làm, nhưng đề thi rất
 
 | Tính năng | Làm gì | Khi nào dùng |
 |---|---|---|
-| **Copy snapshot** sang region khác | `aws ec2 copy-snapshot --source-region ...`. Có thể mã hoá hoặc đổi key KMS khi copy | Dự phòng thảm hoạ (DR) ở region khác. **Cách duy nhất biến ổ không mã hoá thành mã hoá**: snapshot → copy có `--encrypted` → tạo ổ mới |
+| **Copy snapshot** sang region khác | `aws ec2 copy-snapshot --source-region ...`. Có thể mã hoá hoặc đổi key KMS khi copy | Dự phòng thảm hoạ (DR) ở region khác. **Cách duy nhất biến ổ không mã hoá thành mã hoá**: tạo snapshot, copy snapshot với `--encrypted`, rồi tạo ổ mới từ bản copy |
 | **Data Lifecycle Manager** / **AWS Backup** | Chụp theo lịch, tự xoá bản cũ | Luôn dùng thay vì chụp tay. AWS Backup còn gom EBS, RDS, EFS, DynamoDB vào một chỗ |
 | **Archive tier** | Chuyển snapshot sang kho rẻ: 0,0125 USD/GB-tháng thay vì 0,05. Tối thiểu 90 ngày, lấy lại mất tới 72 giờ và tốn 0,03 USD/GB | Snapshot giữ lâu để tuân thủ quy định, hiếm khi khôi phục |
 | **Recycle Bin** | Snapshot bị xoá nằm trong thùng rác một thời gian theo rule, khôi phục được | Chống xoá nhầm |
@@ -433,7 +433,7 @@ User data của Bài 13 cài app ở **mỗi lần** tạo máy. AMI riêng (hay
 | Ô | Nghĩa là gì | Chọn gì trong lab | Khi nào nên đổi |
 |---|---|---|---|
 | **Image name** | Tên AMI, không đổi được | `todo-api-v3-<ngày giờ>` | Luôn kèm phiên bản và thời gian |
-| **Reboot instance** | Tick: EC2 tắt máy sạch sẽ rồi chụp, dữ liệu nhất quán. Bỏ tick (`--no-reboot`): không gián đoạn, nhưng dữ liệu chưa ghi xuống ổ có thể thiếu | **Tick** (mặc định) | Bỏ tick chỉ khi máy đang phục vụ và bạn chấp nhận rủi ro, hoặc đã tự `sync`/dừng app |
+| **Reboot instance** | Tích chọn: EC2 tắt máy an toàn rồi mới chụp, nên dữ liệu nhất quán. Bỏ chọn (`--no-reboot`): máy không bị gián đoạn, nhưng dữ liệu chưa ghi xuống ổ có thể bị thiếu | **Tích chọn** (mặc định) | Bỏ chọn chỉ khi máy đang phục vụ và bạn chấp nhận rủi ro, hoặc đã tự `sync`/dừng app |
 | **Instance volumes** | **Mọi ổ đang gắn** đều được chụp vào AMI. Bỏ được ổ không cần, hoặc thêm ổ trống | Giữ ổ gốc và `/dev/sdf` | Bỏ ổ dữ liệu nếu AMI chỉ nên chứa phần mềm |
 | **Tags** | Gắn tag cho AMI và các snapshot của nó | Cùng tag | |
 
@@ -488,7 +488,7 @@ aws ec2 describe-images --image-ids $AMI_TODO --query "Images[0].{Id:ImageId,Nam
 ```
 </details>
 
-- Mất khoảng **4,5 phút** (máy reboot một lần trong đó). AMI chỉ là **cấu hình + các snapshot**: mỗi ổ một snapshot.
+- Mất khoảng **4,5 phút** (máy reboot một lần trong lúc đó). AMI chỉ là **cấu hình + các snapshot**: mỗi ổ một snapshot.
 - `"Public": false`: chỉ tài khoản bạn thấy. Chia sẻ cho tài khoản khác bằng `modify-image-attribute`. AMI thuộc **một region**; dùng ở region khác thì `copy-image`.
 - `/dev/sdf` có `DelOnTerm: false`, đúng như ổ gốc: máy tạo từ AMI này sẽ để lại ổ dữ liệu khi terminate. Lab ghi đè lúc tạo máy.
 
@@ -583,9 +583,9 @@ Giá theo giờ (Pricing API, Singapore, Linux): `m7g.large` **0,102 USD**, `m7g
 | | EBS | Instance store |
 |---|---|---|
 | Tốc độ | Qua mạng, tốt | Gắn trực tiếp, **rất cao**, độ trễ rất thấp |
-| Khi stop, hibernate, terminate | Giữ | **Mất** |
+| Khi stop máy, hibernate hay terminate máy | Giữ | **Mất** |
 | Khi máy chủ vật lý hỏng | Giữ | **Mất** |
-| Khi reboot | Giữ | Giữ |
+| Khi reboot máy | Giữ | Giữ |
 | Snapshot | Có | **Không** |
 | Đổi dung lượng | Được | Không, đi theo loại máy |
 
@@ -614,7 +614,7 @@ Hộp thoại **chọn sẵn VPC mặc định**, không phải `todo-vpc`, và 
 | Ô | Nghĩa là gì | Chọn gì trong lab | Khi nào nên đổi |
 |---|---|---|---|
 | **File system type** | *Regional*: dữ liệu lưu ở nhiều AZ, chịu được mất một AZ. *One Zone*: một AZ, rẻ hơn gần một nửa (0,192 so với 0,36 USD/GB-tháng) | Regional | One Zone cho môi trường dev, dữ liệu tạo lại được |
-| **Automatic backups** | Sao lưu hằng ngày bằng AWS Backup, tính thêm tiền. Console tick sẵn; CLI **không** bật nếu không thêm `--backup` | Không (lab) | Production: bật |
+| **Automatic backups** | Sao lưu hằng ngày bằng AWS Backup, tính thêm tiền. Console chọn sẵn; CLI **không** bật nếu không thêm `--backup` | Không (lab) | Production: bật |
 | **Lifecycle → IA / Archive** | File không ai đọc sau N ngày tự chuyển sang lớp rẻ hơn: Standard 0,36, IA khoảng 0,02–0,027, Archive 0,01 USD/GB-tháng. Đọc file ở lớp rẻ tính thêm tiền mỗi GB | 30 / 90 ngày | Dữ liệu đọc thường xuyên: tắt |
 | **Transition into Standard** | Đọc một file ở IA/Archive thì chuyển nó về Standard | `AFTER_1_ACCESS` ở CLI | File thỉnh thoảng mới đọc lại: để None |
 | **Encryption** | Mã hoá dữ liệu lưu trữ. **Chỉ chọn được lúc tạo** | Bật | Không bao giờ tắt |
@@ -969,7 +969,7 @@ Destroy tháo ổ khỏi máy trước rồi mới xoá. Nếu ổ **đang đư�
 |---|---|---|
 | Ổ dữ liệu đúng loại, mã hoá, đúng AZ | `aws ec2 describe-volumes --volume-ids $V --query "Volumes[0].[VolumeType,Size,Encrypted,AvailabilityZone,State]"` | `gp3`, dung lượng mong muốn, `True`, AZ của máy, `in-use` |
 | Không có ổ mồ côi | `aws ec2 describe-volumes --filters Name=status,Values=available --query "Volumes[].[VolumeId,Size,CreateTime]"` | Rỗng, hoặc chỉ những ổ bạn chủ động giữ |
-| Mã hoá mặc định của tài khoản | `aws ec2 get-ebs-encryption-by-default` | Tài khoản lab đang `false`. Production nên bật bằng `aws ec2 enable-ebs-encryption-by-default` (theo từng region): mọi ổ mới tự mã hoá dù ai quên tick |
+| Mã hoá mặc định của tài khoản | `aws ec2 get-ebs-encryption-by-default` | Tài khoản lab đang `false`. Production nên bật bằng `aws ec2 enable-ebs-encryption-by-default` (theo từng region): mọi ổ mới tự được mã hoá, kể cả khi ai đó quên tích chọn |
 | fstab dùng UUID và `nofail` | `ssm_run 'cat /etc/fstab'` | `UUID=... /var/lib/todo xfs defaults,nofail` |
 | App phụ thuộc mount | `ssm_run 'systemctl show -p RequiresMountsFor todo-api'` | Có `/var/lib/todo` |
 | EFS chỉ mở cho SG của app | `aws ec2 describe-security-groups --group-ids $SGE --query "SecurityGroups[0].IpPermissions"` | Chỉ TCP 2049 từ `todo-api-sg`, không có `0.0.0.0/0` |
@@ -978,7 +978,7 @@ Destroy tháo ổ khỏi máy trước rồi mới xoá. Nếu ổ **đang đư�
 
 | Kiểm tra | Lệnh | Kết quả đúng |
 |---|---|---|
-| Ổ khoẻ | `aws ec2 describe-volume-status --volume-ids $V` | `VolumeStatus.Status: ok` |
+| Ổ healthy | `aws ec2 describe-volume-status --volume-ids $V` | `VolumeStatus.Status: ok` |
 | Snapshot hoàn tất | `aws ec2 describe-snapshots --snapshot-ids $S --query "Snapshots[0].[State,Progress]"` | `completed`, `100%`. Snapshot đang `pending` thì chưa dùng được |
 | AMI dùng được | `aws ec2 describe-images --image-ids $AMI_TODO --query "Images[0].State"` | `available` |
 | Mount target sẵn sàng | `aws efs describe-mount-targets --file-system-id $FS --query "MountTargets[].LifeCycleState"` | Tất cả `available` |
@@ -989,7 +989,7 @@ Bản sao lưu chưa từng khôi phục thử thì chưa phải bản sao lưu.
 
 | Thử | Cách | Kết quả đúng | Nếu sai thì nghi |
 |---|---|---|---|
-| Ổ dữ liệu sống qua reboot | Mục 4.4 | API lên, đủ dữ liệu, `findmnt` thấy `nvme1n1` | Dòng fstab sai; quên `daemon-reload` |
+| Ổ dữ liệu còn nguyên sau khi reboot máy | Mục 4.4 | API lên, đủ dữ liệu, `findmnt` thấy `nvme1n1` | Dòng fstab sai; quên `daemon-reload` |
 | Khôi phục từ snapshot | Mục 5 + mục 6: tạo ổ từ snapshot, mount, đọc file | Thấy đúng dữ liệu lúc chụp | Mount lỗi không rõ lý do: xem `dmesg`, thường là UUID trùng |
 | Máy mới từ AMI | Mục 6 | API chạy ngay, không user data | App không lên: service chưa `enable` trước khi chụp |
 | Hai máy chung EFS | Mục 8.3 | Máy này ghi, máy kia đọc được | Mount treo: SG của EFS chưa mở 2049 cho SG của máy, hoặc mount target chưa `available` |
@@ -1076,7 +1076,7 @@ Chỉ còn ổ gốc và ổ dữ liệu của `todo-api`.
 - Trong máy, ổ hiện ra là `nvme1n1`; cột `SERIAL` là volume ID. Mount bằng **UUID** và **`nofail`**; thêm `RequiresMountsFor` để app không chạy khi thiếu ổ.
 - **Snapshot** ở cấp region, gia tăng, chỉ tính phần đã dùng; là cách chuyển ổ sang AZ khác. Copy sang region khác để DR; copy kèm `--encrypted` để mã hoá ổ cũ.
 - **AMI riêng** = các snapshot + cấu hình. Máy mới khởi động trong vài chục giây, không cần cài. Ổ khôi phục từ cùng nguồn có **UUID trùng**.
-- **Instance store**: rất nhanh, mất khi stop hoặc host hỏng. Chỉ dùng cho dữ liệu tạm.
+- **Instance store** rất nhanh, nhưng dữ liệu mất khi stop máy hoặc khi host hỏng, nên chỉ dùng cho dữ liệu tạm.
 - **EFS**: NFS cho nhiều máy, nhiều AZ, tự co giãn, trả theo dung lượng dùng (0,36 USD/GB-tháng, rẻ hơn nhiều nếu bật lifecycle). Mỗi AZ một mount target, SG mở 2049 cho SG của máy.
 
 #### Góc ôn thi SAA
@@ -1089,9 +1089,10 @@ Chỉ còn ổ gốc và ổ dữ liệu của `todo-api`.
 | "Nhiều máy trong cùng AZ cùng gắn một ổ block" | **io1/io2 Multi-Attach** (cần file system hỗ trợ cluster) |
 | "Nhiều máy Linux ở nhiều AZ cần chung một thư mục" | **EFS** |
 | "Máy Windows cần chia sẻ file SMB" / "HPC cần file system rất nhanh, nối S3" | **FSx for Windows** / **FSx for Lustre** |
-| "Chuyển ổ EBS sang AZ khác" | Snapshot → tạo ổ ở AZ mới |
+| "Chuyển ổ EBS sang AZ khác" | Tạo snapshot, rồi tạo ổ mới từ snapshot ở AZ đích |
 | "Sao lưu sang region khác để DR" | **Copy snapshot** / **copy AMI** sang region kia |
-| "Mã hoá một ổ EBS đang không mã hoá" | Snapshot → **copy có mã hoá** → tạo ổ mới → thay ổ |
+| "Mã hoá một ổ EBS đang không mã hoá" | Tạo snapshot, **copy snapshot có mã hoá**, tạo ổ mới từ bản copy, rồi thay ổ cũ |
+
 | "Mọi ổ mới trong tài khoản phải được mã hoá" | **EBS encryption by default** |
 | "Chia sẻ snapshot mã hoá cho tài khoản khác" | Mã hoá bằng **customer managed key**, chia sẻ cả key (không được với `aws/ebs`) |
 | "Sao lưu EBS theo lịch, tự xoá bản cũ" | **Data Lifecycle Manager** hoặc **AWS Backup** |

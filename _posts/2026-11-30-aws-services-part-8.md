@@ -97,10 +97,10 @@ Tiện để thử, nhưng không hợp cho ứng dụng thật: database sẽ n
 
 | CIDR | Số địa chỉ | Dải | Dùng cho |
 |---|---|---|---|
-| `10.0.0.0/16` | 65.536 | 10.0.0.0 → 10.0.255.255 | Cả VPC (lớn nhất AWS cho) |
+| `10.0.0.0/16` | 65.536 | 10.0.0.0 → 10.0.255.255 | Cả VPC (lớn nhất AWS cho phép) |
 | `10.0.0.0/20` | 4.096 | 10.0.0.0 → 10.0.15.255 | Subnet lớn, nhiều container/Lambda |
 | `10.0.0.0/24` | 256 | 10.0.0.0 → 10.0.0.255 | Subnet phổ biến, dễ đọc |
-| `10.0.0.0/28` | 16 | 10.0.0.0 → 10.0.0.15 | Nhỏ nhất AWS cho |
+| `10.0.0.0/28` | 16 | 10.0.0.0 → 10.0.0.15 | Nhỏ nhất AWS cho phép |
 
 Mẹo nhẩm: mỗi lần **tăng prefix thêm 1**, số địa chỉ **chia đôi**. `/24` là 256, `/25` là 128, `/26` là 64.
 
@@ -268,7 +268,7 @@ Bấm **Create VPC**. Wizard chạy từng bước và hiện danh sách:
 
 ![Create VPC workflow: Create VPC, Enable DNS hostnames, Enable DNS resolution, Verifying VPC creation, Create 4 subnets, Create internet gateway, Attach internet gateway to the VPC, Create route table, Create route, Associate route table, Create 2 private route tables, Associate route tables, Verifying route table creation; tất cả Success]({{ site.baseurl }}/assets/images/post_231/console-06-workflow-steps.jpg)
 
-Đọc danh sách này là thấy đúng công thức của mục 3: tạo VPC → tạo subnet → tạo IGW → **gắn** IGW → tạo route table → **thêm route** `0.0.0.0/0` → **gắn** route table vào subnet public. Phần CLI sẽ làm lại đúng từng bước này.
+Đọc danh sách này sẽ thấy đúng công thức của mục 3: tạo VPC, tạo subnet, tạo IGW rồi **gắn** IGW vào VPC, tạo route table, **thêm route** `0.0.0.0/0`, và cuối cùng **gắn** route table vào subnet public. Phần CLI sẽ làm lại đúng từng bước này.
 
 Một điểm khác: wizard tạo **một route table private cho mỗi AZ** (`rtb-private1`, `rtb-private2`). Nghe thừa, nhưng Bài 9 sẽ cần: mỗi AZ trỏ ra NAT Gateway của chính AZ đó.
 
@@ -307,7 +307,7 @@ todo-console-subnet-private1-ap-southeast-1a    False
 todo-console-subnet-public2-ap-southeast-1b     False
 ```
 
-Đây là chủ ý, vì IP public tốn tiền (mục 3.4). Nếu bạn muốn EC2 trong subnet public tự có IP public: **Subnets → chọn subnet public → Actions → Edit subnet settings**.
+AWS cố ý làm vậy, vì IP public tốn tiền (mục 3.4). Nếu bạn muốn EC2 trong subnet public tự có IP public: **Subnets → chọn subnet public → Actions → Edit subnet settings**.
 
 ![Edit subnet settings: Auto-assign IP settings, tick Enable auto-assign public IPv4 address; Resource-based name settings; Hostname type IP name]({{ site.baseurl }}/assets/images/post_231/console-09-subnet-auto-ip.jpg)
 
@@ -342,11 +342,11 @@ Muốn đổi subnet nào public hay private, bạn chỉ cần **Edit subnet as
 
 ##### 4.10. Xoá VPC
 
-VPC này chỉ để xem, xoá luôn. **Your VPCs → chọn VPC → Actions → Delete VPC**:
+VPC này chỉ để xem nên ta xoá ngay. **Your VPCs → chọn VPC → Actions → Delete VPC**:
 
 ![Delete VPC: VPC todo-console-vpc sẽ bị xoá; danh sách 8 tài nguyên cũng bị xoá theo gồm internet gateway, các route table, các subnet; ô gõ delete để xác nhận]({{ site.baseurl }}/assets/images/post_231/console-12-delete-vpc.jpg)
 
-Console liệt kê và xoá luôn mọi thứ bên trong (subnet, route table, IGW). CLI thì không tử tế vậy, bạn sẽ thấy ngay.
+Console liệt kê và xoá luôn mọi thứ bên trong (subnet, route table, IGW). CLI thì không tự làm việc này, như bạn sẽ thấy ở mục 5.6.
 
 #### 5. Làm bằng CLI: từng bước một
 
@@ -640,7 +640,7 @@ Hello from ip-10-0-0-133.ap-southeast-1.compute.internal in ap-southeast-1a
 
 > Lỗi **timeout** (không có trả lời) thường là do **route hoặc firewall**. Lỗi **connection refused** (bị từ chối ngay) nghĩa là gói tin đã tới máy, nhưng không có chương trình nào nghe ở cổng đó. Phân biệt được hai lỗi này giúp bạn debug mạng nhanh hơn nhiều.
 
-##### 5.6. Dọn: CLI không xoá dây chuyền
+##### 5.6. Dọn: CLI không tự xoá tài nguyên bên trong
 
 <details markdown="1">
 <summary>CLI: xoá VPC và mọi thứ bên trong theo đúng thứ tự</summary>
@@ -674,7 +674,7 @@ aws ec2 delete-vpc --vpc-id $VPC
 Main route table, main network ACL và default Security Group tự mất theo VPC.
 </details>
 
-Thứ tự: **máy → Security Group → IGW (gỡ rồi xoá) → subnet → route table → VPC**. Đây cũng là lý do nên dùng Terraform: nó tự tính thứ tự này.
+Thứ tự xoá là: **máy** trước, rồi **Security Group**, rồi **IGW** (gỡ khỏi VPC rồi mới xoá), sau đó **subnet**, **route table**, và cuối cùng là **VPC**. Đây cũng là một lý do nên dùng Terraform: nó tự tính ra thứ tự này.
 
 #### 6. Làm bằng Terraform: stack mạng dùng cho cả series
 
@@ -1012,7 +1012,8 @@ ip route                                # default gateway của subnet (VPC rout
 
 | Tài nguyên | Cách dọn | Ghi chú |
 |---|---|---|
-| VPC console `todo-console-vpc` | Actions → Delete VPC (mục 4.10) | Xoá dây chuyền |
+| VPC console `todo-console-vpc` | Actions → Delete VPC (mục 4.10) | Console tự xoá cả các tài nguyên bên trong |
+
 | VPC CLI, EC2, Security Group | Mục 5.6 | EC2 và IP public là thứ duy nhất tốn tiền trong bài |
 | Stack Terraform `infra/network` | **Giữ lại** cho Bài 9–11 | Miễn phí. Nếu nghỉ lâu: `terraform destroy` |
 
@@ -1054,6 +1055,7 @@ Cả hai trả về `[]` là xong.
 
 - A. Subnet chưa bật "auto-assign public IPv4".
 - B. Network ACL của subnet đang chặn traffic.
+
 - C. VPC chưa bật DNS hostnames.
 - D. Thiếu route `0.0.0.0/0 → local`.
 

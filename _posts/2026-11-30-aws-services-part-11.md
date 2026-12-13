@@ -106,7 +106,7 @@ Một đường cáp vật lý từ data center của bạn tới một **Direct
 | Direct Connect Gateway | Một kết nối DX dùng được cho VPC ở nhiều region |
 | Dự phòng | Hai kết nối ở **hai location khác nhau** (độ bền cao nhất), hoặc DX chính + **Site-to-Site VPN làm backup** (rẻ) |
 
-Đề thi hay hỏi: "cần kết nối ngay tuần này" → VPN (DX không kịp). "Băng thông ổn định, hàng chục TB mỗi tháng" → DX. "DX cần dự phòng rẻ" → VPN backup.
+Đề thi hay hỏi theo ba kiểu. Đề nói "cần kết nối ngay trong tuần này" thì chọn VPN, vì DX mất nhiều tuần mới kéo xong đường truyền. Đề nói "băng thông ổn định, hàng chục TB mỗi tháng" thì chọn DX. Đề nói "DX cần một đường dự phòng rẻ" thì chọn VPN làm đường dự phòng.
 
 ##### 1.6. PrivateLink
 
@@ -193,7 +193,7 @@ Chuẩn bị (đã tạo bằng CLI ở phần 4 cho nhanh): `payment-vpc` `10.1
 
 ![Form Create peering connection: Name payment-to-legacy; VPC ID (Requester) payment-vpc với CIDR 10.1.0.0/16; Account This account; Region This Region (ap-southeast-1); VPC ID (Accepter) legacy-vpc với CIDR 10.0.0.0/16]({{ site.baseurl }}/assets/images/post_234/console-06-create-peering.jpg)
 
-Ảnh này là peering thứ hai mình tạo trên console, từ `payment-vpc` sang `legacy-vpc` (`10.0.0.0/16`), để minh hoạ một lỗi ở phần 3.4. Peering `todo-to-payment` tạo theo đúng các bước này.
+Ảnh này là peering thứ hai tôi tạo trên console, từ `payment-vpc` sang `legacy-vpc` (`10.0.0.0/16`), để minh hoạ một lỗi ở phần 3.4. Peering `todo-to-payment` tạo theo đúng các bước này.
 
 | Trường | Nghĩa là gì | Chọn gì trong lab | Khi nào nên đổi |
 |---|---|---|---|
@@ -466,7 +466,7 @@ Request đi tới nơi, nhưng gói trả lời không có đường về. **Pee
 
 Tóm lại, để todo gọi được payment qua peering cần đủ bốn thứ:
 
-| # | Cái gì | Thiếu thì |
+| # | Thành phần | Nếu thiếu thì |
 |---|---|---|
 | 1 | Peering ở trạng thái `active` | `pending-acceptance` 7 ngày rồi hết hạn |
 | 2 | Route `10.1.0.0/16 → pcx` ở route table phía todo | Gói tin đi ra Internet Gateway và mất |
@@ -613,7 +613,8 @@ aws logs get-query-results --query-id <queryId> --output table --query 'results[
 
 Kết quả này lấy từ stack Terraform ở phần 5 (IP khác với phần CLI). `start-query` trả về `queryId`; truy vấn chạy bất đồng bộ, nên `get-query-results` có thể cần gọi lại vài lần tới khi `status` là `Complete`. Trên console, cùng câu truy vấn chạy ở **CloudWatch → Logs Insights**.
 
-Một điều mình gặp khi làm lab: Flow log mới tạo cần vài phút mới bắt đầu ghi. Traffic trong khoảng đó không có bản ghi nào, chỉ có các dòng `NODATA`. Bật Flow Logs **trước** khi cần điều tra, đừng đợi tới lúc có sự cố.
+Một điều tôi gặp khi làm lab: Flow log mới tạo cần vài phút mới bắt đầu ghi. Traffic trong khoảng đó không có bản ghi nào,
+ chỉ có các dòng `NODATA`. Bật Flow Logs **trước** khi cần điều tra, đừng đợi tới lúc có sự cố.
 
 ##### 4.6. Dọn phần CLI
 
@@ -1037,12 +1038,12 @@ Chỉ còn `todo-vpc` (và VPC mặc định không có tag) với Gateway endpo
 | "Băng thông ổn định, độ trễ thấp, lượng dữ liệu lớn, không qua Internet" | **Direct Connect** |
 | "Direct Connect cần dự phòng, chi phí thấp" | **Site-to-Site VPN** làm backup |
 | "Direct Connect, độ bền cao nhất" | Hai kết nối DX ở **hai location** khác nhau |
-| "Mã hoá traffic trên Direct Connect" | VPN qua DX (hoặc MACsec) |
+| "Mã hoá traffic đi qua Direct Connect" | VPN qua DX (hoặc MACsec) |
 | "Một DX cho VPC ở nhiều region" | **Direct Connect Gateway** |
 | "Nhân viên làm từ xa truy cập VPC" | **Client VPN** |
 | "Phân tích traffic bị từ chối", "kiểm tra IP nào kết nối tới instance" | **VPC Flow Logs** |
 | "Xem nội dung gói tin để phân tích/IDS" | **Traffic Mirroring** (không phải Flow Logs) |
-| "Lưu Flow Logs lâu dài, chi phí thấp, truy vấn SQL" | Flow Logs → **S3** + **Athena** |
+| "Lưu Flow Logs lâu dài, chi phí thấp, truy vấn SQL" | Flow Logs ghi vào **S3**, truy vấn bằng **Athena** |
 
 #### Câu hỏi ôn tập
 
@@ -1095,15 +1096,15 @@ Chỉ còn `todo-vpc` (và VPC mặc định không có tag) với Gateway endpo
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** Có bản ghi ở ENI đích nghĩa là gói tin đã tới nơi (route phía A và peering đều đúng, loại C). `REJECT` là SG/NACL chặn. Nếu thiếu route chiều về (A), bản ghi sẽ là `ACCEPT` nhưng kết nối vẫn timeout. D không liên quan đến traffic private.
+**B.** Có bản ghi ở ENI đích nghĩa là gói tin đã tới nơi (route phía A và peering đều đúng, loại C). `REJECT` là SG/NACL chặn. Nếu thiếu route chiều về (A), bản ghi sẽ là `ACCEPT` nhưng kết nối vẫn timeout. D không liên quan đến traffic nội bộ.
 </details>
 
 **Câu 5.** Đội bảo mật cần lưu toàn bộ VPC Flow Logs trong 1 năm với chi phí thấp nhất, và thỉnh thoảng truy vấn bằng SQL. Cấu hình nào?
 
-- A. Flow Logs → CloudWatch Logs, retention 1 năm.
-- B. Flow Logs → S3, truy vấn bằng Amazon Athena.
-- C. Traffic Mirroring → EC2 lưu trên EBS.
-- D. Flow Logs → CloudWatch Logs, dùng Logs Insights.
+- A. Flow Logs ghi vào CloudWatch Logs, giữ 1 năm.
+- B. Flow Logs ghi vào S3, truy vấn bằng Amazon Athena.
+- C. Traffic Mirroring sang một máy EC2, lưu trên EBS.
+- D. Flow Logs ghi vào CloudWatch Logs, truy vấn bằng Logs Insights.
 
 <details markdown="1">
 <summary>Đáp án</summary>
@@ -1111,4 +1112,5 @@ Chỉ còn `todo-vpc` (và VPC mặc định không có tag) với Gateway endpo
 **B.** S3 rẻ hơn nhiều so với lưu trong CloudWatch Logs, và Athena truy vấn trực tiếp trên S3 bằng SQL. A và D đắt khi lưu lâu. C thu cả nội dung gói tin, rất tốn và không cần thiết.
 </details>
 
-Mạng đã xong: VPC, subnet, đường ra, firewall, nối nhiều mạng và nhìn thấy traffic. Bài tiếp theo bắt đầu phần **compute**: tạo **EC2** cho todo API, đi qua từng tham số của màn hình Launch instance, từ AMI, instance type tới user data và IMDSv2.
+Phần mạng đã xong: VPC, subnet, đường ra Internet, firewall, nối nhiều mạng và quan sát traffic.
+ Bài tiếp theo bắt đầu phần **compute**: tạo **EC2** cho todo API, đi qua từng tham số của màn hình Launch instance, từ AMI, instance type tới user data và IMDSv2.

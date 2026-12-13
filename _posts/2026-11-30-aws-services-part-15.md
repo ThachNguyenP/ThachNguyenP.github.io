@@ -9,15 +9,15 @@ image: assets/images/post_356/aws.jpg
 series: aws-services
 series_order: 15
 ---
-Từ Bài 12 tới giờ, mọi máy đều chạy kiểu **On-Demand**: bật lúc nào trả lúc đó, tắt là thôi trả. Kiểu này dễ hiểu và hợp với lab, nhưng là cách **đắt nhất** để chạy một máy lâu dài. Bài này trả lời bốn câu hỏi còn lại của phần EC2:
+Từ Bài 12 tới giờ, mọi máy đều chạy kiểu **On-Demand**: bật máy lúc nào thì trả tiền từ lúc đó, tắt máy là ngừng trả. Kiểu này dễ hiểu và hợp với lab, nhưng là cách **đắt nhất** để chạy một máy lâu dài. Bài này trả lời bốn câu hỏi còn lại của phần EC2:
 
 1. Máy chạy suốt năm thì có cách nào rẻ hơn? (**Savings Plans**, **Reserved Instances**)
 2. Việc chạy xong lúc nào cũng được, bị dừng giữa chừng cũng không sao, thì rẻ được tới đâu? (**Spot**)
-3. Làm sao giữ một IP public không đổi khi stop/start máy? (**Elastic IP**)
+3. Làm sao giữ một IP public không đổi khi stop rồi start lại máy? (**Elastic IP**)
 4. Muốn các máy nằm sát nhau cho nhanh, hoặc nằm xa nhau cho an toàn? (**placement group**)
 
 > **Trong bài này**
-> - Bạn sẽ làm được: so sánh giá thật của On-Demand, Savings Plans, Reserved Instances, Spot cho cùng một loại máy; chạy máy Spot bằng console, CLI và Terraform; **giả lập AWS thu hồi máy Spot** để xem thông báo 2 phút trông thế nào; gắn Elastic IP và kiểm chứng IP giữ nguyên qua stop/start; tạo ba kiểu placement group và gặp lỗi khi chọn sai loại máy; dọn sạch toàn bộ tài nguyên EC2 của bốn bài.
+> - Bạn sẽ làm được: so sánh giá thật của On-Demand, Savings Plans, Reserved Instances, Spot cho cùng một loại máy; chạy máy Spot bằng console, CLI và Terraform; **giả lập AWS thu hồi máy Spot** để xem thông báo 2 phút trông thế nào; gắn Elastic IP và kiểm chứng IP vẫn giữ nguyên sau khi stop rồi start lại máy; tạo ba kiểu placement group và gặp lỗi khi chọn sai loại máy; dọn sạch toàn bộ tài nguyên EC2 của bốn bài.
 > - Lab: 60 phút. Chi phí: khoảng **0,12 USD**. Phần lớn là một lần chạy AWS FIS (0,10 USD mỗi action-phút); máy Spot và hai máy trong placement group chỉ chạy vài phút. Bài này **không mua** Savings Plans hay Reserved Instances: chúng là cam kết trả tiền 1 hoặc 3 năm.
 > - Đề thi SAA-C03: D4 (tối ưu chi phí) rất nặng phần này: chọn cách mua theo kiểu tải. D2 và D3: placement group, Spot cho tải chịu được gián đoạn.
 
@@ -26,7 +26,7 @@ Từ Bài 12 tới giờ, mọi máy đều chạy kiểu **On-Demand**: bật l
 > - **Savings Plans**: cam kết chi một số **USD mỗi giờ** trong 1 hoặc 3 năm, đổi lại giá rẻ hơn.
 > - **Reserved Instance (RI)**: cam kết dùng **một loại máy cụ thể** trong 1 hoặc 3 năm. Kiểu cũ hơn Savings Plans.
 > - **Spot**: máy chạy trên phần dung lượng AWS đang để trống, rẻ hơn nhiều, nhưng AWS **lấy lại được** sau khi báo trước 2 phút.
-> - **Elastic IP (EIP)**: IPv4 public thuộc về tài khoản của bạn, gắn vào máy nào tuỳ bạn, không đổi khi stop/start.
+> - **Elastic IP (EIP)**: IPv4 public thuộc về tài khoản của bạn, gắn vào máy nào tuỳ bạn, không đổi khi stop rồi start lại máy.
 > - **Placement group**: chỉ dẫn cho AWS đặt các máy gần nhau hoặc tách xa nhau trên phần cứng.
 > - **AWS FIS** (Fault Injection Service): dịch vụ tạo sự cố có kiểm soát, ở đây dùng để giả lập Spot bị thu hồi.
 
@@ -185,7 +185,7 @@ Thực tế thường trộn: Savings Plans cho phần nền, On-Demand cho ph�
 
 #### 2. Spot: rẻ nhưng có thể bị lấy lại
 
-AWS luôn để dư máy ở mỗi AZ. Spot cho bạn dùng phần dư đó với giá thấp. Khi khách On-Demand cần lại phần dung lượng đó, AWS **thu hồi** máy Spot: báo trước **2 phút**, rồi terminate (hoặc stop, hibernate tuỳ cấu hình).
+AWS luôn để dư máy ở mỗi AZ. Spot cho bạn dùng phần dư đó với giá thấp. Khi khách On-Demand cần lại phần dung lượng đó, AWS **thu hồi** máy Spot: báo trước **2 phút**, rồi terminate máy (hoặc stop máy, hay hibernate, tuỳ cấu hình).
 
 Hai điều cần biết:
 
@@ -356,12 +356,13 @@ TPL=$(aws fis create-experiment-template --cli-input-json file://fis-template.js
 EXT3xwjQxX8ao6PSx
 ```
 
-Viết `${ACC}` có ngoặc nhọn, không viết `$ACC:role`: trong zsh, `:r` sau tên biến là một phép biến đổi chuỗi. Lần đầu mình viết thiếu ngoặc và FIS báo `Cross-account pass role is not allowed`, vì ARN của role bị cắt mất một đoạn.
+Viết `${ACC}` có ngoặc nhọn, không viết `$ACC:role`: trong zsh, `:r` sau tên biến là một phép biến đổi chuỗi. Lần đầu tôi viết thiếu ngoặc
+ và FIS báo `Cross-account pass role is not allowed`, vì ARN của role bị cắt mất một đoạn.
 
 | Trường | Nghĩa là gì | Giá trị trong lab |
 |---|---|---|
 | `roleArn` | Role FIS dùng để tác động lên tài nguyên | `fis-spot-lab` |
-| `stopConditions` | Dừng thí nghiệm khi một CloudWatch alarm kêu (Bài 47). Production luôn nên có | `none` |
+| `stopConditions` | Dừng thí nghiệm khi một CloudWatch alarm chuyển sang trạng thái báo động (Bài 47). Production luôn nên có | `none` |
 | `targets` | Chọn tài nguyên: theo ARN, theo tag, hoặc ngẫu nhiên một phần | ARN máy `todo-spot` |
 | `durationBeforeInterruption` | Thời gian báo trước, tối thiểu 2 phút (`PT2M`) | `PT2M` |
 
@@ -442,7 +443,7 @@ Dòng thời gian (giờ UTC, máy ghi `Z`; giờ Việt Nam cộng 7):
 | khoảng 17:47:45 | Máy chuyển `shutting-down` (lần đọc ở 17:47:51) |
 | 17:48:12 | `terminated`. Yêu cầu Spot `closed` |
 
-Vì là thí nghiệm, lý do terminate ghi là *User initiated*, và trạng thái yêu cầu ghi rõ `instance-terminated-by-experiment`. Lần thu hồi thật, trạng thái sẽ là các mã như `instance-terminated-no-capacity`.
+Vì là thí nghiệm, lý do terminate máy được ghi là *User initiated*, và trạng thái yêu cầu ghi rõ `instance-terminated-by-experiment`. Lần thu hồi thật, trạng thái sẽ là các mã như `instance-terminated-no-capacity`.
 
 Màn hình **EC2 → Spot Requests** sau khi máy bị thu hồi:
 
@@ -472,7 +473,7 @@ Máy `todo-api` của Bài 14 (một máy, dữ liệu trên EBS) **không hợp
 
 #### 3. Elastic IP: IP public không đổi
 
-Bài 12 (mục 5.5) cho thấy stop rồi start là máy nhận IP public mới. Elastic IP là một IPv4 public bạn **giữ trong tài khoản**: gắn vào máy nào thì máy đó dùng IP này, cho tới khi bạn tháo hoặc trả lại.
+Bài 12 (mục 5.5) cho thấy stop rồi start lại là máy nhận IP public mới. Elastic IP là một IPv4 public bạn **giữ trong tài khoản**: gắn vào máy nào thì máy đó dùng IP này, cho tới khi bạn tháo hoặc trả lại.
 
 ##### 3.1. Trên console
 
@@ -488,7 +489,7 @@ Bài 12 (mục 5.5) cho thấy stop rồi start là máy nhận IP public mới.
 
 Sau khi tạo: chọn IP → **Actions → Associate Elastic IP address** → chọn máy (hoặc network interface).
 
-##### 3.2. Bằng CLI: gắn, stop/start, tháo, trả
+##### 3.2. Bằng CLI: gắn, stop và start lại máy, tháo, trả
 
 ```bash
 I=$(aws ec2 describe-instances --filters Name=tag:Name,Values=todo-api Name=instance-state-name,Values=running \
@@ -513,7 +514,7 @@ aws ec2 describe-addresses --allocation-ids $EIP_ALLOC --query "Addresses[0].{Al
 }
 ```
 
-(IP public trong bài được che bớt hai số cuối.) Gắn vào `todo-api`, rồi stop và start máy:
+(IP public trong bài được che bớt hai số cuối.) Gắn vào `todo-api`, rồi stop và start lại máy:
 
 ```bash
 aws ec2 associate-address --allocation-id $EIP_ALLOC --instance-id $I --query AssociationId --output text
@@ -640,7 +641,7 @@ Bình thường AWS tự chọn máy chủ vật lý cho máy của bạn. Place
 | Chiến lược | Làm gì | Giới hạn | Dùng khi |
 |---|---|---|---|
 | **Cluster** | Gom máy sát nhau **trong một AZ** | Một AZ. Chỉ một số loại máy (không có họ `t`). Nên tạo tất cả máy cùng lúc, cùng loại, kẻo thiếu chỗ | HPC, mô hình máy học phân tán, ứng dụng cần độ trễ mạng giữa các máy cực thấp |
-| **Spread** | Mỗi máy một **rack riêng** (nguồn điện, mạng riêng) | **Tối đa 7 máy mỗi AZ** mỗi group | Vài máy quan trọng không được chết cùng lúc: các node của một cụm nhỏ |
+| **Spread** | Mỗi máy một **rack riêng** (nguồn điện, mạng riêng) | **Tối đa 7 máy mỗi AZ** mỗi group | Vài máy quan trọng không được hỏng cùng lúc, như các node của một cụm nhỏ |
 | **Partition** | Chia máy thành **phân vùng**, mỗi phân vùng một nhóm rack riêng | Tối đa 7 phân vùng mỗi AZ, mỗi phân vùng nhiều máy | Hệ phân tán lớn tự nhân bản dữ liệu: **Kafka, Cassandra, HDFS, HBase**. Máy biết mình ở phân vùng nào qua metadata |
 | Precision Time, custom | Mới: phần cứng có đồng hồ chính xác; chiến lược tuỳ chỉnh | | Đề SAA-C03 chưa hỏi |
 
@@ -710,7 +711,7 @@ AWS không cho xem rack nào; bạn chỉ biết máy thuộc group nào (và v�
 | `--partition-count` | Số phân vùng, tối đa 7 | 3 | Bằng số bản sao dữ liệu của hệ phân tán |
 | `--placement GroupName=...` | Đặt máy vào group (lúc tạo máy) | `todo-spread` | Thêm `PartitionNumber=N` để chọn phân vùng |
 
-Máy đang chạy **không chuyển vào group được**: phải stop, rồi `aws ec2 modify-instance-placement --group-name ...`, rồi start. Group đang có máy thì không xoá được:
+Máy đang chạy **không chuyển vào group được**: phải stop máy, chạy `aws ec2 modify-instance-placement --group-name ...`, rồi start lại. Group đang có máy thì không xoá được:
 
 ```bash
 for G in todo-cluster todo-spread todo-partition; do aws ec2 delete-placement-group --group-name $G && echo "deleted $G"; done
@@ -919,7 +920,7 @@ Terraform tự xoá theo đúng thứ tự: tháo EIP, trả EIP, terminate máy
 | Kiểm tra | Lệnh / nơi xem | Kết quả đúng |
 |---|---|---|
 | Yêu cầu Spot đã có máy | `describe-spot-instance-requests` | `State: active`, `Status: fulfilled` |
-| Lý do máy Spot biến mất | `describe-spot-instance-requests` → `Status.Code` | Ví dụ `instance-terminated-no-capacity` (thu hồi thật), `instance-terminated-by-experiment` (FIS) |
+| Lý do máy Spot biến mất | `describe-spot-instance-requests`, trường `Status.Code` | Ví dụ `instance-terminated-no-capacity` (thu hồi thật), `instance-terminated-by-experiment` (FIS) |
 | Savings Plans dùng có hết cam kết không | **Billing → Savings Plans → Utilization report** | Gần 100%. Thấp là đang trả cho cam kết không dùng |
 | Phần nào còn trả On-Demand | **Savings Plans → Coverage report**, **Recommendations** | Coverage cao cho phần nền; Recommendations gợi ý mức cam kết dựa trên 7, 30, 60 ngày dùng |
 | Tiết kiệm từ Spot | **EC2 → Spot Requests → Savings summary** | Như ảnh ở mục 2.4 |
@@ -929,7 +930,7 @@ Terraform tự xoá theo đúng thứ tự: tháo EIP, trả EIP, terminate máy
 | Thử | Cách | Kết quả đúng | Nếu sai thì nghi |
 |---|---|---|---|
 | App chịu được thu hồi Spot | FIS, mục 2.4 | App thấy `instance-action`, dừng gọn trong 2 phút; ASG tạo máy thay | Không ai đọc metadata / không có rule EventBridge |
-| EIP giữ qua stop/start | Mục 3.2 | IP không đổi, DNS vẫn trỏ đúng | Máy có nhiều interface, EIP gắn nhầm interface |
+| EIP giữ nguyên sau khi stop rồi start lại máy | Mục 3.2 | IP không đổi, DNS vẫn trỏ đúng | Máy có nhiều interface, EIP gắn nhầm interface |
 | Placement group đúng loại máy | Tạo máy trong group | Thành công | `InvalidParameterCombination` (loại máy không hỗ trợ), `InsufficientInstanceCapacity` (cluster hết chỗ: thử lại sau, hoặc tạo tất cả máy một lần) |
 
 #### Dọn tài nguyên
@@ -971,7 +972,7 @@ True
 True
 ```
 
-Sau khi terminate, chỉ còn **ổ `todo-data`** ở trạng thái `available`: ổ gốc đã tự xoá theo máy, ổ dữ liệu thì không (Bài 14, mục 4.1). Nếu quên bước này, ổ nằm đó tính tiền mãi.
+Sau khi terminate máy, chỉ còn **ổ `todo-data`** ở trạng thái `available`: ổ gốc đã tự xoá theo máy, ổ dữ liệu thì không (Bài 14, mục 4.1). Nếu quên bước này, ổ nằm đó tính tiền mãi.
 
 Kiểm tra lần cuối cho phần EC2:
 
@@ -1012,7 +1013,7 @@ aws efs describe-file-systems --query "length(FileSystems)"
 - Cùng một máy `m7g.large`: On-Demand 0,102 USD/giờ; Savings Plans 1 năm 0,0675–0,076 (rẻ hơn 25–34%), 3 năm tới 55%; RI 3 năm trả trước hết 61%; Spot khoảng 40% (với `t4g.micro` gần 60%).
 - **Savings Plans** cam kết USD/giờ, **Compute** linh hoạt nhất (mọi họ máy, region, cả Fargate và Lambda), **EC2 Instance** rẻ hơn nhưng khoá họ máy và region. Giá bằng đúng Convertible RI và Standard RI tương ứng. Không cái nào **giữ chỗ**; cần giữ chỗ dùng **Capacity Reservation** (hoặc zonal RI).
 - **Spot** dùng dung lượng dư, bị thu hồi với thông báo **2 phút** ở `spot/instance-action`, thường kèm **rebalance recommendation** sớm hơn. Hợp với việc không giữ trạng thái, đa dạng loại máy và AZ, chạy trong Auto Scaling Group. Thử bằng **AWS FIS** trước khi tin.
-- **Elastic IP** giữ IP qua stop/start, gắn vào network interface, tính 0,005 USD/giờ **dù gắn hay không**. Nhiều máy thì dùng load balancer, máy private gọi ra ngoài thì dùng NAT Gateway.
+- **Elastic IP** giữ nguyên IP khi stop rồi start lại máy, gắn vào network interface, tính 0,005 USD/giờ **dù gắn hay không**. Nhiều máy thì dùng load balancer, máy private gọi ra ngoài thì dùng NAT Gateway.
 - **Placement group**: **cluster** (sát nhau, một AZ, độ trễ thấp, không có họ `t`), **spread** (mỗi máy một rack, tối đa 7 máy mỗi AZ), **partition** (nhóm rack riêng cho Kafka, Cassandra, HDFS).
 
 #### Góc ôn thi SAA
@@ -1087,7 +1088,7 @@ aws efs describe-file-systems --query "length(FileSystems)"
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**C.** Cluster gom máy sát nhau trong một AZ cho độ trễ thấp nhất. A, B tối ưu cho chịu lỗi, đặt máy xa nhau. D không liên quan, và lưu lượng giữa các máy nên đi qua IP private.
+**C.** Cluster gom máy sát nhau trong một AZ cho độ trễ thấp nhất. A, B tối ưu cho chịu lỗi, đặt máy xa nhau. D không liên quan, và traffic giữa các máy nên đi qua IP private.
 </details>
 
 **Câu 5.** Sau khi rà soát hoá đơn, đội vận hành thấy khoản "Public IPv4" cao bất thường. Họ có nhiều Elastic IP từ các dự án cũ không còn gắn vào máy nào. Việc nên làm?
@@ -1100,7 +1101,8 @@ aws efs describe-file-systems --query "length(FileSystems)"
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** Mọi IPv4 public tính 0,005 USD/giờ, gắn hay không (lab: `IdleAddress` và `InUseAddress` cùng giá). A là hiểu biết cũ. C không làm được (EIP thuộc một region). D: EIP gắn vào máy đã stop vẫn tính tiền.
+**B.** Mọi IPv4 public tính 0,005 USD/giờ, gắn hay không (lab: `IdleAddress` và `InUseAddress` cùng giá). A là hiểu biết cũ. C không làm được (EIP thuộc một region). D sai vì EIP gắn vào máy đang stop vẫn tính tiền.
 </details>
 
-Hết phần EC2. Đến giờ todo API chỉ chạy trên **một** máy: máy đó chết là API chết, và mỗi lần thay máy IP lại đổi. Bài tiếp theo đặt API sau **Application Load Balancer**: một địa chỉ cố định phía trước, nhiều máy phía sau, máy nào hỏng thì ALB tự bỏ qua.
+Hết phần EC2. Đến giờ todo API chỉ chạy trên **một** máy: máy đó hỏng thì API cũng ngừng phục vụ, và mỗi lần thay máy thì IP lại đổi.
+ Bài tiếp theo đặt API sau **Application Load Balancer**: một địa chỉ cố định phía trước, nhiều máy phía sau, máy nào hỏng thì ALB tự bỏ qua.

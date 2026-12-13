@@ -15,7 +15,7 @@ Nhưng nếu chỉ dùng S3 thì còn thiếu vài thứ. Bucket nằm ở Singa
 
 > **Trong bài này**
 > - **Bạn sẽ làm được:** đặt frontend vào một bucket đóng kín; tạo CloudFront distribution trên console với Origin Access Control (OAC) và đọc bucket policy mà console tự viết; gặp và sửa lỗi 403 ở đường dẫn `/` (default root object); xem cache hoạt động qua header `x-cache` và xoá cache bằng invalidation; làm lại toàn bộ bằng Terraform với tên miền `todo.example.com`, chứng chỉ ACM ở `us-east-1`, bản ghi Alias, trang 404 riêng và các header bảo mật.
-> - **Thời gian:** khoảng 60 phút, trong đó khoảng 15 phút là chờ CloudFront triển khai.
+> - **Thời gian:** khoảng 60 phút, trong đó khoảng 15 phút là chờ CloudFront deploy.
 > - **Chi phí:** gần như **0**. CloudFront có free tier hằng tháng (1 TB dữ liệu ra và 10 triệu request), chứng chỉ ACM công khai miễn phí, bucket chỉ vài KB. Hosted zone 0,50 USD/tháng đã có từ Bài 20.
 > - **Cần có:** hosted zone của tên miền từ Bài 20, kiến thức chứng chỉ ACM từ Bài 22, và các bài S3 (23, 24).
 > - **Đề thi SAA-C03:** thuộc D1 (bảo mật), D3 (hiệu năng) và D4 (chi phí). Đề rất hay hỏi: OAC và OAI, bucket website endpoint và REST endpoint, chứng chỉ CloudFront phải ở `us-east-1`, TTL và invalidation, price class, custom error response cho SPA, so sánh CloudFront với Global Accelerator.
@@ -250,7 +250,7 @@ Bucket policy này giống hệt cách queue policy của Bài 25 cho phép dị
 
 #### 5. Thử distribution
 
-Lệnh `wait` chờ tới khi distribution triển khai xong ở mọi POP. Lần này mất khoảng 3 phút:
+Lệnh `wait` chờ tới khi distribution deploy xong ở mọi POP. Lần này mất khoảng 3 phút:
 
 ```bash
 aws cloudfront wait distribution-deployed --id $D
@@ -288,7 +288,7 @@ Location: https://d1efco881p1vvk.cloudfront.net/index.html
 
 Gọi thẳng S3 nhận **403**: bucket vẫn đóng kín với mọi người, trừ CloudFront. Qua CloudFront thì nhận **200**, với `Content-Type` và `Cache-Control` đúng như metadata đã đặt. Header `x-amz-cf-pop: HKG61-P1` cho biết request được POP ở Hồng Kông phục vụ, POP gần máy tôi nhất lúc đó (ở Việt Nam). Request HTTP được chuyển hướng **301** sang HTTPS.
 
-Cả hai lần gọi `index.html` đều là `Miss`. Đây là tác dụng của `Cache-Control: no-cache`: CloudFront không dùng lại bản sao của HTML mà luôn hỏi S3, nên người dùng luôn thấy trang mới nhất ngay sau khi triển khai.
+Cả hai lần gọi `index.html` đều là `Miss`. Đây là tác dụng của `Cache-Control: no-cache`: CloudFront không dùng lại bản sao của HTML mà luôn hỏi S3, nên người dùng luôn thấy trang mới nhất ngay sau khi deploy.
 
 ##### 5.2. Chuyện thật: trang chủ trả 403
 
@@ -337,13 +337,13 @@ aws: [ERROR]: An error occurred (InvalidIfMatchVersion) when calling the UpdateD
 / -> 200 text/html
 ```
 
-Lần gọi đầu bị từ chối vì thiếu `--if-match`. `ETag` là "số phiên bản" của cấu hình: CloudFront chỉ nhận thay đổi khi bạn chứng minh mình đang sửa đúng phiên bản mới nhất, để hai người cùng sửa không vô tình ghi đè thay đổi của nhau. Lần gọi sau có `ETag`, cấu hình được nhận và trả về `ETag` mới. Thay đổi lần này triển khai trong khoảng một phút, và trang chủ trả **200**.
+Lần gọi đầu bị từ chối vì thiếu `--if-match`. `ETag` là "số phiên bản" của cấu hình: CloudFront chỉ nhận thay đổi khi bạn chứng minh mình đang sửa đúng phiên bản mới nhất, để hai người cùng sửa không vô tình ghi đè thay đổi của nhau. Lần gọi sau có `ETag`, cấu hình được nhận và trả về `ETag` mới. Thay đổi lần này deploy trong khoảng một phút, và trang chủ trả **200**.
 
 Lưu ý default root object chỉ áp dụng cho **gốc** `/`. Đường dẫn `/docs/` không tự thành `/docs/index.html`; muốn vậy phải dùng một **CloudFront Function** nhỏ để viết lại URL. Trang không tồn tại vẫn trả 403 dạng XML; phần Terraform sẽ đổi nó thành trang 404 đẹp hơn.
 
 #### 6. Cache và invalidation
 
-Phần lớn lợi ích của CloudFront đến từ cache. Nhưng cache cũng đặt ra một câu hỏi cho mỗi lần triển khai: nếu POP đang giữ bản cũ của `style.css`, người dùng sẽ thấy bản cũ tới khi nào?
+Phần lớn lợi ích của CloudFront đến từ cache. Nhưng cache cũng đặt ra một câu hỏi cho mỗi lần deploy: nếu POP đang giữ bản cũ của `style.css`, người dùng sẽ thấy bản cũ tới khi nào?
 
 ##### 6.1. Thấy cache hoạt động
 
@@ -365,7 +365,7 @@ TTL thực tế do cache policy và header của origin cùng quyết định. V
 
 ##### 6.2. Sửa file, và cache vẫn giữ bản cũ
 
-Giờ giả lập một lần triển khai: thêm một dòng vào đầu `style.css` và tải lên S3, rồi gọi lại qua CloudFront:
+Giờ giả lập một lần deploy: thêm một dòng vào đầu `style.css` và tải lên S3, rồi gọi lại qua CloudFront:
 
 ```bash
 { echo "/* v2: doi mau nut */"; cat $F/assets/style.css; } > style-v2.css
@@ -408,7 +408,7 @@ x-cache: Miss from cloudfront
 
 Invalidation hoàn tất trong khoảng 20 giây. Lần gọi tiếp theo là `Miss` và trả bản v2.
 
-Invalidation có giới hạn: 1.000 đường dẫn đầu tiên mỗi tháng miễn phí, sau đó tính phí theo đường dẫn (một mẫu `/*` tính là một đường dẫn), và người dùng có thể vẫn giữ bản cũ trong cache **của trình duyệt** cho tới hết `max-age`. Vì vậy, cách triển khai frontend phổ biến là:
+Invalidation có giới hạn: 1.000 đường dẫn đầu tiên mỗi tháng miễn phí, sau đó tính phí theo đường dẫn (một mẫu `/*` tính là một đường dẫn), và người dùng có thể vẫn giữ bản cũ trong cache **của trình duyệt** cho tới hết `max-age`. Vì vậy, cách deploy frontend phổ biến là:
 
 - File HTML đặt `no-cache` (hoặc TTL rất ngắn), để mỗi lần mở trang đều lấy HTML mới.
 - File CSS, JS, ảnh có **mã băm nội dung trong tên**, ví dụ `app.3f9a1c.js`. Các công cụ build như Vite hay webpack tự làm việc này. File mới có tên mới, HTML mới trỏ tới tên mới, nên có thể đặt cache rất dài (`max-age=31536000, immutable`) mà không bao giờ cần invalidation.
@@ -532,7 +532,7 @@ resource "aws_s3_bucket_policy" "web" {
 }
 ```
 
-Hai chi tiết cần giải thích. Thứ nhất, khác với `aws s3 sync`, Terraform **không đoán** `Content-Type`; nếu bỏ trống, mọi file sẽ là `binary/octet-stream` và trình duyệt sẽ tải trang về thay vì hiển thị. Map `mime` tra theo đuôi file. Thứ hai, `etag = filemd5(...)` giúp Terraform biết file đã thay đổi để tải lại; mục 9 sẽ dùng điều này để triển khai bản mới.
+Hai chi tiết cần giải thích. Thứ nhất, khác với `aws s3 sync`, Terraform **không đoán** `Content-Type`; nếu bỏ trống, mọi file sẽ là `binary/octet-stream` và trình duyệt sẽ tải trang về thay vì hiển thị. Map `mime` tra theo đuôi file. Thứ hai, `etag = filemd5(...)` giúp Terraform biết file đã thay đổi để tải lại; mục 9 sẽ dùng điều này để deploy bản mới.
 
 Trong thực tế, Terraform thường chỉ tạo **hạ tầng** (bucket, distribution), còn file frontend được CI đẩy lên bằng `aws s3 sync` sau mỗi lần build. Bài này để Terraform tải file cho gọn một stack.
 
@@ -713,7 +713,7 @@ distribution_id = "E1O01W5T5JT026"
 site_url = "https://todo.example.com"
 ```
 
-Thứ tự trong log phản ánh chuỗi phụ thuộc. Chứng chỉ được tạo, bản ghi xác minh được ghi vào Route 53 (32 giây là thời gian Route 53 đồng bộ thay đổi), rồi ACM xác minh chỉ trong 2 giây. Distribution mất hơn 3 phút vì Terraform chờ tới khi nó triển khai xong ở mọi POP. Bucket policy đứng sau distribution vì cần ARN của nó. Cả quá trình mất khoảng 4,5 phút.
+Thứ tự trong log phản ánh chuỗi phụ thuộc. Chứng chỉ được tạo, bản ghi xác minh được ghi vào Route 53 (32 giây là thời gian Route 53 đồng bộ thay đổi), rồi ACM xác minh chỉ trong 2 giây. Distribution mất hơn 3 phút vì Terraform chờ tới khi nó deploy xong ở mọi POP. Bucket policy đứng sau distribution vì cần ARN của nó. Cả quá trình mất khoảng 4,5 phút.
 
 #### 8. Thử tên miền riêng
 
@@ -782,9 +782,9 @@ Cuối cùng mở trang trong trình duyệt và thêm vài việc:
 
 Trang, CSS và JS đều được tải qua CloudFront, và danh sách việc được lưu trong trình duyệt.
 
-#### 9. Triển khai bản mới
+#### 9. Deploy bản mới
 
-Một lần triển khai frontend thường gặp: sửa HTML. Đổi `v1` thành `v2` trong `index.html`, rồi chạy lại Terraform:
+Một lần deploy frontend thường gặp: sửa HTML. Đổi `v1` thành `v2` trong `index.html`, rồi chạy lại Terraform:
 
 ```bash
 sed -i '' 's/<span id="version">v1</<span id="version">v2</' web/frontend/index.html   # Linux: sed -i
@@ -879,7 +879,7 @@ aws cloudfront delete-distribution --id $D --if-match $(aws cloudfront get-distr
 aws: [ERROR]: An error occurred (DistributionNotDisabled) when calling the DeleteDistribution operation: The distribution you are trying to delete has not been disabled.
 ```
 
-Phải **tắt** trước (đặt `Enabled` thành `false`, cùng cách cập nhật như mục 5.2), chờ thay đổi triển khai xong, rồi mới xoá được. Sau đó xoá OAC và bucket:
+Phải **tắt** trước (đặt `Enabled` thành `false`, cùng cách cập nhật như mục 5.2), chờ thay đổi deploy xong, rồi mới xoá được. Sau đó xoá OAC và bucket:
 
 ```bash
 aws cloudfront get-distribution-config --id $D > dist.json
@@ -948,10 +948,10 @@ Không còn distribution nào, hosted zone chỉ còn hai bản ghi mặc địn
 - Frontend sau khi build chỉ là file tĩnh. Cách khuyến nghị là để file trong một **bucket đóng kín** và phục vụ qua **CloudFront**, không dùng S3 website endpoint (chỉ HTTP, bucket phải công khai).
 - **OAC** cho CloudFront ký request tới S3 bằng SigV4. Bucket policy cho phép principal `cloudfront.amazonaws.com` với điều kiện `AWS:SourceArn` là ARN của distribution. OAI là cơ chế cũ, không hỗ trợ SSE-KMS.
 - **Default root object** cần đặt để `/` trả `index.html`; thiếu nó sẽ nhận 403. Key không tồn tại cũng trả 403 vì CloudFront không có `s3:ListBucket`; dùng **custom error response** để đổi thành trang 404 (hoặc thành `index.html` cho SPA).
-- Cache do **cache policy** và header `Cache-Control` của origin quyết định; header `x-cache` cho biết Hit hay Miss. Khi triển khai: HTML `no-cache`, CSS/JS có mã băm trong tên với TTL dài, và **invalidation** cho trường hợp đặc biệt (1.000 đường dẫn miễn phí mỗi tháng).
+- Cache do **cache policy** và header `Cache-Control` của origin quyết định; header `x-cache` cho biết Hit hay Miss. Khi deploy: HTML `no-cache`, CSS/JS có mã băm trong tên với TTL dài, và **invalidation** cho trường hợp đặc biệt (1.000 đường dẫn miễn phí mỗi tháng).
 - Tên miền riêng cần ba thứ: `aliases` trên distribution, chứng chỉ ACM ở **`us-east-1`**, và bản ghi **Alias** A/AAAA trong Route 53.
 - **Response headers policy** thêm HSTS và các header bảo mật mà không phải sửa code. **Price class** giới hạn nhóm POP để giảm chi phí.
-- Mỗi thay đổi distribution mất vài phút để triển khai. Sửa bằng CLI cần gửi cả cấu hình kèm `--if-match ETag`. Muốn xoá phải **tắt** trước.
+- Mỗi thay đổi distribution mất vài phút để deploy. Sửa bằng CLI cần gửi cả cấu hình kèm `--if-match ETag`. Muốn xoá phải **tắt** trước.
 
 #### Góc ôn thi SAA
 
@@ -963,7 +963,7 @@ Không còn distribution nào, hosted zone chỉ còn hai bản ghi mặc địn
 | "Chứng chỉ cho CloudFront" | ACM ở **us-east-1** |
 | "Vào trang chủ nhận AccessDenied" | **Default root object** |
 | "SPA: tải lại trang ở đường dẫn con nhận 403/404" | **Custom error response** 403/404 thành `/index.html` với mã 200 |
-| "Triển khai xong nhưng người dùng vẫn thấy bản cũ" | **Invalidation**, hoặc đặt tên file theo phiên bản (cache busting) |
+| "Deploy xong nhưng người dùng vẫn thấy bản cũ" | **Invalidation**, hoặc đặt tên file theo phiên bản (cache busting) |
 | "Giảm chi phí CloudFront, người dùng chỉ ở Bắc Mỹ và châu Âu" | **Price class** 100 |
 | "Chặn người dùng từ một số quốc gia" | **Geo restriction** của CloudFront |
 | "Chỉ người dùng đã trả tiền được tải video" | **Signed URL** (một file) hoặc **signed cookie** (nhiều file) của CloudFront |
@@ -985,9 +985,9 @@ Không còn distribution nào, hosted zone chỉ còn hai bản ghi mặc địn
 **B.** Đây đúng là cấu hình của bài (mục 4): gọi thẳng S3 nhận 403, qua CloudFront nhận 200. A làm bucket công khai hơn. C bắt người tải trả tiền nhưng không chặn truy cập. D bắt mọi trang phải được ký riêng, không hợp với một trang web công khai.
 </details>
 
-**Câu 2.** Sau khi triển khai bản mới của một ứng dụng React, nhiều người dùng vẫn thấy giao diện cũ trong vài giờ. File `main.js` được ghi đè cùng tên và có `Cache-Control: max-age=86400`. Giải pháp lâu dài nào tốt nhất?
+**Câu 2.** Sau khi deploy bản mới của một ứng dụng React, nhiều người dùng vẫn thấy giao diện cũ trong vài giờ. File `main.js` được ghi đè cùng tên và có `Cache-Control: max-age=86400`. Giải pháp lâu dài nào tốt nhất?
 
-- A. Tạo invalidation `/*` sau mỗi lần triển khai.
+- A. Tạo invalidation `/*` sau mỗi lần deploy.
 - B. Đặt TTL của mọi file về 0.
 - C. Đặt tên file JS và CSS theo mã băm nội dung với cache dài, và để `index.html` ở `no-cache`.
 - D. Tắt CloudFront và phục vụ thẳng từ S3.

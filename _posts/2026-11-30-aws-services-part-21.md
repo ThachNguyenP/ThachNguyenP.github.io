@@ -45,11 +45,11 @@ Mỗi policy chọn câu trả lời theo một cách khác nhau và hợp với
 | **Simple** | Bản ghi duy nhất của tên đó (có thể chứa nhiều IP) | Chỉ có một đích | Bài 20 |
 | **Weighted** | Một bản ghi, chọn ngẫu nhiên theo trọng số | Chia traffic giữa hai phiên bản, ví dụ thử bản mới với 10% người dùng, hay chuyển dần sang hệ thống mới | Mục 4 |
 | **Latency** | Bản ghi ở region có độ trễ thấp nhất tới người dùng | Chạy ở nhiều region và muốn mỗi người dùng được phục vụ nhanh nhất | Mục 5 |
-| **Failover** | Bản ghi PRIMARY nếu nó khoẻ, nếu không thì bản ghi SECONDARY | Mô hình active-passive, hay chuyển sang trang bảo trì khi hệ thống chính hỏng | Mục 6 |
+| **Failover** | Bản ghi PRIMARY nếu nó healthy, nếu không thì bản ghi SECONDARY | Mô hình active-passive, hay chuyển sang trang bảo trì khi hệ thống chính hỏng | Mục 6 |
 | **Geolocation** | Bản ghi khớp với quốc gia hay châu lục của người dùng | Luật bắt dữ liệu ở lại trong một nước, nội dung theo ngôn ngữ, chặn một số vùng | Mục 7 |
 | **Geoproximity** | Đích gần người dùng nhất về địa lý, có thể "kéo" vùng phục vụ của một đích rộng ra hay hẹp lại (gọi là bias) | Muốn dời bớt traffic từ region này sang region lân cận | Chỉ giới thiệu |
 | **IP-based** | Đích ứng với dải IP của người dùng, theo danh sách dải IP bạn tự khai báo (CIDR collection) | Bạn biết rõ người dùng của nhà mạng nào nên vào đích nào | Chỉ giới thiệu |
-| **Multivalue answer** | Tối đa 8 bản ghi đang khoẻ, chọn ngẫu nhiên | Chia tải đơn giản ở phía client mà vẫn loại được IP đã chết | Chỉ giới thiệu |
+| **Multivalue answer** | Tối đa 8 bản ghi đang healthy, chọn ngẫu nhiên | Chia tải đơn giản ở phía client mà vẫn loại được IP đã chết | Chỉ giới thiệu |
 | **AZ affinity** | | Mới xuất hiện trên console, bài này không đi sâu | |
 
 Có một luật chung cho mọi policy trừ Simple: các bản ghi cùng tên, cùng loại phải dùng **cùng một policy**, và mỗi bản ghi phải có một **set identifier** riêng. Ví dụ, ở mục 4 tên `w.example.com` sẽ có hai bản ghi weighted, một tên `sg-alb` trỏ tới ALB và một tên `us-ec2` trỏ tới máy ở Mỹ. Simple thì khác, mỗi tên chỉ có đúng một bản ghi.
@@ -61,7 +61,7 @@ Health check của Route 53 giống health check của target group mà bạn đ
 - Route 53 đặt các **checker** ở 8 region trên thế giới: Bắc Virginia, Bắc California, Oregon, Ireland, Tokyo, Singapore, Sydney và São Paulo. Trong lab, mỗi region có 2 checker, tổng cộng 16 checker cùng kiểm tra một đích.
 - Mỗi checker gửi request tới đích mỗi **30 giây** (hoặc 10 giây nếu bạn chọn chế độ Fast, tính thêm tiền). Với health check kiểu HTTP, đích phải trả về mã **2xx hoặc 3xx** thì mới được tính là thành công.
 - Khi một checker thấy đích hỏng **3 lần liên tiếp** (con số này gọi là failure threshold), checker đó báo đích hỏng.
-- Route 53 coi đích là **khoẻ nếu hơn 18% số checker** báo khoẻ. Ngưỡng thấp này có lý do: một vài checker ở xa có thể gặp lỗi mạng tạm thời, và Route 53 không muốn vì thế mà coi một đích đang chạy tốt là hỏng.
+- Route 53 coi đích là **healthy nếu hơn 18% số checker** báo healthy. Ngưỡng thấp này có lý do: một vài checker ở xa có thể gặp lỗi mạng tạm thời, và Route 53 không muốn vì thế mà coi một đích đang chạy tốt là hỏng.
 
 Vì checker nằm ngoài internet, đích phải **cho phép internet truy cập** (qua Security Group hay firewall). Điều này dẫn tới một vấn đề: đích nằm trong subnet private, như máy chạy API của ta, thì checker không gọi tới được. Mục 3.3 sẽ bàn cách xử lý.
 
@@ -245,15 +245,15 @@ Phần lớn giá trị mặc định đã hợp lý. Bảng dưới giải thí
 
 | Ô | Nghĩa là gì | Chọn gì trong lab | Khi nào nên đổi |
 |---|---|---|---|
-| **Resource** | **Public endpoint**: gọi thẳng tới một IP hay tên miền. **Private endpoint** (mới): kiểm tra endpoint nằm trong VPC hay mạng nội bộ. **Calculated**: gộp kết quả của nhiều health check khác thành một. **CloudWatch alarm**: khoẻ hay hỏng theo trạng thái của một alarm | Public endpoint | Khi đích nằm trong subnet private: dùng CloudWatch alarm (cách cũ, đề thi hay hỏi) hay Private endpoint |
+| **Resource** | **Public endpoint**: gọi thẳng tới một IP hay tên miền. **Private endpoint** (mới): kiểm tra endpoint nằm trong VPC hay mạng nội bộ. **Calculated**: gộp kết quả của nhiều health check khác thành một. **CloudWatch alarm**: healthy hay unhealthy theo trạng thái của một alarm | Public endpoint | Khi đích nằm trong subnet private: dùng CloudWatch alarm (cách cũ, đề thi hay hỏi) hay Private endpoint |
 | **Specify endpoint by** | Kiểm tra theo IP hay theo tên miền | IP address | Với ALB, CloudFront thì chọn theo tên miền, vì IP của chúng có thể đổi |
 | **Protocol / IP / port / path** | Gửi request kiểu gì, tới đâu để kiểm tra | `HTTP`, `23.22.x.x:8000/health` | Chọn HTTPS khi app chỉ nghe HTTPS (tính thêm tiền) |
 | **Request interval** | Mỗi checker gửi request bao lâu một lần | Standard (30 giây) | Cần phát hiện lỗi nhanh hơn: chọn Fast (10 giây), tính thêm tiền |
 | **Failure threshold** | Bao nhiêu lần hỏng liên tiếp thì checker báo đích hỏng | 3 | Đặt thấp thì phát hiện nhanh hơn, nhưng dễ báo hỏng oan khi mạng chập chờn |
 | **String matching** | Ngoài mã 2xx/3xx, đích còn phải trả về một chuỗi cụ thể trong 5120 byte đầu tiên | Tắt | Khi muốn chắc trang trả đúng nội dung, không chỉ trả mã 200 |
 | **Latency graphs** | Vẽ đồ thị độ trễ đo từ các checker | Tắt | Khi muốn theo dõi độ trễ từ nhiều nơi trên thế giới |
-| **Invert health check status** | Đảo ngược kết quả: khoẻ thành hỏng và ngược lại | Tắt | Khi cần ép failover chuyển sang bản dự phòng để bảo trì bản chính |
-| **Disable health check** | Ngừng kiểm tra; khi đó Route 53 luôn coi đích là **khoẻ** | Tắt | Khi muốn tạm ngừng mà không xoá health check |
+| **Invert health check status** | Đảo ngược kết quả: healthy thành unhealthy và ngược lại | Tắt | Khi cần ép failover chuyển sang bản dự phòng để bảo trì bản chính |
+| **Disable health check** | Ngừng kiểm tra; khi đó Route 53 luôn coi đích là **healthy** | Tắt | Khi muốn tạm ngừng mà không xoá health check |
 | **Health checker regions** | Những region nào gửi checker | Cả 8 region | Có thể bớt, nhưng phải giữ tối thiểu 3 region |
 | **Host name** | Giá trị header `Host` gửi kèm request | Để trống | Khi đích phục vụ nhiều tên miền trên cùng một IP |
 | **Tags** | Nhãn | `Project = aws-lab` | |
@@ -335,7 +335,7 @@ Máy chạy API của ta nằm trong subnet private (từ Bài 16), không có I
 |---|---|
 | Kiểm tra **ALB** đứng trước máy | Đây là cách bài này dùng. ALB nằm ở subnet public nên checker gọi được, còn bản thân ALB lại tự kiểm tra các máy phía sau nó |
 | **CloudWatch alarm** | Tạo một alarm trên metric phản ánh sức khoẻ của app (ví dụ `HealthyHostCount` của target group, hay một metric riêng do app gửi lên), rồi tạo health check theo trạng thái của alarm đó |
-| **Calculated** | Gộp nhiều health check con thành một, ví dụ coi là khoẻ khi ít nhất 2 trong 3 thành phần khoẻ |
+| **Calculated** | Gộp nhiều health check con thành một, ví dụ coi là healthy khi ít nhất 2 trong 3 thành phần healthy |
 | **Private endpoint** (mới trên console) | Kiểm tra trực tiếp endpoint nằm trong VPC; bài này không thử |
 
 #### 4. Weighted: chia 80/20
@@ -352,7 +352,7 @@ Tạo bản ghi tên `w`, bật Alias trỏ tới ALB giống như Bài 20, như
 |---|---|---|---|
 | **Weight** | Số từ 0 tới 255. Tỉ lệ traffic của một bản ghi bằng trọng số của nó chia cho tổng trọng số của cả nhóm | 80 | Khi thử bản mới, bắt đầu với 99/1 rồi tăng dần |
 | **Health check ID** | Health check gắn với bản ghi này; nếu health check báo hỏng, Route 53 bỏ qua bản ghi | Để trống, vì đã có Evaluate target health | Khi đích là một IP, gần như luôn nên gắn |
-| **Evaluate target health** | Với bản ghi Alias: coi bản ghi là hỏng khi ALB không còn target nào khoẻ | Yes | |
+| **Evaluate target health** | Với bản ghi Alias: coi bản ghi là hỏng khi ALB không còn target nào healthy | Yes | |
 | **Record ID** | Set identifier của bản ghi, không được trùng trong nhóm | `sg-alb` | |
 
 Một trường hợp đặc biệt cần biết: bản ghi có trọng số 0 sẽ không nhận traffic, **trừ khi** mọi bản ghi trong nhóm đều có trọng số 0. Khi đó Route 53 chia đều cho tất cả.
@@ -545,10 +545,10 @@ Tên `fo.example.com` đã được tạo trong change batch ở mục 4.2, gồ
 
 | Bản ghi | Vai trò | Đích | Route 53 biết đích sống hay chết nhờ |
 |---|---|---|---|
-| `primary-sg` | PRIMARY | ALB ở Singapore (Alias) | Evaluate target health: ALB còn target nào khoẻ không |
+| `primary-sg` | PRIMARY | ALB ở Singapore (Alias) | Evaluate target health: ALB còn target nào healthy không |
 | `secondary-us` | SECONDARY | Máy ở us-east-1 (IP) | Health check `todo-edge-us` |
 
-Quy tắc chọn rất đơn giản: bản chính khoẻ thì luôn trả bản chính; bản chính hỏng và bản dự phòng khoẻ thì trả bản dự phòng.
+Quy tắc chọn rất đơn giản: bản chính healthy thì luôn trả bản chính; bản chính hỏng và bản dự phòng healthy thì trả bản dự phòng.
 
 ##### 6.2. Làm hỏng bản chính
 
@@ -578,7 +578,7 @@ Kết quả (chỉ giữ lại các dòng có thay đổi, và đổi IP thành 
 Quá trình chuyển gồm hai chặng nối tiếp nhau:
 
 - Mất **33 giây** để ALB nhận ra hai máy đã hỏng. Con số này khớp với cấu hình target group ở Bài 16: kiểm tra mỗi 10 giây, hỏng 2 lần liên tiếp thì đánh dấu unhealthy.
-- Thêm **16 giây** nữa để Route 53 thấy ALB không còn target khoẻ và chuyển `fo` sang us-east-1.
+- Thêm **16 giây** nữa để Route 53 thấy ALB không còn target healthy và chuyển `fo` sang us-east-1.
 
 Có một câu hỏi thú vị: trong lúc ALB coi mọi máy là hỏng, nếu gọi thẳng vào ALB thì sao?
 
@@ -590,7 +590,7 @@ curl -s http://$ALB/api/info
 {"version": "v2", "host": "ip-10-0-10-39.ap-southeast-1.compute.internal"}
 ```
 
-ALB vẫn trả lời bình thường. Đây là hành vi có chủ đích, gọi là **fail open**: khi **mọi** target đều bị đánh dấu hỏng, ALB đoán rằng nhiều khả năng health check bị cấu hình sai, nên nó vẫn gửi request tới tất cả các target thay vì chặn hết. Route 53 thì không suy luận như vậy, nó chỉ thấy "không còn target khoẻ" và chuyển đi. Trong lab này, app thật ra vẫn chạy tốt, chỉ có health check bị sai, nên việc chuyển sang Mỹ là không cần thiết. Bài học rút ra: health check phải kiểm tra đúng thứ bạn quan tâm, vì một health check sai có thể gây ra failover không đáng có.
+ALB vẫn trả lời bình thường. Đây là hành vi có chủ đích, gọi là **fail open**: khi **mọi** target đều bị đánh dấu hỏng, ALB đoán rằng nhiều khả năng health check bị cấu hình sai, nên nó vẫn gửi request tới tất cả các target thay vì chặn hết. Route 53 thì không suy luận như vậy, nó chỉ thấy "không còn target healthy" và chuyển đi. Trong lab này, app thật ra vẫn chạy tốt, chỉ có health check bị sai, nên việc chuyển sang Mỹ là không cần thiết. Bài học rút ra: health check phải kiểm tra đúng thứ bạn quan tâm, vì một health check sai có thể gây ra failover không đáng có.
 
 ##### 6.3. Sửa lại
 
@@ -608,7 +608,7 @@ aws elbv2 modify-target-group --target-group-arn $TG --health-check-path /health
 13:05:34 +44s  targets=healthy,healthy      fo=ap-southeast-1 (ALB)
 ```
 
-Khi bản chính khoẻ lại, Route 53 **tự chuyển người dùng về** bản chính (gọi là failback) sau 44 giây, mà bạn không phải làm gì.
+Khi bản chính healthy trở lại, Route 53 **tự chuyển người dùng về** bản chính (gọi là failback) sau 44 giây, mà bạn không phải làm gì.
 
 Một lưu ý về Auto Scaling: ASG ở Bài 18 dùng `health_check_type = "ELB"`, nghĩa là máy bị ALB coi là hỏng đủ lâu thì ASG sẽ xoá nó và tạo máy mới. Trong lab này, máy chỉ "hỏng" khoảng một phút và ASG chưa kịp thay máy nào. Nếu bạn làm lại, đừng để `/nope` quá lâu, nếu không ASG sẽ thay toàn bộ máy dù chúng chẳng hỏng gì.
 
@@ -771,7 +771,7 @@ terraform -chdir=infra/edge-us plan
 Plan: 1 to add, 0 to change, 0 to destroy.
 ```
 
-Terraform đề xuất tạo lại đúng rule đã mất. Chạy `terraform apply`, rule được tạo lại và health check khoẻ lại sau **107 giây**.
+Terraform đề xuất tạo lại đúng rule đã mất. Chạy `terraform apply`, rule được tạo lại và health check healthy trở lại sau **107 giây**.
 
 #### 9. Làm bằng Terraform
 
@@ -962,7 +962,7 @@ for id in $HC_US $HC_ALB; do
 done
 ```
 
-Mỗi health check có khoảng 16 checker. Nếu đa số báo `Success` thì đích khoẻ. Việc một hai checker thỉnh thoảng báo lỗi mạng là bình thường và không ảnh hưởng gì, nhờ ngưỡng 18% đã nói ở mục 1.2.
+Mỗi health check có khoảng 16 checker. Nếu đa số báo `Success` thì đích healthy. Việc một hai checker thỉnh thoảng báo lỗi mạng là bình thường và không ảnh hưởng gì, nhờ ngưỡng 18% đã nói ở mục 1.2.
 
 ##### 10.3. Thử thật
 
@@ -1028,11 +1028,11 @@ Tổng cộng, lab đã xoá 9 bản ghi (8 bản ghi tạo bằng CLI và bản
 #### Tóm tắt
 
 - **Routing policy** quyết định câu trả lời khi một tên có nhiều bản ghi cùng loại; mỗi bản ghi trong nhóm có một **set identifier** riêng. Bài này làm thật bốn policy: weighted, latency, failover và geolocation.
-- **Health check** dùng 16 checker ở 8 region, kiểm tra mỗi 30 giây. Một checker thấy hỏng 3 lần liên tiếp thì báo hỏng, và đích được coi là khoẻ khi hơn 18% checker báo khoẻ. Đích phải cho checker từ internet truy cập; nếu đích nằm trong subnet private thì kiểm tra ALB đứng trước nó, hay dùng health check theo CloudWatch alarm hoặc calculated.
+- **Health check** dùng 16 checker ở 8 region, kiểm tra mỗi 30 giây. Một checker thấy lỗi 3 lần liên tiếp thì báo unhealthy, và đích được coi là healthy khi hơn 18% checker báo healthy. Đích phải cho checker từ internet truy cập; nếu đích nằm trong subnet private thì kiểm tra ALB đứng trước nó, hay dùng health check theo CloudWatch alarm hoặc calculated.
 - Bản ghi **Alias tới ALB** dùng **Evaluate target health** thay cho health check riêng; bản ghi **trỏ tới IP** thì nên gắn health check.
 - **Weighted** 80/20 cho kết quả 163/37 trên 200 câu hỏi. Với người dùng thật, tỉ lệ lệch hơn vì resolver nhớ câu trả lời trong TTL.
 - **Latency** chọn theo độ trễ tới **region AWS**. **Geolocation** chọn theo **vị trí người dùng** và luôn cần **bản ghi default**; thiếu nó, người dùng ở vùng không khai báo nhận câu trả lời rỗng. Geolocation có thể đưa người dùng tới đích xa hơn, nên chỉ dùng khi lý do là luật lệ hay nội dung.
-- **Failover** đo thật: bản chính hỏng thì sau 49 giây Route 53 chuyển sang bản dự phòng; bản chính khoẻ lại thì sau 44 giây tự chuyển về. Người dùng thật còn phải chờ thêm TTL. ALB **fail open** khi mọi target hỏng, nhưng Route 53 vẫn coi nó là hỏng.
+- **Failover** đo thật: bản chính hỏng thì sau 49 giây Route 53 chuyển sang bản dự phòng; bản chính healthy trở lại thì sau 44 giây tự chuyển về. Người dùng thật còn phải chờ thêm TTL. ALB **fail open** khi mọi target hỏng, nhưng Route 53 vẫn coi nó là hỏng.
 - Khi một đích trỏ bằng IP gặp sự cố, health check chuẩn mất khoảng 90 giây mới phát hiện.
 - Với Terraform: dùng `aws_route53_health_check`, các khối `*_routing_policy` cùng `set_identifier`, và đọc output của stack khác bằng `terraform_remote_state`.
 
@@ -1048,7 +1048,7 @@ Tổng cộng, lab đã xoá 9 bản ghi (8 bản ghi tạo bằng CLI và bản
 | "Trả về nhiều IP, bỏ IP hỏng, không cần load balancer" | **Multivalue answer** + health check (không thay thế được ELB) |
 | "Định tuyến theo dải IP của nhà mạng hay của khách hàng biết trước" | **IP-based** routing |
 | "Health check cho tài nguyên trong subnet private" | Health check theo **CloudWatch alarm** |
-| "Gộp nhiều health check: khoẻ khi ít nhất 2/3 thành phần khoẻ" | **Calculated health check** |
+| "Gộp nhiều health check: healthy khi ít nhất 2/3 thành phần healthy" | **Calculated health check** |
 | "Nhận thông báo khi health check hỏng" | CloudWatch alarm trên metric `HealthCheckStatus` + SNS |
 
 #### Câu hỏi ôn tập
@@ -1063,7 +1063,7 @@ Tổng cộng, lab đã xoá 9 bản ghi (8 bản ghi tạo bằng CLI và bản
 <details markdown="1">
 <summary>Đáp án</summary>
 
-**B.** Yêu cầu này là mô hình active-passive, đúng việc của failover. A sai vì một nửa người dùng sẽ vào trang bảo trì ngay cả khi ALB khoẻ. C sai vì latency chọn theo độ trễ, nên người dùng gần region thứ hai sẽ vào trang bảo trì. D không có health check nên không biết khi nào cần chuyển.
+**B.** Yêu cầu này là mô hình active-passive, đúng việc của failover. A sai vì một nửa người dùng sẽ vào trang bảo trì ngay cả khi ALB healthy. C sai vì latency chọn theo độ trễ, nên người dùng gần region thứ hai sẽ vào trang bảo trì. D không có health check nên không biết khi nào cần chuyển.
 </details>
 
 **Câu 2.** Công ty có ứng dụng ở `eu-central-1` và `ap-southeast-1`. Luật yêu cầu khách ở Đức phải được phục vụ ở `eu-central-1`, bất kể độ trễ mạng. Chọn routing policy nào?
