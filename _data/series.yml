@@ -83,3 +83,6 @@ devops-nen-tang:
 blockchain:
   title: "Blockchain từ khái niệm tới thực hành"
   description: "15 bài về blockchain cho developer. Phần 1 tự xây một blockchain nhỏ bằng Ruby thuần: hàm băm và cây Merkle, khóa và chữ ký số, block và chuỗi, Proof of Work, giao dịch và mempool, 3 node P2P tự đồng thuận, rồi so sánh PoW, PoS, BFT. Phần 2 sang Ethereum: EVM và gas, Solidity với Foundry, token ERC-20 và NFT, bảo mật smart contract, kết nối ứng dụng bằng viem, và dự án gây quỹ cộng đồng có trang web kết nối ví. Bài cuối bàn về Layer 2, cầu nối, oracle, ứng dụng thực tế và khi nào nên dùng blockchain."
+dinh-duong:
+  title: "Dinh dưỡng và thực phẩm"
+  description: "12 bài về dinh dưỡng cho người mới: năng lượng và cách đọc nhãn, chất đạm, tinh bột và đường, chất béo, chất xơ, nước và muối, vitamin, khoáng chất, các nhóm thực phẩm và cách ghép thành bữa ăn. Hai bài cuối phân biệt những tương tác thực phẩm và thuốc có cơ sở khoa học với các lời kiêng kỵ dân gian không có bằng chứng. Thông tin tham khảo, không thay thế tư vấn y tế."

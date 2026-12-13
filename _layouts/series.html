@@ -26,7 +26,7 @@ so in each group g.items.first is the latest part and g.items.last is Part 1.
 {%- assign found_sections = found_sections | split: "," | uniq -%}
 
 {%- comment -%} Known categories first, in menu order; anything else after them. {%- endcomment -%}
-{%- assign sections = "Coding,DevOps,English,Finance,Hobby" | split: "," -%}
+{%- assign sections = "Coding,DevOps,English,Finance,Health,Hobby" | split: "," -%}
 {%- for s in found_sections -%}
 {%- unless sections contains s -%}{%- assign sections = sections | push: s -%}{%- endunless -%}
 {%- endfor -%}
