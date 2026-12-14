@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 726" width="960" height="726" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker></defs>
+<rect width="960" height="726" rx="14" fill="#f8fafc"/>
+<text x="28" y="38" font-size="21" font-weight="700" fill="#0f172a">Đăng nhập bằng authorization code + PKCE, rồi gọi API</text>
+<text x="28" y="60" font-size="13" fill="#475569">Mật khẩu chỉ đi tới Cognito. Frontend nhận token; API chỉ nhận access token và tự kiểm tra, không hỏi lại Cognito.</text>
+<rect x="55" y="84" width="230" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="170" y="106" font-size="14.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">Trình duyệt</text>
+<text x="170" y="125" font-size="11.5" fill="#1e3a8a" text-anchor="middle">frontend todo (JS)</text>
+<line x1="170" y1="136" x2="170" y2="706" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="365" y="84" width="230" height="52" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="480" y="106" font-size="14.5" font-weight="700" fill="#14532d" text-anchor="middle">Cognito</text>
+<text x="480" y="125" font-size="11.5" fill="#14532d" text-anchor="middle">managed login, /oauth2/*</text>
+<line x1="480" y1="136" x2="480" y2="706" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="675" y="84" width="230" height="52" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="790" y="106" font-size="14.5" font-weight="700" fill="#7c2d12" text-anchor="middle">todo API</text>
+<text x="790" y="125" font-size="11.5" fill="#7c2d12" text-anchor="middle">sau CloudFront và ALB</text>
+<line x1="790" y1="136" x2="790" y2="706" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="15.0" y="170" width="310" height="44" rx="7" fill="#ffffff" stroke="#94a3b8"/>
+<text x="170" y="188" font-size="12.5" fill="#0f172a" text-anchor="middle">1. Bấm Đăng nhập: tạo code_verifier ngẫu nhiên,</text>
+<text x="170" y="205" font-size="12.5" fill="#0f172a" text-anchor="middle">code_challenge = SHA-256(code_verifier)</text>
+<text x="325.0" y="246" font-size="12.5" fill="#0f172a" text-anchor="middle">2. GET /oauth2/authorize?client_id&amp;redirect_uri</text>
+<text x="325.0" y="262" font-size="12.5" fill="#334155" text-anchor="middle">&amp;state&amp;code_challenge</text>
+<line x1="176" y1="272" x2="474" y2="272" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="325.0" y="294" width="310" height="44" rx="7" fill="#ffffff" stroke="#94a3b8"/>
+<text x="480" y="312" font-size="12.5" fill="#0f172a" text-anchor="middle">3. Người dùng nhập email và mật khẩu</text>
+<text x="480" y="329" font-size="12.5" fill="#0f172a" text-anchor="middle">trên trang của Cognito</text>
+<text x="325.0" y="370" font-size="12.5" fill="#0f172a" text-anchor="middle">4. Chuyển về https://todo.example.com/</text>
+<text x="325.0" y="386" font-size="12.5" fill="#334155" text-anchor="middle">?code=…&amp;state=…</text>
+<line x1="474" y1="396" x2="176" y2="396" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="325.0" y="430" font-size="12.5" fill="#0f172a" text-anchor="middle">5. POST /oauth2/token</text>
+<text x="325.0" y="446" font-size="12.5" fill="#334155" text-anchor="middle">code + code_verifier</text>
+<line x1="176" y1="456" x2="474" y2="456" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="325.0" y="490" font-size="12.5" fill="#0f172a" text-anchor="middle">6. id_token, access_token,</text>
+<text x="325.0" y="506" font-size="12.5" fill="#334155" text-anchor="middle">refresh_token</text>
+<line x1="474" y1="516" x2="176" y2="516" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="480.0" y="550" font-size="12.5" fill="#0f172a" text-anchor="middle">7. GET /api/todos</text>
+<text x="480.0" y="566" font-size="12.5" fill="#334155" text-anchor="middle">Authorization: Bearer &lt;access_token&gt;</text>
+<line x1="176" y1="576" x2="784" y2="576" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="635.0" y="598" width="310" height="44" rx="7" fill="#ffffff" stroke="#94a3b8"/>
+<text x="790" y="616" font-size="12.5" fill="#0f172a" text-anchor="middle">8. Kiểm chữ ký bằng JWKS, iss, token_use,</text>
+<text x="790" y="633" font-size="12.5" fill="#0f172a" text-anchor="middle">client_id, exp; owner = sub</text>
+<text x="480.0" y="674" font-size="12.5" fill="#0f172a" text-anchor="middle">9. Chỉ trả todo của người này</text>
+<line x1="784" y1="684" x2="176" y2="684" stroke="#334155" stroke-width="1.6" marker-end="url(#ar)"/>
+</svg>

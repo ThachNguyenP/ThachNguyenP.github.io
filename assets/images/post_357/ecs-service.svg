@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#475569"/></marker></defs>
+<rect width="960" height="600" fill="#ffffff"/>
+<text x="480" y="28" font-size="18" font-weight="bold" fill="#1f2937" text-anchor="middle">Todo API trên ECS Fargate sau ALB (Bài 40)</text>
+<rect x="400" y="45" width="160" height="40" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="480" y="70" font-size="13" font-weight="bold" fill="#1f2937" text-anchor="middle">Người dùng (HTTPS)</text>
+<line x1="480" y1="85" x2="480" y2="118" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="492" y="106" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">ecs.example.com (Route 53 alias)</text>
+<rect x="20" y="120" width="920" height="468" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="35" y="142" font-size="13" font-weight="bold" fill="#334155" text-anchor="start">VPC todo-vpc</text>
+<rect x="60" y="152" width="400" height="90" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="72" y="172" font-size="12.5" font-weight="bold" fill="#15803d" text-anchor="start">Public subnet todo-public-a (AZ a)</text>
+<rect x="500" y="152" width="400" height="90" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="512" y="172" font-size="12.5" font-weight="bold" fill="#15803d" text-anchor="start">Public subnet todo-public-b (AZ b)</text>
+<rect x="250" y="185" width="460" height="44" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="480" y="205" font-size="13" font-weight="bold" fill="#6d28d9" text-anchor="middle">Application Load Balancer todo-ecs-alb</text>
+<text x="480" y="222" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">listener HTTPS 443 (ACM), target group kiểu ip, health check /api/info</text>
+<rect x="60" y="270" width="400" height="150" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="72" y="290" font-size="12.5" font-weight="bold" fill="#c2410c" text-anchor="start">Private subnet todo-private-a (AZ a)</text>
+<rect x="270" y="302" width="170" height="56" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+<text x="355" y="324" font-size="12.5" font-weight="bold" fill="#1f2937" text-anchor="middle">Task todo-api</text>
+<text x="355" y="342" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">IP 10.0.x.x:8000</text>
+<rect x="80" y="302" width="170" height="106" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="165" y="322" font-size="12" font-weight="bold" fill="#0e7490" text-anchor="middle">Interface endpoints</text>
+<text x="165" y="341" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">ecr.api</text>
+<text x="165" y="358" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">ecr.dkr</text>
+<text x="165" y="375" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">logs</text>
+<text x="165" y="392" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">ssm</text>
+<line x1="270" y1="330" x2="252" y2="330" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="500" y="270" width="400" height="150" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="512" y="290" font-size="12.5" font-weight="bold" fill="#c2410c" text-anchor="start">Private subnet todo-private-b (AZ b)</text>
+<rect x="710" y="302" width="170" height="56" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+<text x="795" y="324" font-size="12.5" font-weight="bold" fill="#1f2937" text-anchor="middle">Task todo-api</text>
+<text x="795" y="342" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">IP 10.0.x.x:8000</text>
+<rect x="520" y="302" width="170" height="106" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="605" y="322" font-size="12" font-weight="bold" fill="#0e7490" text-anchor="middle">Interface endpoints</text>
+<text x="605" y="341" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">ecr.api</text>
+<text x="605" y="358" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">ecr.dkr</text>
+<text x="605" y="375" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">logs</text>
+<text x="605" y="392" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">ssm</text>
+<line x1="710" y1="330" x2="692" y2="330" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="400" y1="229" x2="355" y2="300" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="620" y1="229" x2="795" y2="300" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="480" y="258" font-size="11.5" font-weight="normal" fill="#475569" text-anchor="middle">SG: ALB → task port 8000</text>
+<text x="480" y="537" font-size="12.5" font-weight="bold" fill="#9a3412" text-anchor="middle">Service todo-api: 2–4 task, rolling update, circuit breaker, auto scaling CPU 50%</text>
+<rect x="60" y="455" width="400" height="60" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="260" y="478" font-size="12.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Gateway endpoint S3</text>
+<text x="260" y="497" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">tải layer của image ECR (nằm trên S3)</text>
+<rect x="500" y="455" width="400" height="60" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="700" y="478" font-size="12.5" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Gateway endpoint DynamoDB</text>
+<text x="700" y="497" font-size="11.5" font-weight="normal" fill="#1f2937" text-anchor="middle">đọc, ghi bảng todos</text>
+<line x1="355" y1="358" x2="355" y2="453" stroke="#475569" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<line x1="795" y1="358" x2="795" y2="453" stroke="#475569" stroke-width="1.6" marker-end="url(#a)" stroke-dasharray="5 4"/>
+<text x="480" y="557" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="middle">Không có NAT Gateway, task không có IP public: mọi lời gọi AWS đi qua endpoint trong VPC.</text>
+<text x="480" y="574" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="middle">Interface endpoint tính tiền theo giờ ở mỗi AZ; gateway endpoint miễn phí.</text>
+</svg>

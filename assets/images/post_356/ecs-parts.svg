@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#475569"/></marker></defs>
+<rect width="960" height="560" fill="#ffffff"/>
+<text x="480" y="30" font-size="18" font-weight="bold" fill="#1f2937" text-anchor="middle">Các thành phần của Amazon ECS trong Bài 39</text>
+<rect x="30" y="60" width="250" height="200" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="45" y="85" font-size="14" font-weight="bold" fill="#1d4ed8" text-anchor="start">Task definition todo-api:3</text>
+<text x="45" y="110" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start">• bản thiết kế, không chạy gì</text>
+<text x="45" y="131" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start">• ARM64, 0,25 vCPU, 512 MiB</text>
+<text x="45" y="152" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start">• image: todo-api:v6.8</text>
+<text x="45" y="173" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start">• port 8000, env CONFIG_PATH</text>
+<text x="45" y="194" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start">• log driver awslogs</text>
+<text x="45" y="215" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start">• execution role, task role</text>
+<text x="45" y="236" font-size="12.5" font-weight="normal" fill="#1f2937" text-anchor="start">• mỗi lần sửa = revision mới</text>
+<rect x="330" y="60" width="600" height="330" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="345" y="85" font-size="14" font-weight="bold" fill="#334155" text-anchor="start">Cluster todo (Fargate)</text>
+<rect x="350" y="100" width="560" height="270" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+<text x="365" y="122" font-size="13" font-weight="bold" fill="#15803d" text-anchor="start">Public subnet todo-public-a (VPC todo-vpc)</text>
+<rect x="370" y="135" width="320" height="215" rx="8" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+<text x="385" y="158" font-size="14" font-weight="bold" fill="#c2410c" text-anchor="start">Task (run-task)</text>
+<text x="385" y="178" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">ENI riêng: IP private 10.0.0.x, IP public</text>
+<text x="385" y="195" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">SG todo-ecs-task: port 8000 từ IP của tôi</text>
+<rect x="390" y="210" width="280" height="120" rx="8" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+<text x="405" y="232" font-size="13" font-weight="bold" fill="#1f2937" text-anchor="start">Container api</text>
+<text x="405" y="252" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">python app.py, user app</text>
+<text x="405" y="270" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">root filesystem read-only</text>
+<text x="405" y="288" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">health check: GET /api/info</text>
+<text x="405" y="306" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">boto3 dùng credentials của task role</text>
+<rect x="710" y="135" width="185" height="215" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="722" y="158" font-size="12.5" font-weight="bold" fill="#1f2937" text-anchor="start">Fargate lo phần máy:</text>
+<text x="722" y="180" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">không có EC2 để quản lý</text>
+<text x="722" y="200" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">mỗi task một micro-VM</text>
+<text x="722" y="220" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">tính tiền theo vCPU và</text>
+<text x="722" y="240" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">GB mỗi giây khi task</text>
+<text x="722" y="260" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">đang chạy</text>
+<text x="722" y="280" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">không SSH, chỉ có</text>
+<text x="722" y="300" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="start">ECS Exec</text>
+<line x1="280" y1="160" x2="368" y2="200" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="290" y="152" font-size="12" font-weight="normal" fill="#475569" text-anchor="start">run-task</text>
+<rect x="30" y="440" width="200" height="84" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="130" y="470" font-size="13.5" font-weight="bold" fill="#7c3aed" text-anchor="middle">Amazon ECR</text>
+<text x="130" y="492" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">todo-api:v6.8</text>
+<text x="130" y="510" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">kéo image: execution role</text>
+<rect x="260" y="440" width="200" height="80" rx="8" fill="#ffffff" stroke="#0891b2" stroke-width="1.5"/>
+<text x="360" y="470" font-size="13.5" font-weight="bold" fill="#0891b2" text-anchor="middle">CloudWatch Logs</text>
+<text x="360" y="492" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">/ecs/todo-api</text>
+<text x="360" y="510" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">gửi log: execution role</text>
+<rect x="500" y="440" width="200" height="80" rx="8" fill="#ffffff" stroke="#b45309" stroke-width="1.5"/>
+<text x="600" y="470" font-size="13.5" font-weight="bold" fill="#b45309" text-anchor="middle">Parameter Store</text>
+<text x="600" y="492" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">/todo/prod/*</text>
+<text x="600" y="510" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">đọc cấu hình: task role</text>
+<rect x="730" y="440" width="200" height="80" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+<text x="830" y="470" font-size="13.5" font-weight="bold" fill="#2563eb" text-anchor="middle">DynamoDB</text>
+<text x="830" y="492" font-size="12" font-weight="normal" fill="#1f2937" text-anchor="middle">bảng todos</text>
+<text x="830" y="510" font-size="12" font-weight="normal" fill="#475569" text-anchor="middle">đọc, ghi: task role</text>
+<line x1="450" y1="350" x2="140" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="500" y1="350" x2="360" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="560" y1="350" x2="600" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<line x1="620" y1="350" x2="820" y2="438" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="480" y="548" font-size="12.5" font-weight="normal" fill="#334155" text-anchor="middle">Execution role: ECS agent dùng để chuẩn bị task. Task role: code trong container dùng khi gọi AWS.</text>
+</svg>
