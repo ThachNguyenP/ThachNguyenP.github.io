@@ -1,57 +1,51 @@
 // Site search. Nothing is downloaded until the visitor opens the search box:
-// then lunr.js and /search.json are fetched once and the index is built once.
-var searchDocuments = [];
-var searchIndexPromise = null;
+// then a Web Worker fetches lunr.js and /search.json (post titles only) and builds the index
+// once, off the main thread, so typing in the box never stutters.
+var searchWorker = null;
+var searchReady = null;
+var searchSeq = 0;
+var searchPending = {};
 
-function loadScript(src) {
-    return new Promise(function (resolve, reject) {
-        var s = document.createElement('script');
-        s.src = src;
-        s.async = true;
-        s.onload = resolve;
-        s.onerror = function () { reject(new Error('failed to load ' + src)); };
-        document.head.appendChild(s);
-    });
+function getSearchWorker() {
+    if (searchWorker) return searchWorker;
+    var base = document.body.getAttribute('data-baseurl') || '';
+    searchWorker = new Worker(base + '/assets/js/lunrsearchworker.js');
+    searchWorker.onmessage = function (e) {
+        var msg = e.data;
+        if (msg.type === 'results' && searchPending[msg.id]) {
+            var p = searchPending[msg.id];
+            delete searchPending[msg.id];
+            if (msg.error) p.reject(new Error('search failed')); else p.resolve(msg.results);
+        }
+    };
+    return searchWorker;
 }
 
 function ensureSearchIndex() {
-    if (searchIndexPromise) return searchIndexPromise;
+    if (searchReady) return searchReady;
+    var worker = getSearchWorker();
     var base = document.body.getAttribute('data-baseurl') || '';
-    searchIndexPromise = Promise.all([
-        loadScript(base + '/assets/js/lunr.js'),
-        fetch(base + '/search.json').then(function (r) { return r.json(); })
-    ]).then(function (res) {
-        searchDocuments = res[1];
-        // Besides the normal tokens, also index a punctuation-free copy of
-        // words like "Next.js", "on-rails" or "async/await", so that typing
-        // "nextjs", "onrails" or "asyncawait" still finds them.
-        var baseTokenizer = lunr.tokenizer;
-        var joinedTokenizer = function (obj, metadata) {
-            var tokens = baseTokenizer(obj, metadata);
-            var extra = [];
-            for (var i = 0; i < tokens.length; i++) {
-                var s = tokens[i].toString();
-                var joined = s.replace(/[.\-_\/]/g, '');
-                if (joined !== s && joined.length > 1) {
-                    extra.push(new lunr.Token(joined, tokens[i].metadata));
-                }
-            }
-            return tokens.concat(extra);
+    searchReady = new Promise(function (resolve, reject) {
+        var onMsg = function (e) {
+            if (e.data.type !== 'ready' && e.data.type !== 'error') return;
+            worker.removeEventListener('message', onMsg);
+            if (e.data.type === 'ready') resolve(); else reject(new Error('index failed'));
         };
-        return lunr(function () {
-            this.tokenizer = joinedTokenizer;
-            this.ref('id');
-            this.field('title');
-            this.field('tags');
-            this.field('body');
-            for (var i = 0; i < searchDocuments.length; i++) {
-                var d = searchDocuments[i];
-                this.add({ id: i, title: d.title || '', tags: d.tags || '', body: d.body || '' });
-            }
+        worker.addEventListener('message', onMsg);
+        worker.postMessage({ type: 'init', base: base });
+    });
+    searchReady.catch(function () { searchReady = null; });
+    return searchReady;
+}
+
+function runSearch(term) {
+    return ensureSearchIndex().then(function () {
+        return new Promise(function (resolve, reject) {
+            var id = ++searchSeq;
+            searchPending[id] = { resolve: resolve, reject: reject };
+            getSearchWorker().postMessage({ type: 'search', id: id, term: term });
         });
     });
-    searchIndexPromise.catch(function () { searchIndexPromise = null; });
-    return searchIndexPromise;
 }
 
 function lunr_search(term) {
@@ -65,14 +59,13 @@ function lunr_search(term) {
     if (term) {
         document.getElementById('modtit').innerHTML = "<h5 class='modal-title'>Search results for '" + term + "'</h5>" + document.getElementById('modtit').innerHTML;
         list.innerHTML = "<li class='lunrsearchresult'>Searching...</li>";
-        ensureSearchIndex().then(function (idx) {
-            var results = idx.search(term);
+        runSearch(term).then(function (results) {
             list.innerHTML = '';
             if (results.length > 0) {
                 for (var i = 0; i < results.length; i++) {
-                    var doc = searchDocuments[results[i]['ref']];
-                    var body = doc['body'].substring(0, 160) + '...';
-                    list.innerHTML = list.innerHTML + "<li class='lunrsearchresult'><a href='" + doc['url'] + "'><span class='title'>" + (doc['title'] || doc['url']) + "</span><small><span class='body'>" + body + "</span><span class='url'>" + doc['url'] + "</span></small></a></li>";
+                    var doc = results[i];
+                    var meta = doc['date'] ? "<span class='body'>" + doc['date'] + "</span>" : '';
+                    list.innerHTML = list.innerHTML + "<li class='lunrsearchresult'><a href='" + doc['url'] + "'><span class='title'>" + (doc['title'] || doc['url']) + "</span><small>" + meta + "<span class='url'>" + doc['url'] + "</span></small></a></li>";
                 }
             } else {
                 list.innerHTML = "<li class='lunrsearchresult'>Sorry, no results found. Close & try a different search!</li>";

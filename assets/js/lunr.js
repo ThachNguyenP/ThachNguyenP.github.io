@@ -476,13 +476,24 @@ lunr.Pipeline.prototype.run = function (tokens) {
   for (var i = 0; i < stackLength; i++) {
     var fn = this._stack[i]
 
-    tokens = tokens.reduce(function (memo, token, j) {
-      var result = fn(token, j, tokens)
+    // Local patch (same as upstream lunr 2.3): push into one array instead
+    // of memo.concat(), which copied the array for every token and made
+    // indexing long posts quadratic (~11 s for this site instead of ~1 s).
+    var memo = []
 
-      if (result === void 0 || result === '') return memo
+    for (var j = 0; j < tokens.length; j++) {
+      var result = fn(tokens[j], j, tokens)
 
-      return memo.concat(result)
-    }, [])
+      if (result === null || result === void 0 || result === '') continue
+
+      if (Array.isArray(result)) {
+        for (var k = 0; k < result.length; k++) memo.push(result[k])
+      } else {
+        memo.push(result)
+      }
+    }
+
+    tokens = memo
   }
 
   return tokens
