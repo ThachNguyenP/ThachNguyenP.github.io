@@ -55,6 +55,10 @@ nextjs:
   title: "Next.js cho người mới"
 english-tenses:
   title: "12 thì tiếng Anh"
+english-idioms:
+  title: "Idiom tiếng Anh thông dụng"
+english-slang:
+  title: "Tiếng lóng tiếng Anh"
 microservices:
   title: "Microservices"
 system-testing:

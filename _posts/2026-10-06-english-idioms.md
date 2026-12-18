@@ -6,6 +6,8 @@ author: thach
 categories: [English]
 tags: [Vocabulary]
 image: assets/images/post_186/common-idioms.png
+series: english-idioms
+series_label: "Phần 1: công việc, tiền bạc, thời gian, cảm xúc"
 ---
 Idiom (thành ngữ) là cụm từ mà nghĩa của cả cụm **không suy ra được từ nghĩa từng chữ**. *It's raining cats and dogs* không có con mèo con chó nào; *break a leg* là lời chúc may mắn chứ không phải lời nguyền. Tiếng Việt cũng đầy thành ngữ như thế ("nước đến chân mới nhảy", "mèo mù vớ cá rán"), nên bản thân khái niệm không lạ; cái lạ là hình ảnh người Anh, người Mỹ chọn để nói cùng một ý.
 
@@ -233,3 +235,4 @@ Quy ước: **sb** = somebody, **sth** = something.
 - Ưu tiên nhóm công việc và giao tiếp (*on the same page, up to speed, get straight to the point, the ball is in your court*): dùng được ngay trong email và họp.
 - Văn nói và email thân mật thì thoải mái; báo cáo và văn bản trang trọng thì nói thẳng.
 - Hiểu nhiều, dùng ít, dùng đúng lúc.
+- Còn 60 idiom nữa (*step on sb's toes, touch base, bite the bullet*, và các tục ngữ như *Birds of a feather flock together*) ở [phần 2](/english-idioms-part-2/).
