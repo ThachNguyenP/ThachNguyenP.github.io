@@ -55,10 +55,9 @@ nextjs:
   title: "Next.js cho người mới"
 english-tenses:
   title: "12 thì tiếng Anh"
-english-idioms:
-  title: "Idiom tiếng Anh thông dụng"
 english-slang:
-  title: "Tiếng lóng tiếng Anh"
+  title: "Tiếng lóng và idiom tiếng Anh"
+  description: "Gần 400 cụm tiếng lóng, idiom và cách nói tự nhiên của người bản xứ, xếp theo độ phổ biến giảm dần và chia thành 13 phần, mỗi phần 30 cụm. Mỗi cụm có phiên âm IPA, nghĩa tiếng Việt, ví dụ, và cuối mỗi phần có bài tập điền từ."
 microservices:
   title: "Microservices"
 system-testing:
